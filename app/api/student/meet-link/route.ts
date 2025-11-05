@@ -1,0 +1,69 @@
+import { NextRequest, NextResponse } from 'next/server'
+import { supabaseAdmin } from '@/lib/supabase'
+import { getMeetLinkForAgeGroup } from '@/lib/config/meet-links'
+
+export const runtime = 'nodejs'
+
+// GET - Fetch Google Meet link for student based on their age group
+export async function GET(request: NextRequest) {
+  try {
+    const { searchParams } = new URL(request.url)
+    const studentEmail = searchParams.get('student_email')
+
+    if (!studentEmail) {
+      return NextResponse.json({ error: 'Student email is required' }, { status: 400 })
+    }
+
+    // Get student's age group from enrollment data or users table
+    let studentAgeGroup = null
+    
+    // First try enrollments table
+    const { data: enrollment, error: enrollmentError } = await supabaseAdmin
+      .from('enrollments')
+      .select('age_band, child_name')
+      .or(`email.eq.${studentEmail},parent_email.eq.${studentEmail}`)
+      .order('updated_at', { ascending: false })
+      .limit(1)
+      .maybeSingle()
+
+    if (enrollment && !enrollmentError) {
+      studentAgeGroup = enrollment.age_band
+    } else {
+      // Fallback to users table
+      const { data: userData, error: userError } = await supabaseAdmin
+        .from('users')
+        .select('age_band, display_name')
+        .eq('email', studentEmail)
+        .maybeSingle()
+
+      if (userData && !userError) {
+        studentAgeGroup = userData.age_band
+      }
+    }
+
+    if (!studentAgeGroup) {
+      // Return success with null values so frontend can handle gracefully
+      return NextResponse.json({ 
+        success: true,
+        ageGroup: null,
+        meetLink: null,
+        hasMeetLink: false
+      })
+    }
+
+    const meetLink = getMeetLinkForAgeGroup(studentAgeGroup)
+
+    return NextResponse.json({
+      success: true,
+      ageGroup: studentAgeGroup,
+      meetLink: meetLink,
+      hasMeetLink: !!meetLink
+    })
+
+  } catch (error: any) {
+    console.error('Meet link fetch error:', error)
+    return NextResponse.json({ 
+      error: 'Internal server error: ' + error.message 
+    }, { status: 500 })
+  }
+}
