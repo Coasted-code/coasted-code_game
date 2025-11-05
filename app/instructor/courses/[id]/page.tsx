@@ -1,6 +1,8 @@
 'use client'
 import { useState, useEffect } from 'react'
 import { useRouter, useParams } from 'next/navigation'
+import VideoPlayer from '@/lib/video-player'
+import { Play, Eye, Plus, X } from 'lucide-react'
 
 export default function CourseDetailsPage() {
   const router = useRouter()
@@ -383,24 +385,49 @@ export default function CourseDetailsPage() {
             <h2 className="text-xl font-semibold mb-4">Video Content</h2>
             
             {isEditing ? (
-              <div className="space-y-3">
+              <div className="space-y-4">
                 {editData.video_links.map((link, index) => (
-                  <div key={index} className="flex gap-2">
-                    <input
-                      type="url"
-                      value={link}
-                      onChange={(e) => updateVideoLink(index, e.target.value)}
-                      className="flex-1 px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                      placeholder="https://youtube.com/watch?v=... or https://vimeo.com/..."
-                    />
-                    {editData.video_links.length > 1 && (
-                      <button
-                        type="button"
-                        onClick={() => removeVideoLink(index)}
-                        className="px-3 py-2 text-red-600 hover:bg-red-50 rounded-lg transition-colors"
-                      >
-                        ✕
-                      </button>
+                  <div key={index} className="border border-gray-200 rounded-lg overflow-hidden">
+                    <div className="bg-gradient-to-r from-blue-50 to-indigo-50 px-4 py-3 border-b border-gray-200">
+                      <div className="flex items-center justify-between mb-2">
+                        <div className="flex items-center gap-2">
+                          <Play className="w-4 h-4 text-blue-600" />
+                          <span className="font-semibold text-gray-900">Video {index + 1}</span>
+                        </div>
+                        {editData.video_links.length > 1 && (
+                          <button
+                            type="button"
+                            onClick={() => removeVideoLink(index)}
+                            className="px-2 py-1 text-red-600 hover:bg-red-50 rounded transition-colors"
+                          >
+                            <X className="w-4 h-4" />
+                          </button>
+                        )}
+                      </div>
+                      <input
+                        type="url"
+                        value={link}
+                        onChange={(e) => updateVideoLink(index, e.target.value)}
+                        className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm"
+                        placeholder="https://youtube.com/watch?v=... or https://vimeo.com/..."
+                      />
+                    </div>
+                    {link.trim() && (
+                      <div className="p-4 bg-gray-50">
+                        <div className="mb-2 flex items-center justify-between">
+                          <span className="text-xs font-medium text-gray-700">Preview</span>
+                          <a
+                            href={link}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-xs text-blue-600 hover:text-blue-800 flex items-center gap-1"
+                          >
+                            <Eye className="w-3 h-3" />
+                            Open in new tab
+                          </a>
+                        </div>
+                        <VideoPlayer url={link} title={`Video Preview ${index + 1}`} className="max-h-64" />
+                      </div>
                     )}
                   </div>
                 ))}
@@ -409,7 +436,7 @@ export default function CourseDetailsPage() {
                   onClick={addVideoLink}
                   className="flex items-center text-blue-600 hover:bg-blue-50 px-3 py-2 rounded-lg transition-colors"
                 >
-                  <span className="mr-2">+</span>
+                  <Plus className="w-4 h-4 mr-2" />
                   Add Video Link
                 </button>
                 <div className="mt-4 p-3 bg-blue-50 rounded-lg">
@@ -419,22 +446,35 @@ export default function CourseDetailsPage() {
                 </div>
               </div>
             ) : (
-              <div className="space-y-3">
+              <div className="space-y-6">
                 {course.video_links && course.video_links.length > 0 ? (
                   course.video_links.map((link: string, index: number) => (
-                    <div key={index} className="p-3 border border-gray-200 rounded-lg">
-                      <a
-                        href={link}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-blue-600 hover:text-blue-800 break-all"
-                      >
-                        {link}
-                      </a>
+                    <div key={index} className="border border-gray-200 rounded-lg overflow-hidden shadow-sm">
+                      <div className="bg-gradient-to-r from-blue-50 to-indigo-50 px-4 py-3 border-b border-gray-200">
+                        <div className="flex items-center justify-between">
+                          <div className="flex items-center gap-2">
+                            <Play className="w-5 h-5 text-blue-600" />
+                            <span className="font-semibold text-gray-900">Video {index + 1}</span>
+                          </div>
+                          <a
+                            href={link}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-sm text-blue-600 hover:text-blue-800 flex items-center gap-1"
+                          >
+                            <Eye className="w-4 h-4" />
+                            Open in new tab
+                          </a>
+                        </div>
+                        <p className="text-xs text-gray-600 mt-1 truncate">{link}</p>
+                      </div>
+                      <div className="p-4 bg-gray-50">
+                        <VideoPlayer url={link} title={`Course Video ${index + 1}`} />
+                      </div>
                     </div>
                   ))
                 ) : (
-                  <p className="text-gray-500 italic">No video content added yet</p>
+                  <p className="text-gray-500 italic text-center py-8">No video content added yet</p>
                 )}
               </div>
             )}

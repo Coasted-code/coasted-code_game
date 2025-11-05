@@ -2,7 +2,8 @@
 
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
-import { Plus, X } from 'lucide-react'
+import { Plus, X, Play, Eye } from 'lucide-react'
+import VideoPlayer from '@/lib/video-player'
 
 export default function NewCoursePage() {
   const [courseData, setCourseData] = useState({
@@ -273,31 +274,58 @@ export default function NewCoursePage() {
           <h2 className="text-xl font-semibold mb-4">Video Content</h2>
           <p className="text-gray-600 mb-4">Add video links that will appear in the students' portal for this course</p>
           
-          {courseData.video_links.map((link, index) => (
-            <div key={index} className="flex gap-2 mb-2">
-              <input
-                type="url"
-                value={link}
-                onChange={(e) => updateVideoLink(index, e.target.value)}
-                className="flex-1 px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                placeholder="https://youtube.com/watch?v=... or https://vimeo.com/..."
-              />
-              {courseData.video_links.length > 1 && (
-                <button
-                  type="button"
-                  onClick={() => removeVideoLink(index)}
-                  className="px-3 py-2 text-red-600 hover:bg-red-50 rounded-lg transition-colors"
-                >
-                  <X className="w-5 h-5" />
-                </button>
-              )}
-            </div>
-          ))}
+          <div className="space-y-4">
+            {courseData.video_links.map((link, index) => (
+              <div key={index} className="border border-gray-200 rounded-lg overflow-hidden">
+                <div className="bg-gradient-to-r from-blue-50 to-indigo-50 px-4 py-3 border-b border-gray-200">
+                  <div className="flex items-center justify-between mb-2">
+                    <div className="flex items-center gap-2">
+                      <Play className="w-4 h-4 text-blue-600" />
+                      <span className="font-semibold text-gray-900">Video {index + 1}</span>
+                    </div>
+                    {courseData.video_links.length > 1 && (
+                      <button
+                        type="button"
+                        onClick={() => removeVideoLink(index)}
+                        className="px-2 py-1 text-red-600 hover:bg-red-50 rounded transition-colors"
+                      >
+                        <X className="w-4 h-4" />
+                      </button>
+                    )}
+                  </div>
+                  <input
+                    type="url"
+                    value={link}
+                    onChange={(e) => updateVideoLink(index, e.target.value)}
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm"
+                    placeholder="https://youtube.com/watch?v=... or https://vimeo.com/..."
+                  />
+                </div>
+                {link.trim() && (
+                  <div className="p-4 bg-gray-50">
+                    <div className="mb-2 flex items-center justify-between">
+                      <span className="text-xs font-medium text-gray-700">Preview</span>
+                      <a
+                        href={link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-xs text-blue-600 hover:text-blue-800 flex items-center gap-1"
+                      >
+                        <Eye className="w-3 h-3" />
+                        Open in new tab
+                      </a>
+                    </div>
+                    <VideoPlayer url={link} title={`Video Preview ${index + 1}`} className="max-h-64" />
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
           
           <button
             type="button"
             onClick={addVideoLink}
-            className="flex items-center text-blue-600 hover:bg-blue-50 px-3 py-2 rounded-lg transition-colors"
+            className="mt-4 flex items-center text-blue-600 hover:bg-blue-50 px-3 py-2 rounded-lg transition-colors"
           >
             <Plus className="w-4 h-4 mr-2" />
             Add Video Link
