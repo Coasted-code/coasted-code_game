@@ -80,24 +80,22 @@ export async function GET(request: NextRequest) {
     }
 
     // Format courses with instructor info
-    const formattedCourses = courses?.map(course => {
-      // Handle instructors - it could be an array or a single object
+    const formattedCourses = courses?.map((course: any) => {
+      // Handle instructors - Supabase returns it as an array
       let instructor = null;
       if (course.instructors) {
-        if (Array.isArray(course.instructors) && course.instructors.length > 0) {
-          const instructorData = course.instructors[0];
+        // Supabase returns related data as an array
+        const instructorsArray = Array.isArray(course.instructors) 
+          ? course.instructors 
+          : [course.instructors];
+        
+        if (instructorsArray.length > 0 && instructorsArray[0]) {
+          const instructorData = instructorsArray[0];
           instructor = {
             id: instructorData.id,
             name: instructorData.name,
             bio: instructorData.bio,
             specialization: instructorData.specialization
-          };
-        } else if (typeof course.instructors === 'object' && course.instructors.id) {
-          instructor = {
-            id: course.instructors.id,
-            name: course.instructors.name,
-            bio: course.instructors.bio,
-            specialization: course.instructors.specialization
           };
         }
       }
