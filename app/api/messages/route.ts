@@ -51,39 +51,92 @@ export async function GET(request: NextRequest) {
       return NextResponse.json({ success: true, conversations: Object.values(grouped || {}) })
     } else {
       // Fetch conversations for student
-      const { data: conversations, error } = await supabaseAdmin
+      // First, get all messages for this student
+      const { data: messages, error: messagesError } = await supabaseAdmin
         .from('messages')
         .select(`
           *,
-          instructor:instructor_id(id, name, email)
+          instructor:instructor_id(id, name, email, bio, specialization)
         `)
-        .or(`student_email.eq.${userEmail},parent_email.eq.${userEmail}`)
+        .eq('student_email', userEmail)
         .order('created_at', { ascending: false })
 
-      if (error) {
-        console.error('Failed to fetch conversations:', error)
-        return NextResponse.json({ error: 'Failed to fetch conversations' }, { status: 500 })
+      if (messagesError) {
+        console.error('Failed to fetch messages:', messagesError)
+        return NextResponse.json({ error: 'Failed to fetch messages' }, { status: 500 })
       }
 
-      // Group by instructor
-      const grouped = conversations?.reduce((acc: any, msg: any) => {
-        const key = msg.instructor_id
-        if (!acc[key]) {
-          acc[key] = {
-            instructorId: key,
-            instructor: msg.instructor,
-            messages: [],
-            lastMessage: msg
+      // Group messages by instructor
+      const conversationsWithMessages: any = {}
+      if (messages) {
+        messages.forEach((msg: any) => {
+          const instructorId = msg.instructor_id
+          if (!conversationsWithMessages[instructorId]) {
+            conversationsWithMessages[instructorId] = {
+              instructorId: instructorId,
+              instructor: msg.instructor,
+              messages: [],
+              lastMessage: null
+            }
           }
-        }
-        acc[key].messages.push(msg)
-        if (new Date(msg.created_at) > new Date(acc[key].lastMessage.created_at)) {
-          acc[key].lastMessage = msg
-        }
-        return acc
-      }, {})
+          conversationsWithMessages[instructorId].messages.push(msg)
+          if (!conversationsWithMessages[instructorId].lastMessage || 
+              new Date(msg.created_at) > new Date(conversationsWithMessages[instructorId].lastMessage.created_at)) {
+            conversationsWithMessages[instructorId].lastMessage = msg
+          }
+        })
+      }
 
-      return NextResponse.json({ success: true, conversations: Object.values(grouped || {}) })
+      // Fetch ALL active instructors so students can see and message them
+      const { data: allInstructors, error: instructorsError } = await supabaseAdmin
+        .from('instructors')
+        .select('id, name, email, bio, specialization, status')
+        .eq('status', 'active')
+        .order('name', { ascending: true })
+
+      if (instructorsError) {
+        console.error('Failed to fetch instructors:', instructorsError)
+        return NextResponse.json({ error: 'Failed to fetch instructors' }, { status: 500 })
+      }
+
+      // Combine: Add instructors with existing conversations + instructors without conversations
+      const allConversations: any[] = []
+
+      // Add instructors with existing conversations (sorted by last message time)
+      Object.values(conversationsWithMessages).forEach((conv: any) => {
+        allConversations.push(conv)
+      })
+
+      // Add instructors without conversations yet
+      allInstructors?.forEach((instructor: any) => {
+        if (!conversationsWithMessages[instructor.id]) {
+          allConversations.push({
+            instructorId: instructor.id,
+            instructor: {
+              id: instructor.id,
+              name: instructor.name,
+              email: instructor.email,
+              bio: instructor.bio,
+              specialization: instructor.specialization
+            },
+            messages: [],
+            lastMessage: null
+          })
+        }
+      })
+
+      // Sort: conversations with messages first (by last message time), then new instructors alphabetically
+      allConversations.sort((a, b) => {
+        if (a.lastMessage && !b.lastMessage) return -1
+        if (!a.lastMessage && b.lastMessage) return 1
+        if (a.lastMessage && b.lastMessage) {
+          return new Date(b.lastMessage.created_at).getTime() - new Date(a.lastMessage.created_at).getTime()
+        }
+        // Both have no messages, sort alphabetically
+        return (a.instructor?.name || '').localeCompare(b.instructor?.name || '')
+      })
+
+      return NextResponse.json({ success: true, conversations: allConversations })
     }
 
   } catch (error) {

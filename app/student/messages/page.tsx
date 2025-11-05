@@ -30,6 +30,9 @@ interface Conversation {
   id: string;
   instructor: string;
   instructorId: string;
+  instructorBio?: string | null;
+  instructorSpecialization?: string[];
+  hasMessages?: boolean;
   lastMessage: string;
   lastMessageTime: string;
   unreadCount: number;
@@ -72,9 +75,12 @@ export default function MessagesPage() {
           id: conv.instructorId,
           instructor: conv.instructor?.name || 'Instructor',
           instructorId: conv.instructorId,
-          lastMessage: conv.lastMessage?.message || 'No messages yet',
-          lastMessageTime: formatTime(conv.lastMessage?.created_at || new Date().toISOString()),
-          unreadCount: conv.messages.filter((m: any) => !m.read && m.sender_type === 'instructor').length,
+          instructorBio: conv.instructor?.bio || null,
+          instructorSpecialization: conv.instructor?.specialization || [],
+          hasMessages: conv.messages && conv.messages.length > 0,
+          lastMessage: conv.lastMessage?.message || (conv.messages && conv.messages.length > 0 ? 'No messages yet' : 'Start a conversation'),
+          lastMessageTime: conv.lastMessage?.created_at ? formatTime(conv.lastMessage.created_at) : 'New',
+          unreadCount: conv.messages ? conv.messages.filter((m: any) => !m.read && m.sender_type === 'instructor').length : 0,
           isActive: true
         }));
         setConversations(formatted);
@@ -220,9 +226,22 @@ export default function MessagesPage() {
                             {conversation.lastMessageTime}
                           </span>
                         </div>
-                        <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-400 truncate">
+                        <p className={`text-xs sm:text-sm truncate ${
+                          conversation.hasMessages 
+                            ? 'text-gray-600 dark:text-gray-400' 
+                            : 'text-blue-600 dark:text-blue-400 font-medium italic'
+                        }`}>
                           {conversation.lastMessage}
                         </p>
+                        {!conversation.hasMessages && conversation.instructorSpecialization && conversation.instructorSpecialization.length > 0 && (
+                          <div className="flex flex-wrap gap-1 mt-1">
+                            {conversation.instructorSpecialization.slice(0, 2).map((spec: string, idx: number) => (
+                              <span key={idx} className="text-xs px-2 py-0.5 bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 rounded-full">
+                                {spec}
+                              </span>
+                            ))}
+                          </div>
+                        )}
                       </div>
                       {conversation.unreadCount > 0 && (
                         <div className="ml-2 flex-shrink-0">
@@ -267,9 +286,27 @@ export default function MessagesPage() {
                 {/* Messages */}
                 <div className="flex-1 overflow-y-auto p-3 sm:p-4 space-y-3 sm:space-y-4">
                   {messages.length === 0 ? (
-                    <div className="text-center py-8">
+                    <div className="text-center py-8 px-4">
                       <MessageSquare className="h-12 w-12 text-gray-400 dark:text-gray-500 mx-auto mb-3" />
-                      <p className="text-sm text-gray-600 dark:text-gray-400">No messages yet</p>
+                      <p className="text-sm font-medium text-gray-900 dark:text-white mb-2">Start a conversation</p>
+                      <p className="text-xs text-gray-600 dark:text-gray-400 mb-4">
+                        Send a message to {selectedConversation?.instructor} to ask questions or get help
+                      </p>
+                      {selectedConversation && (selectedConversation as any).instructorBio && (
+                        <div className="mt-4 p-3 bg-blue-50 dark:bg-blue-900/20 rounded-lg text-left max-w-md mx-auto">
+                          <p className="text-xs font-semibold text-blue-900 dark:text-blue-100 mb-1">About {selectedConversation?.instructor}</p>
+                          <p className="text-xs text-blue-800 dark:text-blue-200">{(selectedConversation as any).instructorBio}</p>
+                          {(selectedConversation as any).instructorSpecialization && (selectedConversation as any).instructorSpecialization.length > 0 && (
+                            <div className="flex flex-wrap gap-1 mt-2">
+                              {(selectedConversation as any).instructorSpecialization.map((spec: string, idx: number) => (
+                                <span key={idx} className="text-xs px-2 py-0.5 bg-blue-200 dark:bg-blue-800 text-blue-800 dark:text-blue-200 rounded-full">
+                                  {spec}
+                                </span>
+                              ))}
+                            </div>
+                          )}
+                        </div>
+                      )}
                     </div>
                   ) : (
                     messages.map((message) => (
