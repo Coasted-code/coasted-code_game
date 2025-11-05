@@ -216,3 +216,81 @@ export async function POST(request: NextRequest) {
   }
 }
 
+// DELETE - Delete a message or clear conversation
+export async function DELETE(request: NextRequest) {
+  try {
+    const { searchParams } = new URL(request.url)
+    const messageId = searchParams.get('message_id')
+    const conversationId = searchParams.get('conversation_id') // For clearing entire conversation
+    const userType = searchParams.get('user_type') // 'student' or 'instructor'
+    const userEmail = searchParams.get('user_email')
+
+    if (!messageId && !conversationId) {
+      return NextResponse.json({ error: 'Message ID or conversation ID is required' }, { status: 400 })
+    }
+
+    if (messageId) {
+      // Delete a single message
+      const { error } = await supabaseAdmin
+        .from('messages')
+        .delete()
+        .eq('id', messageId)
+
+      if (error) {
+        console.error('Failed to delete message:', error)
+        return NextResponse.json({ error: 'Failed to delete message' }, { status: 500 })
+      }
+
+      return NextResponse.json({ success: true, message: 'Message deleted successfully' })
+    }
+
+    // Clear entire conversation
+    if (conversationId && userType && userEmail) {
+      if (userType === 'instructor') {
+        // Get instructor ID
+        const { data: instructorData, error: instructorError } = await supabaseAdmin
+          .from('instructors')
+          .select('id')
+          .eq('email', userEmail)
+          .single()
+
+        if (instructorError || !instructorData) {
+          return NextResponse.json({ error: 'Instructor not found' }, { status: 404 })
+        }
+
+        // Delete all messages in this conversation (instructor with specific student)
+        const { error } = await supabaseAdmin
+          .from('messages')
+          .delete()
+          .eq('instructor_id', instructorData.id)
+          .eq('student_email', conversationId) // conversationId is student email here
+
+        if (error) {
+          console.error('Failed to clear conversation:', error)
+          return NextResponse.json({ error: 'Failed to clear conversation' }, { status: 500 })
+        }
+      } else {
+        // Student clearing conversation with instructor
+        const { error } = await supabaseAdmin
+          .from('messages')
+          .delete()
+          .eq('student_email', userEmail)
+          .eq('instructor_id', conversationId) // conversationId is instructor ID here
+
+        if (error) {
+          console.error('Failed to clear conversation:', error)
+          return NextResponse.json({ error: 'Failed to clear conversation' }, { status: 500 })
+        }
+      }
+
+      return NextResponse.json({ success: true, message: 'Conversation cleared successfully' })
+    }
+
+    return NextResponse.json({ error: 'Invalid request' }, { status: 400 })
+
+  } catch (error) {
+    console.error('Message deletion error:', error)
+    return NextResponse.json({ error: 'Internal server error' }, { status: 500 })
+  }
+}
+
