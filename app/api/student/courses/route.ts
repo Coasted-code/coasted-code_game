@@ -80,27 +80,45 @@ export async function GET(request: NextRequest) {
     }
 
     // Format courses with instructor info
-    const formattedCourses = courses?.map(course => ({
-      id: course.id,
-      title: course.title,
-      description: course.description,
-      ageGroup: course.age_group,
-      difficultyLevel: course.difficulty_level,
-      category: course.category,
-      learningObjectives: course.learning_objectives || [],
-      videoLinks: course.video_links || [],
-      prerequisites: course.prerequisites || [],
-      durationWeeks: course.duration_weeks,
-      courseImage: course.course_image,
-      tags: course.tags || [],
-      createdAt: course.created_at,
-      instructor: course.instructors ? {
-        id: course.instructors.id,
-        name: course.instructors.name,
-        bio: course.instructors.bio,
-        specialization: course.instructors.specialization
-      } : null
-    })) || []
+    const formattedCourses = courses?.map(course => {
+      // Handle instructors - it could be an array or a single object
+      let instructor = null;
+      if (course.instructors) {
+        if (Array.isArray(course.instructors) && course.instructors.length > 0) {
+          const instructorData = course.instructors[0];
+          instructor = {
+            id: instructorData.id,
+            name: instructorData.name,
+            bio: instructorData.bio,
+            specialization: instructorData.specialization
+          };
+        } else if (typeof course.instructors === 'object' && course.instructors.id) {
+          instructor = {
+            id: course.instructors.id,
+            name: course.instructors.name,
+            bio: course.instructors.bio,
+            specialization: course.instructors.specialization
+          };
+        }
+      }
+
+      return {
+        id: course.id,
+        title: course.title,
+        description: course.description,
+        ageGroup: course.age_group,
+        difficultyLevel: course.difficulty_level,
+        category: course.category,
+        learningObjectives: course.learning_objectives || [],
+        videoLinks: course.video_links || [],
+        prerequisites: course.prerequisites || [],
+        durationWeeks: course.duration_weeks,
+        courseImage: course.course_image,
+        tags: course.tags || [],
+        createdAt: course.created_at,
+        instructor
+      };
+    }) || []
 
     return NextResponse.json({
       success: true,
