@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import { BookOpen, Users, Calendar, TrendingUp, Clock, Star } from 'lucide-react'
+import { BookOpen, Users, Calendar, TrendingUp, Clock, Star, FileText } from 'lucide-react'
 
 export default function InstructorDashboard() {
   const [stats, setStats] = useState({
@@ -303,6 +303,22 @@ export default function InstructorDashboard() {
               </div>
             </div>
             <div className="text-xs text-green-600 font-medium">Schedule now →</div>
+          </a>
+
+          <a
+            href="/instructor/assignments"
+            className="group p-6 bg-gradient-to-br from-orange-50 to-amber-50 rounded-2xl border border-orange-200/50 hover:shadow-lg hover:-translate-y-1 transition-all duration-300"
+          >
+            <div className="flex items-center mb-4">
+              <div className="p-3 bg-gradient-to-br from-orange-500 to-amber-600 rounded-xl shadow-lg group-hover:scale-110 transition-transform">
+                <FileText className="w-6 h-6 text-white" />
+              </div>
+              <div className="ml-4">
+                <h3 className="font-bold text-gray-900 group-hover:text-orange-700 transition-colors">Assignments</h3>
+                <p className="text-sm text-gray-600">Create and manage assignments</p>
+              </div>
+            </div>
+            <div className="text-xs text-orange-600 font-medium">Manage assignments →</div>
           </a>
 
           <a

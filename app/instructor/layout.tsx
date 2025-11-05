@@ -11,7 +11,8 @@ import {
   LogOut, 
   BarChart3,
   PlusCircle,
-  Home
+  Home,
+  FileText
 } from 'lucide-react'
 
 export default function InstructorLayout({
@@ -175,8 +176,17 @@ export default function InstructorLayout({
             </Link>
             
             <Link
-              href="/instructor/students"
+              href="/instructor/assignments"
               className="flex items-center px-4 py-3 text-gray-700 rounded-xl hover:bg-gradient-to-r hover:from-orange-50 hover:to-amber-50 hover:text-orange-700 transition-all duration-200 group"
+              onClick={() => console.log('Navigating to assignments')}
+            >
+              <FileText className="w-5 h-5 mr-3 group-hover:scale-110 transition-transform" />
+              <span className="font-medium">Assignments</span>
+            </Link>
+            
+            <Link
+              href="/instructor/students"
+              className="flex items-center px-4 py-3 text-gray-700 rounded-xl hover:bg-gradient-to-r hover:from-pink-50 hover:to-rose-50 hover:text-pink-700 transition-all duration-200 group"
               onClick={() => console.log('Navigating to students')}
             >
               <Users className="w-5 h-5 mr-3 group-hover:scale-110 transition-transform" />
