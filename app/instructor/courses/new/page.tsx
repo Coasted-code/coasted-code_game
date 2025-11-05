@@ -16,7 +16,7 @@ export default function NewCoursePage() {
     prerequisites: [''],
     duration_weeks: 4,
     max_students: 20,
-    is_published: false,
+    is_published: true, // Default to published so courses appear immediately
     course_image: '',
     tags: ['']
   })
@@ -358,17 +358,24 @@ export default function NewCoursePage() {
             </div>
           </div>
 
-          <div className="mt-4">
-            <label className="flex items-center">
+          <div className="mt-4 p-4 bg-gradient-to-r from-green-50 to-emerald-50 border-2 border-green-200 rounded-lg">
+            <label className="flex items-start cursor-pointer">
               <input
                 type="checkbox"
                 checked={courseData.is_published}
                 onChange={(e) => setCourseData({...courseData, is_published: e.target.checked})}
-                className="mr-2"
+                className="mt-1 mr-3 w-5 h-5 text-green-600 border-gray-300 rounded focus:ring-green-500"
               />
-              <span className="text-sm font-medium text-gray-700">
-                Publish course immediately (make it visible to students)
-              </span>
+              <div className="flex-1">
+                <span className="text-base font-semibold text-green-900 block mb-1">
+                  📢 Publish Course
+                </span>
+                <span className="text-sm text-green-700">
+                  {courseData.is_published 
+                    ? '✅ Course will be visible to students immediately after creation'
+                    : '⚠️ Course will be saved as draft and hidden from students'}
+                </span>
+              </div>
             </label>
           </div>
         </div>

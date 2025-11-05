@@ -77,7 +77,7 @@ export async function POST(request: NextRequest) {
         prerequisites: prerequisites || [],
         duration_weeks: duration_weeks || 4,
         max_students: max_students || 20,
-        is_published: is_published || false,
+        is_published: is_published !== undefined ? is_published : true, // Default to published
         course_image: course_image || '',
         tags: tags || [],
         level: difficulty_level === 1 ? 'beginner' : difficulty_level === 2 ? 'intermediate' : 'advanced'
