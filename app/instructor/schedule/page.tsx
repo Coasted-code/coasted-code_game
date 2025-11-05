@@ -117,13 +117,12 @@ export default function SchedulePage() {
           is_recurring: false,
           recurrence_pattern: 'weekly'
         })
-        // Add a small delay to ensure the server has processed the event
-        setTimeout(() => {
-          fetchSchedule() // Refresh the schedule
-        }, 500)
+        // Refresh the schedule immediately
+        await fetchSchedule()
       } else {
         const errorData = await response.json()
         console.error('Failed to create event:', errorData)
+        alert(`Failed to create event: ${errorData.error || 'Unknown error'}`)
       }
     } catch (error) {
       console.error('Failed to create event:', error)

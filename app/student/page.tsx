@@ -21,7 +21,6 @@ import {
   Star,
   Video
 } from 'lucide-react'
-import { getMeetLinkForAgeGroup } from '@/lib/config/meet-links'
 
 export default function StudentOverview() {
   const { user } = useAuth()
@@ -213,6 +212,111 @@ export default function StudentOverview() {
         </div>
       </div>
 
+      {/* Join Class Section - Always Visible */}
+      <div className="bg-gradient-to-br from-green-500 via-emerald-500 to-teal-600 rounded-2xl shadow-xl border-2 border-green-400/50 p-6 mb-6">
+        <div className="flex items-center justify-between mb-4">
+          <div className="flex items-center gap-4">
+            <div className="w-16 h-16 rounded-xl bg-white/20 backdrop-blur-sm flex items-center justify-center border-2 border-white/30">
+              <Video className="w-8 h-8 text-white" />
+            </div>
+            <div>
+              <h2 className="text-2xl font-bold text-white mb-1">Join Class</h2>
+              <p className="text-green-50 text-sm">
+                {scheduledMeets.length > 0 
+                  ? `${scheduledMeets.length} scheduled class${scheduledMeets.length !== 1 ? 'es' : ''} available`
+                  : 'Your instructor will schedule classes here'}
+              </p>
+            </div>
+          </div>
+          {studentAgeGroup && (
+            <span className="hidden md:inline-flex items-center px-4 py-2 bg-white/20 backdrop-blur-sm text-white text-sm font-medium rounded-lg border border-white/30">
+              Age Group: {studentAgeGroup}
+            </span>
+          )}
+        </div>
+
+        {scheduledMeets.length > 0 ? (
+          <div className="space-y-3">
+            {scheduledMeets.slice(0, 3).map((meet) => (
+              <div key={meet.id} className="bg-white/95 backdrop-blur-sm rounded-xl p-4 border border-white/30 shadow-lg">
+                <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                  <div className="flex-1">
+                    <h3 className="font-bold text-slate-900 mb-1 text-lg">{meet.title || 'Scheduled Class'}</h3>
+                    {meet.description && (
+                      <p className="text-sm text-slate-600 mb-2">{meet.description}</p>
+                    )}
+                    <div className="flex flex-wrap items-center gap-4 text-sm text-slate-600">
+                      <div className="flex items-center gap-1">
+                        <Calendar className="w-4 h-4 text-emerald-600" />
+                        <span className="font-medium">{new Date(meet.startTime).toLocaleDateString('en-US', { 
+                          weekday: 'short',
+                          month: 'short', 
+                          day: 'numeric' 
+                        })}</span>
+                      </div>
+                      <div className="flex items-center gap-1">
+                        <Clock className="w-4 h-4 text-emerald-600" />
+                        <span className="font-medium">{new Date(meet.startTime).toLocaleTimeString('en-US', { 
+                          hour: '2-digit', 
+                          minute: '2-digit',
+                          hour12: true
+                        })} - {new Date(meet.endTime).toLocaleTimeString('en-US', { 
+                          hour: '2-digit', 
+                          minute: '2-digit',
+                          hour12: true
+                        })}</span>
+                      </div>
+                      {meet.instructor && (
+                        <div className="flex items-center gap-1">
+                          <Users className="w-4 h-4 text-emerald-600" />
+                          <span className="font-medium">{meet.instructor.name}</span>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                  <a
+                    href={meet.meetingLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-bold px-6 py-3 rounded-xl transition-all shadow-lg hover:shadow-xl transform hover:scale-105 text-base"
+                  >
+                    <Video className="w-5 h-5" />
+                    <span>Join Class</span>
+                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            ))}
+            {scheduledMeets.length > 3 && (
+              <div className="text-center pt-2">
+                <p className="text-white/80 text-sm">
+                  +{scheduledMeets.length - 3} more scheduled class{scheduledMeets.length - 3 !== 1 ? 'es' : ''}
+                </p>
+              </div>
+            )}
+          </div>
+        ) : (
+          <div className="bg-white/95 backdrop-blur-sm rounded-xl p-6 border border-white/30 text-center">
+            <div className="flex flex-col items-center justify-center py-4">
+              <div className="w-16 h-16 rounded-full bg-emerald-100 flex items-center justify-center mb-4">
+                <Video className="w-8 h-8 text-emerald-600" />
+              </div>
+              <h3 className="text-lg font-semibold text-slate-900 mb-2">No Classes Scheduled Yet</h3>
+              <p className="text-slate-600 text-sm mb-4 max-w-md">
+                Your instructor will schedule classes here. Check back soon for upcoming sessions!
+              </p>
+              {studentAgeGroup && (
+                <p className="text-xs text-slate-500">
+                  Your age group: <span className="font-medium">{studentAgeGroup}</span>
+                </p>
+              )}
+            </div>
+          </div>
+        )}
+      </div>
+
       {/* Stats Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
         <div className="bg-white dark:bg-slate-800 rounded-xl p-6 shadow-sm border border-slate-200 dark:border-slate-700">
@@ -312,110 +416,6 @@ export default function StudentOverview() {
         </div>
       </div>
 
-      {/* Scheduled Google Meet Sessions */}
-      {scheduledMeets.length > 0 && (
-        <div className="bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-blue-900/20 dark:to-indigo-900/20 rounded-xl shadow-sm border-2 border-blue-200 dark:border-blue-800 p-6 mb-6">
-          <div className="flex items-center justify-between mb-4">
-            <div className="flex items-center gap-3">
-              <div className="w-12 h-12 rounded-lg bg-blue-600 flex items-center justify-center">
-                <Video className="w-6 h-6 text-white" />
-              </div>
-              <div>
-                <h2 className="text-lg font-semibold text-slate-900 dark:text-white">Upcoming Google Meet Sessions</h2>
-                <p className="text-sm text-slate-600 dark:text-slate-400">Join your scheduled classes</p>
-              </div>
-            </div>
-          </div>
-          <div className="space-y-3">
-            {scheduledMeets.map((meet) => (
-              <div key={meet.id} className="bg-white dark:bg-slate-800 rounded-lg p-4 border border-blue-200 dark:border-blue-800">
-                <div className="flex items-start justify-between mb-3">
-                  <div className="flex-1">
-                    <h3 className="font-semibold text-slate-900 dark:text-white mb-1">{meet.title || 'Scheduled Class'}</h3>
-                    {meet.description && (
-                      <p className="text-sm text-slate-600 dark:text-slate-400 mb-2">{meet.description}</p>
-                    )}
-                    <div className="flex items-center gap-4 text-sm text-slate-500 dark:text-slate-400">
-                      <div className="flex items-center gap-1">
-                        <Calendar className="w-4 h-4" />
-                        <span>{new Date(meet.startTime).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}</span>
-                      </div>
-                      <div className="flex items-center gap-1">
-                        <Clock className="w-4 h-4" />
-                        <span>{new Date(meet.startTime).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' })}</span>
-                      </div>
-                      {meet.instructor && (
-                        <div className="flex items-center gap-1">
-                          <span>Instructor: {meet.instructor.name}</span>
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                </div>
-                <a
-                  href={meet.meetingLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-medium px-4 py-2 rounded-lg transition-colors shadow-md hover:shadow-lg text-sm"
-                >
-                  <Video className="w-4 h-4" />
-                  <span>Join Meeting</span>
-                  <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                  </svg>
-                </a>
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
-
-      {/* Default Google Meet Link (fallback) */}
-      {scheduledMeets.length === 0 && (() => {
-        // Use the meetLink from state (fetched via API) or try to get it from age group
-        const displayMeetLink = meetLink || (studentAgeGroup ? getMeetLinkForAgeGroup(studentAgeGroup) : null);
-        
-        // Only show if we have both age group and a valid meet link
-        if (!studentAgeGroup || !displayMeetLink) {
-          return null;
-        }
-        
-        return (
-          <div className="bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-blue-900/20 dark:to-indigo-900/20 rounded-xl shadow-sm border-2 border-blue-200 dark:border-blue-800 p-6 mb-6">
-            <div className="flex items-center justify-between mb-4">
-              <div className="flex items-center gap-3">
-                <div className="w-12 h-12 rounded-lg bg-blue-600 flex items-center justify-center">
-                  <Video className="w-6 h-6 text-white" />
-                </div>
-                <div>
-                  <h2 className="text-lg font-semibold text-slate-900 dark:text-white">Join Your Class</h2>
-                  <p className="text-sm text-slate-600 dark:text-slate-400">Click below to join your Google Meet session</p>
-                </div>
-              </div>
-              {studentAgeGroup && (
-                <span className="text-xs font-medium text-blue-700 dark:text-blue-300 bg-blue-100 dark:bg-blue-900/40 px-3 py-1 rounded-full">
-                  Age Group: {studentAgeGroup}
-                </span>
-              )}
-            </div>
-            <a
-              href={displayMeetLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-medium px-6 py-3 rounded-lg transition-colors shadow-md hover:shadow-lg"
-            >
-              <Video className="w-5 h-5" />
-              <span>Join Google Meet</span>
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-              </svg>
-            </a>
-            <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">
-              This link is specifically for students in the {studentAgeGroup} age group
-            </p>
-          </div>
-        );
-      })()}
 
        {/* Scheduled Programs */}
        {scheduledPrograms.length > 0 && (

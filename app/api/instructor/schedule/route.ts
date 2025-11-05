@@ -16,10 +16,12 @@ export async function GET(request: NextRequest) {
     }
 
     // Get events for this instructor from database
+    // Only fetch events that belong to this instructor and have valid instructor_id
     const { data: schedule, error } = await supabaseAdmin
       .from('instructor_schedule')
       .select('*')
       .eq('instructor_id', instructor.instructorId)
+      .not('instructor_id', 'is', null) // Ensure instructor_id is not null
       .order('start_time', { ascending: true })
 
     if (error) {
@@ -62,9 +64,37 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Title, start time, and end time are required' }, { status: 400 })
     }
 
-    // Convert datetime-local format to ISO string if needed
-    const startTimeISO = start_time.includes('T') ? new Date(start_time).toISOString() : start_time
-    const endTimeISO = end_time.includes('T') ? new Date(end_time).toISOString() : end_time
+    // Convert datetime-local format (YYYY-MM-DDTHH:mm) to ISO string
+    // datetime-local doesn't include timezone, so we treat it as local time
+    let startTimeISO: string
+    let endTimeISO: string
+    
+    try {
+      // If it's already in ISO format with timezone, use it directly
+      if (start_time.includes('Z') || start_time.includes('+') || start_time.includes('-', 10)) {
+        startTimeISO = new Date(start_time).toISOString()
+      } else {
+        // datetime-local format: treat as local time
+        const startDate = new Date(start_time)
+        if (isNaN(startDate.getTime())) {
+          return NextResponse.json({ error: 'Invalid start time format' }, { status: 400 })
+        }
+        startTimeISO = startDate.toISOString()
+      }
+      
+      if (end_time.includes('Z') || end_time.includes('+') || end_time.includes('-', 10)) {
+        endTimeISO = new Date(end_time).toISOString()
+      } else {
+        const endDate = new Date(end_time)
+        if (isNaN(endDate.getTime())) {
+          return NextResponse.json({ error: 'Invalid end time format' }, { status: 400 })
+        }
+        endTimeISO = endDate.toISOString()
+      }
+    } catch (error) {
+      console.error('Date conversion error:', error)
+      return NextResponse.json({ error: 'Invalid date format' }, { status: 400 })
+    }
 
     // Save to database
     const { data: newEvent, error } = await supabaseAdmin
