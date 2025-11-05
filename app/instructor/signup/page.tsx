@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
-import { Plus, X } from 'lucide-react'
+import { Plus, X, GraduationCap, Mail, Lock, User, BookOpen, CheckCircle2, AlertCircle, Eye, EyeOff, Sparkles } from 'lucide-react'
 
 export default function InstructorSignup() {
   const [formData, setFormData] = useState({
@@ -15,6 +15,9 @@ export default function InstructorSignup() {
   })
   const [isLoading, setIsLoading] = useState(false)
   const [error, setError] = useState('')
+  const [showPassword, setShowPassword] = useState(false)
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false)
+  const [passwordStrength, setPasswordStrength] = useState(0)
   const router = useRouter()
 
   const addSpecialization = () => {
@@ -33,6 +36,28 @@ export default function InstructorSignup() {
   const removeSpecialization = (index: number) => {
     const specializations = formData.specialization.filter((_, i) => i !== index)
     setFormData({ ...formData, specialization: specializations })
+  }
+
+  const calculatePasswordStrength = (password: string) => {
+    let strength = 0
+    if (password.length >= 6) strength++
+    if (password.length >= 8) strength++
+    if (/[a-z]/.test(password) && /[A-Z]/.test(password)) strength++
+    if (/\d/.test(password)) strength++
+    if (/[^a-zA-Z0-9]/.test(password)) strength++
+    setPasswordStrength(strength)
+  }
+
+  const getPasswordStrengthColor = () => {
+    if (passwordStrength <= 2) return 'bg-red-500'
+    if (passwordStrength <= 3) return 'bg-yellow-500'
+    return 'bg-green-500'
+  }
+
+  const getPasswordStrengthText = () => {
+    if (passwordStrength <= 2) return 'Weak'
+    if (passwordStrength <= 3) return 'Medium'
+    return 'Strong'
   }
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -85,30 +110,51 @@ export default function InstructorSignup() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-purple-50 to-indigo-100 flex items-center justify-center p-4">
-      <div className="w-full max-w-2xl bg-white rounded-lg shadow-lg p-8">
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-indigo-50 via-purple-50 to-pink-50 flex items-center justify-center p-4 relative overflow-hidden">
+      {/* Animated background elements */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute -top-40 -right-40 w-80 h-80 bg-blue-200 rounded-full mix-blend-multiply filter blur-xl opacity-30 animate-blob"></div>
+        <div className="absolute -bottom-40 -left-40 w-80 h-80 bg-purple-200 rounded-full mix-blend-multiply filter blur-xl opacity-30 animate-blob animation-delay-2000"></div>
+        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-pink-200 rounded-full mix-blend-multiply filter blur-xl opacity-30 animate-blob animation-delay-4000"></div>
+      </div>
+
+      <div className="w-full max-w-4xl bg-white/95 backdrop-blur-xl rounded-2xl shadow-2xl border border-white/20 p-8 md:p-12 relative z-10">
         {/* Header */}
-        <div className="text-center mb-8">
-          <div className="flex justify-center mb-4">
-            <div className="w-16 h-16 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-full flex items-center justify-center">
-              <span className="text-white text-2xl">📚</span>
+        <div className="text-center mb-10">
+          <div className="flex justify-center mb-6">
+            <div className="relative">
+              <div className="w-20 h-20 bg-gradient-to-br from-blue-600 via-purple-600 to-indigo-600 rounded-2xl flex items-center justify-center shadow-lg transform hover:scale-105 transition-transform duration-300">
+                <GraduationCap className="w-10 h-10 text-white" />
+              </div>
+              <div className="absolute -top-1 -right-1 w-6 h-6 bg-yellow-400 rounded-full flex items-center justify-center animate-pulse">
+                <Sparkles className="w-4 h-4 text-yellow-800" />
+              </div>
             </div>
           </div>
-          <h1 className="text-3xl font-bold text-gray-900">Join as Instructor</h1>
-          <p className="text-gray-600 mt-2">Create your account and start teaching</p>
+          <h1 className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-blue-600 via-purple-600 to-indigo-600 bg-clip-text text-transparent mb-3">
+            Join as Instructor
+          </h1>
+          <p className="text-lg text-gray-600 max-w-md mx-auto">
+            Start your teaching journey and inspire the next generation of coders
+          </p>
         </div>
 
         {/* Signup Form */}
         <form onSubmit={handleSubmit} className="space-y-6">
           {error && (
-            <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg">
-              {error}
+            <div className="bg-red-50 border-l-4 border-red-500 text-red-700 px-5 py-4 rounded-lg flex items-start gap-3 shadow-sm">
+              <AlertCircle className="w-5 h-5 mt-0.5 flex-shrink-0" />
+              <div>
+                <p className="font-medium">Error</p>
+                <p className="text-sm mt-1">{error}</p>
+              </div>
             </div>
           )}
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="space-y-2">
+              <label className="block text-sm font-semibold text-gray-700 mb-2 flex items-center gap-2">
+                <User className="w-4 h-4 text-blue-600" />
                 Full Name *
               </label>
               <input
@@ -116,13 +162,14 @@ export default function InstructorSignup() {
                 required
                 value={formData.name}
                 onChange={(e) => setFormData({...formData, name: e.target.value})}
-                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all hover:border-gray-300"
                 placeholder="John Doe"
               />
             </div>
 
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">
+            <div className="space-y-2">
+              <label className="block text-sm font-semibold text-gray-700 mb-2 flex items-center gap-2">
+                <Mail className="w-4 h-4 text-blue-600" />
                 Email Address *
               </label>
               <input
@@ -130,112 +177,218 @@ export default function InstructorSignup() {
                 required
                 value={formData.email}
                 onChange={(e) => setFormData({...formData, email: e.target.value})}
-                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all hover:border-gray-300"
                 placeholder="instructor@coastedcode.com"
               />
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="space-y-2">
+              <label className="block text-sm font-semibold text-gray-700 mb-2 flex items-center gap-2">
+                <Lock className="w-4 h-4 text-blue-600" />
                 Password *
               </label>
-              <input
-                type="password"
-                required
-                minLength={6}
-                value={formData.password}
-                onChange={(e) => setFormData({...formData, password: e.target.value})}
-                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                placeholder="Minimum 6 characters"
-              />
+              <div className="relative">
+                <input
+                  type={showPassword ? 'text' : 'password'}
+                  required
+                  minLength={6}
+                  value={formData.password}
+                  onChange={(e) => {
+                    setFormData({...formData, password: e.target.value})
+                    calculatePasswordStrength(e.target.value)
+                  }}
+                  className="w-full px-4 py-3 pr-12 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all hover:border-gray-300"
+                  placeholder="Minimum 6 characters"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(!showPassword)}
+                  className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600 transition-colors"
+                >
+                  {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
+                </button>
+              </div>
+              {formData.password && (
+                <div className="mt-2">
+                  <div className="flex items-center justify-between mb-1">
+                    <span className="text-xs text-gray-600">Password Strength:</span>
+                    <span className={`text-xs font-medium ${
+                      passwordStrength <= 2 ? 'text-red-600' : 
+                      passwordStrength <= 3 ? 'text-yellow-600' : 'text-green-600'
+                    }`}>
+                      {getPasswordStrengthText()}
+                    </span>
+                  </div>
+                  <div className="w-full bg-gray-200 rounded-full h-2">
+                    <div 
+                      className={`h-2 rounded-full transition-all duration-300 ${getPasswordStrengthColor()}`}
+                      style={{ width: `${(passwordStrength / 5) * 100}%` }}
+                    ></div>
+                  </div>
+                </div>
+              )}
             </div>
 
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">
+            <div className="space-y-2">
+              <label className="block text-sm font-semibold text-gray-700 mb-2 flex items-center gap-2">
+                <Lock className="w-4 h-4 text-blue-600" />
                 Confirm Password *
               </label>
-              <input
-                type="password"
-                required
-                value={formData.confirmPassword}
-                onChange={(e) => setFormData({...formData, confirmPassword: e.target.value})}
-                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                placeholder="Re-enter password"
-              />
+              <div className="relative">
+                <input
+                  type={showConfirmPassword ? 'text' : 'password'}
+                  required
+                  value={formData.confirmPassword}
+                  onChange={(e) => setFormData({...formData, confirmPassword: e.target.value})}
+                  className="w-full px-4 py-3 pr-12 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all hover:border-gray-300"
+                  placeholder="Re-enter password"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                  className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600 transition-colors"
+                >
+                  {showConfirmPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
+                </button>
+              </div>
+              {formData.confirmPassword && formData.password && (
+                <div className="mt-2 flex items-center gap-2">
+                  {formData.password === formData.confirmPassword ? (
+                    <>
+                      <CheckCircle2 className="w-4 h-4 text-green-600" />
+                      <span className="text-xs text-green-600">Passwords match</span>
+                    </>
+                  ) : (
+                    <>
+                      <AlertCircle className="w-4 h-4 text-red-600" />
+                      <span className="text-xs text-red-600">Passwords do not match</span>
+                    </>
+                  )}
+                </div>
+              )}
             </div>
           </div>
 
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">
-              Bio
+          <div className="space-y-2">
+            <label className="block text-sm font-semibold text-gray-700 mb-2">
+              Professional Bio
             </label>
+            <p className="text-xs text-gray-500 mb-3">Share your teaching experience and expertise (optional but recommended)</p>
             <textarea
-              rows={3}
+              rows={4}
               value={formData.bio}
               onChange={(e) => setFormData({...formData, bio: e.target.value})}
-              className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-              placeholder="Tell us about your teaching experience and expertise..."
+              className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all hover:border-gray-300 resize-none"
+              placeholder="Tell us about your teaching experience, expertise, and what makes you passionate about coding education..."
+              maxLength={500}
             />
+            <div className="text-xs text-gray-400 text-right">
+              {formData.bio.length}/500 characters
+            </div>
           </div>
 
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">
+          <div className="space-y-2">
+            <label className="block text-sm font-semibold text-gray-700 mb-2 flex items-center gap-2">
+              <BookOpen className="w-4 h-4 text-blue-600" />
               Specializations
             </label>
-            <p className="text-sm text-gray-500 mb-3">List your areas of expertise (e.g., Python, JavaScript, Robotics)</p>
+            <p className="text-sm text-gray-600 mb-4">List your areas of expertise (e.g., Python, JavaScript, Robotics, AI/ML)</p>
             
-            {formData.specialization.map((spec, index) => (
-              <div key={index} className="flex gap-2 mb-2">
-                <input
-                  type="text"
-                  value={spec}
-                  onChange={(e) => updateSpecialization(index, e.target.value)}
-                  className="flex-1 px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                  placeholder="e.g., Python Programming"
-                />
-                {formData.specialization.length > 1 && (
-                  <button
-                    type="button"
-                    onClick={() => removeSpecialization(index)}
-                    className="px-4 py-3 text-red-600 hover:bg-red-50 rounded-lg transition-colors"
-                  >
-                    <X className="w-5 h-5" />
-                  </button>
-                )}
-              </div>
-            ))}
-            
-            <button
-              type="button"
-              onClick={addSpecialization}
-              className="flex items-center text-blue-600 hover:bg-blue-50 px-4 py-2 rounded-lg transition-colors"
-            >
-              <Plus className="w-4 h-4 mr-2" />
-              Add Specialization
-            </button>
+            <div className="space-y-3">
+              {formData.specialization.map((spec, index) => (
+                <div key={index} className="flex gap-3 items-center">
+                  <div className="flex-1 relative">
+                    <input
+                      type="text"
+                      value={spec}
+                      onChange={(e) => updateSpecialization(index, e.target.value)}
+                      className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all hover:border-gray-300"
+                      placeholder="e.g., Python Programming"
+                    />
+                  </div>
+                  {formData.specialization.length > 1 && (
+                    <button
+                      type="button"
+                      onClick={() => removeSpecialization(index)}
+                      className="px-4 py-3 text-red-600 hover:bg-red-50 rounded-xl transition-all hover:scale-105 border-2 border-red-200 hover:border-red-400"
+                      title="Remove specialization"
+                    >
+                      <X className="w-5 h-5" />
+                    </button>
+                  )}
+                </div>
+              ))}
+              
+              <button
+                type="button"
+                onClick={addSpecialization}
+                className="flex items-center justify-center gap-2 text-blue-600 hover:bg-blue-50 px-4 py-3 rounded-xl transition-all border-2 border-dashed border-blue-300 hover:border-blue-400 hover:scale-105"
+              >
+                <Plus className="w-5 h-5" />
+                <span className="font-medium">Add Another Specialization</span>
+              </button>
+            </div>
           </div>
 
           <button
             type="submit"
-            disabled={isLoading}
-            className="w-full bg-gradient-to-r from-blue-600 to-indigo-600 text-white py-3 px-4 rounded-lg hover:from-blue-700 hover:to-indigo-700 focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed transition-colors font-medium"
+            disabled={isLoading || formData.password !== formData.confirmPassword}
+            className="w-full bg-gradient-to-r from-blue-600 via-purple-600 to-indigo-600 text-white py-4 px-6 rounded-xl hover:from-blue-700 hover:via-purple-700 hover:to-indigo-700 focus:ring-4 focus:ring-blue-500 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300 transform hover:scale-[1.02] active:scale-[0.98] shadow-lg hover:shadow-xl font-semibold text-lg flex items-center justify-center gap-2"
           >
-            {isLoading ? 'Creating Account...' : 'Create Instructor Account'}
+            {isLoading ? (
+              <>
+                <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-white"></div>
+                <span>Creating Your Account...</span>
+              </>
+            ) : (
+              <>
+                <GraduationCap className="w-5 h-5" />
+                <span>Create Instructor Account</span>
+              </>
+            )}
           </button>
         </form>
 
         {/* Footer */}
-        <div className="mt-6 text-center">
-          <p className="text-sm text-gray-600">
-            Already have an account?{' '}
-            <a href="/instructor/login" className="text-blue-600 hover:underline font-medium">
-              Sign in here
-            </a>
-          </p>
+        <div className="mt-8 pt-6 border-t border-gray-200">
+          <div className="text-center">
+            <p className="text-sm text-gray-600">
+              Already have an instructor account?{' '}
+              <a href="/instructor/login" className="text-blue-600 hover:text-blue-700 font-semibold hover:underline transition-colors">
+                Sign in here
+              </a>
+            </p>
+            <p className="text-xs text-gray-500 mt-2">
+              By signing up, you agree to our Terms of Service and Privacy Policy
+            </p>
+          </div>
         </div>
       </div>
+
+      <style jsx>{`
+        @keyframes blob {
+          0%, 100% {
+            transform: translate(0, 0) scale(1);
+          }
+          33% {
+            transform: translate(30px, -50px) scale(1.1);
+          }
+          66% {
+            transform: translate(-20px, 20px) scale(0.9);
+          }
+        }
+        .animate-blob {
+          animation: blob 7s infinite;
+        }
+        .animation-delay-2000 {
+          animation-delay: 2s;
+        }
+        .animation-delay-4000 {
+          animation-delay: 4s;
+        }
+      `}</style>
     </div>
   )
 }
