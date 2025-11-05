@@ -61,7 +61,15 @@ export async function POST(request: NextRequest) {
       tags
     } = courseData
 
-    console.log('Creating course:', { title, instructorId: instructor.instructorId })
+    const publishedStatus = is_published !== undefined ? is_published : true
+    console.log('Creating course:', { 
+      title, 
+      instructorId: instructor.instructorId,
+      age_group,
+      is_published: publishedStatus,
+      difficulty_level,
+      category
+    })
 
     const { data: course, error } = await supabaseAdmin
       .from('courses')
@@ -77,7 +85,7 @@ export async function POST(request: NextRequest) {
         prerequisites: prerequisites || [],
         duration_weeks: duration_weeks || 4,
         max_students: max_students || 20,
-        is_published: is_published !== undefined ? is_published : true, // Default to published
+        is_published: publishedStatus, // Default to published
         course_image: course_image || '',
         tags: tags || [],
         level: difficulty_level === 1 ? 'beginner' : difficulty_level === 2 ? 'intermediate' : 'advanced'
@@ -87,10 +95,16 @@ export async function POST(request: NextRequest) {
 
     if (error) {
       console.error('Failed to create course:', error)
-      return NextResponse.json({ error: 'Failed to create course' }, { status: 500 })
+      return NextResponse.json({ error: 'Failed to create course', details: error.message }, { status: 500 })
     }
 
-    console.log('Course created successfully:', course.id)
+    console.log('Course created successfully:', {
+      id: course.id,
+      title: course.title,
+      age_group: course.age_group,
+      is_published: course.is_published,
+      instructor_id: course.instructor_id
+    })
 
     return NextResponse.json({ success: true, course })
 

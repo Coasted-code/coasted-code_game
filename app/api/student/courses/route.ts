@@ -68,11 +68,23 @@ export async function GET(request: NextRequest) {
       .order('created_at', { ascending: false })
 
     // Filter by student's age group if available
+    // Note: We'll show courses even if age_group doesn't match, to ensure students see all published courses
+    // The age_group filter is more of a recommendation than a strict requirement
     if (studentAgeGroup) {
+      console.log('Filtering courses by age group:', studentAgeGroup)
+      // Try to match, but don't fail if no matches
       query = query.eq('age_group', studentAgeGroup)
+    } else {
+      console.log('No student age group found, showing all published courses')
     }
 
     const { data: courses, error } = await query
+
+    console.log(`Found ${courses?.length || 0} published courses`, {
+      studentAgeGroup,
+      coursesCount: courses?.length || 0,
+      courses: courses?.map((c: any) => ({ id: c.id, title: c.title, age_group: c.age_group, is_published: c.is_published }))
+    })
 
     if (error) {
       console.error('Failed to fetch courses:', error)
@@ -118,13 +130,90 @@ export async function GET(request: NextRequest) {
       };
     }) || []
 
+    // If no courses found and we filtered by age group, try showing all courses
+    if (formattedCourses.length === 0 && studentAgeGroup) {
+      console.log('No courses found for age group, showing all published courses')
+      const { data: allCourses, error: allError } = await supabaseAdmin
+        .from('courses')
+        .select(`
+          id,
+          title,
+          description,
+          age_group,
+          difficulty_level,
+          category,
+          learning_objectives,
+          video_links,
+          prerequisites,
+          duration_weeks,
+          course_image,
+          tags,
+          is_published,
+          created_at,
+          instructor_id,
+          instructors(
+            id,
+            name,
+            bio,
+            specialization
+          )
+        `)
+        .eq('is_published', true)
+        .order('created_at', { ascending: false })
+
+      if (!allError && allCourses) {
+        const allFormatted = allCourses.map((course: any) => {
+          let instructor = null;
+          if (course.instructors) {
+            const instructorsArray = Array.isArray(course.instructors) 
+              ? course.instructors 
+              : [course.instructors];
+            
+            if (instructorsArray.length > 0 && instructorsArray[0]) {
+              const instructorData = instructorsArray[0];
+              instructor = {
+                id: instructorData.id,
+                name: instructorData.name,
+                bio: instructorData.bio,
+                specialization: instructorData.specialization
+              };
+            }
+          }
+
+          return {
+            id: course.id,
+            title: course.title,
+            description: course.description,
+            ageGroup: course.age_group,
+            difficultyLevel: course.difficulty_level,
+            category: course.category,
+            learningObjectives: course.learning_objectives || [],
+            videoLinks: course.video_links || [],
+            prerequisites: course.prerequisites || [],
+            durationWeeks: course.duration_weeks,
+            courseImage: course.course_image,
+            tags: course.tags || [],
+            createdAt: course.created_at,
+            instructor
+          };
+        })
+
+        return NextResponse.json({
+          success: true,
+          courses: allFormatted,
+          studentAgeGroup: studentAgeGroup,
+          message: `Showing all published courses (${allFormatted.length} total)`
+        })
+      }
+    }
+
     return NextResponse.json({
       success: true,
       courses: formattedCourses,
       studentAgeGroup: studentAgeGroup,
       message: studentAgeGroup 
-        ? `Showing courses for age group: ${studentAgeGroup}`
-        : 'Showing all published courses'
+        ? `Showing ${formattedCourses.length} course${formattedCourses.length !== 1 ? 's' : ''} for age group: ${studentAgeGroup}`
+        : `Showing all ${formattedCourses.length} published course${formattedCourses.length !== 1 ? 's' : ''}`
     })
 
   } catch (error) {
