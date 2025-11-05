@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import { BookOpen, Users, Calendar, TrendingUp, Clock, Star, FileText } from 'lucide-react'
+import { BookOpen, Users, Calendar, TrendingUp, Clock, Star, FileText, MessageSquare } from 'lucide-react'
 
 export default function InstructorDashboard() {
   const [stats, setStats] = useState({
@@ -335,6 +335,22 @@ export default function InstructorDashboard() {
               </div>
             </div>
             <div className="text-xs text-purple-600 font-medium">View progress →</div>
+          </a>
+
+          <a
+            href="/instructor/messages"
+            className="group p-6 bg-gradient-to-br from-green-50 to-emerald-50 rounded-2xl border border-green-200/50 hover:shadow-lg hover:-translate-y-1 transition-all duration-300"
+          >
+            <div className="flex items-center mb-4">
+              <div className="p-3 bg-gradient-to-br from-green-500 to-emerald-600 rounded-xl shadow-lg group-hover:scale-110 transition-transform">
+                <MessageSquare className="w-6 h-6 text-white" />
+              </div>
+              <div className="ml-4">
+                <h3 className="font-bold text-gray-900 group-hover:text-green-700 transition-colors">Messages</h3>
+                <p className="text-sm text-gray-600">Chat with students</p>
+              </div>
+            </div>
+            <div className="text-xs text-green-600 font-medium">View messages →</div>
           </a>
         </div>
       </div>

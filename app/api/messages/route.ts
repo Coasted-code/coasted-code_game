@@ -15,40 +15,63 @@ export async function GET(request: NextRequest) {
     }
 
     if (userType === 'instructor') {
-      // Fetch conversations where instructor is the sender
-      const { data: conversations, error } = await supabaseAdmin
-        .from('messages')
-        .select(`
-          *,
-          student:student_email(email),
-          instructor:instructor_id(id, name, email)
-        `)
-        .eq('instructor_id', userEmail)
-        .order('created_at', { ascending: false })
+      // First, get instructor ID from email
+      const { data: instructorData, error: instructorError } = await supabaseAdmin
+        .from('instructors')
+        .select('id')
+        .eq('email', userEmail)
+        .single()
 
-      if (error) {
-        console.error('Failed to fetch conversations:', error)
-        return NextResponse.json({ error: 'Failed to fetch conversations' }, { status: 500 })
+      if (instructorError || !instructorData) {
+        return NextResponse.json({ error: 'Instructor not found' }, { status: 404 })
       }
 
-      // Group by student email
-      const grouped = conversations?.reduce((acc: any, msg: any) => {
-        const key = msg.student_email
-        if (!acc[key]) {
-          acc[key] = {
-            studentEmail: key,
-            messages: [],
-            lastMessage: msg
-          }
-        }
-        acc[key].messages.push(msg)
-        if (new Date(msg.created_at) > new Date(acc[key].lastMessage.created_at)) {
-          acc[key].lastMessage = msg
-        }
-        return acc
-      }, {})
+      // Fetch all messages for this instructor (both sent and received)
+      const { data: messages, error: messagesError } = await supabaseAdmin
+        .from('messages')
+        .select('*')
+        .eq('instructor_id', instructorData.id)
+        .order('created_at', { ascending: false })
 
-      return NextResponse.json({ success: true, conversations: Object.values(grouped || {}) })
+      if (messagesError) {
+        console.error('Failed to fetch messages:', messagesError)
+        return NextResponse.json({ error: 'Failed to fetch messages' }, { status: 500 })
+      }
+
+      // Get all unique student emails who have messaged this instructor
+      const studentEmails = [...new Set(messages?.map((msg: any) => msg.student_email).filter(Boolean) || [])]
+
+      // Fetch ALL students who might message this instructor (for future conversations)
+      // For now, we'll just show students who have already messaged
+      const conversations: any[] = []
+
+      // Group messages by student email
+      studentEmails.forEach((studentEmail: string) => {
+        const studentMessages = messages?.filter((msg: any) => msg.student_email === studentEmail) || []
+        const sortedMessages = studentMessages.sort((a: any, b: any) => 
+          new Date(a.created_at).getTime() - new Date(b.created_at).getTime()
+        )
+        
+        const lastMessage = sortedMessages[sortedMessages.length - 1]
+        const unreadCount = sortedMessages.filter((msg: any) => !msg.read && msg.sender_type === 'student').length
+
+        conversations.push({
+          studentEmail: studentEmail,
+          messages: sortedMessages,
+          lastMessage: lastMessage,
+          unreadCount: unreadCount
+        })
+      })
+
+      // Sort by last message time (most recent first)
+      conversations.sort((a, b) => {
+        if (!a.lastMessage && !b.lastMessage) return 0
+        if (!a.lastMessage) return 1
+        if (!b.lastMessage) return -1
+        return new Date(b.lastMessage.created_at).getTime() - new Date(a.lastMessage.created_at).getTime()
+      })
+
+      return NextResponse.json({ success: true, conversations })
     } else {
       // Fetch conversations for student
       // First, get all messages for this student

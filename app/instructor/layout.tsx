@@ -12,7 +12,8 @@ import {
   BarChart3,
   PlusCircle,
   Home,
-  FileText
+  FileText,
+  MessageSquare
 } from 'lucide-react'
 
 export default function InstructorLayout({
@@ -182,6 +183,15 @@ export default function InstructorLayout({
             >
               <FileText className="w-5 h-5 mr-3 group-hover:scale-110 transition-transform" />
               <span className="font-medium">Assignments</span>
+            </Link>
+            
+            <Link
+              href="/instructor/messages"
+              className="flex items-center px-4 py-3 text-gray-700 rounded-xl hover:bg-gradient-to-r hover:from-green-50 hover:to-emerald-50 hover:text-green-700 transition-all duration-200 group"
+              onClick={() => console.log('Navigating to messages')}
+            >
+              <MessageSquare className="w-5 h-5 mr-3 group-hover:scale-110 transition-transform" />
+              <span className="font-medium">Messages</span>
             </Link>
             
             <Link
