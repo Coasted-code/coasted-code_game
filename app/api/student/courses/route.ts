@@ -84,12 +84,8 @@ export async function GET(request: NextRequest) {
     })
 
     if (error) {
-      console.error('Error fetching courses:', error)
-    }
-
-    if (error) {
       console.error('Failed to fetch courses:', error)
-      return NextResponse.json({ error: 'Failed to fetch courses' }, { status: 500 })
+      return NextResponse.json({ error: 'Failed to fetch courses', details: error.message }, { status: 500 })
     }
 
     // Format courses with instructor info
