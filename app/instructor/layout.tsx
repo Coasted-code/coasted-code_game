@@ -13,7 +13,8 @@ import {
   PlusCircle,
   Home,
   FileText,
-  MessageSquare
+  MessageSquare,
+  AlertCircle
 } from 'lucide-react'
 
 export default function InstructorLayout({
@@ -27,11 +28,14 @@ export default function InstructorLayout({
 
   useEffect(() => {
     const checkAuth = () => {
-      // Check if we're on the login page - if so, skip authentication check
-      if (typeof window !== 'undefined' && window.location.pathname === '/instructor/login') {
-        console.log('On login page, skipping auth check')
-        setLoading(false)
-        return
+      // Check if we're on the login or signup page - if so, skip authentication check
+      if (typeof window !== 'undefined') {
+        const pathname = window.location.pathname
+        if (pathname === '/instructor/login' || pathname === '/instructor/signup') {
+          console.log('On login/signup page, skipping auth check')
+          setLoading(false)
+          return
+        }
       }
 
       const token = localStorage.getItem('instructorToken')
@@ -58,11 +62,7 @@ export default function InstructorLayout({
           }
         } catch (error) {
           console.error('Error checking token expiration:', error)
-          localStorage.removeItem('instructorToken')
-          localStorage.removeItem('instructorData')
-          router.push('/instructor/login')
-          setLoading(false)
-          return
+          // Don't remove token if it's not a valid JWT format - might be a different token format
         }
       }
 
@@ -75,22 +75,63 @@ export default function InstructorLayout({
           setLoading(false)
         } catch (error) {
           console.error('Error parsing instructor data:', error)
-          localStorage.removeItem('instructorData')
-          localStorage.removeItem('instructorToken')
-          router.push('/instructor/login')
-          setLoading(false)
+          // Try to get instructor data from API if localStorage parsing fails
+          fetch('/api/instructor/me', {
+            headers: {
+              'Authorization': `Bearer ${token}`
+            }
+          })
+          .then(res => res.json())
+          .then(data => {
+            if (data.success && data.instructor) {
+              setInstructor(data.instructor)
+              localStorage.setItem('instructorData', JSON.stringify(data.instructor))
+            } else {
+              localStorage.removeItem('instructorData')
+              localStorage.removeItem('instructorToken')
+              router.push('/instructor/login')
+            }
+            setLoading(false)
+          })
+          .catch(err => {
+            console.error('Failed to fetch instructor data:', err)
+            localStorage.removeItem('instructorData')
+            localStorage.removeItem('instructorToken')
+            router.push('/instructor/login')
+            setLoading(false)
+          })
           return
         }
       } else {
-        console.log('No instructor data found, redirecting to login')
-        localStorage.removeItem('instructorToken')
-        router.push('/instructor/login')
-        setLoading(false)
+        // No instructor data in localStorage, but we have a token - try to fetch from API
+        console.log('No instructor data in localStorage, fetching from API')
+        fetch('/api/instructor/me', {
+          headers: {
+            'Authorization': `Bearer ${token}`
+          }
+        })
+        .then(res => res.json())
+        .then(data => {
+          if (data.success && data.instructor) {
+            setInstructor(data.instructor)
+            localStorage.setItem('instructorData', JSON.stringify(data.instructor))
+          } else {
+            localStorage.removeItem('instructorToken')
+            router.push('/instructor/login')
+          }
+          setLoading(false)
+        })
+        .catch(err => {
+          console.error('Failed to fetch instructor data:', err)
+          localStorage.removeItem('instructorToken')
+          router.push('/instructor/login')
+          setLoading(false)
+        })
       }
     }
 
-    // Add a small delay to prevent flash of loading state
-    const timer = setTimeout(checkAuth, 100)
+    // Add a small delay to prevent flash of loading state and allow localStorage to be set
+    const timer = setTimeout(checkAuth, 200)
     return () => clearTimeout(timer)
   }, [router])
 
@@ -98,6 +139,14 @@ export default function InstructorLayout({
     localStorage.removeItem('instructorToken')
     localStorage.removeItem('instructorData')
     router.push('/instructor/login')
+  }
+
+  // If we're on the login or signup page, just render the children without layout
+  if (typeof window !== 'undefined') {
+    const pathname = window.location.pathname
+    if (pathname === '/instructor/login' || pathname === '/instructor/signup') {
+      return <>{children}</>
+    }
   }
 
   if (loading) {
@@ -111,13 +160,25 @@ export default function InstructorLayout({
     )
   }
 
-  // If we're on the login page, just render the children (login form)
-  if (typeof window !== 'undefined' && window.location.pathname === '/instructor/login') {
-    return <>{children}</>
-  }
-
   if (!instructor) {
-    return null
+    // Show a helpful message instead of blank page
+    return (
+      <div className="flex items-center justify-center min-h-screen bg-gray-50">
+        <div className="text-center max-w-md">
+          <div className="w-20 h-20 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
+            <AlertCircle className="w-10 h-10 text-red-600" />
+          </div>
+          <h2 className="text-2xl font-bold text-gray-900 mb-2">Authentication Required</h2>
+          <p className="text-gray-600 mb-6">Please log in to access the instructor dashboard.</p>
+          <Link
+            href="/instructor/login"
+            className="inline-flex items-center px-6 py-3 bg-blue-600 text-white rounded-xl hover:bg-blue-700 transition-colors"
+          >
+            Go to Login
+          </Link>
+        </div>
+      </div>
+    )
   }
 
   return (

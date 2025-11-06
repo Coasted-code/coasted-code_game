@@ -13,9 +13,15 @@ export default function InstructorDashboard() {
   const [recentCourses, setRecentCourses] = useState([])
   const [upcomingSchedule, setUpcomingSchedule] = useState([])
   const [loading, setLoading] = useState(true)
+  const [mounted, setMounted] = useState(false)
 
   useEffect(() => {
-    fetchDashboardData()
+    setMounted(true)
+    // Small delay to ensure localStorage is available after signup redirect
+    const timer = setTimeout(() => {
+      fetchDashboardData()
+    }, 300)
+    return () => clearTimeout(timer)
   }, [])
 
   const fetchDashboardData = async () => {
@@ -66,10 +72,36 @@ export default function InstructorDashboard() {
     }
   }
 
+  if (!mounted) {
+    return (
+      <div className="flex items-center justify-center min-h-screen">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto mb-4"></div>
+          <p className="text-gray-600">Loading dashboard...</p>
+        </div>
+      </div>
+    )
+  }
+
   if (loading) {
     return (
-      <div className="flex items-center justify-center h-64">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
+      <div className="space-y-8">
+        {/* Header Skeleton */}
+        <div className="bg-gradient-to-r from-blue-600 to-indigo-600 rounded-2xl p-8 text-white">
+          <div className="flex items-center justify-between">
+            <div>
+              <h1 className="text-4xl font-bold mb-2">Welcome back!</h1>
+              <p className="text-blue-100 text-lg">Loading your dashboard...</p>
+            </div>
+          </div>
+        </div>
+        {/* Loading skeleton */}
+        <div className="flex items-center justify-center py-20">
+          <div className="text-center">
+            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto mb-4"></div>
+            <p className="text-gray-600">Fetching your data...</p>
+          </div>
+        </div>
       </div>
     )
   }
