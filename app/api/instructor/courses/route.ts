@@ -71,25 +71,33 @@ export async function POST(request: NextRequest) {
       category
     })
 
+    const insertData = {
+      title,
+      description,
+      instructor_id: instructor.instructorId,
+      age_group,
+      difficulty_level,
+      category,
+      learning_objectives,
+      video_links: video_links || [],
+      prerequisites: prerequisites || [],
+      duration_weeks: duration_weeks || 4,
+      max_students: max_students || 20,
+      is_published: publishedStatus, // Default to published
+      course_image: course_image || '',
+      tags: tags || [],
+      level: difficulty_level === 1 ? 'beginner' : difficulty_level === 2 ? 'intermediate' : 'advanced'
+    }
+
+    console.log('Inserting course with data:', {
+      ...insertData,
+      video_links: insertData.video_links?.length || 0,
+      learning_objectives: insertData.learning_objectives?.length || 0
+    })
+
     const { data: course, error } = await supabaseAdmin
       .from('courses')
-      .insert({
-        title,
-        description,
-        instructor_id: instructor.instructorId,
-        age_group,
-        difficulty_level,
-        category,
-        learning_objectives,
-        video_links: video_links || [],
-        prerequisites: prerequisites || [],
-        duration_weeks: duration_weeks || 4,
-        max_students: max_students || 20,
-        is_published: publishedStatus, // Default to published
-        course_image: course_image || '',
-        tags: tags || [],
-        level: difficulty_level === 1 ? 'beginner' : difficulty_level === 2 ? 'intermediate' : 'advanced'
-      })
+      .insert(insertData)
       .select()
       .single()
 
@@ -98,6 +106,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Failed to create course', details: error.message }, { status: 500 })
     }
 
+    // Verify the course was created with correct is_published status
     console.log('Course created successfully:', {
       id: course.id,
       title: course.title,
@@ -105,6 +114,24 @@ export async function POST(request: NextRequest) {
       is_published: course.is_published,
       instructor_id: course.instructor_id
     })
+
+    // Double-check by querying the course back
+    const { data: verifyCourse, error: verifyError } = await supabaseAdmin
+      .from('courses')
+      .select('id, title, is_published, age_group')
+      .eq('id', course.id)
+      .single()
+
+    if (verifyCourse) {
+      console.log('Verified course in database:', {
+        id: verifyCourse.id,
+        title: verifyCourse.title,
+        is_published: verifyCourse.is_published,
+        age_group: verifyCourse.age_group
+      })
+    } else {
+      console.warn('Could not verify course after creation:', verifyError)
+    }
 
     return NextResponse.json({ success: true, course })
 

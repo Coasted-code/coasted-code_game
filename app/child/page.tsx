@@ -84,11 +84,20 @@ export default function ChildPortalPage() {
       const studentEmail = user?.email || '';
       const url = `/api/student/courses${studentEmail ? `?student_email=${encodeURIComponent(studentEmail)}` : ''}`;
       
+      console.log('Fetching courses from:', url);
       const response = await fetch(url);
       const data = await response.json();
       
+      console.log('Courses API response:', {
+        success: data.success,
+        coursesCount: data.courses?.length || 0,
+        message: data.message,
+        courses: data.courses?.map((c: any) => ({ id: c.id, title: c.title }))
+      });
+      
       if (data.success) {
         setCourses(data.courses || []);
+        console.log('Courses set in state:', data.courses?.length || 0);
       } else {
         console.error('Failed to fetch courses:', data.error);
         setCourses([]);
