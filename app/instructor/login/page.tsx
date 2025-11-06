@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
+import Link from 'next/link'
 import { GraduationCap, Mail, Lock, Eye, EyeOff, AlertCircle, Sparkles, ArrowRight, Shield } from 'lucide-react'
 
 export default function InstructorLogin() {
@@ -177,13 +178,13 @@ export default function InstructorLogin() {
 
         {/* Sign Up Link */}
         <div className="text-center">
-          <a
+          <Link
             href="/instructor/signup"
             className="inline-flex items-center justify-center w-full px-6 py-3 border-2 border-blue-600 text-blue-600 rounded-xl hover:bg-blue-50 transition-all duration-200 font-semibold group"
           >
             <GraduationCap className="w-5 h-5 mr-2 group-hover:scale-110 transition-transform" />
             <span>Create Instructor Account</span>
-          </a>
+          </Link>
         </div>
 
         {/* Footer */}
