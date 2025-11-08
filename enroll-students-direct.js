@@ -5,11 +5,8 @@
 const { createClient } = require('@supabase/supabase-js');
 
 const emails = [
-  { email: 'papakofi7@gmail.com', age: 7, ageBand: '6-9', name: 'Papakofi' },
-  { email: 'kofi11@gmail.com', age: 11, ageBand: '10-13', name: 'Kofi' },
-  { email: 'Awurabena12@gmail.com', age: 12, ageBand: '10-13', name: 'Awurabena' },
-  { email: 'kweku9@gmail.com', age: 9, ageBand: '6-9', name: 'Kweku' },
-  { email: 'nanakwame10@gmail.com', age: 10, ageBand: '10-13', name: 'Nana Kwame' }
+  { email: 'isaiah11@coastedcode.com', age: 11, ageBand: '10-13', name: 'Isaiah' },
+  { email: 'ethan10@coastedcode.com', age: 10, ageBand: '10-13', name: 'Ethan' }
 ];
 
 const password = 'coastedcode2024';
