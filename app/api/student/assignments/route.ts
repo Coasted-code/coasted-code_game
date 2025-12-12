@@ -38,11 +38,10 @@ export async function GET(request: NextRequest) {
       }
     }
 
-    if (!studentAgeGroup) {
-      return NextResponse.json({ success: true, assignments: [] })
-    }
-
-    // Fetch assignments for this age group
+    // ALWAYS fetch all assignments, regardless of age group
+    // This ensures students can see all available assignments
+    console.log('Fetching all assignments...', { studentAgeGroup, studentEmail })
+    
     const { data: assignments, error } = await supabaseAdmin
       .from('assignments')
       .select(`
@@ -53,8 +52,18 @@ export async function GET(request: NextRequest) {
           email
         )
       `)
-      .eq('age_group', studentAgeGroup)
       .order('created_at', { ascending: false })
+
+    console.log(`Found ${assignments?.length || 0} assignments in database`, {
+      studentAgeGroup,
+      studentEmail,
+      assignmentsCount: assignments?.length || 0,
+      assignments: assignments?.map((a: any) => ({ 
+        id: a.id, 
+        title: a.title, 
+        age_group: a.age_group 
+      }))
+    })
 
     if (error) {
       console.error('Failed to fetch assignments:', error)
@@ -96,10 +105,17 @@ export async function GET(request: NextRequest) {
       }
     }) || []
 
+    console.log('Returning assignments to student:', {
+      totalAssignments: assignmentsWithStatus.length,
+      studentAgeGroup,
+      assignmentTitles: assignmentsWithStatus.map((a: any) => a.title)
+    })
+
     return NextResponse.json({
       success: true,
       assignments: assignmentsWithStatus,
-      studentAgeGroup
+      studentAgeGroup,
+      message: `Showing ${assignmentsWithStatus.length} assignment${assignmentsWithStatus.length !== 1 ? 's' : ''}`
     })
 
   } catch (error) {

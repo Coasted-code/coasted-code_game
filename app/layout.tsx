@@ -100,11 +100,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           src="https://js.paystack.co/v1/inline.js" 
           strategy="lazyOnload"
         />
-        
-        {/* Vercel Analytics */}
-        <Analytics />
-        <SpeedInsights />
       </body>
+      
+      {/* Vercel Analytics - Must be outside body tag for Next.js 16 */}
+      <Analytics />
+      <SpeedInsights />
     </html>
   )
 }
