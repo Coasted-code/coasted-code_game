@@ -7,7 +7,7 @@ import Script from 'next/script'
 import { Suspense } from 'react'
 import { generateMetadata as generateSEOMetadata, generateStructuredData } from '@/lib/seo'
 import GoogleAnalytics from '@/components/GoogleAnalytics'
-import { Analytics } from '@vercel/analytics/react'
+import { Analytics } from '@vercel/analytics/next'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 
 export const metadata: Metadata = {
