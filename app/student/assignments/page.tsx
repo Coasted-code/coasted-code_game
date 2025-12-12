@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { useAuth } from '@/lib/supabase/auth';
-import { FileText, Search, Filter, Calendar, Clock, CheckCircle, AlertCircle, XCircle, Loader2 } from 'lucide-react';
+import { FileText, Search, Filter, Calendar, Clock, CheckCircle, AlertCircle, XCircle, Loader2, Upload, X, Send } from 'lucide-react';
 
 interface Assignment {
   id: string;
