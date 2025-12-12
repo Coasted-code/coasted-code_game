@@ -77,7 +77,7 @@ export async function GET(request: NextRequest) {
         id: assignment.id,
         title: assignment.title,
         description: assignment.description,
-        instructions: assignment.instructions,
+        instructions: assignment.instructions || '',
         module: assignment.course_id || 'General',
         dueDate: assignment.due_date,
         points: assignment.max_score,
@@ -88,6 +88,7 @@ export async function GET(request: NextRequest) {
         submittedDate: submission?.submitted_at,
         feedback: submission?.feedback,
         attachments: submission?.attachments || [],
+        submissionData: submission?.submission_data || {},
         instructor: assignment.instructors ? {
           name: assignment.instructors.name,
           email: assignment.instructors.email

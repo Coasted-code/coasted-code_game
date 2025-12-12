@@ -2,15 +2,22 @@
 
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
-import { FileText, Plus, Calendar, Users, Clock, Star, AlertCircle, CheckCircle2 } from 'lucide-react'
+import { FileText, Plus, Calendar, Users, Clock, Star, AlertCircle, CheckCircle2, Eye, MessageSquare, X } from 'lucide-react'
 
 export default function AssignmentsPage() {
   const [assignments, setAssignments] = useState([])
+  const [submissions, setSubmissions] = useState<any[]>([])
   const [loading, setLoading] = useState(true)
+  const [selectedAssignment, setSelectedAssignment] = useState<string | null>(null)
+  const [showSubmissions, setShowSubmissions] = useState(false)
+  const [gradingSubmission, setGradingSubmission] = useState<string | null>(null)
+  const [gradeScore, setGradeScore] = useState('')
+  const [gradeFeedback, setGradeFeedback] = useState('')
   const router = useRouter()
 
   useEffect(() => {
     fetchAssignments()
+    fetchSubmissions()
   }, [])
 
   const fetchAssignments = async () => {
@@ -35,6 +42,70 @@ export default function AssignmentsPage() {
       console.error('Failed to fetch assignments:', error)
     } finally {
       setLoading(false)
+    }
+  }
+
+  const fetchSubmissions = async (assignmentId?: string) => {
+    try {
+      const token = localStorage.getItem('instructorToken')
+      if (!token) return
+
+      const url = assignmentId 
+        ? `/api/instructor/assignments/submissions?assignment_id=${assignmentId}`
+        : '/api/instructor/assignments/submissions'
+
+      const response = await fetch(url, {
+        headers: {
+          'Authorization': `Bearer ${token}`
+        }
+      })
+
+      if (response.ok) {
+        const data = await response.json()
+        setSubmissions(data.submissions || [])
+      }
+    } catch (error) {
+      console.error('Failed to fetch submissions:', error)
+    }
+  }
+
+  const handleGradeSubmission = async (submissionId: string) => {
+    if (!gradeScore) {
+      alert('Please enter a score')
+      return
+    }
+
+    try {
+      const token = localStorage.getItem('instructorToken')
+      if (!token) return
+
+      const response = await fetch('/api/instructor/assignments/submissions', {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${token}`
+        },
+        body: JSON.stringify({
+          submission_id: submissionId,
+          score: parseInt(gradeScore),
+          feedback: gradeFeedback
+        })
+      })
+
+      const data = await response.json()
+
+      if (response.ok && data.success) {
+        await fetchSubmissions(selectedAssignment || undefined)
+        setGradingSubmission(null)
+        setGradeScore('')
+        setGradeFeedback('')
+        alert('Submission graded successfully!')
+      } else {
+        alert(data.error || 'Failed to grade submission')
+      }
+    } catch (error) {
+      console.error('Error grading submission:', error)
+      alert('Failed to grade submission')
     }
   }
 
@@ -196,6 +267,39 @@ export default function AssignmentsPage() {
                       <span>Submission type: {assignment.submission_type}</span>
                     </div>
                   )}
+
+                  {/* Submissions count */}
+                  {(() => {
+                    const assignmentSubmissions = submissions.filter(s => s.assignment_id === assignment.id)
+                    const pendingCount = assignmentSubmissions.filter(s => !s.graded).length
+                    const gradedCount = assignmentSubmissions.filter(s => s.graded).length
+                    
+                    return assignmentSubmissions.length > 0 && (
+                      <div className="mt-4 p-3 bg-gradient-to-r from-purple-50 to-pink-50 rounded-lg border border-purple-200">
+                        <div className="flex items-center justify-between">
+                          <div>
+                            <p className="text-sm font-medium text-purple-900">
+                              {assignmentSubmissions.length} Submission{assignmentSubmissions.length !== 1 ? 's' : ''}
+                            </p>
+                            <p className="text-xs text-purple-700">
+                              {gradedCount} graded, {pendingCount} pending
+                            </p>
+                          </div>
+                          <button
+                            onClick={() => {
+                              setSelectedAssignment(assignment.id)
+                              setShowSubmissions(true)
+                              fetchSubmissions(assignment.id)
+                            }}
+                            className="px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors text-sm font-medium flex items-center gap-2"
+                          >
+                            <Eye className="w-4 h-4" />
+                            View Submissions
+                          </button>
+                        </div>
+                      </div>
+                    )
+                  })()}
                 </div>
               </div>
             </div>
@@ -217,6 +321,168 @@ export default function AssignmentsPage() {
             <Plus className="w-6 h-6 mr-3" />
             Create Your First Assignment
           </a>
+        </div>
+      )}
+
+      {/* Submissions Modal */}
+      {showSubmissions && (
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
+          <div className="bg-white rounded-2xl shadow-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto">
+            <div className="p-6 border-b border-gray-200">
+              <div className="flex items-center justify-between">
+                <h2 className="text-2xl font-bold text-gray-900">
+                  Submissions
+                </h2>
+                <button
+                  onClick={() => {
+                    setShowSubmissions(false)
+                    setSelectedAssignment(null)
+                    setGradingSubmission(null)
+                    setGradeScore('')
+                    setGradeFeedback('')
+                  }}
+                  className="text-gray-400 hover:text-gray-600"
+                >
+                  <X className="w-6 h-6" />
+                </button>
+              </div>
+            </div>
+
+            <div className="p-6 space-y-4">
+              {submissions.filter(s => !selectedAssignment || s.assignment_id === selectedAssignment).length === 0 ? (
+                <div className="text-center py-12">
+                  <FileText className="mx-auto h-12 w-12 text-gray-400" />
+                  <h3 className="mt-2 text-sm font-medium text-gray-900">No submissions yet</h3>
+                  <p className="mt-1 text-sm text-gray-500">Students haven't submitted this assignment yet.</p>
+                </div>
+              ) : (
+                submissions
+                  .filter(s => !selectedAssignment || s.assignment_id === selectedAssignment)
+                  .map((submission: any) => (
+                    <div key={submission.id} className="border border-gray-200 rounded-lg p-6">
+                      <div className="flex items-start justify-between mb-4">
+                        <div>
+                          <h3 className="text-lg font-semibold text-gray-900">
+                            {submission.assignment?.title || 'Assignment'}
+                          </h3>
+                          <p className="text-sm text-gray-600 mt-1">
+                            Student: {submission.student_email}
+                          </p>
+                          <p className="text-xs text-gray-500 mt-1">
+                            Submitted: {new Date(submission.submitted_at).toLocaleString()}
+                          </p>
+                        </div>
+                        <div>
+                          {submission.graded ? (
+                            <span className="px-3 py-1 bg-green-100 text-green-800 rounded-full text-xs font-medium flex items-center gap-1">
+                              <CheckCircle2 className="w-3 h-3" />
+                              Graded: {submission.score}/{submission.assignment?.max_score || 100}
+                            </span>
+                          ) : (
+                            <span className="px-3 py-1 bg-yellow-100 text-yellow-800 rounded-full text-xs font-medium">
+                              Pending Review
+                            </span>
+                          )}
+                        </div>
+                      </div>
+
+                      <div className="mb-4">
+                        <h4 className="text-sm font-medium text-gray-900 mb-2">Submission:</h4>
+                        <div className="bg-gray-50 rounded-lg p-4">
+                          <p className="text-sm text-gray-700 whitespace-pre-wrap">
+                            {submission.submission_data?.text || JSON.stringify(submission.submission_data, null, 2)}
+                          </p>
+                        </div>
+                      </div>
+
+                      {submission.attachments && submission.attachments.length > 0 && (
+                        <div className="mb-4">
+                          <h4 className="text-sm font-medium text-gray-900 mb-2">Attachments:</h4>
+                          <div className="flex flex-wrap gap-2">
+                            {submission.attachments.map((attachment: string, index: number) => (
+                              <span
+                                key={index}
+                                className="px-3 py-1 bg-blue-100 text-blue-800 rounded text-xs"
+                              >
+                                {attachment}
+                              </span>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+
+                      {submission.feedback && (
+                        <div className="mb-4 p-3 bg-green-50 border border-green-200 rounded-lg">
+                          <h4 className="text-sm font-medium text-green-900 mb-1">Your Feedback:</h4>
+                          <p className="text-sm text-green-800">{submission.feedback}</p>
+                        </div>
+                      )}
+
+                      {!submission.graded && (
+                        <div className="mt-4 pt-4 border-t border-gray-200">
+                          {gradingSubmission === submission.id ? (
+                            <div className="space-y-4">
+                              <div>
+                                <label className="block text-sm font-medium text-gray-700 mb-2">
+                                  Score (out of {submission.assignment?.max_score || 100})
+                                </label>
+                                <input
+                                  type="number"
+                                  min="0"
+                                  max={submission.assignment?.max_score || 100}
+                                  value={gradeScore}
+                                  onChange={(e) => setGradeScore(e.target.value)}
+                                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
+                                  placeholder="Enter score"
+                                />
+                              </div>
+                              <div>
+                                <label className="block text-sm font-medium text-gray-700 mb-2">
+                                  Feedback
+                                </label>
+                                <textarea
+                                  value={gradeFeedback}
+                                  onChange={(e) => setGradeFeedback(e.target.value)}
+                                  rows={4}
+                                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
+                                  placeholder="Provide feedback to the student..."
+                                />
+                              </div>
+                              <div className="flex gap-2">
+                                <button
+                                  onClick={() => handleGradeSubmission(submission.id)}
+                                  className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+                                >
+                                  Submit Grade
+                                </button>
+                                <button
+                                  onClick={() => {
+                                    setGradingSubmission(null)
+                                    setGradeScore('')
+                                    setGradeFeedback('')
+                                  }}
+                                  className="px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors"
+                                >
+                                  Cancel
+                                </button>
+                              </div>
+                            </div>
+                          ) : (
+                            <button
+                              onClick={() => setGradingSubmission(submission.id)}
+                              className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors text-sm font-medium flex items-center gap-2"
+                            >
+                              <MessageSquare className="w-4 h-4" />
+                              Grade Submission
+                            </button>
+                          )}
+                        </div>
+                      )}
+                    </div>
+                  ))
+              )}
+            </div>
+          </div>
         </div>
       )}
     </div>

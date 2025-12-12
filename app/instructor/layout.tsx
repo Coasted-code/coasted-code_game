@@ -14,7 +14,8 @@ import {
   Home,
   FileText,
   MessageSquare,
-  AlertCircle
+  AlertCircle,
+  Code
 } from 'lucide-react'
 
 export default function InstructorLayout({
