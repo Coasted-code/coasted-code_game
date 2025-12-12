@@ -7,6 +7,8 @@ import Script from 'next/script'
 import { Suspense } from 'react'
 import { generateMetadata as generateSEOMetadata, generateStructuredData } from '@/lib/seo'
 import GoogleAnalytics from '@/components/GoogleAnalytics'
+import { Analytics } from '@vercel/analytics/react'
+import { SpeedInsights } from '@vercel/speed-insights/next'
 
 export const metadata: Metadata = {
   ...generateSEOMetadata({
@@ -98,6 +100,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           src="https://js.paystack.co/v1/inline.js" 
           strategy="lazyOnload"
         />
+        
+        {/* Vercel Analytics */}
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   )
