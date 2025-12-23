@@ -19,7 +19,8 @@ export async function POST(req: NextRequest) {
       parentName,
       childName,
       purpose: 'CoastedCode Enrollment Fee',
-      amountGhs: paymentAmount?.toString()
+      amountGhs: paymentAmount?.toString(),
+      amountUnit: 'ghs'
     };
     const paymentCallbackUrl = callback_url || `${process.env.SITE_URL || 'http://localhost:3000'}/enroll/callback`;
 
@@ -57,13 +58,13 @@ export async function POST(req: NextRequest) {
       }, { status: 500 })
     }
 
-    // Convert amount to pesewas (subunits) - handle both GHS and pesewas input
+    // Convert amount to pesewas based on explicit unit
+    const amountUnit = (paymentMetadata as any)?.amountUnit || (paymentMetadata as any)?.amount_unit || 'ghs';
     let amountPesewas: number;
-    if (typeof paymentAmount === 'number' && paymentAmount > 1000) {
-      // Assume it's already in pesewas if > 1000
-      amountPesewas = Math.round(paymentAmount);
+    if (amountUnit.toLowerCase() === 'pesewas') {
+      amountPesewas = Math.round(Number(paymentAmount));
     } else {
-      // Convert from GHS to pesewas
+      // default to GHS
       amountPesewas = Math.round(Number(paymentAmount) * 100);
     }
 

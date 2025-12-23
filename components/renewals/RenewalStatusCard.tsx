@@ -116,8 +116,13 @@ export default function RenewalStatusCard({
     }
   };
 
-  const isUpcoming = subscription.next_billing_date && 
-    new Date(subscription.next_billing_date) <= new Date(Date.now() + 7 * 24 * 60 * 60 * 1000);
+  const isUpcoming = (() => {
+    if (!subscription.next_billing_date) return false;
+    const nextDate = new Date(subscription.next_billing_date);
+    const now = new Date();
+    const inSevenDays = new Date(now.getTime() + 7 * 24 * 60 * 60 * 1000);
+    return nextDate > now && nextDate <= inSevenDays;
+  })();
 
   return (
     <div className={`bg-white dark:bg-slate-800 rounded-2xl p-6 shadow-lg border ${

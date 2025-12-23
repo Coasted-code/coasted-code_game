@@ -272,7 +272,7 @@ export class RenewalService {
   /**
    * Create Paystack plan for age group
    */
-  private async createPaystackPlan(ageGroup: '6-9' | '10-13' | '14-17', amount: number): Promise<string> {
+  private async createPaystackPlan(ageGroup: '6-9' | '10-13' | '14-17', amountPesewas: number): Promise<string> {
     const secret = process.env.PAYSTACK_SECRET_KEY;
     if (!secret) {
       throw new Error('Paystack secret key not configured');
@@ -290,7 +290,7 @@ export class RenewalService {
       body: JSON.stringify({
         name: planName,
         interval: 'monthly',
-        amount: amount * 100, // Convert to pesewas
+        amount: Math.round(amountPesewas), // already in pesewas
         currency: 'GHS',
         plan_code: planId,
       }),

@@ -105,7 +105,8 @@ function RenewalPaymentPageContent() {
             parentName: parentName,
             studentId: selectedStudent,
             purpose: 'Monthly Renewal Payment',
-            type: 'renewal'
+            type: 'renewal',
+            amountUnit: 'ghs'
           },
           callback_url: `${window.location.origin}/guardian/renewals/success?childName=${encodeURIComponent(childName)}&ageGroup=${encodeURIComponent(studentAgeGroup)}&amount=${encodeURIComponent((selectedPricing.monthly_amount / 100).toFixed(2))}`
         }),
