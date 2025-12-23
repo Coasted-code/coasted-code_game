@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { CreditCard, Loader2, User, Calendar, CheckCircle } from 'lucide-react';
 import Link from 'next/link';
@@ -13,7 +13,7 @@ interface Student {
   age_band: string;
 }
 
-export default function RenewalPaymentPage() {
+function RenewalPaymentPageContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const [students, setStudents] = useState<Student[]>([]);
@@ -288,6 +288,21 @@ export default function RenewalPaymentPage() {
         </div>
       </div>
     </div>
+  );
+}
+
+export default function RenewalPaymentPage() {
+  return (
+    <Suspense fallback={
+      <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50 dark:from-slate-900 dark:via-slate-800 dark:to-slate-900 flex items-center justify-center">
+        <div className="text-center">
+          <Loader2 className="w-12 h-12 animate-spin text-blue-600 dark:text-blue-400 mx-auto mb-4" />
+          <p className="text-slate-600 dark:text-slate-400">Loading payment page...</p>
+        </div>
+      </div>
+    }>
+      <RenewalPaymentPageContent />
+    </Suspense>
   );
 }
 
