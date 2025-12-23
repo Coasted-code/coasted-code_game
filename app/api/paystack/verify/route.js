@@ -74,6 +74,41 @@ export async function POST(request) {
       const studentId = metadata?.studentId
       const ageGroup = metadata?.ageBand || metadata?.age_band
       const childName = metadata?.childName || metadata?.child_name
+      const subscriptionCode = transactionData?.subscription?.subscription_code || metadata?.subscription_code
+
+      // Basic validation
+      if (!studentId) {
+        return NextResponse.json(
+          { success: false, error: 'Missing studentId in renewal metadata' },
+          { status: 400 }
+        )
+      }
+      if (!ageGroup) {
+        return NextResponse.json(
+          { success: false, error: 'Missing ageGroup in renewal metadata' },
+          { status: 400 }
+        )
+      }
+      if (!subscriptionCode) {
+        return NextResponse.json(
+          { success: false, error: 'Missing subscription_code from Paystack response' },
+          { status: 400 }
+        )
+      }
+
+      // Ensure student exists
+      const { data: studentExists } = await supabaseAdmin
+        .from('users')
+        .select('id')
+        .eq('id', studentId)
+        .single()
+
+      if (!studentExists) {
+        return NextResponse.json(
+          { success: false, error: 'Student not found for renewal payment' },
+          { status: 404 }
+        )
+      }
 
       // Record payment
       await supabaseAdmin
@@ -92,37 +127,46 @@ export async function POST(request) {
         })
 
       // Update or create subscription record
-      if (studentId && ageGroup) {
-        // Get pricing for age group
-        const { data: pricing } = await supabaseAdmin
-          .from('renewal_pricing')
-          .select('monthly_amount')
-          .eq('age_group', ageGroup)
-          .single()
+      // Get pricing for age group
+      const { data: pricing } = await supabaseAdmin
+        .from('renewal_pricing')
+        .select('monthly_amount, plan_code, currency')
+        .eq('age_group', ageGroup)
+        .single()
 
-        const monthlyAmount = pricing?.monthly_amount || Math.floor(amount / 100) * 100
+      const monthlyAmount = pricing?.monthly_amount || Math.floor(amount / 100) * 100
+      const planCode = pricing?.plan_code || transactionData?.plan?.plan_code || null
 
-        // Calculate next billing date (30 days from now)
-        const nextBillingDate = new Date()
-        nextBillingDate.setDate(nextBillingDate.getDate() + 30)
+      // Calculate next billing date (30 days from now)
+      const nextBillingDate = new Date()
+      nextBillingDate.setDate(nextBillingDate.getDate() + 30)
 
-        // Update or create subscription
-        await supabaseAdmin
-          .from('subscriptions')
-          .upsert({
-            student_id: studentId,
-            email: customer.email,
-            age_group: ageGroup,
-            monthly_amount: monthlyAmount,
-            currency: currency,
-            status: 'active',
-            auto_renew: true,
-            last_payment_date: new Date(paid_at).toISOString(),
-            next_billing_date: nextBillingDate.toISOString(),
-            updated_at: new Date().toISOString()
-          }, {
-            onConflict: 'student_id'
-          })
+      // Update or create subscription (conflict on subscription_code to keep linkage with Paystack)
+      const { error: subError } = await supabaseAdmin
+        .from('subscriptions')
+        .upsert({
+          subscription_code: subscriptionCode,
+          plan_code: planCode,
+          student_id: studentId,
+          email: customer.email,
+          age_group: ageGroup,
+          monthly_amount: monthlyAmount,
+          currency: currency,
+          status: 'active',
+          auto_renew: true,
+          last_payment_date: new Date(paid_at).toISOString(),
+          next_billing_date: nextBillingDate.toISOString(),
+          updated_at: new Date().toISOString()
+        }, {
+          onConflict: 'subscription_code'
+        })
+
+      if (subError) {
+        console.error('Failed to upsert subscription on renewal:', subError)
+        return NextResponse.json(
+          { success: false, error: 'Failed to update subscription for renewal' },
+          { status: 500 }
+        )
       }
 
       // Return success for renewal
@@ -135,7 +179,8 @@ export async function POST(request) {
           amount: Math.floor(amount / 100),
           currency: currency,
           ageGroup: ageGroup,
-          paidAt: paid_at
+          paidAt: paid_at,
+          subscription_code: subscriptionCode
         }
       })
     }
