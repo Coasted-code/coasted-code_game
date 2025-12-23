@@ -1,12 +1,12 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, Suspense } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
 import { CheckCircle, PartyPopper, Sparkles, Gift, Trophy, Loader2 } from 'lucide-react';
 import Link from 'next/link';
 import Confetti from 'react-confetti';
 
-export default function RenewalSuccessPage() {
+function RenewalSuccessContent() {
   const searchParams = useSearchParams();
   const router = useRouter();
   const [reference, setReference] = useState<string | null>(null);
@@ -228,6 +228,21 @@ export default function RenewalSuccessPage() {
         </div>
       </div>
     </div>
+  );
+}
+
+export default function RenewalSuccessPage() {
+  return (
+    <Suspense fallback={
+      <div className="min-h-screen bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50 dark:from-slate-900 dark:via-slate-800 dark:to-slate-900 flex items-center justify-center">
+        <div className="text-center">
+          <Loader2 className="w-12 h-12 animate-spin text-blue-600 dark:text-blue-400 mx-auto mb-4" />
+          <p className="text-slate-600 dark:text-slate-400">Loading...</p>
+        </div>
+      </div>
+    }>
+      <RenewalSuccessContent />
+    </Suspense>
   );
 }
 
