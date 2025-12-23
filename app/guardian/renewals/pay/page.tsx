@@ -1,24 +1,14 @@
 'use client';
 
 import { useState, useEffect, Suspense } from 'react';
-import { useRouter, useSearchParams } from 'next/navigation';
-import { CreditCard, Loader2, User, Calendar, CheckCircle } from 'lucide-react';
+import { useSearchParams } from 'next/navigation';
+import { CreditCard, Loader2, Calendar } from 'lucide-react';
 import Link from 'next/link';
 import { RenewalPricing } from '@/lib/services/renewalService';
 
-interface Student {
-  id: string;
-  name: string;
-  email: string;
-  age_band: string;
-}
-
 function RenewalPaymentPageContent() {
-  const router = useRouter();
   const searchParams = useSearchParams();
-  const [students, setStudents] = useState<Student[]>([]);
   const [pricing, setPricing] = useState<RenewalPricing[]>([]);
-  const [selectedStudent, setSelectedStudent] = useState<string>('');
   const [childName, setChildName] = useState('');
   const [ageGroup, setAgeGroup] = useState<'6-9' | '10-13' | '14-17' | ''>('');
   const [parentEmail, setParentEmail] = useState('');
@@ -34,23 +24,11 @@ function RenewalPaymentPageContent() {
   const loadData = async () => {
     setIsLoading(true);
     try {
-      // Load pricing
+    // Load pricing
       const pricingResponse = await fetch('/api/renewals/pricing');
       const pricingData = await pricingResponse.json();
       if (pricingData.success) {
         setPricing(pricingData.pricing);
-      }
-
-      // Load students
-      const studentsResponse = await fetch('/api/guidance/students');
-      const studentsData = await studentsResponse.json();
-      if (studentsData.success) {
-        setStudents(studentsData.students.map((s: any) => ({
-          id: s.id,
-          name: s.name,
-          email: s.email,
-          age_band: s.age || '6-9',
-        })));
       }
 
       // Get parent email from current user
@@ -67,8 +45,7 @@ function RenewalPaymentPageContent() {
     }
   };
 
-  const selectedStudentData = students.find(s => s.id === selectedStudent);
-  const selectedAgeGroup = (ageGroup || selectedStudentData?.age_band) as '6-9' | '10-13' | '14-17' | undefined;
+  const selectedAgeGroup = ageGroup || (searchParams.get('ageGroup') as '6-9' | '10-13' | '14-17' | null) || undefined;
   const selectedPricing = selectedAgeGroup ? pricing.find(p => p.age_group === selectedAgeGroup) : undefined;
 
   const formatAmount = (amount: number, currency: string = 'GHS') => {
@@ -79,13 +56,13 @@ function RenewalPaymentPageContent() {
     e.preventDefault();
     setError(null);
 
-    if (!selectedStudent || !childName || !parentEmail || !parentName || !selectedAgeGroup) {
-      setError('Please fill in all required fields (student, child name, age range, parent details)');
+    if (!childName || !parentEmail || !parentName || !selectedAgeGroup) {
+      setError('Please fill in all required fields (child name, age range, parent details)');
       return;
     }
 
     if (!selectedPricing) {
-      setError('Please select a valid student with age group');
+      setError('Please select a valid age range');
       return;
     }
 
@@ -104,7 +81,6 @@ function RenewalPaymentPageContent() {
             childName: childName,
             ageBand: selectedAgeGroup,
             parentName: parentName,
-            studentId: selectedStudent,
             purpose: 'Monthly Renewal Payment',
             type: 'renewal',
             amountUnit: 'ghs'
@@ -157,32 +133,6 @@ function RenewalPaymentPageContent() {
         <div className="bg-white dark:bg-slate-800 rounded-2xl p-8 shadow-xl border border-slate-200 dark:border-slate-700">
           <form onSubmit={handlePayment} className="space-y-6">
             {/* Student Selection */}
-            <div>
-              <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">
-                Select Your Child <span className="text-red-500">*</span>
-              </label>
-              <select
-                value={selectedStudent}
-                onChange={(e) => {
-                  setSelectedStudent(e.target.value);
-                  const student = students.find(s => s.id === e.target.value);
-                  if (student) {
-                    setChildName(student.name);
-                    setAgeGroup(student.age_band as '6-9' | '10-13' | '14-17');
-                  }
-                }}
-                className="w-full px-4 py-3 border border-slate-300 dark:border-slate-600 rounded-lg bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                required
-              >
-                <option value="">Choose a child...</option>
-                {students.map((student) => (
-                  <option key={student.id} value={student.id}>
-                    {student.name} (Ages {student.age_band})
-                  </option>
-                ))}
-              </select>
-            </div>
-
             {/* Age Group Selection */}
             <div>
               <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">
