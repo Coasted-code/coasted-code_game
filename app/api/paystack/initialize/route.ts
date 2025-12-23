@@ -6,15 +6,28 @@ export async function POST(req: NextRequest) {
   try {
     console.log('=== PAYSTACK INITIALIZE REQUEST ===');
     const body = await req.json()
-    const { email, phone, ageBand, parentName, childName, amountGhs } = body
+    const { email, phone, ageBand, parentName, childName, amountGhs, amount, currency, metadata, callback_url } = body
     
-    console.log('Request body:', { email, phone, ageBand, parentName, childName, amountGhs });
+    console.log('Request body:', body);
 
-    // Validate required fields (make names optional so we can initialize with just payer info)
-    if (!email || !phone || !amountGhs) {
-      console.error('Missing required fields:', { email, phone, amountGhs });
+    // Support both old format (enrollment) and new format (renewal)
+    const paymentAmount = amountGhs || amount;
+    const paymentCurrency = currency || 'GHS';
+    const paymentMetadata = metadata || {
+      phone,
+      ageBand,
+      parentName,
+      childName,
+      purpose: 'CoastedCode Enrollment Fee',
+      amountGhs: paymentAmount?.toString()
+    };
+    const paymentCallbackUrl = callback_url || `${process.env.SITE_URL || 'http://localhost:3000'}/enroll/callback`;
+
+    // Validate required fields
+    if (!email || !paymentAmount) {
+      console.error('Missing required fields:', { email, paymentAmount });
       return NextResponse.json({ 
-        error: 'Missing required fields: email, phone, and amountGhs are required' 
+        error: 'Missing required fields: email and amount are required' 
       }, { status: 400 })
     }
 
@@ -44,8 +57,15 @@ export async function POST(req: NextRequest) {
       }, { status: 500 })
     }
 
-    // Convert amount to pesewas (subunits)
-    const amountPesewas = Math.round(Number(amountGhs) * 100)
+    // Convert amount to pesewas (subunits) - handle both GHS and pesewas input
+    let amountPesewas: number;
+    if (typeof paymentAmount === 'number' && paymentAmount > 1000) {
+      // Assume it's already in pesewas if > 1000
+      amountPesewas = Math.round(paymentAmount);
+    } else {
+      // Convert from GHS to pesewas
+      amountPesewas = Math.round(Number(paymentAmount) * 100);
+    }
 
     console.log('Initializing Paystack transaction...');
     
@@ -59,18 +79,11 @@ export async function POST(req: NextRequest) {
       body: JSON.stringify({
         email,
         amount: amountPesewas, // in pesewas
-        currency: 'GHS',
+        currency: paymentCurrency,
         // Ghana payment channels: Mobile Money + GHIPSS + Card fallback
         channels: ['mobile_money', 'ghipps', 'card'],
-        callback_url: `${site}/enroll/callback`,
-        metadata: {
-          phone,
-          ageBand,
-          parentName,
-          childName,
-          purpose: 'CoastedCode Enrollment Fee',
-          amountGhs: amountGhs.toString()
-        }
+        callback_url: paymentCallbackUrl,
+        metadata: paymentMetadata
       })
     })
 

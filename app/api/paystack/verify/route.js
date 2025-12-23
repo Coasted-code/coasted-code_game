@@ -66,7 +66,81 @@ export async function POST(request) {
     const { data: transactionData } = paystackData
     const { customer, metadata, amount, currency, paid_at, channel } = transactionData
 
-    // Create enrollment record
+    // Check if this is a renewal payment
+    const isRenewal = metadata?.type === 'renewal' || metadata?.purpose?.toLowerCase().includes('renewal')
+
+    if (isRenewal) {
+      // Handle renewal payment
+      const studentId = metadata?.studentId
+      const ageGroup = metadata?.ageBand || metadata?.age_band
+      const childName = metadata?.childName || metadata?.child_name
+
+      // Record payment
+      await supabaseAdmin
+        .from('payments')
+        .insert({
+          type: 'renewal',
+          reference: reference,
+          status: 'success',
+          email: customer.email,
+          amount: amount,
+          currency: currency,
+          channel: channel || 'unknown',
+          paid_at: new Date(paid_at).toISOString(),
+          meta: transactionData,
+          enrollment_ref: null
+        })
+
+      // Update or create subscription record
+      if (studentId && ageGroup) {
+        // Get pricing for age group
+        const { data: pricing } = await supabaseAdmin
+          .from('renewal_pricing')
+          .select('monthly_amount')
+          .eq('age_group', ageGroup)
+          .single()
+
+        const monthlyAmount = pricing?.monthly_amount || Math.floor(amount / 100) * 100
+
+        // Calculate next billing date (30 days from now)
+        const nextBillingDate = new Date()
+        nextBillingDate.setDate(nextBillingDate.getDate() + 30)
+
+        // Update or create subscription
+        await supabaseAdmin
+          .from('subscriptions')
+          .upsert({
+            student_id: studentId,
+            email: customer.email,
+            age_group: ageGroup,
+            monthly_amount: monthlyAmount,
+            currency: currency,
+            status: 'active',
+            auto_renew: true,
+            last_payment_date: new Date(paid_at).toISOString(),
+            next_billing_date: nextBillingDate.toISOString(),
+            updated_at: new Date().toISOString()
+          }, {
+            onConflict: 'student_id'
+          })
+      }
+
+      // Return success for renewal
+      return NextResponse.json({
+        success: true,
+        isRenewal: true,
+        renewal: {
+          reference: reference,
+          childName: childName,
+          amount: Math.floor(amount / 100),
+          currency: currency,
+          ageGroup: ageGroup,
+          paidAt: paid_at
+        }
+      })
+    }
+
+    // Create enrollment record (original enrollment flow)
     const enrollmentData = {
       email: customer.email,
       child_name: metadata?.childName || metadata?.child_name,
