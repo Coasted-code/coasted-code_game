@@ -20,6 +20,7 @@ function RenewalPaymentPageContent() {
   const [pricing, setPricing] = useState<RenewalPricing[]>([]);
   const [selectedStudent, setSelectedStudent] = useState<string>('');
   const [childName, setChildName] = useState('');
+  const [ageGroup, setAgeGroup] = useState<'6-9' | '10-13' | '14-17' | ''>('');
   const [parentEmail, setParentEmail] = useState('');
   const [parentName, setParentName] = useState('');
   const [isLoading, setIsLoading] = useState(true);
@@ -67,8 +68,8 @@ function RenewalPaymentPageContent() {
   };
 
   const selectedStudentData = students.find(s => s.id === selectedStudent);
-  const studentAgeGroup = selectedStudentData?.age_band as '6-9' | '10-13' | '14-17' | undefined;
-  const selectedPricing = pricing.find(p => p.age_group === studentAgeGroup);
+  const selectedAgeGroup = (ageGroup || selectedStudentData?.age_band) as '6-9' | '10-13' | '14-17' | undefined;
+  const selectedPricing = selectedAgeGroup ? pricing.find(p => p.age_group === selectedAgeGroup) : undefined;
 
   const formatAmount = (amount: number, currency: string = 'GHS') => {
     return `${currency} ${(amount / 100).toFixed(2)}`;
@@ -78,12 +79,12 @@ function RenewalPaymentPageContent() {
     e.preventDefault();
     setError(null);
 
-    if (!selectedStudent || !childName || !parentEmail || !parentName) {
-      setError('Please fill in all required fields');
+    if (!selectedStudent || !childName || !parentEmail || !parentName || !selectedAgeGroup) {
+      setError('Please fill in all required fields (student, child name, age range, parent details)');
       return;
     }
 
-    if (!studentAgeGroup || !selectedPricing) {
+    if (!selectedPricing) {
       setError('Please select a valid student with age group');
       return;
     }
@@ -101,14 +102,14 @@ function RenewalPaymentPageContent() {
           currency: 'GHS',
           metadata: {
             childName: childName,
-            ageBand: studentAgeGroup,
+            ageBand: selectedAgeGroup,
             parentName: parentName,
             studentId: selectedStudent,
             purpose: 'Monthly Renewal Payment',
             type: 'renewal',
             amountUnit: 'ghs'
           },
-          callback_url: `${window.location.origin}/guardian/renewals/success?childName=${encodeURIComponent(childName)}&ageGroup=${encodeURIComponent(studentAgeGroup)}&amount=${encodeURIComponent((selectedPricing.monthly_amount / 100).toFixed(2))}`
+          callback_url: `${window.location.origin}/guardian/renewals/success?childName=${encodeURIComponent(childName)}&ageGroup=${encodeURIComponent(selectedAgeGroup)}&amount=${encodeURIComponent((selectedPricing.monthly_amount / 100).toFixed(2))}`
         }),
       });
 
@@ -167,6 +168,7 @@ function RenewalPaymentPageContent() {
                   const student = students.find(s => s.id === e.target.value);
                   if (student) {
                     setChildName(student.name);
+                    setAgeGroup(student.age_band as '6-9' | '10-13' | '14-17');
                   }
                 }}
                 className="w-full px-4 py-3 border border-slate-300 dark:border-slate-600 rounded-lg bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent"
@@ -178,6 +180,24 @@ function RenewalPaymentPageContent() {
                     {student.name} (Ages {student.age_band})
                   </option>
                 ))}
+              </select>
+            </div>
+
+            {/* Age Group Selection */}
+            <div>
+              <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">
+                Select Age Range <span className="text-red-500">*</span>
+              </label>
+              <select
+                value={ageGroup}
+                onChange={(e) => setAgeGroup(e.target.value as any)}
+                className="w-full px-4 py-3 border border-slate-300 dark:border-slate-600 rounded-lg bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                required
+              >
+                <option value="">Choose an age range...</option>
+                <option value="6-9">Ages 6–9</option>
+                <option value="10-13">Ages 10–13</option>
+                <option value="14-17">Ages 14–17</option>
               </select>
             </div>
 
@@ -197,7 +217,7 @@ function RenewalPaymentPageContent() {
             </div>
 
             {/* Age Group Display */}
-            {selectedPricing && (
+            {selectedPricing && selectedAgeGroup && (
               <div className="bg-gradient-to-r from-blue-50 to-purple-50 dark:from-blue-900/20 dark:to-purple-900/20 rounded-xl p-6 border border-blue-200 dark:border-blue-800">
                 <div className="flex items-center justify-between mb-2">
                   <div className="flex items-center gap-2">
@@ -205,7 +225,7 @@ function RenewalPaymentPageContent() {
                     <span className="text-sm font-medium text-slate-700 dark:text-slate-300">Age Group</span>
                   </div>
                   <span className="text-lg font-bold text-blue-600 dark:text-blue-400">
-                    Ages {studentAgeGroup}
+                    Ages {selectedAgeGroup}
                   </span>
                 </div>
                 <div className="flex items-center justify-between">

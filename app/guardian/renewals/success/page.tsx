@@ -150,7 +150,7 @@ function RenewalSuccessContent() {
             Payment Successful!
           </p>
           <p className="text-lg text-slate-600 dark:text-slate-400">
-            Your monthly renewal payment has been processed
+            Your child is welcome to the programming class. Enjoy the journey!
           </p>
         </div>
 
