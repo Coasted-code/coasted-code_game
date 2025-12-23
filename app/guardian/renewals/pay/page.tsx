@@ -230,7 +230,14 @@ function RenewalPaymentPageContent() {
             {/* Payment Button */}
             <button
               type="submit"
-              disabled={isProcessing || !selectedStudent || !selectedPricing}
+              disabled={
+                isProcessing ||
+                !childName ||
+                !parentName ||
+                !parentEmail ||
+                !selectedAgeGroup ||
+                !selectedPricing
+              }
               className="w-full flex items-center justify-center gap-2 px-6 py-4 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-lg font-semibold hover:from-blue-700 hover:to-purple-700 transition-all disabled:opacity-50 disabled:cursor-not-allowed shadow-lg hover:shadow-xl text-lg"
             >
               {isProcessing ? (
