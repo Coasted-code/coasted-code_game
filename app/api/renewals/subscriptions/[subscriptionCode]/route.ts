@@ -10,9 +10,10 @@ export const runtime = 'nodejs';
  */
 export async function PATCH(
   req: NextRequest,
-  { params }: { params: { subscriptionCode: string } }
+  { params }: { params: Promise<{ subscriptionCode: string }> }
 ) {
   try {
+    const { subscriptionCode } = await params
     const user = await getCurrentUser();
     if (!user) {
       return NextResponse.json(
@@ -36,7 +37,7 @@ export async function PATCH(
     const { data: subscription, error: subError } = await supabaseAdmin
       .from('subscriptions')
       .select('student_id')
-      .eq('subscription_code', params.subscriptionCode)
+      .eq('subscription_code', subscriptionCode)
       .single();
 
     if (subError || !subscription) {
@@ -61,7 +62,7 @@ export async function PATCH(
       );
     }
 
-    await renewalService.updateAutoRenew(params.subscriptionCode, auto_renew);
+    await renewalService.updateAutoRenew(subscriptionCode, auto_renew);
 
     return NextResponse.json({ success: true, message: 'Subscription updated' });
   } catch (error) {
@@ -82,9 +83,10 @@ export async function PATCH(
  */
 export async function DELETE(
   req: NextRequest,
-  { params }: { params: { subscriptionCode: string } }
+  { params }: { params: Promise<{ subscriptionCode: string }> }
 ) {
   try {
+    const { subscriptionCode } = await params
     const user = await getCurrentUser();
     if (!user) {
       return NextResponse.json(
@@ -98,7 +100,7 @@ export async function DELETE(
     const { data: subscription, error: subError } = await supabaseAdmin
       .from('subscriptions')
       .select('student_id')
-      .eq('subscription_code', params.subscriptionCode)
+      .eq('subscription_code', subscriptionCode)
       .single();
 
     if (subError || !subscription) {
@@ -123,7 +125,7 @@ export async function DELETE(
       );
     }
 
-    await renewalService.cancelSubscription(params.subscriptionCode);
+    await renewalService.cancelSubscription(subscriptionCode);
 
     return NextResponse.json({ success: true, message: 'Subscription cancelled' });
   } catch (error) {
