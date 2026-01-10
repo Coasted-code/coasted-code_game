@@ -61,8 +61,8 @@ export default function Navbar() {
             <Link
               href="/"
               className={`rounded-xl px-4 py-2 text-sm font-medium transition-all duration-300 hover:scale-105 whitespace-nowrap ${isActive('/')
-                  ? 'bg-slate-900 text-white shadow-lg dark:bg-white dark:text-slate-900'
-                  : 'text-foreground hover:text-blue-600 dark:hover:text-blue-400'
+                ? 'bg-blue-600 text-white shadow-md dark:bg-white dark:text-slate-900'
+                : 'text-foreground hover:text-blue-600 dark:hover:text-blue-400'
                 }`}
             >
               Home
@@ -152,7 +152,7 @@ export default function Navbar() {
               <Link
                 href="/"
                 className={`block rounded-xl px-4 py-3 text-sm font-medium transition-all duration-300 ${isActive('/')
-                  ? 'bg-slate-900 text-white shadow-lg dark:bg-white dark:text-slate-900'
+                  ? 'bg-blue-600 text-white shadow-md dark:bg-blue-500 dark:text-white'
                   : 'text-foreground hover:text-blue-600 hover:bg-blue-50 dark:hover:text-blue-400 dark:hover:bg-slate-800'
                   }`}
                 onClick={closeMobileMenu}
@@ -162,7 +162,7 @@ export default function Navbar() {
               <Link
                 href="/courses"
                 className={`block rounded-xl px-4 py-3 text-sm font-medium transition-all duration-300 ${isActive('/courses')
-                  ? 'bg-slate-900 text-white shadow-lg dark:bg-white dark:text-slate-900'
+                  ? 'bg-blue-600 text-white shadow-md dark:bg-blue-500 dark:text-white'
                   : 'text-foreground hover:text-blue-600 hover:bg-blue-50 dark:hover:text-blue-400 dark:hover:bg-slate-800'
                   }`}
                 onClick={closeMobileMenu}
@@ -172,7 +172,7 @@ export default function Navbar() {
               <Link
                 href="/schools"
                 className={`block rounded-xl px-4 py-3 text-sm font-medium transition-all duration-300 ${isActive('/schools')
-                  ? 'bg-slate-900 text-white shadow-lg dark:bg-white dark:text-slate-900'
+                  ? 'bg-blue-600 text-white shadow-md dark:bg-blue-500 dark:text-white'
                   : 'text-foreground hover:text-blue-600 hover:bg-blue-50 dark:hover:text-blue-400 dark:hover:bg-slate-800'
                   }`}
                 onClick={closeMobileMenu}
@@ -182,7 +182,7 @@ export default function Navbar() {
               <Link
                 href="/team"
                 className={`block rounded-xl px-4 py-3 text-sm font-medium transition-all duration-300 ${isActive('/team')
-                  ? 'bg-slate-900 text-white shadow-lg dark:bg-white dark:text-slate-900'
+                  ? 'bg-blue-600 text-white shadow-md dark:bg-blue-500 dark:text-white'
                   : 'text-foreground hover:text-blue-600 hover:bg-blue-50 dark:hover:text-blue-400 dark:hover:bg-slate-800'
                   }`}
                 onClick={closeMobileMenu}
@@ -192,7 +192,7 @@ export default function Navbar() {
               <Link
                 href="/contact"
                 className={`block rounded-xl px-4 py-3 text-sm font-medium transition-all duration-300 ${isActive('/contact')
-                  ? 'bg-slate-900 text-white shadow-lg dark:bg-white dark:text-slate-900'
+                  ? 'bg-blue-600 text-white shadow-md dark:bg-blue-500 dark:text-white'
                   : 'text-foreground hover:text-blue-600 hover:bg-blue-50 dark:hover:text-blue-400 dark:hover:bg-slate-800'
                   }`}
                 onClick={closeMobileMenu}
