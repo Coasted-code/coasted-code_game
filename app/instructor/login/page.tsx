@@ -15,7 +15,8 @@ import {
   Shield,
   Zap,
   Globe,
-  Monitor
+  Monitor,
+  Loader2
 } from 'lucide-react'
 
 export default function InstructorLogin() {

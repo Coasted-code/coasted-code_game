@@ -17,7 +17,8 @@ import {
   CheckCircle2,
   Clock,
   Terminal,
-  ArrowRight
+  ArrowRight,
+  Loader2
 } from 'lucide-react'
 import { useEffect, useState } from 'react'
 
