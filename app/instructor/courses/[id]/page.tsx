@@ -2,7 +2,7 @@
 import { useState, useEffect } from 'react'
 import { useRouter, useParams } from 'next/navigation'
 import VideoPlayer from '@/lib/video-player'
-import { Play, Eye, Plus, X, ChevronLeft, Save, Trash2, Edit3, Settings, Users, BarChart3, Star, Clock, Info, Target, Layout } from 'lucide-react'
+import { Play, Eye, Plus, X, ChevronLeft, Save, Trash2, Edit3, Settings, Users, BarChart3, Star, Clock, Info, Target, Layout, CheckCircle2 } from 'lucide-react'
 
 export default function CourseDetailsPage() {
   const router = useRouter()
