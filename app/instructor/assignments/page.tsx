@@ -25,7 +25,10 @@ import {
   Search,
   ArrowRight,
   ShieldCheck,
-  Edit3
+  Edit3,
+  Activity,
+  ArrowLeft,
+  Trash2
 } from 'lucide-react'
 
 export default function AssignmentsPage() {
@@ -132,10 +135,12 @@ export default function AssignmentsPage() {
 
   if (loading) {
     return (
-      <div className="p-10 lg:p-16 space-y-12 animate-in fade-in duration-700">
-        <div className="h-64 bg-slate-200 dark:bg-white/[0.03] rounded-[3rem] animate-pulse"></div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {[1, 2, 3].map(i => <div key={i} className="h-[400px] bg-slate-200 dark:bg-white/[0.03] rounded-[2.5rem] animate-pulse"></div>)}
+      <div className="p-10 lg:p-16 space-y-16 animate-in fade-in duration-1000">
+        <div className="h-96 bg-slate-50/50 dark:bg-white/[0.01] rounded-[3.5rem] animate-pulse border border-slate-100 dark:border-white/5 shadow-inner"></div>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
+          {[1, 2, 3].map(i => (
+            <div key={i} className="h-[450px] bg-slate-50/50 dark:bg-white/[0.01] rounded-[3rem] animate-pulse border border-slate-100 dark:border-white/5 shadow-inner"></div>
+          ))}
         </div>
       </div>
     )
@@ -146,284 +151,284 @@ export default function AssignmentsPage() {
   )
 
   return (
-    <div className="min-h-screen p-8 lg:p-12 pb-24 space-y-12 relative overflow-hidden transition-colors duration-500 font-plus-jakarta">
+    <div className="min-h-screen p-8 lg:p-12 pb-32 space-y-20 relative overflow-hidden transition-colors duration-700 font-plus-jakarta">
       {/* Background Decor */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-[10%] left-[10%] w-[600px] h-[600px] bg-blue-500/[0.03] rounded-full blur-[120px]"></div>
-        <div className="absolute bottom-[10%] right-[10%] w-[500px] h-[500px] bg-indigo-500/[0.03] rounded-full blur-[100px]"></div>
+        <div className="absolute top-[5%] right-[5%] w-[800px] h-[800px] bg-blue-500/[0.02] rounded-full blur-[140px]"></div>
+        <div className="absolute bottom-[5%] left-[5%] w-[600px] h-[600px] bg-purple-500/[0.02] rounded-full blur-[140px]"></div>
       </div>
 
-      {/* Page Header */}
-      <div className="relative z-10 cc-glass rounded-[3rem] p-10 lg:p-16 border shadow-2xl overflow-hidden group">
-        <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-blue-500/[0.05] dark:bg-blue-400/[0.02] rounded-full blur-[80px] -translate-y-1/2 translate-x-1/2"></div>
-
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-12 relative z-10">
-          <div className="space-y-4">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-2xl bg-blue-600 flex items-center justify-center text-white shadow-lg shadow-blue-900/30">
-                <FileText className="w-5 h-5" />
+      <div className="relative z-10 max-w-7xl mx-auto space-y-20">
+        {/* Header Section */}
+        <div className="cc-glass rounded-[4rem] p-12 lg:p-20 border-none shadow-2xl relative overflow-hidden group bg-white/40 dark:bg-white/[0.01]">
+          <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-blue-500/[0.02] dark:bg-blue-400/[0.01] rounded-full blur-[120px] -translate-y-1/2 translate-x-1/2"></div>
+          <div className="flex flex-col md:flex-row items-center justify-between gap-16 relative z-10">
+            <div className="space-y-6">
+              <div className="flex items-center gap-4">
+                <div className="w-1.5 h-1.5 rounded-full bg-blue-500 shadow-[0_0_10px_rgba(59,130,246,0.6)] animate-pulse"></div>
+                <span className="text-[10px] font-bold text-slate-500 dark:text-slate-500 uppercase tracking-[0.4em] leading-none">Assessment Matrix</span>
               </div>
-              <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-[0.3em]">
-                Assessment Repository
-              </span>
+              <h1 className="text-6xl lg:text-7xl font-semibold tracking-tight text-slate-900 dark:text-white leading-none uppercase tracking-tight">Assignments</h1>
+              <p className="text-slate-500 dark:text-slate-400 text-2xl font-light leading-relaxed max-w-2xl italic opacity-80">Orchestrate pedagogical deliverables and perform structural assessment audits.</p>
             </div>
-            <h1 className="text-5xl lg:text-6xl font-bold tracking-tight text-slate-900 dark:text-white leading-tight">
-              Assignments <span className="text-blue-600 dark:text-blue-400">Hub</span>
-            </h1>
-            <p className="text-slate-500 dark:text-slate-400 text-lg font-light leading-relaxed max-w-xl">
-              Deploy, track, and grade student deliverables with professional precision.
-            </p>
-          </div>
 
-          <div className="flex flex-col sm:flex-row items-center gap-4">
-            <div className="relative w-full sm:w-80">
-              <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
-              <input
-                type="text"
-                placeholder="Search deliverables..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-12 pr-6 py-4 bg-white/50 dark:bg-white/[0.03] border border-slate-200 dark:border-white/10 rounded-2xl focus:ring-2 focus:ring-blue-500 outline-none transition-all placeholder:text-slate-400 text-sm font-medium"
-              />
+            <div className="flex flex-col sm:flex-row items-center gap-8">
+              <div className="relative group/search">
+                <Search strokeWidth={1.5} className="absolute left-8 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400 group-focus-within/search:text-blue-500 transition-colors" />
+                <input
+                  type="text"
+                  placeholder="Filter nodes..."
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  className="w-full sm:w-[350px] pl-20 pr-10 py-6 bg-white/60 dark:bg-white/[0.02] border border-slate-100 dark:border-white/5 rounded-[2.5rem] outline-none transition-all placeholder:opacity-20 text-lg font-medium shadow-inner"
+                />
+              </div>
+              <button
+                onClick={() => router.push('/instructor/assignments/new')}
+                className="cc-btn-primary px-12 py-6 rounded-[2.5rem] flex items-center gap-6 shadow-2xl active:scale-95 text-[11px] font-bold uppercase tracking-[0.3em] transition-all"
+              >
+                <Plus strokeWidth={2.5} className="w-5 h-5 group-hover:rotate-90 transition-transform duration-500" />
+                <span>Initialize Node</span>
+              </button>
             </div>
-            <button
-              onClick={() => router.push('/instructor/assignments/new')}
-              className="cc-btn-primary w-full sm:w-auto px-10 py-4 rounded-2xl flex items-center justify-center gap-2 group shadow-xl shadow-blue-900/20"
-            >
-              <Plus className="w-5 h-5 group-hover:rotate-90 transition-transform" />
-              <span>Create Assignment</span>
-            </button>
           </div>
         </div>
-      </div>
 
-      {/* Main Grid */}
-      <div className="relative z-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-        {filteredAssignments.length > 0 ? (
-          filteredAssignments.map((assignment: any, i) => (
-            <div
-              key={assignment.id}
-              className="group relative flex flex-col bg-white dark:bg-white/[0.02] border border-slate-100 dark:border-white/[0.05] rounded-[2.5rem] transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_40px_80px_-20px_rgba(0,0,0,0.15)] dark:hover:shadow-[0_40px_80px_-20px_rgba(0,0,0,0.4)] overflow-hidden"
-            >
-              <div className="p-10 flex-1 space-y-8">
-                <div className="flex items-start justify-between">
-                  <div className={`p-5 rounded-[1.5rem] ${assignment.type === 'assignment' ? 'bg-blue-500/10' : 'bg-purple-500/10'} border border-white/5 group-hover:scale-110 transition-transform`}>
-                    <FileText className={`w-7 h-7 ${assignment.type === 'assignment' ? 'text-blue-500' : 'text-purple-500'}`} />
+        {/* Main Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
+          {filteredAssignments.length > 0 ? (
+            filteredAssignments.map((assignment: any, index) => (
+              <div
+                key={assignment.id}
+                className="group relative flex flex-col bg-white/40 dark:bg-white/[0.01] border-none rounded-[4.5rem] transition-all duration-700 hover:scale-[1.01] hover:shadow-2xl overflow-hidden backdrop-blur-md shadow-xl animate-in fade-in slide-in-from-bottom-8"
+                style={{ animationDelay: `${index * 150}ms` }}
+              >
+                <div className="p-12 lg:p-14 flex-1 space-y-12">
+                  <div className="flex items-start justify-between">
+                    <div className={`w-20 h-20 rounded-[2.5rem] ${assignment.type === 'assignment' ? 'bg-blue-500/10' : 'bg-purple-500/10'} flex items-center justify-center border border-white/5 group-hover:rotate-12 transition-all duration-700 shadow-inner`}>
+                      <FileText strokeWidth={1.5} className={`w-10 h-10 ${assignment.type === 'assignment' ? 'text-blue-500' : 'text-purple-500'}`} />
+                    </div>
+                    <div className="flex flex-col items-end space-y-1">
+                      <span className="text-[9px] font-bold text-slate-400 uppercase tracking-widest leading-none opacity-60">Reward Matrix</span>
+                      <p className="text-4xl font-semibold text-slate-900 dark:text-white leading-none tracking-tighter">{assignment.points}<span className="text-[12px] text-slate-400 font-bold ml-1">PX</span></p>
+                    </div>
                   </div>
-                  <div className="flex flex-col items-end">
-                    <span className="text-[9px] font-bold text-slate-400 uppercase tracking-widest leading-none mb-1">Success Val</span>
-                    <p className="text-xl font-bold text-slate-900 dark:text-white leading-none">{assignment.points} <span className="text-[10px] text-slate-400">PTS</span></p>
+
+                  <div className="space-y-4">
+                    <div className="flex items-center gap-3">
+                      <div className="w-1.5 h-1.5 rounded-full bg-blue-500 shadow-[0_0_10px_rgba(59,130,246,0.6)]"></div>
+                      <span className="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-[0.4em] opacity-60">SID: {assignment.id.slice(0, 8)}</span>
+                    </div>
+                    <h3 className="text-3xl font-semibold text-slate-900 dark:text-white leading-tight uppercase tracking-tight group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors duration-500">
+                      {assignment.title}
+                    </h3>
+                    <p className="text-slate-500 dark:text-slate-400 text-lg font-light line-clamp-2 leading-relaxed italic opacity-80">
+                      "{assignment.description || 'Module deliverable. Professional assessment protocols required.'}"
+                    </p>
+                  </div>
+
+                  <div className="pt-12 border-t border-slate-100 dark:border-white/[0.03] grid grid-cols-2 gap-8">
+                    <div className="flex items-center gap-5">
+                      <div className="w-12 h-12 rounded-2xl bg-white/60 dark:bg-white/[0.02] flex items-center justify-center border border-slate-100 dark:border-white/5 shadow-inner">
+                        <Calendar strokeWidth={1.5} className="w-6 h-6 text-slate-400" />
+                      </div>
+                      <div className="space-y-1">
+                        <p className="text-[8px] font-bold text-slate-400 uppercase tracking-widest opacity-60">Horizon</p>
+                        <p className="text-base font-semibold text-slate-700 dark:text-slate-200 uppercase leading-none">{new Date(assignment.due_date).toLocaleDateString([], { month: 'short', day: 'numeric' })}</p>
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-5">
+                      <div className="w-12 h-12 rounded-2xl bg-white/60 dark:bg-white/[0.02] flex items-center justify-center border border-slate-100 dark:border-white/5 shadow-inner">
+                        <Users strokeWidth={1.5} className="w-6 h-6 text-slate-400" />
+                      </div>
+                      <div className="space-y-1">
+                        <p className="text-[8px] font-bold text-slate-400 uppercase tracking-widest opacity-60">Telemetry</p>
+                        <p className="text-base font-semibold text-slate-700 dark:text-slate-200 uppercase leading-none">12 Nodes</p>
+                      </div>
+                    </div>
                   </div>
                 </div>
 
-                <div className="space-y-3">
-                  <div className="flex items-center gap-2">
-                    <div className="w-1.5 h-1.5 rounded-full bg-blue-500"></div>
-                    <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-[0.2em]">Deployment ID: {assignment.id.slice(0, 8)}</span>
-                  </div>
-                  <h3 className="text-2xl font-bold text-slate-900 dark:text-white leading-tight group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors uppercase tracking-tight">
-                    {assignment.title}
-                  </h3>
-                  <p className="text-slate-500 dark:text-slate-500 text-sm font-light line-clamp-2 leading-relaxed italic">
-                    {assignment.description || 'Module deliverable. Professional assessment protocols required.'}
-                  </p>
-                </div>
-
-                <div className="pt-8 border-t border-slate-50 dark:border-white/[0.05] flex items-center justify-between">
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-slate-50 dark:bg-white/5 flex items-center justify-center border border-slate-100 dark:border-white/5">
-                      <Calendar className="w-4 h-4 text-slate-400" />
-                    </div>
-                    <div>
-                      <p className="text-[9px] font-bold text-slate-400 uppercase tracking-widest leading-none mb-1">Due Date</p>
-                      <p className="text-sm font-bold text-slate-700 dark:text-slate-200">{new Date(assignment.due_date).toLocaleDateString([], { month: 'short', day: 'numeric' })}</p>
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-slate-50 dark:bg-white/5 flex items-center justify-center border border-slate-100 dark:border-white/5">
-                      <Users className="w-4 h-4 text-slate-400" />
-                    </div>
-                    <div>
-                      <p className="text-[9px] font-bold text-slate-400 uppercase tracking-widest leading-none mb-1">Submissions</p>
-                      <p className="text-sm font-bold text-slate-700 dark:text-slate-200">12</p>
-                    </div>
-                  </div>
+                <div className="p-8 px-12 bg-white/60 dark:bg-white/[0.02] border-t border-slate-100 dark:border-white/[0.03] flex items-center gap-6">
+                  <button
+                    onClick={() => {
+                      setSelectedAssignment(assignment.id)
+                      setShowSubmissions(true)
+                      fetchSubmissions(assignment.id)
+                    }}
+                    className="flex-1 py-6 bg-slate-900 dark:bg-white text-white dark:text-slate-900 rounded-[2rem] text-[11px] font-bold uppercase tracking-[0.3em] hover:scale-[1.02] transition-all shadow-2xl active:scale-95 flex items-center justify-center gap-4 group"
+                  >
+                    <Activity strokeWidth={2} className="w-4.5 h-4.5 group-hover:rotate-180 transition-transform duration-700" />
+                    Audit Deliverables
+                  </button>
+                  <button className="p-6 bg-white dark:bg-white/5 border border-slate-100 dark:border-white/5 rounded-2xl text-slate-400 hover:text-blue-500 transition-all shadow-sm active:scale-90">
+                    <ArrowRight strokeWidth={1.5} className="w-6 h-6" />
+                  </button>
                 </div>
               </div>
-
-              <div className="p-6 px-10 bg-slate-50 dark:bg-white/[0.03] border-t border-slate-100 dark:border-white/[0.05] flex items-center gap-4">
-                <button
-                  onClick={() => {
-                    setSelectedAssignment(assignment.id)
-                    setShowSubmissions(true)
-                    fetchSubmissions(assignment.id)
-                  }}
-                  className="flex-1 py-4 bg-blue-600 text-white rounded-2xl text-[10px] font-bold uppercase tracking-widest hover:bg-blue-500 transition-all shadow-xl shadow-blue-900/20 active:scale-95 flex items-center justify-center gap-2"
-                >
-                  <Eye className="w-4 h-4" />
-                  Review Submissions
-                </button>
-                <button className="p-4 bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-2xl text-slate-400 hover:text-blue-500 transition-all shadow-sm">
-                  <ArrowRight className="w-4 h-4" />
-                </button>
+            ))
+          ) : (
+            <div className="col-span-full py-40 text-center space-y-12 cc-glass rounded-[5rem] border-none shadow-2xl overflow-hidden group bg-white/40 dark:bg-white/[0.01]">
+              <div className="w-32 h-32 bg-slate-50/50 dark:bg-white/[0.02] rounded-[3rem] flex items-center justify-center mx-auto mb-12 border border-slate-100 dark:border-white/5 shadow-inner group-hover:scale-110 transition-transform duration-1000">
+                <FileText strokeWidth={0.5} className="w-16 h-16 text-slate-200 dark:text-slate-800" />
               </div>
+              <div className="space-y-6">
+                <h2 className="text-4xl font-semibold text-slate-900 dark:text-white uppercase tracking-widest leading-none">Registry Offline</h2>
+                <p className="text-slate-500 dark:text-slate-400 text-2xl font-light max-w-md mx-auto italic leading-relaxed opacity-60">No deliverables have been initialized for this instructional cluster.</p>
+              </div>
+              <button
+                onClick={() => router.push('/instructor/assignments/new')}
+                className="cc-btn-primary px-16 py-6 rounded-[2.5rem] font-bold text-[11px] uppercase tracking-[0.4em] shadow-2xl active:scale-95 transition-all"
+              >
+                Initialize Assessment
+              </button>
             </div>
-          ))
-        ) : (
-          <div className="col-span-full py-24 text-center space-y-8 cc-glass rounded-[4rem] border shadow-2xl max-w-4xl mx-auto mt-12">
-            <div className="w-24 h-24 bg-slate-100 dark:bg-white/5 rounded-3xl flex items-center justify-center mx-auto mb-8 border border-slate-200 dark:border-white/10 shadow-inner">
-              <FileText className="w-10 h-10 text-slate-300 dark:text-slate-700" />
-            </div>
-            <div className="space-y-4">
-              <h2 className="text-3xl font-bold text-slate-900 dark:text-white tracking-tight">The Registry is Offline</h2>
-              <p className="text-slate-500 dark:text-slate-500 text-lg font-light max-w-md mx-auto leading-relaxed italic">
-                No deliverables have been initialized for this instructional cycle.
-              </p>
-            </div>
-            <button
-              onClick={() => router.push('/instructor/assignments/new')}
-              className="cc-btn-primary px-12 py-5 rounded-[2rem] font-bold text-sm uppercase tracking-widest shadow-2xl shadow-blue-500/40"
-            >
-              Initialize Assessment
-            </button>
-          </div>
-        )}
+          )}
+        </div>
       </div>
 
       {/* Submissions Modal */}
       {showSubmissions && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 lg:p-12">
-          <div className="absolute inset-0 bg-slate-950/80 backdrop-blur-xl animate-in fade-in duration-500" onClick={() => setShowSubmissions(false)}></div>
-          <div className="relative w-full max-w-6xl bg-white dark:bg-[#0B0F1A] rounded-[3.5rem] border border-slate-200 dark:border-white/10 shadow-[0_50px_100px_rgba(0,0,0,0.5)] overflow-hidden flex flex-col h-[85vh] animate-in zoom-in duration-300">
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-8 lg:p-24">
+          <div className="absolute inset-0 bg-slate-950/90 backdrop-blur-xl animate-in fade-in duration-1000" onClick={() => setShowSubmissions(false)}></div>
+          <div className="relative w-full max-w-7xl bg-white dark:bg-[#0B0F1A] rounded-[5rem] shadow-[0_80px_160px_rgba(0,0,0,0.8)] overflow-hidden flex flex-col h-[90vh] animate-in zoom-in duration-700 border border-white/5">
             {/* Modal Header */}
-            <div className="p-10 lg:p-12 border-b border-slate-100 dark:border-white/[0.05] flex items-center justify-between bg-white dark:bg-[#0B0F1A]">
-              <div className="flex items-center gap-6">
-                <div className="w-16 h-16 bg-blue-600 rounded-[1.5rem] flex items-center justify-center text-white shadow-2xl">
-                  <TrendingUp className="w-8 h-8" />
+            <div className="p-12 lg:p-16 border-b border-slate-100 dark:border-white/[0.03] flex items-center justify-between bg-white dark:bg-[#0B0F1A] relative z-20">
+              <div className="flex items-center gap-10">
+                <div className="w-24 h-24 bg-blue-600 rounded-[2.5rem] flex items-center justify-center text-white shadow-2xl transition-transform hover:rotate-6 duration-700">
+                  <TrendingUp strokeWidth={1.5} className="w-12 h-12" />
                 </div>
-                <div>
-                  <h3 className="text-3xl font-bold text-slate-900 dark:text-white tracking-tight">Submission Audit</h3>
-                  <div className="flex items-center gap-3 mt-1.5">
-                    <ShieldCheck className="w-4 h-4 text-emerald-500" />
-                    <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Active Verification Array</p>
+                <div className="space-y-3">
+                  <h3 className="text-5xl font-semibold text-slate-900 dark:text-white tracking-tight uppercase leading-none">Audit Hub</h3>
+                  <div className="flex items-center gap-6">
+                    <div className="flex items-center gap-3 px-5 py-2 bg-emerald-500/10 text-emerald-500 rounded-xl border border-emerald-500/10">
+                      <ShieldCheck strokeWidth={2.5} className="w-4 h-4" />
+                      <span className="text-[10px] font-bold uppercase tracking-widest">Active Verification Array</span>
+                    </div>
+                    <div className="w-1.5 h-1.5 rounded-full bg-slate-200 dark:bg-slate-800"></div>
+                    <p className="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest opacity-60">Protocol v2.4.9</p>
                   </div>
                 </div>
               </div>
               <button
                 onClick={() => setShowSubmissions(false)}
-                className="p-4 hover:bg-slate-100 dark:hover:bg-white/[0.05] rounded-[1.5rem] transition-all text-slate-400 hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-white/10"
+                className="p-8 hover:bg-slate-50 dark:hover:bg-white/[0.03] rounded-[2.5rem] transition-all text-slate-300 hover:text-slate-900 dark:hover:text-white border border-slate-100 dark:border-white/5 group shadow-sm active:scale-90"
               >
-                <X className="w-7 h-7" />
+                <X strokeWidth={1.5} className="w-8 h-8 group-hover:rotate-90 transition-transform duration-500" />
               </button>
             </div>
 
-            <div className="flex-1 overflow-y-auto p-10 lg:p-16 custom-scrollbar bg-slate-50/50 dark:bg-[#0B0F1A]/50">
+            <div className="flex-1 overflow-y-auto p-16 lg:p-20 custom-scrollbar bg-slate-50/30 dark:bg-[#0B0F1A]/30 relative z-10">
               {submissions.length === 0 ? (
-                <div className="h-full flex flex-col items-center justify-center text-center space-y-6">
-                  <div className="w-24 h-24 bg-white dark:bg-white/5 rounded-[2rem] flex items-center justify-center shadow-inner border dark:border-white/5 group">
-                    <Sparkles className="w-10 h-10 text-slate-200 group-hover:text-blue-500 transition-colors" />
+                <div className="h-full flex flex-col items-center justify-center text-center space-y-12">
+                  <div className="w-40 h-40 bg-white/60 dark:bg-white/[0.01] rounded-[3.5rem] flex items-center justify-center shadow-inner border border-slate-100 dark:border-white/5 group">
+                    <Sparkles strokeWidth={1} className="w-16 h-16 text-slate-200 group-hover:text-blue-500 transition-all duration-1000" />
                   </div>
-                  <p className="text-slate-400 dark:text-slate-600 text-lg font-light italic">No student artifacts detected in this cluster.</p>
+                  <p className="text-slate-500 dark:text-slate-600 text-3xl font-light italic opacity-40 uppercase tracking-widest">No student artifacts detected.</p>
                 </div>
               ) : (
-                <div className="grid grid-cols-1 gap-8 max-w-5xl mx-auto">
-                  {submissions.map((submission) => (
-                    <div key={submission.id} className="cc-glass rounded-[2.5rem] p-10 border shadow-md hover:shadow-2xl transition-all duration-500 animate-in slide-in-from-bottom-8">
-                      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-12">
-                        <div className="flex-1 space-y-8">
-                          <div className="flex items-center gap-6">
+                <div className="grid grid-cols-1 gap-12 max-w-6xl mx-auto">
+                  {submissions.map((submission, idx) => (
+                    <div key={submission.id} className="cc-glass rounded-[4.5rem] p-12 border-none shadow-2xl hover:scale-[1.005] transition-all duration-1000 animate-in slide-in-from-bottom-12 bg-white/60 dark:bg-white/[0.01]" style={{ animationDelay: `${idx * 100}ms` }}>
+                      <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-20">
+                        <div className="flex-1 space-y-16">
+                          <div className="flex items-center gap-10">
                             <div className="relative">
-                              <div className="w-16 h-16 rounded-[1.5rem] bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white text-xl font-bold shadow-xl ring-2 ring-white/20">
+                              <div className="w-24 h-24 rounded-[3rem] bg-slate-900 dark:bg-white flex items-center justify-center text-white dark:text-slate-900 text-4xl font-semibold shadow-2xl ring-4 ring-white/10">
                                 {submission.student_name?.charAt(0).toUpperCase()}
                               </div>
-                              <div className="absolute -bottom-1 -right-1 w-6 h-6 bg-emerald-500 border-4 border-white dark:border-[#0B0F1A] rounded-full"></div>
+                              <div className="absolute -bottom-2 -right-2 w-8 h-8 bg-emerald-500 border-[7px] border-white dark:border-[#0B0F1A] rounded-full shadow-lg"></div>
                             </div>
-                            <div>
-                              <h4 className="text-xl font-bold text-slate-900 dark:text-white tracking-tight">{submission.student_name}</h4>
-                              <p className="text-xs text-slate-500 font-medium italic opacity-60 tracking-tight">{submission.student_email}</p>
+                            <div className="space-y-2">
+                              <h4 className="text-4xl font-semibold text-slate-900 dark:text-white tracking-tight leading-none uppercase">{submission.student_name}</h4>
+                              <p className="text-lg text-slate-500 dark:text-slate-400 font-medium italic opacity-60 tracking-tight">{submission.student_email}</p>
                             </div>
                           </div>
 
-                          <div className="p-6 bg-white dark:bg-white/[0.03] rounded-3xl border border-slate-200 dark:border-white/10 shadow-inner group cursor-pointer overflow-hidden relative">
-                            <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:scale-110 transition-transform">
-                              <ArrowUpRight className="w-12 h-12" />
+                          <div className="p-12 bg-white/80 dark:bg-white/[0.02] rounded-[3rem] border border-slate-100 dark:border-white/5 shadow-inner group cursor-pointer overflow-hidden relative backdrop-blur-md">
+                            <div className="absolute top-0 right-0 p-10 opacity-5 group-hover:scale-125 group-hover:rotate-12 transition-all duration-1000">
+                              <ArrowUpRight strokeWidth={1} className="w-24 h-24" />
                             </div>
-                            <p className="text-[9px] font-bold text-slate-400 uppercase tracking-widest mb-2 leading-none">Deliverable Source</p>
+                            <p className="text-[10px] font-bold text-slate-400 uppercase tracking-[0.4em] mb-4 leading-none opacity-60">Deliverable Source</p>
                             <a
                               href={submission.submission_url}
                               target="_blank"
-                              className="text-blue-600 dark:text-blue-400 hover:text-blue-500 text-sm font-bold truncate block group-hover:translate-x-1 transition-transform"
+                              className="text-blue-600 dark:text-blue-400 hover:text-blue-500 text-2xl font-semibold truncate block group-hover:translate-x-2 transition-transform duration-700 underline underline-offset-8 decoration-blue-500/10"
                             >
                               {submission.submission_url}
                             </a>
                           </div>
 
                           {submission.feedback && (
-                            <div className="p-6 bg-emerald-500/5 rounded-3xl border border-emerald-500/10 flex gap-4">
-                              <MessageSquare className="w-5 h-5 text-emerald-500 mt-1" />
-                              <div>
-                                <p className="text-[9px] font-bold text-emerald-600 uppercase tracking-widest mb-1 leading-none">Audit Feedback</p>
-                                <p className="text-sm font-medium text-slate-600 dark:text-slate-400 leading-relaxed">"{submission.feedback}"</p>
+                            <div className="p-12 bg-emerald-500/[0.03] rounded-[3rem] border border-emerald-500/10 flex gap-10 backdrop-blur-sm">
+                              <MessageSquare strokeWidth={1.5} className="w-8 h-8 text-emerald-500 mt-2 opacity-60" />
+                              <div className="space-y-3">
+                                <p className="text-[10px] font-bold text-emerald-600 uppercase tracking-[0.4em] leading-none opacity-60">Audit Feedback</p>
+                                <p className="text-xl font-light text-slate-600 dark:text-slate-400 leading-relaxed italic opacity-90">"{submission.feedback}"</p>
                               </div>
                             </div>
                           )}
                         </div>
 
-                        <div className="lg:w-[320px] h-full flex flex-col justify-center">
+                        <div className="xl:w-[450px] h-full flex flex-col justify-center">
                           {gradingSubmission === submission.id ? (
-                            <div className="space-y-6 p-8 bg-blue-500/[0.03] rounded-[2rem] border border-blue-500/10 animate-in zoom-in-95 duration-300 shadow-inner">
-                              <div className="space-y-4">
-                                <div>
-                                  <label className="text-[10px] font-bold text-slate-400 uppercase tracking-[0.2em] ml-1">Score Matrix</label>
+                            <div className="space-y-12 p-14 bg-blue-500/[0.02] rounded-[4rem] border border-blue-500/10 animate-in zoom-in-95 duration-700 shadow-inner backdrop-blur-3xl">
+                              <div className="space-y-10">
+                                <div className="space-y-4">
+                                  <label className="text-[10px] font-bold text-slate-400 uppercase tracking-[0.4em] ml-6 block opacity-60">Score Matrix</label>
                                   <input
                                     type="number"
                                     value={gradeScore}
                                     onChange={(e) => setGradeScore(e.target.value)}
-                                    className="cc-input w-full px-6 py-4 mt-2 bg-white dark:bg-slate-900 text-lg font-bold"
-                                    placeholder="pts"
+                                    className="w-full px-12 py-8 bg-white dark:bg-slate-900/50 border border-slate-100 dark:border-white/5 rounded-[2rem] text-5xl font-semibold outline-none focus:ring-4 focus:ring-blue-500/10 transition-all text-center placeholder:opacity-10 shadow-inner"
+                                    placeholder="00"
                                   />
                                 </div>
-                                <div>
-                                  <label className="text-[10px] font-bold text-slate-400 uppercase tracking-[0.2em] ml-1">Annotation</label>
+                                <div className="space-y-4">
+                                  <label className="text-[10px] font-bold text-slate-400 uppercase tracking-[0.4em] ml-6 block opacity-60">Annotation</label>
                                   <textarea
                                     value={gradeFeedback}
                                     onChange={(e) => setGradeFeedback(e.target.value)}
                                     rows={4}
-                                    className="cc-input w-full px-6 py-4 mt-2 bg-white dark:bg-slate-900 text-sm leading-relaxed resize-none"
-                                    placeholder="Critique..."
+                                    className="w-full px-10 py-8 bg-white dark:bg-slate-900/50 border border-slate-100 dark:border-white/5 rounded-[2.5rem] text-xl font-light leading-relaxed resize-none outline-none focus:ring-4 focus:ring-blue-500/10 transition-all placeholder:italic placeholder:opacity-20 shadow-inner"
+                                    placeholder="Critical Audit..."
                                   />
                                 </div>
                               </div>
-                              <div className="flex gap-4">
+                              <div className="flex gap-8">
                                 <button
                                   onClick={() => setGradingSubmission(null)}
-                                  className="flex-1 py-4 bg-slate-100 dark:bg-white/[0.05] text-slate-500 font-bold text-[10px] uppercase tracking-widest rounded-2xl"
+                                  className="flex-1 py-7 bg-white dark:bg-white/[0.03] text-slate-400 font-bold text-[11px] uppercase tracking-[0.3em] rounded-[2rem] hover:bg-slate-900 hover:text-white dark:hover:bg-white dark:hover:text-slate-900 transition-all active:scale-95 shadow-sm"
                                 >
                                   Discard
                                 </button>
                                 <button
                                   onClick={() => handleGradeSubmission(submission.id)}
-                                  className="flex-1 py-4 bg-blue-600 text-white font-bold text-[10px] uppercase tracking-widest rounded-2xl shadow-xl shadow-blue-900/20"
+                                  className="flex-1 py-7 bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-bold text-[11px] uppercase tracking-[0.3em] rounded-[2rem] shadow-[0_25px_60px_rgba(0,0,0,0.3)] active:scale-95 transition-all"
                                 >
                                   Commit
                                 </button>
                               </div>
                             </div>
                           ) : (
-                            <div className="text-center space-y-8 py-8 px-6 bg-slate-50 dark:bg-white/[0.02] rounded-[2.5rem] border border-slate-100 dark:border-white/5 shadow-inner">
+                            <div className="text-center space-y-16 py-16 px-12 bg-white/40 dark:bg-white/[0.02] rounded-[4.5rem] border border-slate-100 dark:border-white/5 shadow-inner backdrop-blur-md relative overflow-hidden group/grade">
+                              <div className="absolute inset-0 bg-blue-500/[0.01] pointer-events-none group-hover/grade:bg-blue-500/[0.03] transition-colors duration-1000"></div>
                               {submission.grade !== null ? (
-                                <div className="space-y-1">
-                                  <span className="text-[10px] font-bold text-emerald-500 uppercase tracking-[0.3em]">Verified Score</span>
-                                  <div className="flex items-center justify-center gap-1">
-                                    <p className="text-6xl font-bold text-slate-900 dark:text-white tracking-tighter">{submission.grade}</p>
-                                    <p className="text-lg font-bold text-slate-300 dark:text-slate-700 mt-4">/100</p>
+                                <div className="space-y-4 relative z-10">
+                                  <span className="text-[11px] font-bold text-emerald-500 uppercase tracking-[0.5em] opacity-80 leading-none block">Verified Score</span>
+                                  <div className="flex items-center justify-center gap-2">
+                                    <p className="text-9xl font-semibold text-slate-900 dark:text-white tracking-tighter leading-none">{submission.grade}</p>
+                                    <p className="text-3xl font-bold text-slate-200 dark:text-slate-800 mt-12"> /100</p>
                                   </div>
                                 </div>
                               ) : (
-                                <div className="space-y-1">
-                                  <span className="text-[10px] font-bold text-amber-500 uppercase tracking-[0.3em] animate-pulse">Pending Review</span>
-                                  <div className="h-20 flex items-center justify-center">
-                                    <Loader2 className="w-10 h-10 text-slate-200 dark:text-slate-800 animate-spin" />
+                                <div className="space-y-6 relative z-10">
+                                  <span className="text-[11px] font-bold text-amber-500 uppercase tracking-[0.5em] animate-pulse block">Pending Review</span>
+                                  <div className="h-32 flex items-center justify-center">
+                                    <div className="relative">
+                                      <div className="absolute inset-0 bg-amber-500/20 rounded-full blur-3xl animate-pulse"></div>
+                                      <Loader2 strokeWidth={1} className="w-20 h-20 text-slate-200 dark:text-slate-800 animate-spin relative z-10" />
+                                    </div>
                                   </div>
                                 </div>
                               )}
@@ -433,9 +438,9 @@ export default function AssignmentsPage() {
                                   setGradeScore(submission.grade?.toString() || '')
                                   setGradeFeedback(submission.feedback || '')
                                 }}
-                                className="w-full py-5 bg-white dark:bg-white/[0.05] hover:bg-blue-600 dark:hover:bg-blue-600 text-slate-900 dark:text-white hover:text-white rounded-3xl border border-slate-200 dark:border-white/10 transition-all font-bold text-[11px] uppercase tracking-[0.2em] shadow-sm flex items-center justify-center gap-3 group"
+                                className="w-full py-8 bg-slate-900 dark:bg-white hover:bg-blue-600 dark:hover:bg-blue-600 text-white dark:text-slate-900 hover:dark:text-white rounded-[2.5rem] transition-all font-bold text-[12px] uppercase tracking-[0.4em] shadow-2xl flex items-center justify-center gap-6 group/btn active:scale-95 relative z-10"
                               >
-                                <Edit3 className="w-4 h-4 group-hover:rotate-12 transition-transform" />
+                                <Edit3 strokeWidth={2.5} className="w-6 h-6 group-hover/btn:rotate-12 transition-transform duration-700" />
                                 {submission.grade !== null ? 'Modify Audit' : 'Initialize Grading'}
                               </button>
                             </div>
@@ -452,12 +457,10 @@ export default function AssignmentsPage() {
       )}
 
       <style jsx>{`
-        @keyframes blob {
-          0%, 100% { transform: translate(0, 0) scale(1); }
-          33% { transform: translate(30px, -50px) scale(1.1); }
-          66% { transform: translate(-20px, 20px) scale(0.9); }
-        }
-        .animate-blob { animation: blob 15s infinite; }
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(0, 0, 0, 0.05); border-radius: 10px; }
+        .dark .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.05); }
       `}</style>
     </div>
   )

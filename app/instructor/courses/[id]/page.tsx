@@ -29,7 +29,8 @@ import {
   ShieldCheck,
   Video,
   AlertCircle,
-  Zap
+  Zap,
+  ArrowLeft
 } from 'lucide-react'
 
 export default function CourseDetailsPage() {
@@ -42,6 +43,7 @@ export default function CourseDetailsPage() {
   const [error, setError] = useState('')
   const [isEditing, setIsEditing] = useState(false)
   const [mounted, setMounted] = useState(false)
+  const [editStatus, setEditStatus] = useState<'idle' | 'syncing'>('idle')
   const [editData, setEditData] = useState({
     title: '',
     description: '',
@@ -95,6 +97,7 @@ export default function CourseDetailsPage() {
   }
 
   const handleSave = async () => {
+    setEditStatus('syncing')
     try {
       const token = localStorage.getItem('instructorToken')
       if (!token) return
@@ -118,6 +121,8 @@ export default function CourseDetailsPage() {
     } catch (error) {
       console.error('Error updating course:', error)
       alert('Failed to update course')
+    } finally {
+      setEditStatus('idle')
     }
   }
 
@@ -152,11 +157,11 @@ export default function CourseDetailsPage() {
 
   if (loading) {
     return (
-      <div className="p-10 lg:p-16 space-y-12 animate-in fade-in duration-700">
-        <div className="h-64 bg-slate-200 dark:bg-white/[0.03] rounded-[3rem] animate-pulse"></div>
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
-          <div className="lg:col-span-2 h-96 bg-slate-200 dark:bg-white/[0.03] rounded-[2.5rem] animate-pulse"></div>
-          <div className="h-96 bg-slate-200 dark:bg-white/[0.03] rounded-[2.5rem] animate-pulse"></div>
+      <div className="p-10 lg:p-16 space-y-16 animate-in fade-in duration-1000">
+        <div className="h-96 bg-slate-50/50 dark:bg-white/[0.01] rounded-[3.5rem] animate-pulse border border-slate-100 dark:border-white/5 shadow-inner"></div>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
+          <div className="lg:col-span-8 h-[600px] bg-slate-50/50 dark:bg-white/[0.01] rounded-[3.5rem] animate-pulse border border-slate-100 dark:border-white/5 shadow-inner"></div>
+          <div className="lg:col-span-4 h-[600px] bg-slate-50/50 dark:bg-white/[0.01] rounded-[3.5rem] animate-pulse border border-slate-100 dark:border-white/5 shadow-inner"></div>
         </div>
       </div>
     )
@@ -164,284 +169,315 @@ export default function CourseDetailsPage() {
 
   if (error || !course) {
     return (
-      <div className="min-h-screen flex items-center justify-center p-8 font-plus-jakarta">
-        <div className="cc-glass max-w-lg p-12 rounded-[3.5rem] border text-center shadow-2xl">
-          <div className="w-20 h-20 bg-red-500/10 rounded-3xl flex items-center justify-center mx-auto mb-8 border border-red-500/20">
-            <AlertCircle className="w-10 h-10 text-red-500" />
+      <div className="min-h-screen flex items-center justify-center p-8 lg:p-12 font-plus-jakarta relative overflow-hidden">
+        <div className="absolute inset-0 bg-red-500/[0.02] pointer-events-none"></div>
+        <div className="cc-glass max-w-2xl w-full p-16 lg:p-20 rounded-[5rem] border-none text-center shadow-[0_50px_100px_rgba(0,0,0,0.4)] relative z-10 bg-white/40 dark:bg-white/[0.01]">
+          <div className="w-24 h-24 bg-red-500/10 rounded-[2.5rem] flex items-center justify-center mx-auto mb-10 border border-red-500/10 animate-pulse">
+            <AlertCircle strokeWidth={1.5} className="w-12 h-12 text-red-500" />
           </div>
-          <h2 className="text-3xl font-bold text-slate-900 dark:text-white mb-3 tracking-tight">Access Error</h2>
-          <p className="text-slate-500 dark:text-slate-400 mb-10 font-light leading-relaxed italic">{error || 'Unable to retrieve course pedagogical data.'}</p>
+          <h2 className="text-5xl font-semibold text-slate-900 dark:text-white mb-6 uppercase tracking-tight">Access Terminated</h2>
+          <p className="text-slate-500 dark:text-slate-400 text-xl font-light leading-relaxed mb-12 italic opacity-80">
+            {error || 'Unable to synchronize with the instructional registry node.'}
+          </p>
           <button
             onClick={() => router.push('/instructor/courses')}
-            className="cc-btn-primary w-full py-4 rounded-2xl font-bold uppercase tracking-widest text-xs"
+            className="cc-btn-primary w-full py-6 rounded-[2rem] font-bold uppercase tracking-[0.4em] text-xs shadow-2xl active:scale-95 transition-all"
           >
-            Return to Directory
+            Return to Registry
           </button>
         </div>
       </div>
     )
   }
 
+  const InputWrapper = ({ label, children, tip }: { label: string, children: React.ReactNode, tip?: string }) => (
+    <div className="space-y-4">
+      <div className="flex items-center justify-between px-2">
+        <label className="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-[0.4em] leading-none">{label}</label>
+        {tip && <span className="text-[9px] text-slate-400 font-bold uppercase tracking-widest opacity-40">{tip}</span>}
+      </div>
+      {children}
+    </div>
+  )
+
   return (
-    <div className="min-h-screen p-8 lg:p-12 pb-24 space-y-12 relative overflow-hidden transition-colors duration-500 font-plus-jakarta">
+    <div className="min-h-screen p-8 lg:p-12 pb-40 space-y-20 relative overflow-hidden transition-colors duration-700 font-plus-jakarta">
       {/* Background Decor */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-[5%] right-[5%] w-[600px] h-[600px] bg-blue-500/[0.03] rounded-full blur-[120px]"></div>
-        <div className="absolute bottom-[5%] left-[5%] w-[500px] h-[500px] bg-indigo-500/[0.03] rounded-full blur-[100px]"></div>
+        <div className="absolute top-[5%] right-[5%] w-[800px] h-[800px] bg-blue-500/[0.02] rounded-full blur-[140px]"></div>
+        <div className="absolute bottom-[5%] left-[5%] w-[600px] h-[600px] bg-purple-500/[0.02] rounded-full blur-[140px]"></div>
       </div>
 
-      {/* Header Section */}
-      <div className="relative z-10 cc-glass rounded-[3rem] p-10 lg:p-16 border shadow-2xl overflow-hidden group">
-        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-blue-500/[0.05] dark:bg-blue-400/[0.02] rounded-full blur-[100px] -translate-y-1/2 translate-x-1/2"></div>
-
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-10 relative z-10">
-          <div className="flex items-center gap-8">
-            <button
-              onClick={() => router.push('/instructor/courses')}
-              className="p-4 bg-white/50 dark:bg-white/[0.03] hover:bg-white dark:hover:bg-white/[0.08] rounded-[1.5rem] transition-all text-slate-400 hover:text-blue-500 border border-slate-200 dark:border-white/10 shadow-sm"
-            >
-              <ChevronLeft className="w-7 h-7" />
-            </button>
-            <div className="space-y-3">
-              <div className="flex items-center gap-3">
-                <div className="w-2 h-2 rounded-full bg-emerald-500"></div>
-                <span className="text-[10px] font-bold text-slate-500 uppercase tracking-[0.3em]">Course Identifier: {course.id.slice(0, 8)}</span>
+      <div className="relative z-10 max-w-7xl mx-auto space-y-20">
+        {/* Header Section */}
+        <div className="cc-glass rounded-[4rem] p-12 lg:p-20 border-none shadow-2xl relative overflow-hidden group bg-white/40 dark:bg-white/[0.01]">
+          <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-blue-500/[0.02] dark:bg-blue-400/[0.01] rounded-full blur-[120px] -translate-y-1/2 translate-x-1/2"></div>
+          <div className="flex flex-col md:flex-row items-center justify-between gap-16 relative z-10">
+            <div className="flex items-center gap-12">
+              <button
+                onClick={() => router.push('/instructor/courses')}
+                className="p-5 bg-white/60 dark:bg-white/[0.03] hover:bg-slate-900 hover:text-white dark:hover:bg-white dark:hover:text-slate-900 rounded-[2rem] transition-all text-slate-400 border border-slate-100 dark:border-white/5 shadow-sm active:scale-90"
+              >
+                <ArrowLeft strokeWidth={1.5} className="w-7 h-7" />
+              </button>
+              <div className="space-y-4">
+                <div className="flex items-center gap-4">
+                  <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 shadow-[0_0_10px_rgba(16,185,129,0.6)] animate-pulse"></div>
+                  <span className="text-[10px] font-bold text-slate-500 dark:text-slate-500 uppercase tracking-[0.4em] leading-none">Pedagogical Node: {course.id.slice(0, 8)}</span>
+                </div>
+                <h1 className="text-6xl lg:text-7xl font-semibold tracking-tight text-slate-900 dark:text-white leading-none uppercase tracking-tight">
+                  {isEditing ? 'Modification' : course.title}
+                </h1>
+                <p className="text-slate-500 dark:text-slate-400 text-2xl font-light leading-relaxed max-w-2xl italic opacity-80">
+                  {isEditing ? 'Authorizing system-wide override of instructional metadata.' : 'Active instructional cluster synchronizing academic telemetry.'}
+                </p>
               </div>
-              <h1 className="text-5xl lg:text-6xl font-bold tracking-tight text-slate-900 dark:text-white leading-tight uppercase tracking-tight">
-                {isEditing ? 'System <span className="text-blue-600">Override</span>' : course.title}
-              </h1>
+            </div>
+
+            <div className="flex items-center gap-6">
+              {!isEditing ? (
+                <>
+                  <button
+                    onClick={() => setIsEditing(true)}
+                    className="cc-btn-primary px-12 py-6 rounded-[2.5rem] flex items-center gap-6 shadow-2xl active:scale-95 text-[11px] font-bold uppercase tracking-[0.3em] transition-all"
+                  >
+                    <Edit3 strokeWidth={2} className="w-5 h-5 group-hover:rotate-12 transition-transform duration-500" />
+                    <span>Edit Module</span>
+                  </button>
+                  <button
+                    onClick={handleDelete}
+                    className="p-6 bg-red-500/10 hover:bg-red-500 text-red-500 hover:text-white border border-red-500/10 rounded-[2rem] transition-all shadow-xl active:scale-90"
+                  >
+                    <Trash2 strokeWidth={1.5} className="w-7 h-7" />
+                  </button>
+                </>
+              ) : (
+                <>
+                  <button
+                    onClick={() => setIsEditing(false)}
+                    className="px-10 py-6 text-slate-400 hover:text-slate-900 dark:hover:text-white font-bold text-[11px] uppercase tracking-[0.3em] transition-all active:scale-95"
+                  >
+                    Discard
+                  </button>
+                  <button
+                    onClick={handleSave}
+                    disabled={editStatus === 'syncing'}
+                    className="cc-btn-primary px-14 py-6 rounded-[2.5rem] flex items-center gap-6 shadow-2xl active:scale-95 disabled:opacity-50 text-[11px] font-bold uppercase tracking-[0.3em] transition-all"
+                  >
+                    <span>{editStatus === 'syncing' ? 'Syncing...' : 'Commit Mutation'}</span>
+                    <Save strokeWidth={2} className="w-5 h-5 group-hover:rotate-12 transition-transform duration-500" />
+                  </button>
+                </>
+              )}
             </div>
           </div>
+        </div>
 
-          <div className="flex items-center gap-4">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-16">
+          {/* Main Workspace */}
+          <div className="lg:col-span-8 space-y-16">
             {!isEditing ? (
               <>
-                <button
-                  onClick={() => setIsEditing(true)}
-                  className="cc-btn-outline px-8 py-4 rounded-2xl flex items-center gap-3 bg-white/50 dark:bg-white/[0.03] border-slate-200 dark:border-white/10"
-                >
-                  <Edit3 className="w-5 h-5 text-blue-500" />
-                  <span className="font-bold text-sm uppercase tracking-widest">Edit Module</span>
-                </button>
-                <button
-                  onClick={handleDelete}
-                  className="p-4 bg-red-500/10 hover:bg-red-500 text-red-500 hover:text-white border border-red-500/20 rounded-2xl transition-all shadow-lg"
-                >
-                  <Trash2 className="w-6 h-6" />
-                </button>
-              </>
-            ) : (
-              <>
-                <button
-                  onClick={() => setIsEditing(false)}
-                  className="px-8 py-4 text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white font-bold text-xs uppercase tracking-widest"
-                >
-                  Discard
-                </button>
-                <button
-                  onClick={handleSave}
-                  className="cc-btn-primary px-10 py-4 rounded-2xl flex items-center gap-3 shadow-xl shadow-blue-900/40"
-                >
-                  <Save className="w-5 h-5" />
-                  <span className="font-bold text-sm uppercase tracking-widest">Commit Changes</span>
-                </button>
-              </>
-            )}
-          </div>
-        </div>
-      </div>
+                {/* Media Hub */}
+                <div className="cc-glass rounded-[4.5rem] border-none shadow-2xl overflow-hidden group bg-white/40 dark:bg-white/[0.01]">
+                  <div className="p-12 border-b border-slate-100 dark:border-white/[0.03] flex items-center justify-between backdrop-blur-md">
+                    <div className="flex items-center gap-6">
+                      <div className="w-14 h-14 bg-blue-600 rounded-[1.75rem] flex items-center justify-center text-white shadow-2xl transition-transform group-hover:rotate-12 duration-700">
+                        <Play strokeWidth={1.5} className="w-7 h-7" />
+                      </div>
+                      <div>
+                        <h3 className="text-3xl font-semibold text-slate-900 dark:text-white tracking-tight uppercase leading-none">Instructional Stream</h3>
+                        <p className="text-[10px] text-slate-400 font-bold uppercase tracking-widest mt-2 opacity-60">Primary Transmission</p>
+                      </div>
+                    </div>
+                    {course.video_links && course.video_links.length > 0 && (
+                      <div className="flex items-center gap-3 px-4 py-1.5 bg-blue-500/5 rounded-full border border-blue-500/10">
+                        <Monitor strokeWidth={2} className="w-3.5 h-3.5 text-blue-500" />
+                        <span className="text-[9px] font-bold text-blue-600 uppercase tracking-widest leading-none">High Fidelity</span>
+                      </div>
+                    )}
+                  </div>
+                  <div className="aspect-video relative bg-slate-950/20 backdrop-blur-3xl overflow-hidden">
+                    {course.video_links && course.video_links.length > 0 ? (
+                      <VideoPlayer
+                        url={course.video_links[0]}
+                        title={course.title}
+                        className="w-full h-full"
+                      />
+                    ) : (
+                      <div className="absolute inset-0 flex flex-col items-center justify-center text-slate-600 p-16 text-center space-y-8">
+                        <Video strokeWidth={1} className="w-24 h-24 mb-6 opacity-10" />
+                        <div className="space-y-4">
+                          <p className="text-2xl font-light italic opacity-40 uppercase tracking-widest">No digital assets sync'd.</p>
+                          <p className="text-sm font-medium opacity-20 uppercase tracking-[0.3em]">Pedagogical Signal Offline</p>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                </div>
 
-      <div className="relative z-10 grid grid-cols-1 lg:grid-cols-3 gap-12">
-        {/* Main Workspace */}
-        <div className="lg:col-span-2 space-y-12">
-          {!isEditing ? (
-            <>
-              {/* Media Hub */}
-              <div className="cc-glass rounded-[3.5rem] border shadow-2xl overflow-hidden group">
-                <div className="p-10 border-b border-slate-100 dark:border-white/[0.05] flex items-center justify-between bg-white/40 dark:bg-white/[0.02]">
-                  <div className="flex items-center gap-4">
-                    <div className="w-12 h-12 bg-blue-500/10 rounded-2xl flex items-center justify-center border border-blue-500/20">
-                      <Play className="w-5 h-5 text-blue-600 dark:text-blue-400" />
+                {/* Description & Abstract */}
+                <div className="cc-glass rounded-[4.5rem] p-12 lg:p-20 border-none shadow-2xl relative overflow-hidden bg-white/40 dark:bg-white/[0.01]">
+                  <div className="absolute top-0 right-0 p-16 lg:p-24 opacity-[0.02] pointer-events-none group-hover:scale-110 transition-transform duration-[3s]">
+                    <FileText strokeWidth={0.5} className="w-80 h-80" />
+                  </div>
+                  <div className="flex items-center gap-8 mb-16">
+                    <div className="w-16 h-16 bg-slate-100 dark:bg-white/5 rounded-2xl flex items-center justify-center border border-slate-200/50 dark:border-white/5 shadow-inner">
+                      <ShieldCheck strokeWidth={1.5} className="w-8 h-8 text-slate-400" />
+                    </div>
+                    <h3 className="text-4xl font-semibold text-slate-900 dark:text-white tracking-tight uppercase leading-none">System Spec</h3>
+                  </div>
+                  <div className="prose prose-slate dark:prose-invert max-w-none">
+                    <p className="text-slate-600 dark:text-slate-400 font-light text-2xl leading-relaxed whitespace-pre-wrap italic opacity-90">
+                      {course.description || 'Modern module framework. No descriptive metadata provided.'}
+                    </p>
+                  </div>
+                </div>
+
+                {/* Outcomes Array */}
+                <div className="cc-glass rounded-[4.5rem] p-12 lg:p-20 border-none shadow-2xl bg-white/40 dark:bg-white/[0.01]">
+                  <div className="flex items-center gap-8 mb-16">
+                    <div className="w-16 h-16 bg-slate-100 dark:bg-white/5 rounded-2xl flex items-center justify-center border border-slate-200/50 dark:border-white/5 shadow-inner">
+                      <Target strokeWidth={1.5} className="w-8 h-8 text-slate-400" />
                     </div>
                     <div>
-                      <h3 className="text-2xl font-bold text-slate-900 dark:text-white tracking-tight">Instructional Assets</h3>
-                      <p className="text-[10px] text-slate-400 font-bold uppercase tracking-widest mt-1">Primary Transmission</p>
+                      <h3 className="text-4xl font-semibold text-slate-900 dark:text-white tracking-tight uppercase leading-none">Achievement Markers</h3>
+                      <p className="text-slate-500 text-[10px] font-bold uppercase tracking-[0.4em] mt-3 opacity-60">Verified Endpoints</p>
                     </div>
                   </div>
-                </div>
-                <div className="aspect-video relative bg-slate-950">
-                  {course.video_links && course.video_links.length > 0 ? (
-                    <VideoPlayer
-                      url={course.video_links[0]}
-                      title={course.title}
-                      className="w-full h-full"
-                    />
-                  ) : (
-                    <div className="absolute inset-0 flex flex-col items-center justify-center text-slate-600 p-12 text-center">
-                      <Video className="w-16 h-16 mb-6 opacity-20" />
-                      <p className="text-xl font-light italic opacity-40">No digital assets sync'd to this module.</p>
-                    </div>
-                  )}
-                </div>
-              </div>
 
-              {/* Description & Abstract */}
-              <div className="cc-glass rounded-[3.5rem] p-12 lg:p-16 border shadow-2xl relative overflow-hidden">
-                <div className="absolute top-0 right-0 p-12 opacity-[0.03] pointer-events-none">
-                  <FileText className="w-64 h-64" />
-                </div>
-                <div className="flex items-center gap-5 mb-10">
-                  <div className="w-14 h-14 bg-indigo-500/10 rounded-[1.5rem] flex items-center justify-center border border-indigo-500/20">
-                    <ShieldCheck className="w-7 h-7 text-indigo-600 dark:text-indigo-400" />
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    {course.learning_objectives?.map((objective: string, index: number) => (
+                      <div key={index} className="flex flex-col gap-8 p-10 bg-white/60 dark:bg-white/[0.02] rounded-[3rem] border border-slate-100 dark:border-white/5 group hover:border-emerald-500/20 transition-all duration-700 shadow-inner hover:scale-[1.02]">
+                        <div className="w-14 h-14 bg-emerald-500/10 rounded-2xl flex items-center justify-center border border-emerald-500/10 group-hover:scale-110 group-hover:rotate-6 transition-all duration-700">
+                          <CheckCircle2 strokeWidth={2} className="w-6 h-6 text-emerald-500" />
+                        </div>
+                        <span className="text-slate-700 dark:text-slate-300 font-medium text-lg leading-relaxed">{objective}</span>
+                      </div>
+                    ))}
                   </div>
-                  <h3 className="text-3xl font-bold text-slate-900 dark:text-white tracking-tight uppercase tracking-tight">System Specification</h3>
                 </div>
-                <div className="prose prose-slate dark:prose-invert max-w-none">
-                  <p className="text-slate-600 dark:text-slate-300 font-light text-xl leading-relaxed whitespace-pre-wrap selection:bg-blue-500/20">
-                    {course.description || 'Modern module framework. No descriptive metadata provided.'}
-                  </p>
-                </div>
-              </div>
-
-              {/* Outcomes Array */}
-              <div className="cc-glass rounded-[3.5rem] p-12 lg:p-16 border shadow-2xl">
-                <div className="flex items-center gap-5 mb-12">
-                  <div className="w-14 h-14 bg-emerald-500/10 rounded-[1.5rem] flex items-center justify-center border border-emerald-500/20">
-                    <Target className="w-7 h-7 text-emerald-600 dark:text-emerald-400" />
+              </>
+            ) : (
+              <div className="cc-glass rounded-[4.5rem] p-12 lg:p-20 border-none shadow-2xl space-y-20 bg-white/40 dark:bg-white/[0.01] animate-in slide-in-from-bottom-8 duration-700">
+                <div className="flex items-center gap-8">
+                  <div className="w-16 h-16 bg-blue-600 rounded-[1.75rem] flex items-center justify-center text-white shadow-[0_20px_50px_rgba(37,99,235,0.4)] animate-pulse">
+                    <Settings strokeWidth={1.5} className="w-8 h-8 rotate-45" />
                   </div>
                   <div>
-                    <h3 className="text-3xl font-bold text-slate-900 dark:text-white tracking-tight uppercase tracking-tight">Pedagogical Endpoints</h3>
-                    <p className="text-slate-500 text-[10px] font-bold uppercase tracking-widest mt-1">Verified Achievement Markers</p>
+                    <h3 className="text-4xl font-semibold text-slate-900 dark:text-white tracking-tight uppercase leading-none">Universal Override</h3>
+                    <p className="text-blue-500 text-[10px] font-bold uppercase tracking-[0.4em] mt-3 opacity-80">Pedagogical Modification Active</p>
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  {course.learning_objectives?.map((objective: string, index: number) => (
-                    <div key={index} className="flex flex-col gap-4 p-8 bg-white/40 dark:bg-white/[0.03] rounded-[2.5rem] border border-slate-100 dark:border-white/[0.05] group hover:border-emerald-500/30 transition-all duration-500 shadow-sm hover:shadow-2xl">
-                      <div className="w-10 h-10 bg-emerald-500/10 rounded-xl flex items-center justify-center border border-emerald-500/20 group-hover:scale-110 transition-transform">
-                        <CheckCircle2 className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
-                      </div>
-                      <span className="text-slate-700 dark:text-slate-300 font-medium text-base leading-relaxed leading-tight">{objective}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </>
-          ) : (
-            /* Editing Workspace - Unified with New Course Page */
-            <div className="cc-glass rounded-[4rem] p-12 lg:p-16 border border-blue-500/20 shadow-[0_0_100px_rgba(59,130,246,0.1)] space-y-16 animate-in slide-in-from-bottom-8 duration-500">
-              <div className="flex items-center gap-6">
-                <div className="w-16 h-16 bg-blue-600 text-white rounded-[1.75rem] flex items-center justify-center shadow-2xl shadow-blue-900/40 animate-pulse">
-                  <Settings className="w-8 h-8 rotate-45" />
-                </div>
-                <div>
-                  <h3 className="text-4xl font-bold text-slate-900 dark:text-white tracking-tight">System Override</h3>
-                  <p className="text-blue-500 text-xs font-bold uppercase tracking-[0.2em] mt-1">Pedagogical Modification Active</p>
-                </div>
-              </div>
-
-              <div className="space-y-12">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
-                  <div className="md:col-span-2 space-y-3">
-                    <label className="text-[11px] font-bold text-slate-400 uppercase tracking-widest ml-1">Module Title</label>
+                <div className="space-y-16">
+                  <InputWrapper label="Cluster Identifier" tip="Public Label">
                     <input
                       type="text"
                       value={editData.title}
                       onChange={(e) => setEditData({ ...editData, title: e.target.value })}
-                      className="cc-input w-full px-8 py-5 bg-white/50 dark:bg-slate-900/50 border-slate-200 dark:border-white/10 rounded-2xl text-lg font-bold"
+                      className="w-full px-12 py-8 bg-white/60 dark:bg-white/[0.02] border border-slate-100 dark:border-white/5 rounded-[2.5rem] text-3xl font-semibold outline-none focus:ring-4 focus:ring-blue-500/10 transition-all shadow-inner"
+                      placeholder="e.g. Masterclass Final..."
                     />
-                  </div>
-                  {/* Simplified Edit Grid */}
-                  <div className="space-y-3">
-                    <label className="text-[11px] font-bold text-slate-400 uppercase tracking-widest ml-1">Target Age Group</label>
-                    <select
-                      value={editData.age_group}
-                      onChange={(e) => setEditData({ ...editData, age_group: e.target.value })}
-                      className="cc-input w-full px-8 py-5 bg-white/50 dark:bg-slate-900/50 border-slate-200 dark:border-white/10 rounded-2xl font-bold cursor-pointer"
-                    >
-                      <option value="6-9">Ages 6 - 9</option>
-                      <option value="10-13">Ages 10 - 13</option>
-                      <option value="14-17">Ages 14 - 17</option>
-                    </select>
-                  </div>
-                  <div className="space-y-3">
-                    <label className="text-[11px] font-bold text-slate-400 uppercase tracking-widest ml-1">Complexity Level</label>
-                    <input
-                      type="number"
-                      min="1" max="5"
-                      value={editData.difficulty_level}
-                      onChange={(e) => setEditData({ ...editData, difficulty_level: parseInt(e.target.value) })}
-                      className="cc-input w-full px-8 py-5 bg-white/50 dark:bg-slate-900/50 border-slate-200 dark:border-white/10 rounded-2xl font-bold"
-                    />
-                  </div>
-                </div>
+                  </InputWrapper>
 
-                <div className="space-y-3">
-                  <label className="text-[11px] font-bold text-slate-400 uppercase tracking-widest ml-1">Module Abstract</label>
-                  <textarea
-                    rows={7}
-                    value={editData.description}
-                    onChange={(e) => setEditData({ ...editData, description: e.target.value })}
-                    className="cc-input w-full px-8 py-5 bg-white/50 dark:bg-slate-900/50 border-slate-200 dark:border-white/10 rounded-3xl font-light text-lg leading-relaxed resize-none"
-                  />
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
+                    <InputWrapper label="Demographic Locus" tip="Target Age Group">
+                      <select
+                        value={editData.age_group}
+                        onChange={(e) => setEditData({ ...editData, age_group: e.target.value })}
+                        className="w-full px-12 py-7 bg-white/60 dark:bg-white/[0.02] border border-slate-100 dark:border-white/5 rounded-[2rem] text-xl font-semibold outline-none focus:ring-4 focus:ring-blue-500/10 transition-all appearance-none cursor-pointer"
+                      >
+                        <option value="6-9">Ages 6 - 9</option>
+                        <option value="10-13">Ages 10 - 13</option>
+                        <option value="14-17">Ages 14 - 17</option>
+                      </select>
+                    </InputWrapper>
+                    <InputWrapper label="Complexity Gradient" tip="Task Level">
+                      <input
+                        type="number"
+                        min="1" max="5"
+                        value={editData.difficulty_level}
+                        onChange={(e) => setEditData({ ...editData, difficulty_level: parseInt(e.target.value) })}
+                        className="w-full px-12 py-7 bg-white/60 dark:bg-white/[0.02] border border-slate-100 dark:border-white/5 rounded-[2rem] text-xl font-semibold outline-none focus:ring-4 focus:ring-blue-500/10 transition-all shadow-inner"
+                      />
+                    </InputWrapper>
+                  </div>
+
+                  <InputWrapper label="Structural Abstract" tip="Contextual Metadata">
+                    <textarea
+                      rows={8}
+                      value={editData.description}
+                      onChange={(e) => setEditData({ ...editData, description: e.target.value })}
+                      className="w-full px-12 py-10 bg-white/60 dark:bg-white/[0.02] border border-slate-100 dark:border-white/5 rounded-[4rem] text-xl font-light leading-relaxed outline-none focus:ring-4 focus:ring-blue-500/10 transition-all placeholder:italic shadow-inner resize-none opacity-80"
+                      placeholder="Specify core pedagogical objectives..."
+                    />
+                  </InputWrapper>
                 </div>
               </div>
-            </div>
-          )}
-        </div>
-
-        {/* Sidebar Intel */}
-        <div className="space-y-8 h-fit lg:sticky lg:top-12">
-          {/* Module Stats */}
-          <div className="cc-glass rounded-[3.5rem] p-12 border shadow-2xl relative overflow-hidden">
-            <div className="absolute top-0 right-0 w-40 h-40 bg-blue-500/[0.03] rounded-full blur-[60px] -translate-y-12 translate-x-12"></div>
-            <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-10 flex items-center gap-4">
-              <BarChart3 className="w-6 h-6 text-blue-500" />
-              Module Intel
-            </h3>
-
-            <div className="space-y-10">
-              {[
-                { label: 'Network Reach', value: `${course._count?.student_enrollments || 0} Learners`, icon: Users, accent: 'blue' },
-                { label: 'Complexity', value: `Level ${course.difficulty_level}`, icon: Target, accent: 'purple' },
-                { label: 'Instruction Cycle', value: `${course.duration_weeks} Weeks`, icon: Clock, accent: 'emerald' },
-                { label: 'Quality Score', value: '4.9 Star', icon: Star, accent: 'amber' }
-              ].map((stat, i) => (
-                <div key={i} className="flex items-center gap-6 group">
-                  <div className={`w-14 h-14 bg-${stat.accent}-500/10 rounded-[1.25rem] flex items-center justify-center border border-${stat.accent}-500/10 shadow-sm transition-transform group-hover:scale-110`}>
-                    <stat.icon className={`w-6 h-6 text-${stat.accent}-600 dark:text-${stat.accent}-400`} />
-                  </div>
-                  <div>
-                    <p className="text-[10px] font-bold text-slate-400 uppercase tracking-[0.2em] mb-1 leading-none">{stat.label}</p>
-                    <p className="text-xl font-bold text-slate-900 dark:text-white leading-none tracking-tight">{stat.value}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            <div className="mt-12 pt-10 border-t border-slate-100 dark:border-white/[0.05] space-y-4">
-              <button className="w-full py-5 bg-white dark:bg-white/[0.03] hover:bg-slate-50 dark:hover:bg-white/[0.08] text-slate-600 dark:text-slate-300 rounded-2xl border border-slate-200 dark:border-white/10 transition-all font-bold text-[10px] uppercase tracking-[0.2em] shadow-sm">
-                Generate Integrity Report
-              </button>
-              <div className="flex items-center justify-center gap-2 text-[10px] text-slate-400 font-bold uppercase tracking-widest opacity-60">
-                <ShieldCheck className="w-3 h-3 text-emerald-500" />
-                Verified Registry Entry
-              </div>
-            </div>
+            )}
           </div>
 
-          {/* Engagement CTA */}
-          <div className="cc-glass rounded-[3.5rem] p-12 bg-gradient-to-br from-indigo-600 to-purple-700 border-none text-white shadow-2xl relative overflow-hidden group">
-            <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] opacity-10"></div>
-            <Sparkles className="w-12 h-12 text-indigo-200 mb-8 animate-pulse" />
-            <h4 className="text-3xl font-bold leading-tight mb-4 tracking-tight uppercase tracking-tight">Student Engagement</h4>
-            <p className="text-indigo-100/70 text-base font-light mb-10 leading-relaxed italic">Synchronize this curriculum with active assignments to drive learner results.</p>
-            <button
-              onClick={() => router.push('/instructor/assignments')}
-              className="w-full py-5 bg-white/10 hover:bg-white text-white hover:text-indigo-600 backdrop-blur-md rounded-[1.5rem] transition-all font-bold text-xs uppercase tracking-widest border border-white/20"
-            >
-              Analyze Deliverables
-            </button>
+          {/* Sidebar Intel */}
+          <div className="lg:col-span-4 space-y-12 h-fit lg:sticky lg:top-12">
+            {/* Cluster Telemetry */}
+            <div className="cc-glass rounded-[4rem] p-12 border-none shadow-2xl relative overflow-hidden bg-white/40 dark:bg-white/[0.01]">
+              <div className="absolute top-0 right-0 w-48 h-48 bg-blue-500/[0.02] rounded-full blur-[80px] -translate-y-16 translate-x-16"></div>
+              <h3 className="text-2xl font-semibold text-slate-900 dark:text-white mb-12 flex items-center gap-5 uppercase tracking-tight">
+                <BarChart3 strokeWidth={1.5} className="w-7 h-7 text-blue-500" />
+                Cluster Telemetry
+              </h3>
+
+              <div className="space-y-12">
+                {[
+                  { label: 'Network Reach', value: `${course._count?.student_enrollments || 0} Learners`, icon: Users, accent: 'blue' },
+                  { label: 'Complexity', value: `Level ${course.difficulty_level}`, icon: Target, accent: 'purple' },
+                  { label: 'Instruction Cycle', value: `${course.duration_weeks} Cycles`, icon: Clock, accent: 'emerald' },
+                  { label: 'Quality Index', value: '4.9 Star', icon: Star, accent: 'amber' }
+                ].map((stat, i) => (
+                  <div key={i} className="flex items-center gap-8 group">
+                    <div className={`w-16 h-16 bg-white dark:bg-white/[0.05] rounded-[1.5rem] flex items-center justify-center border border-slate-100 dark:border-white/5 shadow-inner transition-transform group-hover:rotate-12 duration-700`}>
+                      <stat.icon strokeWidth={1.5} className={`w-7 h-7 text-slate-400 group-hover:text-blue-500 transition-colors duration-500`} />
+                    </div>
+                    <div>
+                      <p className="text-[10px] font-bold text-slate-400 uppercase tracking-[0.4em] mb-2 leading-none opacity-60">{stat.label}</p>
+                      <p className="text-2xl font-semibold text-slate-900 dark:text-white leading-none tracking-tight uppercase leading-none">{stat.value}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <div className="mt-16 pt-12 border-t border-slate-100 dark:border-white/[0.03] space-y-6">
+                <button className="w-full py-6 bg-slate-100 dark:bg-white/[0.03] hover:bg-slate-900 hover:text-white dark:hover:bg-white dark:hover:text-slate-900 rounded-[2rem] border border-slate-200 dark:border-white/10 transition-all font-bold text-[10px] uppercase tracking-[0.3em] shadow-sm transform group">
+                  Integrity Report <ArrowRight strokeWidth={2} className="inline w-3.5 h-3.5 ml-2 group-hover:translate-x-1 transition-transform" />
+                </button>
+                <div className="flex items-center justify-center gap-3 text-[10px] text-slate-400 font-bold uppercase tracking-[0.5em] opacity-40">
+                  <ShieldCheck strokeWidth={2.5} className="w-4 h-4 text-emerald-500" />
+                  Verified Node
+                </div>
+              </div>
+            </div>
+
+            {/* Engagement Tactical */}
+            <div className="cc-glass rounded-[4.5rem] p-12 bg-slate-900 dark:bg-white border-none text-white dark:text-slate-900 shadow-[0_50px_100px_rgba(0,0,0,0.5)] relative overflow-hidden group">
+              <div className="absolute inset-0 bg-blue-500/[0.05] pointer-events-none group-hover:scale-150 transition-transform duration-[5s]"></div>
+              <div className="relative z-10 space-y-10">
+                <div className="w-16 h-16 bg-white/10 dark:bg-slate-900/10 rounded-2xl flex items-center justify-center border border-white/10 dark:border-slate-900/10 shadow-2xl">
+                  <Sparkles strokeWidth={1} className="w-8 h-8 text-blue-400 animate-pulse" />
+                </div>
+                <div className="space-y-4">
+                  <h4 className="text-4xl font-semibold leading-tight tracking-tight uppercase tracking-tight">Sync <br />Engagement</h4>
+                  <p className="text-slate-400 dark:text-slate-600 text-lg font-light leading-relaxed italic opacity-80">Synchronize this curriculum with active assignments to maximize learner velocity.</p>
+                </div>
+                <button
+                  onClick={() => router.push('/instructor/assignments')}
+                  className="w-full py-7 bg-white/5 dark:bg-slate-900/5 hover:bg-white dark:hover:bg-slate-900 text-white dark:text-slate-900 hover:text-slate-900 dark:hover:text-white backdrop-blur-md rounded-[2rem] transition-all font-bold text-[11px] uppercase tracking-[0.4em] border border-white/10 dark:border-slate-900/10 active:scale-95 flex items-center justify-center gap-4 group/btn"
+                >
+                  Analyze Deliverables
+                  <ChevronRight strokeWidth={2.5} className="w-4 h-4 group-hover/btn:translate-x-2 transition-transform duration-500" />
+                </button>
+              </div>
+            </div>
           </div>
         </div>
       </div>

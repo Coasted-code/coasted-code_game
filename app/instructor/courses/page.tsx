@@ -17,7 +17,12 @@ import {
   ArrowRight,
   TrendingUp,
   LayoutGrid,
-  List
+  List,
+  Target,
+  Zap,
+  Monitor,
+  Cpu,
+  ArrowLeft
 } from 'lucide-react'
 
 export default function CourseDirectoryPage() {
@@ -59,10 +64,12 @@ export default function CourseDirectoryPage() {
 
   if (loading) {
     return (
-      <div className="p-10 lg:p-16 space-y-12 animate-in fade-in duration-700">
-        <div className="h-64 bg-slate-200 dark:bg-white/[0.03] rounded-[3rem] animate-pulse"></div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {[1, 2, 3].map(i => <div key={i} className="h-[400px] bg-slate-200 dark:bg-white/[0.03] rounded-[2.5rem] animate-pulse"></div>)}
+      <div className="p-10 lg:p-16 space-y-16 animate-in fade-in duration-1000">
+        <div className="h-96 bg-slate-50/50 dark:bg-white/[0.01] rounded-[3.5rem] animate-pulse border border-slate-100 dark:border-white/5 shadow-inner"></div>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
+          {[1, 2, 3].map(i => (
+            <div key={i} className="h-[450px] bg-slate-50/50 dark:bg-white/[0.01] rounded-[3rem] animate-pulse border border-slate-100 dark:border-white/5 shadow-inner"></div>
+          ))}
         </div>
       </div>
     )
@@ -74,162 +81,155 @@ export default function CourseDirectoryPage() {
   )
 
   return (
-    <div className="min-h-screen p-8 lg:p-12 pb-24 space-y-12 relative overflow-hidden transition-colors duration-500 font-plus-jakarta">
+    <div className="min-h-screen p-8 lg:p-12 pb-32 space-y-20 relative overflow-hidden transition-colors duration-700 font-plus-jakarta">
       {/* Background Decor */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-[5%] right-[5%] w-[500px] h-[500px] bg-blue-500/[0.03] rounded-full blur-[100px]"></div>
-        <div className="absolute bottom-[5%] left-[5%] w-[400px] h-[400px] bg-purple-500/[0.03] rounded-full blur-[100px]"></div>
+        <div className="absolute top-[5%] right-[5%] w-[800px] h-[800px] bg-blue-500/[0.02] rounded-full blur-[140px]"></div>
+        <div className="absolute bottom-[20%] left-[5%] w-[600px] h-[600px] bg-purple-500/[0.02] rounded-full blur-[140px]"></div>
       </div>
 
-      {/* Page Header */}
-      <div className="relative z-10 cc-glass rounded-[3rem] p-10 lg:p-16 border shadow-2xl overflow-hidden group">
-        <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-blue-500/[0.05] dark:bg-blue-400/[0.02] rounded-full blur-[80px] -translate-y-1/2 translate-x-1/2"></div>
-
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-12 relative z-10">
-          <div className="space-y-4">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-2xl bg-blue-600 flex items-center justify-center text-white shadow-lg shadow-blue-900/30">
-                <BookOpen className="w-5 h-5" />
+      <div className="relative z-10 max-w-7xl mx-auto space-y-20">
+        {/* Header Section */}
+        <div className="cc-glass rounded-[4rem] p-12 lg:p-20 border-none shadow-2xl relative overflow-hidden group bg-white/40 dark:bg-white/[0.01]">
+          <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-blue-500/[0.02] dark:bg-blue-400/[0.01] rounded-full blur-[120px] -translate-y-1/2 translate-x-1/2 transition-transform duration-[10s] group-hover:scale-110"></div>
+          <div className="flex flex-col md:flex-row items-center justify-between gap-16 relative z-10">
+            <div className="flex items-center gap-10">
+              <button
+                onClick={() => router.push('/instructor/dashboard')}
+                className="p-5 bg-white/60 dark:bg-white/[0.03] hover:bg-slate-900 hover:text-white dark:hover:bg-white dark:hover:text-slate-900 rounded-[2rem] transition-all text-slate-400 border border-slate-100 dark:border-white/5 shadow-sm active:scale-90"
+              >
+                <ArrowLeft strokeWidth={1.5} className="w-7 h-7" />
+              </button>
+              <div className="space-y-6">
+                <div className="flex items-center gap-4">
+                  <div className="w-1.5 h-1.5 rounded-full bg-blue-500 shadow-[0_0_10px_rgba(59,130,246,0.6)] animate-pulse"></div>
+                  <span className="text-[10px] font-bold text-slate-500 dark:text-slate-500 uppercase tracking-[0.4em] leading-none">Curriculum Registry</span>
+                </div>
+                <h1 className="text-6xl lg:text-7xl font-semibold tracking-tight text-slate-900 dark:text-white leading-none uppercase tracking-tight">Modules</h1>
+                <p className="text-slate-500 dark:text-slate-400 text-2xl font-light leading-relaxed max-w-2xl italic opacity-80">Orchestrate high-fidelity instructional hubs and manage pedagogical deployment clusters.</p>
               </div>
-              <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-[0.3em]">
-                Curriculum Management
-              </span>
             </div>
-            <h1 className="text-5xl lg:text-6xl font-bold tracking-tight text-slate-900 dark:text-white leading-tight">
-              Course <span className="text-blue-600 dark:text-blue-400">Directory</span>
-            </h1>
-            <p className="text-slate-500 dark:text-slate-400 text-lg font-light leading-relaxed max-w-xl">
-              Manage, refine, and deploy your instructional modules across the global learning network.
-            </p>
-          </div>
 
-          <div className="flex flex-col sm:flex-row items-center gap-4">
-            <div className="relative w-full sm:w-80">
-              <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
-              <input
-                type="text"
-                placeholder="Search by title or category..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-12 pr-6 py-4 bg-white/50 dark:bg-white/[0.03] border border-slate-200 dark:border-white/10 rounded-2xl focus:ring-2 focus:ring-blue-500 outline-none transition-all placeholder:text-slate-400 text-sm font-medium"
-              />
-            </div>
-            <button
-              onClick={() => router.push('/instructor/courses/new')}
-              className="cc-btn-primary w-full sm:w-auto px-10 py-4 rounded-2xl flex items-center justify-center gap-2 group shadow-xl shadow-blue-900/20"
-            >
-              <Plus className="w-5 h-5 group-hover:rotate-90 transition-transform" />
-              <span>Create Course</span>
-            </button>
-          </div>
-        </div>
-      </div>
-
-      {/* Main Content Grid */}
-      {filteredCourses.length > 0 ? (
-        <div className="relative z-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {filteredCourses.map((course: any, i) => (
-            <div
-              key={course.id}
-              onClick={() => router.push(`/instructor/courses/${course.id}`)}
-              className="group relative flex flex-col bg-white dark:bg-white/[0.02] border border-slate-100 dark:border-white/[0.05] rounded-[2.5rem] transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_40px_80px_-20px_rgba(0,0,0,0.15)] dark:hover:shadow-[0_40px_80px_-20px_rgba(0,0,0,0.4)] cursor-pointer overflow-hidden"
-            >
-              {/* Image Section */}
-              <div className="relative h-64 overflow-hidden">
-                <img
-                  src={course.course_image || "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=600"}
-                  className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"
-                  alt=""
+            <div className="flex flex-col sm:flex-row items-center gap-8 w-full md:w-auto">
+              <div className="relative group/search w-full sm:w-[350px]">
+                <Search strokeWidth={1.5} className="absolute left-8 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400 group-focus-within/search:text-blue-500 transition-colors" />
+                <input
+                  type="text"
+                  placeholder="Filter curriculum..."
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  className="w-full pl-20 pr-10 py-6 bg-white/60 dark:bg-white/[0.02] border border-slate-100 dark:border-white/5 rounded-[2.5rem] outline-none transition-all placeholder:opacity-20 text-lg font-medium shadow-inner"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent"></div>
-
-                <div className="absolute top-6 left-6 flex gap-2">
-                  <span className="px-3 py-1 bg-blue-600 text-white text-[9px] font-bold rounded-full uppercase tracking-widest shadow-lg shadow-blue-900/20 border border-blue-400/20">
-                    {course.category}
-                  </span>
-                  <span className="px-3 py-1 bg-white/10 backdrop-blur-md text-white text-[9px] font-bold rounded-full uppercase tracking-widest border border-white/20">
-                    {course.age_group}
-                  </span>
-                </div>
-
-                <button className="absolute bottom-6 right-6 w-12 h-12 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center text-white opacity-0 group-hover:opacity-100 transition-all duration-300 translate-y-4 group-hover:translate-y-0">
-                  <ArrowRight className="w-5 h-5" />
-                </button>
               </div>
-
-              {/* Content Section */}
-              <div className="p-8 flex-1 flex flex-col space-y-6">
-                <div className="space-y-3">
-                  <div className="flex items-center gap-2 text-[10px] font-bold text-slate-400 uppercase tracking-[0.2em]">
-                    <TrendingUp className="w-3 h-3 text-emerald-500" />
-                    <span>Lv.{course.difficulty_level || 1} • {course.duration_weeks || 8} Weeks</span>
-                  </div>
-                  <h3 className="text-2xl font-bold text-slate-900 dark:text-white leading-tight group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors uppercase tracking-tight">
-                    {course.title}
-                  </h3>
-                  <p className="text-slate-500 dark:text-slate-500 text-sm font-light line-clamp-2 leading-relaxed italic">
-                    {course.description || 'Modern curriculum module designed for high-impact technical education.'}
-                  </p>
-                </div>
-
-                <div className="pt-6 border-t border-slate-50 dark:border-white/[0.05] grid grid-cols-2 gap-4 mt-auto">
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-slate-50 dark:bg-white/5 flex items-center justify-center border border-slate-100 dark:border-white/5">
-                      <Users className="w-4 h-4 text-slate-400" />
-                    </div>
-                    <div>
-                      <p className="text-[9px] font-bold text-slate-400 uppercase tracking-widest leading-none mb-1">Students</p>
-                      <p className="text-sm font-bold text-slate-700 dark:text-slate-200">{course._count?.student_enrollments || 0}</p>
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-slate-50 dark:bg-white/5 flex items-center justify-center border border-slate-100 dark:border-white/5">
-                      <Star className="w-4 h-4 text-amber-500" />
-                    </div>
-                    <div>
-                      <p className="text-[9px] font-bold text-slate-400 uppercase tracking-widest leading-none mb-1">Rating</p>
-                      <p className="text-sm font-bold text-slate-700 dark:text-slate-200">4.9</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Hover Glow */}
-              <div className="absolute inset-0 border-[3px] border-blue-600/0 group-hover:border-blue-600/20 rounded-[2.5rem] transition-all duration-500 pointer-events-none"></div>
-            </div>
-          ))}
-        </div>
-      ) : (
-        <div className="cc-glass rounded-[4rem] border shadow-2xl p-24 text-center space-y-8 max-w-4xl mx-auto mt-12">
-          <div className="relative w-24 h-24 mx-auto">
-            <div className="absolute inset-0 bg-blue-500 rounded-3xl blur-2xl opacity-20"></div>
-            <div className="relative w-full h-full bg-slate-50 dark:bg-white/5 rounded-3xl flex items-center justify-center border border-slate-200 dark:border-white/10">
-              <BookOpen className="w-10 h-10 text-slate-300 dark:text-slate-700" />
+              <button
+                onClick={() => router.push('/instructor/courses/new')}
+                className="cc-btn-primary px-12 py-6 rounded-[2.5rem] flex items-center gap-6 shadow-2xl active:scale-95 text-[11px] font-bold uppercase tracking-[0.3em] transition-all group w-full sm:w-auto"
+              >
+                <Plus strokeWidth={2.5} className="w-5 h-5 group-hover:rotate-90 transition-transform duration-500" />
+                <span>Initialize Node</span>
+              </button>
             </div>
           </div>
-          <div className="space-y-4">
-            <h2 className="text-3xl font-bold text-slate-900 dark:text-white tracking-tight">The Directory is Empty</h2>
-            <p className="text-slate-500 dark:text-slate-500 text-lg font-light max-w-md mx-auto leading-relaxed italic">
-              You haven't initialized any curriculum modules yet. Launch your first course to begin teaching.
-            </p>
-          </div>
-          <button
-            onClick={() => router.push('/instructor/courses/new')}
-            className="cc-btn-primary px-12 py-5 rounded-[2rem] font-bold text-sm uppercase tracking-widest shadow-2xl shadow-blue-500/40"
-          >
-            Initialize Primary Module
-          </button>
         </div>
-      )}
 
-      {/* Grid Utility Styles */}
+        {/* Courses Matrix */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
+          {filteredCourses.length > 0 ? (
+            filteredCourses.map((course: any, index) => (
+              <div
+                key={course.id}
+                onClick={() => router.push(`/instructor/courses/${course.id}`)}
+                className="group relative flex flex-col bg-white/40 dark:bg-white/[0.01] border-none rounded-[4.5rem] transition-all duration-700 hover:scale-[1.01] hover:shadow-2xl cursor-pointer overflow-hidden backdrop-blur-md shadow-xl animate-in fade-in slide-in-from-bottom-8"
+                style={{ animationDelay: `${index * 150}ms` }}
+              >
+                <div className="relative h-96 overflow-hidden">
+                  <img
+                    src={course.course_image || "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=600"}
+                    className="w-full h-full object-cover transition-transform duration-[4s] group-hover:scale-110"
+                    alt=""
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent"></div>
+
+                  <div className="absolute top-10 left-10 flex gap-4">
+                    <span className="px-5 py-2 bg-blue-600/90 backdrop-blur-md text-white text-[9px] font-bold rounded-xl uppercase tracking-widest border border-white/20 shadow-2xl">
+                      {course.category}
+                    </span>
+                    <span className="px-5 py-2 bg-black/40 backdrop-blur-md text-white text-[9px] font-bold rounded-xl uppercase tracking-widest border border-white/10 shadow-2xl">
+                      {course.age_group} Node
+                    </span>
+                  </div>
+
+                  <div className="absolute bottom-10 right-10 w-16 h-16 rounded-[1.75rem] bg-white dark:bg-slate-900 border border-white/20 flex items-center justify-center text-slate-900 dark:text-white opacity-0 group-hover:opacity-100 transition-all duration-700 translate-y-8 group-hover:translate-y-0 shadow-[0_30px_60px_rgba(0,0,0,0.4)] relative z-20">
+                    <ArrowRight strokeWidth={2.5} className="w-7 h-7" />
+                  </div>
+                </div>
+
+                <div className="p-12 lg:p-14 flex-1 flex flex-col space-y-12">
+                  <div className="space-y-6">
+                    <div className="flex items-center gap-4 text-[10px] font-bold text-slate-500 uppercase tracking-[0.4em]">
+                      <div className="w-1.5 h-1.5 rounded-full bg-emerald-500/60"></div>
+                      <span>Complexity {course.difficulty_level || 1} • {course.duration || '8W'} Horizon</span>
+                    </div>
+                    <h3 className="text-4xl font-semibold text-slate-900 dark:text-white leading-tight group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors duration-700 uppercase tracking-tight">
+                      {course.title}
+                    </h3>
+                    <p className="text-slate-500 dark:text-slate-500 text-lg font-light line-clamp-2 leading-relaxed italic opacity-80">
+                      "{course.description || 'Modern instructional framework optimized for high-impact knowledge transmission.'}"
+                    </p>
+                  </div>
+
+                  <div className="pt-12 border-t border-slate-100 dark:border-white/[0.03] grid grid-cols-2 gap-10 mt-auto">
+                    <div className="flex items-center gap-6">
+                      <div className="w-14 h-14 rounded-2xl bg-white/60 dark:bg-white/[0.02] flex items-center justify-center border border-slate-100 dark:border-white/5 shadow-inner">
+                        <Users strokeWidth={1.5} className="w-6 h-6 text-slate-400" />
+                      </div>
+                      <div className="space-y-1">
+                        <p className="text-[9px] font-bold text-slate-400 uppercase tracking-widest opacity-60 leading-none">Constituents</p>
+                        <p className="text-2xl font-semibold text-slate-800 dark:text-slate-200 tracking-tighter">{course._count?.student_enrollments || 0}</p>
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-6">
+                      <div className="w-14 h-14 rounded-2xl bg-white/60 dark:bg-white/[0.02] flex items-center justify-center border border-slate-100 dark:border-white/5 shadow-inner">
+                        <Star strokeWidth={1.5} className="w-6 h-6 text-amber-500 opacity-60" />
+                      </div>
+                      <div className="space-y-1">
+                        <p className="text-[9px] font-bold text-slate-400 uppercase tracking-widest opacity-60 leading-none">Fidelity</p>
+                        <p className="text-2xl font-semibold text-slate-800 dark:text-slate-200 tracking-tighter">4.9</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ))
+          ) : (
+            <div className="col-span-full py-40 text-center space-y-12 cc-glass rounded-[5rem] border-none shadow-2xl overflow-hidden group bg-white/40 dark:bg-white/[0.01]">
+              <div className="w-32 h-32 bg-slate-50/50 dark:bg-white/[0.02] rounded-[3rem] flex items-center justify-center mx-auto mb-12 border border-slate-100 dark:border-white/5 shadow-inner group-hover:scale-110 transition-transform duration-1000">
+                <BookOpen strokeWidth={0.5} className="w-16 h-16 text-slate-200 dark:text-slate-800" />
+              </div>
+              <div className="space-y-6">
+                <h2 className="text-4xl font-semibold text-slate-900 dark:text-white uppercase tracking-widest leading-none">Registry Null</h2>
+                <p className="text-slate-500 dark:text-slate-500 text-2xl font-light max-w-lg mx-auto leading-relaxed italic opacity-60">
+                  No curriculum modules discovered in the primary node. Initialize a deployment cluster to begin transmission.
+                </p>
+              </div>
+              <button
+                onClick={() => router.push('/instructor/courses/new')}
+                className="cc-btn-primary px-16 py-6 rounded-[2.5rem] font-bold text-[11px] uppercase tracking-[0.4em] shadow-2xl active:scale-95 transition-all"
+              >
+                Initialize Primary Node
+              </button>
+            </div>
+          )}
+        </div>
+      </div>
+
       <style jsx>{`
         @keyframes blob {
           0%, 100% { transform: translate(0, 0) scale(1); }
           33% { transform: translate(30px, -50px) scale(1.1); }
           66% { transform: translate(-20px, 20px) scale(0.9); }
         }
-        .animate-blob { animation: blob 15s infinite; }
+        .animate-blob { animation: blob 20s infinite; }
       `}</style>
     </div>
   )

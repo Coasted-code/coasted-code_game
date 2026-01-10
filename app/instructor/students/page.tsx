@@ -17,7 +17,9 @@ import {
   Target,
   ShieldCheck,
   Activity,
-  ArrowUpRight
+  ArrowUpRight,
+  ArrowLeft,
+  Zap
 } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 
@@ -67,119 +69,117 @@ export default function StudentsPage() {
 
   if (loading) {
     return (
-      <div className="p-10 lg:p-16 space-y-12 animate-in fade-in duration-700">
-        <div className="h-64 bg-slate-200 dark:bg-white/[0.03] rounded-[3rem] animate-pulse"></div>
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-          {[1, 2, 3, 4].map(i => <div key={i} className="h-32 bg-slate-200 dark:bg-white/[0.03] rounded-2xl animate-pulse"></div>)}
+      <div className="p-10 lg:p-16 space-y-16 animate-in fade-in duration-1000">
+        <div className="h-96 bg-slate-50/50 dark:bg-white/[0.01] rounded-[3.5rem] animate-pulse border border-slate-100 dark:border-white/5 shadow-inner"></div>
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-10">
+          {[1, 2, 3, 4].map(i => (
+            <div key={i} className="h-40 bg-slate-50/50 dark:bg-white/[0.01] rounded-[2rem] animate-pulse border border-slate-100 dark:border-white/5 shadow-inner"></div>
+          ))}
         </div>
       </div>
     )
   }
 
   return (
-    <div className="min-h-screen p-8 lg:p-12 pb-24 space-y-12 relative overflow-hidden transition-colors duration-500 font-plus-jakarta">
+    <div className="min-h-screen p-8 lg:p-12 pb-32 space-y-20 relative overflow-hidden transition-colors duration-700 font-plus-jakarta">
       {/* Background Decor */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-[5%] right-[5%] w-[600px] h-[600px] bg-blue-500/[0.03] rounded-full blur-[120px]"></div>
-        <div className="absolute bottom-[5%] left-[5%] w-[500px] h-[500px] bg-indigo-500/[0.03] rounded-full blur-[100px]"></div>
+        <div className="absolute top-[5%] right-[5%] w-[800px] h-[800px] bg-blue-500/[0.02] rounded-full blur-[140px]"></div>
+        <div className="absolute bottom-[5%] left-[5%] w-[600px] h-[600px] bg-purple-500/[0.02] rounded-full blur-[140px]"></div>
       </div>
 
-      <div className="relative z-10 max-w-7xl mx-auto space-y-12">
+      <div className="relative z-10 max-w-7xl mx-auto space-y-20">
         {/* Header Section */}
-        <div className="cc-glass rounded-[3.5rem] p-10 lg:p-16 border shadow-2xl relative overflow-hidden group">
-          <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-blue-500/[0.05] dark:bg-blue-400/[0.02] rounded-full blur-[100px] -translate-y-1/2 translate-x-1/2"></div>
-
-          <div className="flex flex-col md:flex-row items-center justify-between gap-12 relative z-10">
-            <div className="space-y-4 text-center md:text-left">
-              <div className="flex items-center justify-center md:justify-start gap-4">
-                <button
-                  onClick={() => router.push('/instructor/dashboard')}
-                  className="p-3 bg-white/50 dark:bg-white/[0.03] hover:bg-white dark:hover:bg-white/[0.08] rounded-2xl transition-all text-slate-400 hover:text-blue-500 border border-slate-200 dark:border-white/10 shadow-sm"
-                >
-                  <ChevronLeft className="w-5 h-5" />
-                </button>
-                <span className="px-4 py-1.5 bg-blue-500/10 text-blue-600 dark:text-blue-400 text-[10px] font-bold rounded-full border border-blue-500/20 uppercase tracking-[0.3em]">
-                  Analytics Protocol
-                </span>
+        <div className="cc-glass rounded-[4rem] p-12 lg:p-20 border-none shadow-2xl relative overflow-hidden group bg-white/40 dark:bg-white/[0.01]">
+          <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-blue-500/[0.02] dark:bg-blue-400/[0.01] rounded-full blur-[120px] -translate-y-1/2 translate-x-1/2"></div>
+          <div className="flex flex-col md:flex-row items-center justify-between gap-16 relative z-10">
+            <div className="flex items-center gap-12">
+              <button
+                onClick={() => router.push('/instructor/dashboard')}
+                className="p-5 bg-white/60 dark:bg-white/[0.03] hover:bg-slate-900 hover:text-white dark:hover:bg-white dark:hover:text-slate-900 rounded-[2rem] transition-all text-slate-400 border border-slate-100 dark:border-white/5 shadow-sm active:scale-90"
+              >
+                <ArrowLeft strokeWidth={1.5} className="w-7 h-7" />
+              </button>
+              <div className="space-y-4">
+                <div className="flex items-center gap-4">
+                  <div className="w-1.5 h-1.5 rounded-full bg-blue-500 shadow-[0_0_10px_rgba(59,130,246,0.6)] animate-pulse"></div>
+                  <span className="text-[10px] font-bold text-slate-500 dark:text-slate-500 uppercase tracking-[0.4em] leading-none">Constituent Analytics</span>
+                </div>
+                <h1 className="text-6xl lg:text-7xl font-semibold tracking-tight text-slate-900 dark:text-white leading-none uppercase tracking-tight">Telemetry</h1>
+                <p className="text-slate-500 dark:text-slate-400 text-2xl font-light leading-relaxed max-w-2xl italic opacity-80">Synchronize academic achievement markers and monitor real-time constituent velocity.</p>
               </div>
-              <h1 className="text-5xl lg:text-7xl font-bold tracking-tight text-slate-900 dark:text-white leading-tight uppercase tracking-tight">
-                Student <span className="text-blue-600 dark:text-blue-400">Insights</span>
-              </h1>
-              <p className="text-slate-500 dark:text-slate-400 text-xl font-light leading-relaxed max-w-2xl italic">
-                Monitor enrollment velocity and academic achievement markers across your instructional portfolio.
-              </p>
             </div>
-
-            <div className="hidden lg:block relative group">
-              <div className="absolute inset-0 bg-blue-500/20 blur-3xl rounded-full scale-0 group-hover:scale-100 transition-transform duration-1000"></div>
-              <div className="w-32 h-32 bg-white dark:bg-white/[0.03] rounded-[2.5rem] flex items-center justify-center shadow-2xl border border-slate-200 dark:border-white/10 relative z-10 rotate-3 group-hover:rotate-0 transition-transform duration-500">
-                <Users className="w-14 h-14 text-blue-600 dark:text-blue-400" />
+            <div className="hidden lg:block">
+              <div className="w-32 h-32 bg-slate-900 dark:bg-white rounded-[3.5rem] flex items-center justify-center border border-white/10 dark:border-black/10 shadow-2xl transition-transform hover:rotate-6 duration-1000">
+                <Users strokeWidth={1} className="w-16 h-16 text-white dark:text-slate-900" />
               </div>
             </div>
           </div>
         </div>
 
         {/* Dynamic Stats Cluster */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
           {[
             { label: 'Total Enrollment', value: stats.totalStudents, icon: Users, color: 'blue' },
-            { label: 'Modules Active', value: stats.activeCourses, icon: BookOpen, color: 'indigo' },
-            { label: 'Average Proficiency', value: `${stats.avgProgress}%`, icon: TrendingUp, color: 'emerald' },
-            { label: 'Network Health', value: 'Excellent', icon: ShieldCheck, color: 'amber' }
+            { label: 'Active Clusters', value: stats.activeCourses, icon: BookOpen, color: 'purple' },
+            { label: 'Avg Proficiency', value: `${stats.avgProgress}%`, icon: TrendingUp, color: 'emerald' },
+            { label: 'Network Shield', value: 'Prime', icon: ShieldCheck, color: 'amber' }
           ].map((stat, i) => (
-            <div key={i} className="cc-glass p-10 rounded-[2.5rem] border shadow-xl group hover:-translate-y-2 transition-all duration-500 bg-white/40 dark:bg-white/[0.02]">
-              <div className="flex items-center justify-between mb-8">
-                <div className={`w-14 h-14 bg-${stat.color}-500/10 rounded-2xl flex items-center justify-center border border-${stat.color}-500/10 group-hover:scale-110 transition-transform shadow-sm`}>
-                  <stat.icon className={`w-6 h-6 text-${stat.color}-600 dark:text-${stat.color}-400`} />
+            <div key={i} className="cc-glass p-12 rounded-[3.5rem] border-none shadow-2xl group hover:scale-[1.02] transition-all duration-700 bg-white/40 dark:bg-white/[0.01] backdrop-blur-md animate-in fade-in slide-in-from-bottom-8" style={{ animationDelay: `${i * 100}ms` }}>
+              <div className="flex items-center justify-between mb-12">
+                <div className="w-16 h-16 bg-white dark:bg-white/[0.05] rounded-[1.5rem] flex items-center justify-center border border-slate-100 dark:border-white/5 shadow-inner transition-transform group-hover:rotate-6 duration-700">
+                  <stat.icon strokeWidth={1.5} className="w-8 h-8 text-slate-400 group-hover:text-blue-500 transition-colors duration-500" />
                 </div>
-                <div className="flex items-center gap-1 group-hover:translate-x-1 transition-transform">
-                  <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest leading-none">Live</span>
-                  <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></div>
+                <div className="flex items-center gap-3 px-4 py-1.5 bg-emerald-500/5 rounded-full border border-emerald-500/10">
+                  <span className="text-[10px] font-bold text-emerald-600 uppercase tracking-widest leading-none">Live</span>
+                  <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse shadow-[0_0_8px_rgba(16,185,129,0.6)]"></div>
                 </div>
               </div>
-              <p className="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-[0.2em] mb-1 leading-none">{stat.label}</p>
-              <div className="flex items-baseline gap-2">
-                <p className="text-4xl font-bold text-slate-900 dark:text-white tracking-tight leading-none">{stat.value}</p>
+              <div className="space-y-3">
+                <p className="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-[0.4em] leading-none opacity-60">{stat.label}</p>
+                <div className="flex items-baseline gap-2">
+                  <p className="text-6xl font-semibold text-slate-900 dark:text-white tracking-tighter leading-none">{stat.value}</p>
+                </div>
               </div>
             </div>
           ))}
         </div>
 
-        {/* Central Intelligence Section */}
-        <div className="cc-glass rounded-[4rem] border shadow-2xl p-12 lg:p-24 text-center relative overflow-hidden group">
-          <div className="absolute inset-0 bg-blue-600/[0.02] dark:bg-blue-500/[0.01] pointer-events-none"></div>
-          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-blue-500/[0.03] rounded-full blur-[120px] -translate-y-1/2"></div>
+        {/* Tactical Intelligence Section */}
+        <div className="cc-glass rounded-[5rem] border-none shadow-2xl p-16 lg:p-32 text-center relative overflow-hidden group bg-white/40 dark:bg-white/[0.01]">
+          <div className="absolute inset-0 bg-blue-600/[0.01] pointer-events-none"></div>
+          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[500px] bg-blue-500/[0.02] rounded-full blur-[140px] -translate-y-1/2"></div>
 
-          <div className="relative z-10 max-w-4xl mx-auto space-y-12">
+          <div className="relative z-10 max-w-5xl mx-auto space-y-16">
             <div className="relative inline-block">
-              <div className="w-28 h-28 bg-slate-50 dark:bg-white/5 rounded-[2.5rem] flex items-center justify-center mx-auto border border-slate-200 dark:border-white/10 shadow-inner group-hover:scale-110 transition-transform duration-700">
-                <Activity className="w-12 h-12 text-slate-400 dark:text-slate-500" />
+              <div className="w-32 h-32 bg-slate-50/50 dark:bg-white/[0.02] rounded-[3.5rem] flex items-center justify-center mx-auto border border-slate-100 dark:border-white/5 shadow-inner group-hover:scale-110 transition-transform duration-1000">
+                <Activity strokeWidth={1} className="w-16 h-16 text-slate-200 dark:text-slate-800" />
               </div>
-              <div className="absolute -top-2 -right-2 p-2 bg-blue-600 rounded-xl shadow-lg animate-bounce">
-                <Sparkles className="w-4 h-4 text-white" />
+              <div className="absolute -top-4 -right-4 p-4 bg-blue-600 rounded-[1.5rem] shadow-[0_20px_50px_rgba(37,99,235,0.4)] animate-bounce">
+                <Sparkles className="w-6 h-6 text-white" />
               </div>
             </div>
 
-            <div className="space-y-6">
-              <h2 className="text-4xl lg:text-5xl font-bold text-slate-900 dark:text-white tracking-tight uppercase tracking-tight">Student Success <span className="text-blue-600">Protocols</span></h2>
-              <p className="text-slate-500 dark:text-slate-400 text-xl font-light leading-relaxed max-w-2xl mx-auto italic">
-                Manage high-frequency student interactions, audit deliverable artifacts, and broadcast instructional updates from a unified operations console.
+            <div className="space-y-8">
+              <h2 className="text-6xl lg:text-8xl font-semibold text-slate-900 dark:text-white tracking-tighter uppercase leading-none">Pedagogical <span className="text-blue-600">Sync</span></h2>
+              <p className="text-slate-500 dark:text-slate-400 text-3xl font-light leading-relaxed max-w-4xl mx-auto italic opacity-80 px-4">
+                High-frequency constituent tracking, pedagogical artifact auditing, and synchronized update broadcasting via a unified command terminal.
               </p>
             </div>
 
-            <div className="flex flex-col sm:flex-row gap-6 justify-center pt-8">
+            <div className="flex flex-col sm:flex-row gap-10 justify-center pt-8">
               <button
                 onClick={() => router.push('/instructor/messages')}
-                className="cc-btn-primary px-12 py-5 rounded-[2rem] flex items-center justify-center gap-3 shadow-2xl shadow-blue-900/40 group active:scale-95"
+                className="cc-btn-primary px-16 py-7 rounded-[2.5rem] flex items-center justify-center gap-6 shadow-2xl active:scale-95 transition-all text-[11px] font-bold uppercase tracking-[0.4em]"
               >
-                <MessageSquare className="w-5 h-5 group-hover:scale-110 transition-transform" />
-                <span className="font-bold text-sm uppercase tracking-widest">Open Ops Center</span>
+                <MessageSquare strokeWidth={2.5} className="w-6 h-6" />
+                Initialize Ops Center
               </button>
               <button
                 onClick={() => router.push('/instructor/assignments')}
-                className="cc-btn-outline px-12 py-5 rounded-[2rem] bg-white/50 dark:bg-white/[0.03] border-slate-200 dark:border-white/10 transition-all font-bold text-sm uppercase tracking-widest active:scale-95 flex items-center justify-center gap-3 group"
+                className="px-16 py-7 rounded-[2.5rem] bg-white/60 dark:bg-white/[0.03] border border-slate-100 dark:border-white/5 text-slate-900 dark:text-white transition-all font-bold text-[11px] uppercase tracking-[0.4em] active:scale-95 flex items-center justify-center gap-6 group hover:bg-slate-900 hover:text-white dark:hover:bg-white dark:hover:text-slate-900 shadow-xl"
               >
-                <Target className="w-5 h-5 text-purple-600 dark:text-purple-400 group-hover:rotate-12 transition-transform" />
+                <Target strokeWidth={2.5} className="w-6 h-6 text-blue-500 group-hover:text-white dark:group-hover:text-slate-900 transition-colors" />
                 Audit Deliverables
               </button>
             </div>
@@ -187,18 +187,18 @@ export default function StudentsPage() {
         </div>
 
         {/* Global Security / Compliance Footer */}
-        <div className="cc-glass p-10 lg:p-12 rounded-[3.5rem] border border-blue-500/10 flex flex-col md:flex-row items-center gap-10 bg-blue-600/[0.03] dark:bg-blue-500/[0.01]">
-          <div className="w-20 h-20 bg-blue-500/10 rounded-[1.75rem] flex items-center justify-center border border-blue-500/10 min-w-[5rem] shadow-sm">
-            <ShieldCheck className="w-10 h-10 text-blue-600 dark:text-blue-400" />
+        <div className="cc-glass p-12 lg:p-20 rounded-[4.5rem] border-none shadow-2xl flex flex-col xl:flex-row items-center gap-16 bg-blue-600/[0.03] dark:bg-white/[0.01] backdrop-blur-3xl">
+          <div className="w-24 h-24 bg-slate-900 dark:bg-white rounded-[2.5rem] flex items-center justify-center border border-white/10 dark:border-black/10 min-w-[7rem] shadow-[0_30px_60px_rgba(0,0,0,0.3)] transition-transform hover:rotate-12 duration-700">
+            <ShieldCheck strokeWidth={1.5} className="w-12 h-12 text-white dark:text-slate-900" />
           </div>
-          <div className="flex-1 text-center md:text-left space-y-2">
-            <h4 className="text-sm font-bold text-blue-700 dark:text-blue-400 uppercase tracking-[0.2em] leading-none mb-2">Data Integrity & Privacy Preservation</h4>
-            <p className="text-sm text-slate-500 dark:text-slate-500 leading-relaxed font-medium italic opacity-80">
-              Student metrics are synchronized in real-time via secure instructional protocols. All academic data is encrypted and restricted to verified pedagogical staff only.
+          <div className="flex-1 text-center xl:text-left space-y-5">
+            <h4 className="text-sm font-bold text-slate-900 dark:text-white uppercase tracking-[0.5em] leading-none mb-4 opacity-60">Integrity Architecture</h4>
+            <p className="text-xl text-slate-500 dark:text-slate-400 leading-relaxed font-light italic opacity-80">
+              Academic achievement markers are synchronized in real-time via secure pedagogical protocols. All constituent telemetry is encrypted and restricted to verified instructional nodes only.
             </p>
           </div>
-          <button className="text-[11px] font-bold text-blue-600 dark:text-blue-400 uppercase tracking-[0.3em] flex items-center gap-2 group hover:gap-4 transition-all">
-            Read Encryption Protocol <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+          <button className="text-[11px] font-bold text-blue-600 dark:text-blue-400 uppercase tracking-[0.4em] flex items-center gap-6 group hover:gap-10 transition-all font-plus-jakarta">
+            Registry Policy <ArrowRight strokeWidth={2.5} className="w-6 h-6 group-hover:translate-x-4 transition-transform duration-700" />
           </button>
         </div>
       </div>

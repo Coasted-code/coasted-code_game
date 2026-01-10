@@ -19,7 +19,10 @@ import {
   Sun,
   Moon,
   ShieldCheck,
-  ChevronDown
+  ChevronDown,
+  Activity,
+  Zap,
+  Cpu
 } from 'lucide-react'
 
 export default function InstructorLayout({
@@ -43,7 +46,7 @@ export default function InstructorLayout({
     const checkAuth = () => {
       if (typeof window !== 'undefined') {
         const path = window.location.pathname
-        if (path === '/instructor/login' || path === '/instructor/signup') {
+        if (path === '/instructor/login' || path === '/instructor/signup' || path.includes('/minimal-login')) {
           setLoading(false)
           return
         }
@@ -87,19 +90,27 @@ export default function InstructorLayout({
     router.push('/instructor/login')
   }
 
-  if (pathname === '/instructor/login' || pathname === '/instructor/signup') {
+  const isAuthPage = pathname === '/instructor/login' || pathname === '/instructor/signup' || pathname.includes('/minimal-login')
+
+  if (isAuthPage) {
     return <>{children}</>
   }
 
   if (loading) {
     return (
-      <div className={`flex items-center justify-center min-h-screen ${theme === 'dark' ? 'bg-[#0B0F1A]' : 'bg-slate-50'}`}>
-        <div className="text-center">
-          <div className={`relative w-16 h-16 mx-auto mb-6`}>
-            <div className={`absolute inset-0 rounded-full border-t-2 ${theme === 'dark' ? 'border-blue-500' : 'border-blue-600'} animate-spin`}></div>
-            <div className={`absolute inset-2 rounded-full border-b-2 ${theme === 'dark' ? 'border-purple-500' : 'border-purple-600'} animate-spin-reverse`}></div>
+      <div className={`flex items-center justify-center min-h-screen ${theme === 'dark' ? 'bg-[#0B0F1A]' : 'bg-white'}`}>
+        <div className="text-center space-y-8 animate-in fade-in duration-1000">
+          <div className="relative w-20 h-20 mx-auto">
+            <div className={`absolute inset-0 rounded-[2rem] border-t-2 ${theme === 'dark' ? 'border-blue-500' : 'border-blue-600'} animate-spin`}></div>
+            <div className={`absolute inset-3 rounded-[1.5rem] border-b-2 ${theme === 'dark' ? 'border-purple-500' : 'border-purple-600'} animate-spin-reverse`}></div>
+            <div className="absolute inset-0 flex items-center justify-center">
+              <Sparkles className={`w-6 h-6 ${theme === 'dark' ? 'text-white' : 'text-slate-900'} opacity-20`} />
+            </div>
           </div>
-          <p className={`text-sm font-medium tracking-tight ${theme === 'dark' ? 'text-slate-400' : 'text-slate-500'}`}>Synchronizing portal...</p>
+          <div className="space-y-2">
+            <p className={`text-[10px] font-bold uppercase tracking-[0.5em] ${theme === 'dark' ? 'text-blue-400' : 'text-blue-600'}`}>Synchronizing</p>
+            <p className={`text-xl font-light italic ${theme === 'dark' ? 'text-slate-500' : 'text-slate-400'}`}>Initializing Portal v2...</p>
+          </div>
         </div>
       </div>
     )
@@ -108,129 +119,137 @@ export default function InstructorLayout({
   if (!instructor) {
     return (
       <div className={`flex items-center justify-center min-h-screen ${theme === 'dark' ? 'bg-[#0B0F1A]' : 'bg-slate-50'}`}>
-        <div className={`cc-glass max-w-md p-10 rounded-[2.5rem] border text-center shadow-2xl`}>
-          <div className={`w-20 h-20 ${theme === 'dark' ? 'bg-red-500/10 border-red-500/20' : 'bg-red-50 border-red-100'} rounded-[1.5rem] flex items-center justify-center mx-auto mb-8 border`}>
-            <AlertCircle className={`w-10 h-10 ${theme === 'dark' ? 'text-red-400' : 'text-red-600'}`} />
+        <div className="cc-glass max-w-2xl w-full p-16 lg:p-20 rounded-[5rem] border-none text-center shadow-[0_50px_100px_rgba(0,0,0,0.4)] relative z-10 bg-white/40 dark:bg-white/[0.01] backdrop-blur-3xl mx-8">
+          <div className="w-24 h-24 bg-red-500/10 rounded-[2.5rem] flex items-center justify-center mx-auto mb-10 border border-red-500/10 animate-pulse">
+            <AlertCircle strokeWidth={1.5} className="w-12 h-12 text-red-500" />
           </div>
-          <h2 className={`text-3xl font-semibold tracking-tight ${theme === 'dark' ? 'text-white' : 'text-gray-900'} mb-3`}>Access Disconnected</h2>
-          <p className={`${theme === 'dark' ? 'text-slate-400' : 'text-gray-600'} mb-10 font-light leading-relaxed text-sm`}>Your session has expired or is unauthorized. Please verify your identity to re-establish access.</p>
-          <Link
-            href="/instructor/login"
-            className="cc-btn-primary w-full py-4 rounded-2xl font-semibold tracking-wide"
+          <h2 className={`text-5xl font-semibold tracking-tight ${theme === 'dark' ? 'text-white' : 'text-slate-900'} mb-6 uppercase`}>Access Terminated</h2>
+          <p className={`${theme === 'dark' ? 'text-slate-500' : 'text-slate-400'} mb-12 font-light leading-relaxed text-xl italic opacity-80`}>Session synchronization has failed. Please re-authenticate to establish connection.</p>
+          <button
+            onClick={() => router.push('/instructor/login')}
+            className="cc-btn-primary w-full py-6 rounded-[2rem] font-bold uppercase tracking-[0.4em] text-xs shadow-2xl active:scale-95 transition-all"
           >
-            Sign In
-          </Link>
+            Reconnect Terminal
+          </button>
         </div>
       </div>
     )
   }
 
   const navItems = [
-    { name: 'Dashboard', href: '/instructor/dashboard', icon: LayoutDashboard },
+    { name: 'Terminal', href: '/instructor/dashboard', icon: LayoutDashboard },
     { name: 'Courses', href: '/instructor/courses', icon: BookOpen },
-    { name: 'Schedule', href: '/instructor/schedule', icon: Calendar },
-    { name: 'Assignments', href: '/instructor/assignments', icon: FileText },
-    { name: 'Projects', href: '/instructor/projects', icon: Code },
-    { name: 'Messages', href: '/instructor/messages', icon: MessageSquare },
-    { name: 'Students', href: '/instructor/students', icon: Users },
-    { name: 'Settings', href: '/instructor/settings', icon: Settings },
+    { name: 'Chrono', href: '/instructor/schedule', icon: Calendar },
+    { name: 'Logic', href: '/instructor/assignments', icon: FileText },
+    { name: 'Artifacts', href: '/instructor/projects', icon: Code },
+    { name: 'Network', href: '/instructor/messages', icon: MessageSquare },
+    { name: 'Telemetry', href: '/instructor/students', icon: Users },
+    { name: 'Refining', href: '/instructor/settings', icon: Settings },
   ]
 
   return (
-    <div className={`min-h-screen ${theme === 'dark' ? 'bg-[#0B0F1A] text-slate-100 font-plus-jakarta' : 'bg-slate-50 text-gray-900 font-plus-jakarta'} flex selection:bg-blue-500/30 selection:text-blue-200 antialiased overflow-hidden`}>
+    <div className={`min-h-screen ${theme === 'dark' ? 'bg-[#0B0F1A] text-slate-100 font-plus-jakarta' : 'bg-white text-slate-900 font-plus-jakarta'} flex antialiased overflow-hidden selection:bg-blue-500/30 selection:text-blue-200 transition-colors duration-1000`}>
       {/* Sidebar */}
-      <aside className={`fixed inset-y-0 left-0 z-50 w-[280px] ${theme === 'dark' ? 'bg-[#0B0F1A]/80 backdrop-blur-3xl border-white/[0.05]' : 'bg-white border-slate-200'} border-r transition-all duration-500 flex flex-col`}>
-        {/* Brand */}
-        <div className="p-8 pb-4">
-          <div className="flex items-center gap-4 group cursor-pointer">
-            <div className="relative w-11 h-11">
-              <div className="absolute inset-0 bg-blue-600 rounded-2xl blur-lg opacity-40 group-hover:opacity-60 transition-opacity"></div>
-              <div className="relative w-full h-full bg-gradient-to-br from-blue-500 to-indigo-600 rounded-2xl flex items-center justify-center shadow-lg ring-1 ring-white/20">
-                <Sparkles className="w-5 h-5 text-white" />
+      <aside className={`fixed inset-y-0 left-0 z-50 w-[340px] ${theme === 'dark' ? 'bg-[#0B0F1A]/90 border-white/[0.03]' : 'bg-white/90 border-slate-100'} border-r transition-all duration-1000 flex flex-col backdrop-blur-3xl`}>
+        {/* Brand Section */}
+        <div className="p-12 pb-8">
+          <div className="flex items-center gap-6 group cursor-pointer">
+            <div className="relative w-14 h-14">
+              <div className="absolute inset-0 bg-blue-600 rounded-[1.75rem] blur-2xl opacity-10 group-hover:opacity-30 transition-opacity duration-1000"></div>
+              <div className="relative w-full h-full bg-slate-900 dark:bg-white rounded-[1.75rem] flex items-center justify-center shadow-2xl ring-1 ring-white/5 dark:ring-black/5 transform group-hover:rotate-12 transition-transform duration-700">
+                <Sparkles strokeWidth={1.5} className="w-7 h-7 text-white dark:text-slate-900" />
               </div>
             </div>
-            <div>
-              <h1 className={`text-lg font-bold tracking-tight ${theme === 'dark' ? 'text-white' : 'text-slate-900'} leading-none mb-0.5`}>Coasted</h1>
-              <div className="flex items-center gap-1.5">
-                <span className={`text-[9px] font-bold uppercase tracking-[0.15em] ${theme === 'dark' ? 'text-blue-400' : 'text-blue-600'}`}>Instructor</span>
-                <div className={`w-1 h-1 rounded-full ${theme === 'dark' ? 'bg-slate-700' : 'bg-slate-300'}`}></div>
-                <span className={`text-[9px] font-bold uppercase tracking-[0.15em] ${theme === 'dark' ? 'text-slate-500' : 'text-slate-400'}`}>v2.4</span>
+            <div className="space-y-1">
+              <h1 className={`text-2xl font-semibold tracking-tight ${theme === 'dark' ? 'text-white' : 'text-slate-900'} leading-none uppercase`}>Coasted</h1>
+              <div className="flex items-center gap-3 opacity-60">
+                <span className={`text-[10px] font-bold uppercase tracking-[0.4em] ${theme === 'dark' ? 'text-blue-400' : 'text-blue-500'}`}>Protocol</span>
+                <div className={`w-1 h-1 rounded-full ${theme === 'dark' ? 'bg-slate-700' : 'bg-slate-200'}`}></div>
+                <span className={`text-[10px] font-bold uppercase tracking-[0.4em] ${theme === 'dark' ? 'text-slate-500' : 'text-slate-400'}`}>v2.9</span>
               </div>
             </div>
           </div>
         </div>
 
-        {/* Navigation */}
-        <nav className="flex-1 px-4 space-y-1 overflow-y-auto custom-scrollbar pt-8">
-          <p className={`px-4 text-[10px] font-bold text-slate-500 uppercase tracking-[0.2em] mb-4`}>Main Menu</p>
+        {/* Navigation Grid */}
+        <nav className="flex-1 px-8 space-y-2 overflow-y-auto custom-scrollbar pt-12">
+          <p className={`px-6 text-[10px] font-bold text-slate-500 uppercase tracking-[0.5em] mb-8 opacity-40`}>Operations Hub</p>
           {navItems.map((item) => {
             const isActive = pathname.startsWith(item.href)
             return (
               <Link
                 key={item.href}
                 href={item.href}
-                className={`group flex items-center justify-between px-4 py-3 rounded-2xl transition-all duration-300 relative overflow-hidden ${isActive
-                  ? theme === 'dark' ? 'bg-blue-600/10 text-blue-400' : 'bg-blue-50 text-blue-600'
-                  : theme === 'dark' ? 'text-slate-400 hover:text-white hover:bg-white/[0.03]' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
+                className={`group flex items-center justify-between px-6 py-4.5 rounded-[2rem] transition-all duration-700 relative overflow-hidden ${isActive
+                  ? theme === 'dark' ? 'bg-white/[0.04] text-white shadow-2xl' : 'bg-slate-900 text-white shadow-2xl'
+                  : theme === 'dark' ? 'text-slate-500 hover:text-white hover:bg-white/[0.02]' : 'text-slate-400 hover:text-slate-900 hover:bg-slate-100/50'
                   }`}
               >
-                <div className="flex items-center gap-3.5 relative z-10 font-medium tracking-tight">
-                  <div className={`p-2 rounded-xl transition-all duration-300 ${isActive ? theme === 'dark' ? 'bg-blue-500/10' : 'bg-blue-100' : ''}`}>
-                    <item.icon className={`w-[18px] h-[18px] transition-transform group-hover:scale-110 ${isActive ? theme === 'dark' ? 'text-blue-400' : 'text-blue-600' : theme === 'dark' ? 'text-slate-500 group-hover:text-slate-300' : 'text-slate-400 group-hover:text-slate-600'}`} />
+                <div className="flex items-center gap-5 relative z-10">
+                  <div className={`w-5 h-5 flex items-center justify-center transition-all duration-700 ${isActive ? 'scale-110' : 'group-hover:scale-110'}`}>
+                    <item.icon
+                      strokeWidth={isActive ? 2 : 1.5}
+                      className={`w-full h-full transition-all duration-700 ${isActive ? 'text-blue-500' : 'group-hover:text-blue-400 group-hover:rotate-6'}`}
+                    />
                   </div>
-                  <span className="text-[14px]">{item.name}</span>
+                  <span className={`text-[13px] uppercase tracking-[0.2em] ${isActive ? 'font-bold' : 'font-semibold opacity-80'}`}>{item.name}</span>
                 </div>
                 {isActive && (
-                  <div className="relative z-10 w-1.5 h-1.5 rounded-full bg-blue-500 shadow-[0_0_10px_rgba(59,130,246,0.6)] animate-pulse"></div>
+                  <div className="relative z-10 w-1.5 h-1.5 rounded-full bg-blue-500 shadow-[0_0_15px_rgba(59,130,246,1)]"></div>
                 )}
               </Link>
             )
           })}
         </nav>
 
-        {/* User Profile & Theme Toggle */}
-        <div className={`mt-auto p-4`}>
-          <div className={`p-1.5 rounded-3xl ${theme === 'dark' ? 'bg-white/[0.03] border-white/[0.05]' : 'bg-slate-50 border-slate-200'} border`}>
+        {/* Persistence Cluster */}
+        <div className="mt-auto p-8 space-y-4">
+          <div className={`p-2 rounded-[2.5rem] ${theme === 'dark' ? 'bg-white/[0.02] border-white/[0.03]' : 'bg-slate-50 border-slate-100'} border backdrop-blur-3xl shadow-inner`}>
+            {/* Theme Toggle */}
             <button
               onClick={toggleTheme}
-              className={`w-full flex items-center justify-between p-3 rounded-2xl transition-all ${theme === 'dark' ? 'hover:bg-white/[0.05] text-slate-400 hover:text-white' : 'hover:bg-white text-slate-600 hover:text-slate-900'}`}
+              className={`w-full flex items-center justify-between p-4 rounded-[1.75rem] transition-all duration-700 ${theme === 'dark' ? 'hover:bg-white/[0.03] text-slate-500 hover:text-white' : 'hover:bg-white text-slate-500 hover:text-slate-900 shadow-sm'}`}
             >
-              <div className="flex items-center gap-3">
-                <div className={`w-8 h-8 rounded-xl flex items-center justify-center ${theme === 'dark' ? 'bg-slate-800' : 'bg-white shadow-sm border border-slate-100'}`}>
-                  {theme === 'dark' ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4 text-orange-500" />}
+              <div className="flex items-center gap-5">
+                <div className={`w-10 h-10 rounded-[1rem] flex items-center justify-center transition-all duration-1000 ${theme === 'dark' ? 'bg-slate-900 border border-white/5' : 'bg-white shadow-sm border border-slate-100'}`}>
+                  {theme === 'dark' ? <Moon className="w-5 h-5 text-blue-400" strokeWidth={1.5} /> : <Sun className="w-5 h-5 text-blue-600" strokeWidth={1.5} />}
                 </div>
-                <span className="text-xs font-semibold uppercase tracking-widest">{theme === 'dark' ? 'Dark' : 'Light'}</span>
+                <span className="text-[10px] font-bold uppercase tracking-[0.4em] opacity-80">{theme === 'dark' ? 'Astral' : 'Solar'}</span>
               </div>
-              <div className={`w-9 h-5 rounded-full relative transition-colors p-1 ${theme === 'dark' ? 'bg-blue-600' : 'bg-slate-200'}`}>
-                <div className={`w-3 h-3 rounded-full transition-all bg-white shadow-sm ${theme === 'dark' ? 'translate-x-4' : 'translate-x-0'}`}></div>
+              <div className={`w-10 h-5 rounded-full relative transition-all duration-700 p-1 ${theme === 'dark' ? 'bg-blue-600' : 'bg-slate-200 shadow-inner'}`}>
+                <div className={`w-3 h-3 rounded-full transition-all duration-700 bg-white shadow-2xl ${theme === 'dark' ? 'translate-x-5' : 'translate-x-0'}`}></div>
               </div>
             </button>
 
-            <div className="h-px bg-white/[0.05] mx-4 my-2"></div>
+            <div className={`h-px ${theme === 'dark' ? 'bg-white/[0.03]' : 'bg-slate-200'} mx-4 my-2 opacity-50`}></div>
 
-            <div className={`relative`}>
+            {/* Profile Node */}
+            <div className="relative">
               <button
                 onClick={() => setIsProfileOpen(!isProfileOpen)}
-                className={`w-full flex items-center gap-3 p-3 rounded-2xl transition-all ${theme === 'dark' ? 'hover:bg-white/[0.05]' : 'hover:bg-white shadow-sm'}`}
+                className={`w-full flex items-center gap-5 p-4 rounded-[1.75rem] transition-all duration-700 ${theme === 'dark' ? 'hover:bg-white/[0.03]' : 'hover:bg-white shadow-sm'}`}
               >
-                <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white text-sm font-bold shadow-lg ring-1 ring-white/20">
-                  {instructor.name?.charAt(0).toUpperCase()}
+                <div className="relative">
+                  <div className="w-12 h-12 rounded-[1.25rem] bg-slate-900 dark:bg-white flex items-center justify-center text-white dark:text-slate-900 text-lg font-bold shadow-2xl ring-1 ring-white/10 dark:ring-black/10 group-hover:scale-105 transition-all">
+                    {instructor.name?.charAt(0).toUpperCase()}
+                  </div>
+                  <div className="absolute -bottom-1 -right-1 w-4 h-4 bg-emerald-500 border-4 border-[#0B0F1A] dark:border-white rounded-full shadow-lg transition-colors"></div>
                 </div>
-                <div className="flex-1 text-left min-w-0">
-                  <p className={`text-xs font-bold ${theme === 'dark' ? 'text-white' : 'text-slate-900'} truncate`}>{instructor.name}</p>
-                  <p className={`text-[10px] ${theme === 'dark' ? 'text-slate-500' : 'text-slate-400'} truncate`}>Instructor</p>
+                <div className="flex-1 text-left min-w-0 space-y-1">
+                  <p className={`text-[12px] font-bold uppercase tracking-tight ${theme === 'dark' ? 'text-white' : 'text-slate-900'} truncate`}>{instructor.name}</p>
+                  <p className={`text-[9px] font-bold uppercase tracking-[0.3em] ${theme === 'dark' ? 'text-slate-600' : 'text-slate-400'} truncate opacity-60 leading-none`}>Active Node</p>
                 </div>
-                <ChevronDown className={`w-4 h-4 text-slate-500 transition-transform ${isProfileOpen ? 'rotate-180' : ''}`} />
+                <ChevronDown className={`w-4 h-4 text-slate-500 transition-all duration-700 ${isProfileOpen ? 'rotate-180 scale-125' : ''}`} />
               </button>
 
               {isProfileOpen && (
-                <div className={`absolute bottom-full left-0 w-full mb-2 cc-glass rounded-2xl border p-2 shadow-2xl animate-in fade-in slide-in-from-bottom-2 duration-200 z-[60]`}>
+                <div className={`absolute bottom-full left-0 w-full mb-6 cc-glass rounded-[2rem] border-none p-3 shadow-[0_40px_80px_rgba(0,0,0,0.5)] animate-in fade-in slide-in-from-bottom-4 duration-700 z-[60] bg-white/10 backdrop-blur-3xl`}>
                   <button
                     onClick={logout}
-                    className={`flex items-center w-full gap-3 px-4 py-3 rounded-xl transition-all text-sm font-medium ${theme === 'dark' ? 'text-red-400 hover:bg-red-500/10' : 'text-red-600 hover:bg-red-50'}`}
+                    className={`flex items-center w-full gap-5 px-6 py-5 rounded-[1.5rem] transition-all duration-500 text-[11px] font-bold uppercase tracking-[0.4em] ${theme === 'dark' ? 'text-red-400 hover:bg-red-500/10' : 'text-red-600 hover:bg-red-50'}`}
                   >
-                    <LogOut className="w-4 h-4" />
-                    Sign Out
+                    <LogOut strokeWidth={2.5} className="w-5 h-5" />
+                    Nullify Node
                   </button>
                 </div>
               )}
@@ -240,16 +259,31 @@ export default function InstructorLayout({
       </aside>
 
       {/* Main Container */}
-      <div className="flex-1 ml-[280px] flex flex-col min-h-screen relative">
-        {/* Top Floating Header Decor */}
-        <div className="absolute top-0 right-0 w-1/2 h-64 bg-gradient-to-l from-blue-500/[0.05] to-transparent pointer-events-none"></div>
-        <div className="absolute top-20 right-40 w-32 h-32 bg-purple-500/[0.05] blur-[80px] pointer-events-none animate-pulse"></div>
+      <div className="flex-1 ml-[340px] flex flex-col min-h-screen relative overflow-y-auto custom-scrollbar">
+        {/* Decorative Ambience */}
+        <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-blue-500/[0.02] rounded-full blur-[140px] -translate-y-1/2 translate-x-1/2 pointer-events-none"></div>
+        <div className="absolute top-40 left-0 w-[400px] h-[400px] bg-purple-500/[0.02] rounded-full blur-[120px] -translate-x-1/2 pointer-events-none"></div>
 
-        <main className="flex-1 relative z-10 overflow-y-auto">
-          <div className={`w-full ${theme}`}>
+        <main className="flex-1 relative z-10">
+          <div className={`w-full transition-opacity duration-1000`}>
             {children}
           </div>
         </main>
+
+        {/* Persistent Floating Stats Footnote */}
+        <div className="fixed bottom-8 right-12 z-[40] animate-in slide-in-from-right-12 duration-1000">
+          <div className="cc-glass px-8 py-4 rounded-full border-none shadow-2xl flex items-center gap-6 bg-white/40 dark:bg-white/[0.01] backdrop-blur-2xl">
+            <div className="flex items-center gap-3">
+              <Activity strokeWidth={2.5} className="w-4 h-4 text-blue-500" />
+              <span className="text-[10px] font-bold uppercase tracking-[0.4em] text-slate-400">Sync: Realtime</span>
+            </div>
+            <div className="w-px h-6 bg-slate-100 dark:bg-white/[0.05]"></div>
+            <div className="flex items-center gap-3">
+              <ShieldCheck strokeWidth={2.5} className="w-4 h-4 text-emerald-500" />
+              <span className="text-[10px] font-bold uppercase tracking-[0.4em] text-slate-400">Sec: High</span>
+            </div>
+          </div>
+        </div>
       </div>
 
       <style jsx global>{`
@@ -257,7 +291,6 @@ export default function InstructorLayout({
           font-family: 'Plus Jakarta Sans';
           font-style: normal;
           font-weight: 200 800;
-          font-display: swap;
           src: url(https://fonts.gstatic.com/s/plusjakartasans/v8/L0x_WLP6sJtAZpg9-G7l97_ZPp7Y.woff2) format('woff2');
         }
 
@@ -266,17 +299,13 @@ export default function InstructorLayout({
         .custom-scrollbar::-webkit-scrollbar-thumb { 
           background: ${theme === 'dark' ? 'rgba(255, 255, 255, 0.05)' : 'rgba(0, 0, 0, 0.05)'}; 
           border-radius: 10px; 
-          border: 1px solid transparent;
-        }
-        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-          background: ${theme === 'dark' ? 'rgba(255, 255, 255, 0.1)' : 'rgba(0, 0, 0, 0.1)'}; 
         }
 
         @keyframes spin-reverse {
           from { transform: rotate(0deg); }
           to { transform: rotate(-360deg); }
         }
-        .animate-spin-reverse { animation: spin-reverse 1.5s linear infinite; }
+        .animate-spin-reverse { animation: spin-reverse 2s linear infinite; }
       `}</style>
     </div>
   )
