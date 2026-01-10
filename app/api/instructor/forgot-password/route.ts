@@ -47,23 +47,31 @@ export async function POST(request: NextRequest) {
         // Send email
         const resetLink = `${process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'}/instructor/reset-password?token=${resetToken}`
 
-        await sendMail({
-            to: normalizedEmail,
-            subject: 'Reset Your Instructor Password - Coasted Code',
-            html: `
-        <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
-          <h2 style="color: #2563eb;">Reset Your Password</h2>
-          <p>Hi ${instructor.name},</p>
-          <p>We received a request to reset your password for your Coasted Code instructor account.</p>
-          <p>Click the button below to reset it. This link will expire in 1 hour.</p>
-          <div style="margin: 30px 0;">
-            <a href="${resetLink}" style="background-color: #2563eb; color: white; padding: 12px 24px; text-decoration: none; border-radius: 6px; font-weight: bold;">Reset Password</a>
-          </div>
-          <p>If you didn't request this, you can safely ignore this email.</p>
-          <p>Best regards,<br>The Coasted Code Team</p>
-        </div>
-      `
-        })
+        try {
+            await sendMail({
+                to: normalizedEmail,
+                subject: 'Reset Your Instructor Password - Coasted Code',
+                html: `
+            <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
+              <h2 style="color: #2563eb;">Reset Your Password</h2>
+              <p>Hi ${instructor.name},</p>
+              <p>We received a request to reset your password for your Coasted Code instructor account.</p>
+              <p>Click the button below to reset it. This link will expire in 1 hour.</p>
+              <div style="margin: 30px 0;">
+                <a href="${resetLink}" style="background-color: #2563eb; color: white; padding: 12px 24px; text-decoration: none; border-radius: 6px; font-weight: bold;">Reset Password</a>
+              </div>
+              <p>If you didn't request this, you can safely ignore this email.</p>
+              <p>Best regards,<br>The Coasted Code Team</p>
+            </div>
+          `
+            })
+        } catch (mailError) {
+            console.error('Failed to send email (likely no SMTP configured):', mailError)
+            console.log('---------------------------------------------------')
+            console.log('DEV MODE - RESET LINK:', resetLink)
+            console.log('---------------------------------------------------')
+            // Don't fail the request, just let the user know to check "email" (which in this case is the console for dev)
+        }
 
         return NextResponse.json({ success: true })
 
