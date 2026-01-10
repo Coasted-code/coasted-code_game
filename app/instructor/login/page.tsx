@@ -145,9 +145,9 @@ export default function InstructorLogin() {
               />
               <span className="ml-2 text-sm text-gray-600">Remember me</span>
             </label>
-            <a href="#" className="text-sm text-blue-600 hover:text-blue-700 font-medium">
+            <Link href="/instructor/forgot-password" className="text-sm text-blue-600 hover:text-blue-700 font-medium">
               Forgot password?
-            </a>
+            </Link>
           </div>
 
           <button
