@@ -1,6 +1,0 @@
-{
-  "version": 3,
-  "sources": [],
-  "sections": [
-    {"offset": {"line": 4, "column": 0}, "map": {"version":3,"sources":["file:///C:/Users/HP/coasted_v2/coasted/app/team/layout.tsx"],"sourcesContent":["import { Metadata } from 'next'\r\nimport { generateMetadata as generateSEOMetadata } from '@/lib/seo'\r\n\r\nexport const metadata: Metadata = generateSEOMetadata({\r\n  title: 'Meet Our Team - Coasted Code Instructors',\r\n  description: 'Meet the passionate educators and technology experts behind Coasted Code. Our team is dedicated to inspiring the next generation of coders and innovators.',\r\n  keywords: [\r\n    'Coasted Code team',\r\n    'coding instructors',\r\n    'technology educators',\r\n    'STEM teachers Ghana',\r\n    'programming mentors',\r\n    'coding school staff',\r\n    'robotics instructors',\r\n    'AI education experts',\r\n    'technology education team',\r\n    'coding mentors Africa'\r\n  ],\r\n  url: '/team'\r\n})\r\n\r\nexport default function TeamLayout({\r\n  children,\r\n}: {\r\n  children: React.ReactNode\r\n}) {\r\n  return children\r\n}\r\n"],"names":[],"mappings":";;;;;;AACA;;AAEO,MAAM,WAAqB,IAAA,8HAAmB,EAAC;IACpD,OAAO;IACP,aAAa;IACb,UAAU;QACR;QACA;QACA;QACA;QACA;QACA;QACA;QACA;QACA;QACA;KACD;IACD,KAAK;AACP;AAEe,SAAS,WAAW,EACjC,QAAQ,EAGT;IACC,OAAO;AACT"}}]
-}
