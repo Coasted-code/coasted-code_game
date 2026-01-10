@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
-import { Code, Plus, Calendar, Users, Clock, Star, AlertCircle, CheckCircle2, Eye, MessageSquare, X, BarChart3 } from 'lucide-react'
+import { Code, Plus, Calendar, Users, Clock, Star, AlertCircle, CheckCircle2, Eye, MessageSquare, X, BarChart3, ChevronRight, Sparkles, Loader2, ArrowUpRight } from 'lucide-react'
 
 export default function ProjectsPage() {
   const [projects, setProjects] = useState([])
@@ -13,9 +13,11 @@ export default function ProjectsPage() {
   const [gradingSubmission, setGradingSubmission] = useState<string | null>(null)
   const [gradeScore, setGradeScore] = useState('')
   const [gradeFeedback, setGradeFeedback] = useState('')
+  const [mounted, setMounted] = useState(false)
   const router = useRouter()
 
   useEffect(() => {
+    setMounted(true)
     fetchProjects()
     fetchSubmissions()
   }, [])
@@ -29,9 +31,7 @@ export default function ProjectsPage() {
       }
 
       const response = await fetch('/api/instructor/projects', {
-        headers: {
-          'Authorization': `Bearer ${token}`
-        }
+        headers: { 'Authorization': `Bearer ${token}` }
       })
 
       if (response.ok) {
@@ -55,9 +55,7 @@ export default function ProjectsPage() {
         : '/api/instructor/projects/submissions'
 
       const response = await fetch(url, {
-        headers: {
-          'Authorization': `Bearer ${token}`
-        }
+        headers: { 'Authorization': `Bearer ${token}` }
       })
 
       if (response.ok) {
@@ -93,412 +91,255 @@ export default function ProjectsPage() {
       })
 
       const data = await response.json()
-
       if (response.ok && data.success) {
         await fetchSubmissions(selectedProject || undefined)
         setGradingSubmission(null)
         setGradeScore('')
         setGradeFeedback('')
-        alert('Project graded successfully!')
-      } else {
-        alert(data.error || 'Failed to grade project')
       }
     } catch (error) {
-      console.error('Error grading project:', error)
-      alert('Failed to grade project')
+      console.error('Failed to grade submission:', error)
+      alert('Failed to grade submission')
     }
   }
 
-  const formatDate = (dateString: string) => {
-    if (!dateString) return 'No due date'
-    const date = new Date(dateString)
-    return date.toLocaleDateString('en-US', {
-      weekday: 'short',
-      month: 'short',
-      day: 'numeric',
-      year: 'numeric'
-    })
-  }
-
-  const getStatusBadge = (project: any) => {
-    const dueDate = project.due_date ? new Date(project.due_date) : null
-    const isOverdue = dueDate && dueDate < new Date()
-
-    if (isOverdue) {
-      return (
-        <span className="px-3 py-1 bg-red-500/10 text-red-400 rounded-full text-xs font-medium flex items-center gap-1 border border-red-500/20">
-          <AlertCircle className="w-3 h-3" />
-          Overdue
-        </span>
-      )
-    }
-    if (dueDate) {
-      return (
-        <span className="px-3 py-1 bg-indigo-500/10 text-indigo-400 rounded-full text-xs font-medium border border-indigo-500/20">
-          Active
-        </span>
-      )
-    }
-    return (
-      <span className="px-3 py-1 bg-slate-500/10 text-slate-400 rounded-full text-xs font-medium border border-slate-500/20">
-        No due date
-      </span>
-    )
-  }
+  if (!mounted) return null
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center min-h-screen bg-slate-900">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-500"></div>
+      <div className="p-8 lg:p-12 space-y-8 animate-pulse">
+        <div className="h-48 bg-gray-200 dark:bg-white/5 rounded-[2.5rem]"></div>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {[1, 2, 3].map(i => <div key={i} className="h-64 bg-gray-200 dark:bg-white/5 rounded-3xl"></div>)}
+        </div>
       </div>
     )
   }
 
   return (
-    <div className="min-h-screen bg-slate-900 text-slate-100 p-8 space-y-8 relative overflow-hidden">
+    <div className="min-h-screen p-8 lg:p-12 space-y-12 relative overflow-hidden transition-colors duration-500">
       {/* Animated background elements */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute -top-40 -right-40 w-96 h-96 bg-blue-500 rounded-full mix-blend-overlay filter blur-3xl opacity-10 animate-blob"></div>
-        <div className="absolute -bottom-40 -left-40 w-96 h-96 bg-indigo-500 rounded-full mix-blend-overlay filter blur-3xl opacity-10 animate-blob animation-delay-2000"></div>
-        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-cyan-500 rounded-full mix-blend-overlay filter blur-3xl opacity-10 animate-blob animation-delay-4000"></div>
+        <div className="absolute -top-40 -right-40 w-96 h-96 bg-blue-500/10 dark:bg-blue-500/20 rounded-full blur-3xl animate-blob"></div>
+        <div className="absolute -bottom-40 -left-40 w-96 h-96 bg-purple-500/10 dark:bg-purple-500/20 rounded-full blur-3xl animate-blob animation-delay-2000"></div>
       </div>
 
       {/* Header */}
-      <div className="bg-white/5 backdrop-blur-xl rounded-2xl p-8 border border-white/10 relative z-10 overflow-hidden">
-        <div className="absolute top-0 right-0 w-64 h-64 bg-indigo-500/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
-        <div className="flex items-center justify-between relative z-10">
+      <div className="bg-white/80 dark:bg-white/5 backdrop-blur-xl rounded-[2.5rem] p-10 border border-gray-200 dark:border-white/10 relative z-10 overflow-hidden shadow-2xl transition-all duration-500">
+        <div className="absolute top-0 right-0 w-64 h-64 bg-blue-500/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
+        <div className="flex flex-col md:flex-row items-center justify-between gap-8 relative z-10">
           <div>
-            <h1 className="text-4xl font-light tracking-tight text-white mb-2">Projects</h1>
-            <p className="text-slate-400 text-lg font-light">Create and manage large-scale projects for your students</p>
+            <h1 className="text-4xl lg:text-5xl font-light tracking-tight text-gray-900 dark:text-white mb-2">Technical Projects Registry</h1>
+            <p className="text-gray-500 dark:text-slate-400 text-lg font-light uppercase tracking-widest text-[10px]">Applied Engineering Assets</p>
           </div>
-          <div className="flex items-center space-x-4">
-            <div className="hidden md:block">
-              <div className="w-16 h-16 bg-gradient-to-br from-indigo-600 to-purple-600 rounded-2xl flex items-center justify-center shadow-lg shadow-indigo-900/20 ring-1 ring-white/10">
-                <Code className="w-8 h-8 text-white" />
-              </div>
-            </div>
-            <a
-              href="/instructor/projects/new"
-              className="flex items-center px-6 py-3 bg-indigo-600 text-white rounded-xl hover:bg-indigo-500 transition-all duration-200 shadow-lg shadow-indigo-900/20 font-medium border border-indigo-400/20"
-            >
-              <Plus className="w-5 h-5 mr-2" />
-              Create Project
-            </a>
-          </div>
+          <button
+            onClick={() => router.push('/instructor/projects/new')}
+            className="px-8 py-4 bg-blue-600 text-white rounded-2xl hover:bg-blue-500 transition-all duration-300 shadow-xl shadow-blue-900/40 font-medium border border-blue-400/20 active:scale-95 flex items-center gap-2"
+          >
+            <Plus className="w-5 h-5" />
+            Initialize Engineering Task
+          </button>
         </div>
       </div>
 
-      {/* Projects List */}
-      {projects.length > 0 ? (
-        <div className="space-y-6 relative z-10">
-          {projects.map((project: any) => (
-            <div key={project.id} className="group bg-white/5 backdrop-blur-md rounded-2xl shadow-lg border border-white/5 hover:bg-white/10 transition-all duration-300 overflow-hidden">
-              <div className="p-8">
-                <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-                  <div className="flex-1">
-                    <div className="flex items-center gap-4 mb-4">
-                      <h3 className="text-2xl font-light text-white group-hover:text-indigo-400 transition-colors">
-                        {project.title}
-                      </h3>
-                      {getStatusBadge(project)}
-                    </div>
-
-                    {project.description && (
-                      <p className="text-slate-400 mb-6 font-light leading-relaxed max-w-3xl line-clamp-2">
-                        {project.description}
-                      </p>
-                    )}
-
-                    {project.instructions && (
-                      <div className="mb-6 p-5 bg-indigo-500/5 rounded-xl border border-indigo-500/10 group/instr">
-                        <p className="text-xs font-medium text-indigo-400 mb-2 uppercase tracking-widest">Project Brief & Instructions</p>
-                        <p className="text-sm text-slate-300 font-light whitespace-pre-wrap leading-relaxed">
-                          {project.instructions}
-                        </p>
-                      </div>
-                    )}
-
-                    <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-                      <div className="flex items-center group/item">
-                        <div className="p-2.5 bg-blue-500/10 rounded-xl mr-3 border border-blue-500/20">
-                          <Users className="w-5 h-5 text-blue-400" />
-                        </div>
-                        <div>
-                          <p className="text-xs text-slate-500 font-medium uppercase tracking-wider">Age Group</p>
-                          <p className="text-sm font-medium text-slate-200">Ages {project.age_group}</p>
-                        </div>
-                      </div>
-
-                      <div className="flex items-center group/item">
-                        <div className="p-2.5 bg-emerald-500/10 rounded-xl mr-3 border border-emerald-500/20">
-                          <Calendar className="w-5 h-5 text-emerald-400" />
-                        </div>
-                        <div>
-                          <p className="text-xs text-slate-500 font-medium uppercase tracking-wider">Deadline</p>
-                          <p className="text-sm font-medium text-slate-200">
-                            {project.due_date ? formatDate(project.due_date) : 'No due date'}
-                          </p>
-                        </div>
-                      </div>
-
-                      <div className="flex items-center group/item">
-                        <div className="p-2.5 bg-amber-500/10 rounded-xl mr-3 border border-amber-500/20">
-                          <Star className="w-5 h-5 text-amber-400" />
-                        </div>
-                        <div>
-                          <p className="text-xs text-slate-500 font-medium uppercase tracking-wider">Proficiency</p>
-                          <p className="text-sm font-medium text-slate-200">
-                            {project.difficulty_level || 1}/5
-                          </p>
-                        </div>
-                      </div>
-
-                      <div className="flex items-center group/item">
-                        <div className="p-2.5 bg-purple-500/10 rounded-xl mr-3 border border-purple-500/20">
-                          <BarChart3 className="w-5 h-5 text-purple-400" />
-                        </div>
-                        <div>
-                          <p className="text-xs text-slate-500 font-medium uppercase tracking-wider">Weight</p>
-                          <p className="text-sm font-medium text-slate-200">
-                            {project.max_score || 100} pts
-                          </p>
-                        </div>
-                      </div>
-                    </div>
+      {/* Grid */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 relative z-10">
+        {projects.length > 0 ? (
+          projects.map((project: any) => (
+            <div
+              key={project.id}
+              className="group bg-white/80 dark:bg-white/5 backdrop-blur-xl rounded-3xl border border-gray-200 dark:border-white/5 hover:border-blue-500/30 hover:shadow-[0_20px_40px_rgba(0,0,0,0.1)] dark:hover:shadow-[0_20px_40px_rgba(0,0,0,0.3)] transition-all duration-500 overflow-hidden flex flex-col"
+            >
+              <div className="p-8 flex-1 space-y-6">
+                <div className="flex items-start justify-between">
+                  <div className="p-4 bg-blue-500/10 text-blue-600 dark:text-blue-400 rounded-2xl border border-white/5 group-hover:scale-110 transition-transform">
+                    <Code className="w-6 h-6" />
                   </div>
+                  <span className="px-3 py-1 bg-white dark:bg-slate-800/50 text-[10px] font-bold text-gray-400 dark:text-slate-500 border border-gray-100 dark:border-white/10 rounded-full uppercase tracking-widest">
+                    ID-{project.id.slice(0, 4)}
+                  </span>
+                </div>
 
-                  <div className="flex flex-col justify-center items-end gap-3 min-w-[200px]">
-                    {(() => {
-                      const projectSubmissions = submissions.filter(s => s.project_id === project.id)
-                      const pendingCount = projectSubmissions.filter(s => !s.graded).length
+                <div className="space-y-2">
+                  <h3 className="text-xl font-light text-gray-900 dark:text-white truncate group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors uppercase tracking-tight">
+                    {project.title}
+                  </h3>
+                  <p className="text-sm text-gray-500 dark:text-slate-500 line-clamp-2 leading-relaxed font-light italic">
+                    {project.description || 'No engineering metadata provided...'}
+                  </p>
+                </div>
 
-                      return (
-                        <>
-                          <div className="text-right mb-2">
-                            <span className="text-2xl font-light text-white">{projectSubmissions.length}</span>
-                            <span className="text-xs text-slate-500 ml-2 uppercase tracking-widest">Responses</span>
-                            {pendingCount > 0 && (
-                              <div className="text-xs text-indigo-400 mt-1 flex items-center justify-end gap-1">
-                                <div className="w-1.5 h-1.5 rounded-full bg-indigo-400 animate-pulse"></div>
-                                {pendingCount} awaiting grade
-                              </div>
-                            )}
-                          </div>
-                          <button
-                            onClick={() => {
-                              setSelectedProject(project.id)
-                              setShowSubmissions(true)
-                              fetchSubmissions(project.id)
-                            }}
-                            className="w-full px-6 py-3 bg-white/5 border border-white/10 text-white rounded-xl hover:bg-white/10 transition-all font-medium flex items-center justify-center gap-2"
-                          >
-                            <Eye className="w-4 h-4" />
-                            View Submissions
-                          </button>
-                        </>
-                      )
-                    })()}
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="p-4 bg-gray-50 dark:bg-white/5 rounded-2xl border border-gray-100 dark:border-white/5">
+                    <p className="text-[8px] font-bold text-gray-400 dark:text-slate-600 uppercase tracking-widest mb-1">Max Score</p>
+                    <p className="text-sm font-light text-gray-900 dark:text-white">{project.points} Points</p>
+                  </div>
+                  <div className="p-4 bg-gray-50 dark:bg-white/5 rounded-2xl border border-gray-100 dark:border-white/5">
+                    <p className="text-[8px] font-bold text-gray-400 dark:text-slate-600 uppercase tracking-widest mb-1">Deadline Date</p>
+                    <p className="text-sm font-light text-gray-900 dark:text-white">{new Date(project.due_date).toLocaleDateString([], { month: 'short', day: 'numeric' })}</p>
                   </div>
                 </div>
               </div>
+
+              <div className="p-6 bg-gray-50 dark:bg-white/5 border-t border-gray-100 dark:border-white/5 flex items-center gap-3">
+                <button
+                  onClick={() => {
+                    setSelectedProject(project.id)
+                    setShowSubmissions(true)
+                    fetchSubmissions(project.id)
+                  }}
+                  className="flex-1 py-4 bg-blue-600 text-white rounded-2xl text-[10px] font-bold uppercase tracking-widest hover:bg-blue-500 transition-all shadow-lg shadow-blue-900/20 active:scale-[0.98]"
+                >
+                  Audit Deliverables
+                </button>
+                <button className="p-4 bg-white dark:bg-white/5 border border-gray-200 dark:border-white/5 rounded-2xl text-gray-400 hover:text-blue-500 transition-all">
+                  <ChevronRight className="w-4 h-4" />
+                </button>
+              </div>
             </div>
-          ))}
-        </div>
-      ) : (
-        <div className="text-center py-32 relative z-10">
-          <div className="w-24 h-24 bg-white/5 backdrop-blur-md rounded-3xl flex items-center justify-center mx-auto mb-6 border border-white/10 shadow-xl">
-            <Code className="w-12 h-12 text-slate-500" />
+          ))
+        ) : (
+          <div className="col-span-full py-20 text-center space-y-8 bg-white/50 dark:bg-white/5 backdrop-blur-xl rounded-[2.5rem] border border-gray-200 dark:border-white/10 shadow-2xl">
+            <div className="w-24 h-24 bg-gray-100 dark:bg-slate-800 rounded-[2rem] flex items-center justify-center mx-auto mb-8 border border-gray-200 dark:border-white/5 shadow-inner">
+              <Code className="w-12 h-12 text-gray-300 dark:text-slate-700" />
+            </div>
+            <h2 className="text-2xl font-light text-gray-900 dark:text-white mb-4 italic">The projects registry is offline.</h2>
+            <button
+              onClick={() => router.push('/instructor/projects/new')}
+              className="px-10 py-5 bg-blue-600 text-white rounded-2xl hover:bg-blue-500 transition-all font-medium shadow-xl shadow-blue-900/40"
+            >
+              Initialize Primary Project
+            </button>
           </div>
-          <h3 className="text-2xl font-light text-white mb-3">No projects initiated</h3>
-          <p className="text-slate-400 mb-10 text-lg max-w-md mx-auto font-light leading-relaxed">
-            Launch your first major project to challenge your students' creativity and technical depth.
-          </p>
-          <a
-            href="/instructor/projects/new"
-            className="inline-flex items-center px-8 py-4 bg-indigo-600 text-white rounded-2xl hover:bg-indigo-500 transition-all duration-300 shadow-lg shadow-indigo-900/40 text-lg font-medium border border-indigo-400/20"
-          >
-            <Plus className="w-6 h-6 mr-3" />
-            Launch First Project
-          </a>
-        </div>
-      )}
+        )}
+      </div>
 
       {/* Submissions Modal */}
       {showSubmissions && (
-        <div className="fixed inset-0 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-          <div className="bg-slate-900 rounded-3xl shadow-2xl max-w-4xl w-full max-h-[90vh] overflow-hidden border border-white/10 flex flex-col">
-            <div className="p-8 border-b border-white/5 bg-white/5 flex items-center justify-between">
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 lg:p-12 transition-all duration-500">
+          <div className="absolute inset-0 bg-slate-950/70 backdrop-blur-md animate-in fade-in duration-500" onClick={() => setShowSubmissions(false)}></div>
+          <div className="relative w-full max-w-6xl bg-white dark:bg-slate-900 rounded-[2.5rem] border border-gray-200 dark:border-white/10 shadow-[0_50px_100px_rgba(0,0,0,0.5)] overflow-hidden flex flex-col h-[85vh] animate-in zoom-in duration-300">
+            <div className="p-8 border-b border-gray-100 dark:border-white/5 flex items-center justify-between">
               <div>
-                <h2 className="text-2xl font-light text-white">
-                  Project Submission Portal
-                </h2>
-                <p className="text-sm text-slate-400 mt-1 font-light">Review, comment, and grade student projects</p>
+                <h3 className="text-2xl font-light text-gray-900 dark:text-white tracking-tight">Engineering Audit Array</h3>
+                <p className="text-[10px] font-bold text-gray-400 dark:text-slate-500 uppercase tracking-widest mt-1">Reviewing Task ID {selectedProject?.slice(0, 8)}</p>
               </div>
               <button
-                onClick={() => {
-                  setShowSubmissions(false)
-                  setSelectedProject(null)
-                  setGradingSubmission(null)
-                  setGradeScore('')
-                  setGradeFeedback('')
-                }}
-                className="p-3 bg-white/5 hover:bg-white/10 rounded-xl text-slate-400 hover:text-white transition-all"
+                onClick={() => setShowSubmissions(false)}
+                className="p-3 hover:bg-gray-100 dark:hover:bg-white/10 rounded-2xl transition-all text-gray-400 dark:text-slate-500 hover:text-gray-900 dark:hover:text-white border border-gray-200 dark:border-white/5"
               >
                 <X className="w-6 h-6" />
               </button>
             </div>
 
-            <div className="p-8 space-y-6 overflow-y-auto">
-              {submissions.filter(s => !selectedProject || s.project_id === selectedProject).length === 0 ? (
-                <div className="text-center py-20">
-                  <div className="w-16 h-16 bg-white/5 rounded-2xl flex items-center justify-center mx-auto mb-4 border border-white/5">
-                    <Code className="w-8 h-8 text-slate-500" />
-                  </div>
-                  <h3 className="text-lg font-medium text-white mb-1">Awaiting Student Output</h3>
-                  <p className="text-slate-400 font-light text-sm">Students haven't submitted this project work yet.</p>
+            <div className="flex-1 overflow-y-auto p-10 custom-scrollbar">
+              {submissions.length === 0 ? (
+                <div className="h-full flex flex-col items-center justify-center text-gray-500 italic opacity-50">
+                  <Sparkles className="w-12 h-12 mb-4" />
+                  <p>No engineering artifacts detected for this task.</p>
                 </div>
               ) : (
-                submissions
-                  .filter(s => !selectedProject || s.project_id === selectedProject)
-                  .map((submission: any) => (
-                    <div key={submission.id} className="bg-white/5 rounded-2xl border border-white/5 p-6 hover:bg-white/10 transition-all duration-300">
-                      <div className="flex items-start justify-between mb-6">
-                        <div>
-                          <div className="flex items-center gap-3 mb-2">
-                            <div className="w-8 h-8 bg-indigo-500/20 rounded-lg flex items-center justify-center text-indigo-400 text-xs font-bold border border-indigo-500/20">
-                              {submission.student_email?.charAt(0).toUpperCase() || 'S'}
+                <div className="space-y-6">
+                  {submissions.map((submission) => (
+                    <div key={submission.id} className="bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/5 rounded-3xl p-8 transition-all hover:bg-gray-100 dark:hover:bg-white/10">
+                      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+                        <div className="space-y-4">
+                          <div className="flex items-center gap-4">
+                            <div className="w-12 h-12 bg-blue-500/10 text-blue-700 dark:text-blue-400 rounded-xl flex items-center justify-center border border-blue-500/20">
+                              <Users className="w-6 h-6" />
                             </div>
-                            <p className="font-medium text-white">
-                              {submission.student_email}
-                            </p>
+                            <div>
+                              <h4 className="font-medium text-gray-900 dark:text-white">{submission.student_name}</h4>
+                              <p className="text-xs text-gray-500 dark:text-slate-500 font-mono tracking-tighter">{submission.student_email}</p>
+                            </div>
                           </div>
-                          <p className="text-xs text-slate-500 font-light">
-                            Finalized on {new Date(submission.submitted_at).toLocaleString('en-US', {
-                              month: 'short',
-                              day: 'numeric',
-                              year: 'numeric',
-                              hour: '2-digit',
-                              minute: '2-digit'
-                            })}
-                          </p>
-                        </div>
-                        <div>
-                          {submission.graded ? (
-                            <div className="flex flex-col items-end">
-                              <span className="px-3 py-1 bg-emerald-500/10 text-emerald-400 rounded-full text-xs font-medium flex items-center gap-1.5 border border-emerald-500/20">
-                                <CheckCircle2 className="w-3.5 h-3.5" />
-                                Verified & Graded
-                              </span>
-                              <p className="text-lg font-light text-white mt-1">
-                                {submission.score}<span className="text-slate-500 text-sm">/{submission.project?.max_score || 100}</span>
-                              </p>
+                          <div className="p-4 bg-white dark:bg-black/20 rounded-2xl border border-gray-200 dark:border-white/5">
+                            <p className="text-[10px] font-bold text-gray-400 dark:text-slate-600 uppercase tracking-widest mb-2">Code Implementation URL</p>
+                            <a
+                              href={submission.submission_url}
+                              target="_blank"
+                              className="text-blue-600 dark:text-blue-400 hover:underline text-sm font-light break-all flex items-center gap-2"
+                            >
+                              <ArrowUpRight className="w-3 h-3" />
+                              {submission.submission_url}
+                            </a>
+                          </div>
+                          {submission.feedback && (
+                            <div className="p-4 bg-emerald-500/5 rounded-2xl border border-emerald-500/10">
+                              <p className="text-[10px] font-bold text-emerald-600 dark:text-emerald-500 uppercase tracking-widest mb-1">Audit Feedback</p>
+                              <p className="text-sm font-light text-gray-600 dark:text-slate-400 italic">"{submission.feedback}"</p>
                             </div>
-                          ) : (
-                            <span className="px-3 py-1 bg-amber-500/10 text-amber-400 rounded-full text-xs font-medium flex items-center gap-1.5 border border-amber-500/20">
-                              <Clock className="w-3.5 h-3.5" />
-                              Awaiting Assessment
-                            </span>
                           )}
                         </div>
-                      </div>
 
-                      <div className="mb-6">
-                        <h4 className="text-xs font-medium text-slate-500 uppercase tracking-widest mb-3">Project Deliverables</h4>
-                        <div className="bg-slate-950/50 rounded-xl p-5 border border-white/5">
-                          <pre className="text-sm text-slate-300 font-mono leading-relaxed whitespace-pre-wrap">
-                            {submission.submission_data?.text || JSON.stringify(submission.submission_data, null, 2)}
-                          </pre>
-                        </div>
-                      </div>
-
-                      {submission.attachments && submission.attachments.length > 0 && (
-                        <div className="mb-6">
-                          <h4 className="text-xs font-medium text-slate-500 uppercase tracking-widest mb-3">Assets & Files</h4>
-                          <div className="flex flex-wrap gap-2">
-                            {submission.attachments.map((attachment: string, index: number) => (
-                              <div
-                                key={index}
-                                className="px-4 py-2 bg-indigo-500/10 text-indigo-300 rounded-xl text-xs font-medium border border-indigo-500/20 flex items-center gap-2"
-                              >
-                                <Code className="w-3.5 h-3.5" />
-                                {attachment}
-                              </div>
-                            ))}
-                          </div>
-                        </div>
-                      )}
-
-                      {submission.feedback && (
-                        <div className="mb-6 p-5 bg-white/5 border border-white/5 rounded-xl">
-                          <h4 className="text-xs font-medium text-slate-400 uppercase tracking-widest mb-3">Assessment Feedback</h4>
-                          <p className="text-sm text-slate-300 font-light leading-relaxed">{submission.feedback}</p>
-                        </div>
-                      )}
-
-                      {!submission.graded && (
-                        <div className="mt-6 pt-6 border-t border-white/5">
+                        <div className="flex flex-col items-end gap-4 min-w-[240px]">
                           {gradingSubmission === submission.id ? (
-                            <div className="space-y-6">
-                              <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-                                <div className="md:col-span-1">
-                                  <label className="block text-xs font-medium text-slate-400 mb-2 uppercase tracking-widest">
-                                    Quality Score / {submission.project?.max_score || 100}
-                                  </label>
-                                  <input
-                                    type="number"
-                                    min="0"
-                                    max={submission.project?.max_score || 100}
-                                    value={gradeScore}
-                                    onChange={(e) => setGradeScore(e.target.value)}
-                                    className="w-full px-4 py-3 bg-slate-800/50 border border-white/10 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-transparent text-white transition-all font-light"
-                                    placeholder="0"
-                                  />
-                                </div>
-                                <div className="md:col-span-3">
-                                  <label className="block text-xs font-medium text-slate-400 mb-2 uppercase tracking-widest">
-                                    Strategic Feedback
-                                  </label>
-                                  <textarea
-                                    value={gradeFeedback}
-                                    onChange={(e) => setGradeFeedback(e.target.value)}
-                                    rows={3}
-                                    className="w-full px-4 py-3 bg-slate-800/50 border border-white/10 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-transparent text-white transition-all font-light resize-none"
-                                    placeholder="Provide detailed feedback on the project implementation..."
-                                  />
-                                </div>
+                            <div className="w-full space-y-4 animate-in slide-in-from-right duration-300">
+                              <div className="space-y-2">
+                                <label className="text-[10px] font-bold text-gray-400 dark:text-slate-500 uppercase tracking-widest ml-1">Assign Points</label>
+                                <input
+                                  type="number"
+                                  value={gradeScore}
+                                  onChange={(e) => setGradeScore(e.target.value)}
+                                  className="w-full px-4 py-3 bg-white dark:bg-slate-800 border border-gray-200 dark:border-white/10 rounded-xl focus:ring-2 focus:ring-blue-500 text-gray-900 dark:text-white text-sm"
+                                  placeholder="Value..."
+                                />
                               </div>
-                              <div className="flex justify-end gap-3">
+                              <div className="space-y-2">
+                                <label className="text-[10px] font-bold text-gray-400 dark:text-slate-500 uppercase tracking-widest ml-1">Technical Annotation</label>
+                                <textarea
+                                  value={gradeFeedback}
+                                  onChange={(e) => setGradeFeedback(e.target.value)}
+                                  className="w-full px-4 py-3 bg-white dark:bg-slate-800 border border-gray-200 dark:border-white/10 rounded-xl focus:ring-2 focus:ring-blue-500 text-gray-900 dark:text-white text-sm h-24 resize-none"
+                                  placeholder="Enter engineering notes..."
+                                />
+                              </div>
+                              <div className="flex gap-2">
                                 <button
-                                  onClick={() => {
-                                    setGradingSubmission(null)
-                                    setGradeScore('')
-                                    setGradeFeedback('')
-                                  }}
-                                  className="px-6 py-2.5 border border-white/10 text-slate-400 rounded-xl hover:bg-white/5 transition-all text-sm font-medium"
+                                  onClick={() => setGradingSubmission(null)}
+                                  className="flex-1 py-3 bg-gray-100 dark:bg-white/5 text-gray-500 dark:text-slate-400 rounded-xl text-[10px] font-bold uppercase transition-all"
                                 >
-                                  Discard
+                                  Cancel
                                 </button>
                                 <button
                                   onClick={() => handleGradeSubmission(submission.id)}
-                                  className="px-6 py-2.5 bg-indigo-600 text-white rounded-xl hover:bg-indigo-500 transition-all text-sm font-medium shadow-lg shadow-indigo-900/20"
+                                  className="flex-1 py-3 bg-blue-600 text-white rounded-xl text-[10px] font-bold uppercase shadow-lg shadow-blue-900/20 transition-all"
                                 >
-                                  Confirm Grade
+                                  Commit
                                 </button>
                               </div>
                             </div>
                           ) : (
-                            <button
-                              onClick={() => setGradingSubmission(submission.id)}
-                              className="w-full md:w-auto px-6 py-3 bg-indigo-600 text-white rounded-xl hover:bg-indigo-500 transition-all text-sm font-medium flex items-center justify-center gap-2 shadow-lg shadow-indigo-900/20"
-                            >
-                              <MessageSquare className="w-4 h-4" />
-                              Grade Deliverable
-                            </button>
+                            <div className="text-right space-y-4 w-full">
+                              {submission.grade !== null ? (
+                                <div className="inline-flex flex-col items-end">
+                                  <span className="text-[10px] font-bold text-emerald-600 dark:text-emerald-500 uppercase tracking-widest mb-1">Audit Complete</span>
+                                  <p className="text-4xl font-light text-gray-900 dark:text-white">{submission.grade}<span className="text-lg text-gray-400 dark:text-slate-600 ml-1">/100</span></p>
+                                </div>
+                              ) : (
+                                <div className="inline-flex flex-col items-end">
+                                  <span className="text-[10px] font-bold text-amber-600 dark:text-amber-500 uppercase tracking-widest mb-1">Awaiting Audit</span>
+                                  <p className="text-4xl font-light text-gray-300 dark:text-slate-700 italic">Nil</p>
+                                </div>
+                              )}
+                              <button
+                                onClick={() => {
+                                  setGradingSubmission(submission.id)
+                                  setGradeScore(submission.grade?.toString() || '')
+                                  setGradeFeedback(submission.feedback || '')
+                                }}
+                                className={`w-full py-4 ${submission.grade !== null ? 'bg-white dark:bg-white/5 border-gray-200 dark:border-white/10 text-gray-600 dark:text-slate-300' : 'bg-blue-600 text-white shadow-blue-900/20'} rounded-2xl text-[10px] font-bold uppercase tracking-widest border transition-all active:scale-[0.98] flex items-center justify-center gap-2`}
+                              >
+                                <Edit3 className="w-3 h-3" />
+                                {submission.grade !== null ? 'Modify Audit' : 'Initialize Audit'}
+                              </button>
+                            </div>
                           )}
                         </div>
-                      )}
+                      </div>
                     </div>
-                  ))
+                  ))}
+                </div>
               )}
             </div>
           </div>
@@ -511,10 +352,29 @@ export default function ProjectsPage() {
           33% { transform: translate(30px, -50px) scale(1.1); }
           66% { transform: translate(-20px, 20px) scale(0.9); }
         }
-        .animate-blob { animation: blob 10s infinite; }
-        .animation-delay-2000 { animation-delay: 2s; }
-        .animation-delay-4000 { animation-delay: 4s; }
+        .animate-blob { animation: blob 15s infinite; }
+        .animation-delay-2000 { animation-delay: 3s; }
       `}</style>
     </div>
+  )
+}
+
+function Edit3(props: any) {
+  return (
+    <svg
+      {...props}
+      xmlns="http://www.w3.org/2000/svg"
+      width="24"
+      height="24"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M12 20h9" />
+      <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+    </svg>
   )
 }

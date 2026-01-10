@@ -2,14 +2,16 @@
 
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
-import { BookOpen, Plus, Users, Clock, Star, Play } from 'lucide-react'
+import { BookOpen, Plus, Users, Clock, Star, Play, ChevronRight, Sparkles } from 'lucide-react'
 
 export default function CoursesPage() {
   const [courses, setCourses] = useState([])
   const [loading, setLoading] = useState(true)
+  const [mounted, setMounted] = useState(false)
   const router = useRouter()
 
   useEffect(() => {
+    setMounted(true)
     fetchCourses()
   }, [])
 
@@ -22,9 +24,7 @@ export default function CoursesPage() {
       }
 
       const response = await fetch('/api/instructor/courses', {
-        headers: {
-          'Authorization': `Bearer ${token}`
-        }
+        headers: { 'Authorization': `Bearer ${token}` }
       })
 
       if (response.ok) {
@@ -38,150 +38,129 @@ export default function CoursesPage() {
     }
   }
 
+  if (!mounted) return null
+
   if (loading) {
     return (
-      <div className="flex items-center justify-center h-64">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
+      <div className="p-8 lg:p-12 space-y-8 animate-pulse">
+        <div className="h-48 bg-gray-200 dark:bg-white/5 rounded-3xl"></div>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          {[1, 2, 3].map(i => <div key={i} className="h-64 bg-gray-200 dark:bg-white/5 rounded-2xl"></div>)}
+        </div>
       </div>
     )
   }
 
   return (
-    <div className="min-h-screen bg-slate-900 text-slate-100 p-8 space-y-8 relative overflow-hidden">
+    <div className="min-h-screen p-8 lg:p-12 space-y-12 relative overflow-hidden transition-colors duration-500">
       {/* Animated background elements */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute -top-40 -right-40 w-96 h-96 bg-blue-500 rounded-full mix-blend-overlay filter blur-3xl opacity-10 animate-blob"></div>
-        <div className="absolute -bottom-40 -left-40 w-96 h-96 bg-purple-500 rounded-full mix-blend-overlay filter blur-3xl opacity-10 animate-blob animation-delay-2000"></div>
-        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-cyan-500 rounded-full mix-blend-overlay filter blur-3xl opacity-10 animate-blob animation-delay-4000"></div>
+        <div className="absolute -top-40 -right-40 w-96 h-96 bg-blue-500/10 dark:bg-blue-500/20 rounded-full blur-3xl animate-blob"></div>
+        <div className="absolute -bottom-40 -left-40 w-96 h-96 bg-purple-500/10 dark:bg-purple-500/20 rounded-full blur-3xl animate-blob animation-delay-2000"></div>
       </div>
 
       {/* Header */}
-      <div className="bg-white/5 backdrop-blur-xl rounded-2xl p-8 border border-white/10 relative z-10 overflow-hidden">
+      <div className="bg-white/80 dark:bg-white/5 backdrop-blur-xl rounded-[2.5rem] p-10 border border-gray-200 dark:border-white/10 relative z-10 overflow-hidden shadow-2xl transition-all duration-500">
         <div className="absolute top-0 right-0 w-64 h-64 bg-blue-500/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
-        <div className="flex items-center justify-between relative z-10">
+        <div className="flex flex-col md:flex-row items-center justify-between gap-8 relative z-10">
           <div>
-            <h1 className="text-4xl font-light tracking-tight text-white mb-2">My Courses</h1>
-            <p className="text-slate-400 text-lg font-light">Manage your course content and modules</p>
+            <h1 className="text-4xl lg:text-5xl font-light tracking-tight text-gray-900 dark:text-white mb-2">Inventory Registry Slip</h1>
+            <p className="text-gray-500 dark:text-slate-400 text-lg font-light uppercase tracking-widest text-[10px]">Active Pedagogical Modules</p>
           </div>
-          <div className="flex items-center space-x-4">
+          <div className="flex items-center gap-6">
             <div className="hidden md:block">
               <div className="w-16 h-16 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-2xl flex items-center justify-center shadow-lg shadow-blue-900/20 ring-1 ring-white/10">
                 <BookOpen className="w-8 h-8 text-white" />
               </div>
             </div>
-            <a
-              href="/instructor/courses/new"
-              className="flex items-center px-6 py-3 bg-blue-600 text-white rounded-xl hover:bg-blue-500 transition-all duration-200 shadow-lg shadow-blue-900/20 font-medium border border-blue-400/20"
+            <button
+              onClick={() => router.push('/instructor/courses/new')}
+              className="px-8 py-4 bg-blue-600 text-white rounded-2xl hover:bg-blue-500 transition-all duration-300 shadow-xl shadow-blue-900/40 font-medium border border-blue-400/20 active:scale-95 flex items-center gap-2"
             >
-              <Plus className="w-5 h-5 mr-2" />
-              Create Course
-            </a>
+              <Plus className="w-5 h-5" />
+              Initialize New Module
+            </button>
           </div>
         </div>
       </div>
 
-      {/* Courses Grid */}
+      {/* Grid */}
       {courses.length > 0 ? (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 relative z-10">
           {courses.map((course: any) => (
-            <div key={course.id} className="group bg-white/5 backdrop-blur-md rounded-2xl shadow-lg border border-white/5 hover:bg-white/10 hover:-translate-y-2 transition-all duration-300 overflow-hidden">
-              <div className="p-6">
-                <div className="flex items-start justify-between mb-6">
-                  <div className="flex-1">
-                    <h3 className="text-xl font-medium text-white mb-3 group-hover:text-blue-400 transition-colors">{course.title}</h3>
-                    <p className="text-sm text-slate-400 line-clamp-2 leading-relaxed font-light">{course.description}</p>
-                  </div>
-                </div>
-
-                <div className="flex items-center justify-between mb-4">
-                  <span className="px-3 py-1 bg-blue-500/10 text-blue-300 text-sm rounded-full font-medium border border-blue-500/20">
-                    {course.age_group}
+            <div
+              key={course.id}
+              onClick={() => router.push(`/instructor/courses/${course.id}`)}
+              className="group bg-white/80 dark:bg-white/5 backdrop-blur-xl rounded-3xl border border-gray-200 dark:border-white/5 hover:border-blue-500/30 hover:shadow-[0_20px_40px_rgba(0,0,0,0.1)] dark:hover:shadow-[0_20px_40px_rgba(0,0,0,0.3)] transition-all duration-500 overflow-hidden cursor-pointer"
+            >
+              <div className="relative h-48 overflow-hidden">
+                <img
+                  src={course.course_image || "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=400"}
+                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                  alt=""
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-gray-900/80 via-transparent to-transparent opacity-60 group-hover:opacity-80 transition-opacity"></div>
+                <div className="absolute bottom-4 left-6 flex items-center gap-2">
+                  <span className="px-2 py-1 bg-blue-600 text-white text-[8px] font-bold rounded-md uppercase tracking-widest shadow-lg">
+                    {course.category}
                   </span>
-                  <div className="flex items-center text-amber-400">
-                    <Star className="w-4 h-4 mr-1 fill-current" />
-                    <span className="text-sm font-medium">{course.difficulty_level}/5</span>
-                  </div>
+                </div>
+              </div>
+
+              <div className="p-8 space-y-4">
+                <div className="space-y-2">
+                  <h3 className="text-xl font-light text-gray-900 dark:text-white truncate group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                    {course.title}
+                  </h3>
+                  <p className="text-sm text-gray-500 dark:text-slate-500 line-clamp-2 leading-relaxed font-light italic">
+                    {course.description || 'No descriptive metadata provided...'}
+                  </p>
                 </div>
 
-                <div className="grid grid-cols-2 gap-4 mb-6">
-                  <div className="flex items-center text-sm text-slate-400">
-                    <div className="p-2 bg-blue-500/10 rounded-lg mr-3 border border-blue-500/20">
-                      <BookOpen className="w-4 h-4 text-blue-400" />
+                <div className="pt-4 border-t border-gray-100 dark:border-white/5 flex items-center justify-between">
+                  <div className="flex items-center gap-4">
+                    <div className="flex items-center gap-1.5 text-[10px] font-bold text-gray-400 dark:text-slate-600 uppercase tracking-widest">
+                      <Clock className="w-3 h-3" />
+                      {course.duration_weeks} Weeks
                     </div>
-                    <div>
-                      <p className="font-medium text-white">{course.course_modules?.length || 0}</p>
-                      <p className="text-xs text-slate-500">modules</p>
-                    </div>
-                  </div>
-                  <div className="flex items-center text-sm text-slate-400">
-                    <div className="p-2 bg-emerald-500/10 rounded-lg mr-3 border border-emerald-500/20">
-                      <Users className="w-4 h-4 text-emerald-400" />
-                    </div>
-                    <div>
-                      <p className="font-medium text-white">{course.category}</p>
-                      <p className="text-xs text-slate-500">category</p>
+                    <div className="flex items-center gap-1.5 text-[10px] font-bold text-gray-400 dark:text-slate-600 uppercase tracking-widest">
+                      <Users className="w-3 h-3" />
+                      {course._count?.student_enrollments || 0}
                     </div>
                   </div>
-                </div>
-
-                {/* Video Links Display */}
-                {course.video_links && course.video_links.length > 0 && (
-                  <div className="mb-6 p-4 bg-purple-500/5 rounded-xl border border-purple-500/10">
-                    <div className="flex items-center text-sm text-purple-300 mb-2">
-                      <Play className="w-4 h-4 mr-2" />
-                      <span className="font-medium">{course.video_links.length} video{course.video_links.length !== 1 ? 's' : ''}</span>
-                    </div>
-                    <div className="space-y-1">
-                      {course.video_links.slice(0, 2).map((link: string, index: number) => (
-                        <div key={index} className="text-xs text-purple-400/70 truncate bg-purple-500/5 px-2 py-1 rounded">
-                          {link}
-                        </div>
-                      ))}
-                      {course.video_links.length > 2 && (
-                        <div className="text-xs text-purple-400/50 font-medium">
-                          +{course.video_links.length - 2} more videos
-                        </div>
-                      )}
-                    </div>
+                  <div className="w-8 h-8 rounded-full bg-blue-500/10 dark:bg-white/5 flex items-center justify-center group-hover:bg-blue-600 group-hover:text-white transition-all text-blue-500 dark:text-slate-600">
+                    <ChevronRight className="w-4 h-4" />
                   </div>
-                )}
-
-                <div className="flex space-x-3">
-                  <button
-                    onClick={() => router.push(`/instructor/courses/${course.id}`)}
-                    className="flex-1 px-4 py-3 bg-blue-600 text-white text-sm font-medium rounded-xl hover:bg-blue-500 transition-all duration-200 shadow-lg shadow-blue-900/20"
-                  >
-                    Manage Course
-                  </button>
-                  <button
-                    onClick={() => router.push(`/instructor/courses/${course.id}/modules`)}
-                    className="flex-1 px-4 py-3 border border-white/10 text-slate-300 text-sm font-medium rounded-xl hover:bg-white/5 transition-all duration-200"
-                  >
-                    View Modules
-                  </button>
                 </div>
               </div>
             </div>
           ))}
         </div>
       ) : (
-        <div className="text-center py-20 relative z-10">
-          <div className="w-24 h-24 bg-white/5 backdrop-blur-md rounded-3xl flex items-center justify-center mx-auto mb-6 border border-white/10 shadow-xl">
-            <BookOpen className="w-12 h-12 text-slate-500" />
+        <div className="relative z-10 bg-white/50 dark:bg-white/5 backdrop-blur-xl rounded-[2.5rem] border border-gray-200 dark:border-white/10 p-20 text-center shadow-2xl">
+          <div className="w-24 h-24 bg-gray-100 dark:bg-slate-800 rounded-[2rem] flex items-center justify-center mx-auto mb-8 border border-gray-200 dark:border-white/5 shadow-inner">
+            <BookOpen className="w-12 h-12 text-gray-300 dark:text-slate-700" />
           </div>
-          <h3 className="text-2xl font-light text-white mb-3">No courses yet</h3>
-          <p className="text-slate-400 mb-8 text-lg max-w-md mx-auto font-light leading-relaxed">
-            Start your teaching journey by creating your first course and sharing your knowledge with students.
-          </p>
-          <a
-            href="/instructor/courses/new"
-            className="inline-flex items-center px-8 py-4 bg-blue-600 text-white rounded-2xl hover:bg-blue-500 transition-all duration-200 shadow-lg shadow-blue-900/40 text-lg font-medium border border-blue-400/20"
+          <h2 className="text-2xl font-light text-gray-900 dark:text-white mb-4 italic">The registry is currently vacant.</h2>
+          <p className="text-gray-500 dark:text-slate-500 font-light max-w-sm mx-auto mb-10 leading-relaxed">Initialize your first curriculum module to populate the instructional array.</p>
+          <button
+            onClick={() => router.push('/instructor/courses/new')}
+            className="px-10 py-5 bg-blue-600 text-white rounded-2xl hover:bg-blue-500 transition-all font-medium shadow-xl shadow-blue-900/40"
           >
-            <Plus className="w-6 h-6 mr-3" />
-            Create Your First Course
-          </a>
+            Initialize Primary Module
+          </button>
         </div>
       )}
+
+      <style jsx>{`
+        @keyframes blob {
+          0%, 100% { transform: translate(0, 0) scale(1); }
+          33% { transform: translate(30px, -50px) scale(1.1); }
+          66% { transform: translate(-20px, 20px) scale(0.9); }
+        }
+        .animate-blob { animation: blob 15s infinite; }
+        .animation-delay-2000 { animation-delay: 3s; }
+      `}</style>
     </div>
   )
 }
