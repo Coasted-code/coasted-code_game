@@ -8,11 +8,12 @@
 
   /* Light theme colors - Professional Blue & Slate */
   --background: 210 40% 98%;
-  --foreground: 222.2 84% 4.9%;
+  /* Deep Blue-Slate for text instead of harsh black */
+  --foreground: 222.2 47.4% 11.2%;
   --card: 0 0% 100%;
-  --card-foreground: 222.2 84% 4.9%;
+  --card-foreground: 222.2 47.4% 11.2%;
   --popover: 0 0% 100%;
-  --popover-foreground: 222.2 84% 4.9%;
+  --popover-foreground: 222.2 47.4% 11.2%;
   --primary: 221.2 83.2% 53.3%;
   /* Blue-600 */
   --primary-foreground: 210 40% 98%;
@@ -95,8 +96,8 @@ body {
 html,
 body {
   background:
-    radial-gradient(1200px 600px at 10% -10%, rgba(59, 130, 246, 0.08), transparent 60%),
-    radial-gradient(1200px 600px at 110% 10%, rgba(14, 165, 233, 0.1), transparent 60%),
+    radial-gradient(1200px 600px at 10% -10%, rgba(59, 130, 246, 0.05), transparent 60%),
+    radial-gradient(1200px 600px at 110% 10%, rgba(14, 165, 233, 0.05), transparent 60%),
     hsl(var(--background));
 }
 

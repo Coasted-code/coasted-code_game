@@ -371,6 +371,24 @@ export default function InstructorDashboard() {
               Manage items <span className="ml-1 transition-transform group-hover:translate-x-1">→</span>
             </div>
           </a>
+
+          <a
+            href="/instructor/projects"
+            className="group p-6 bg-slate-50 dark:bg-slate-700/30 rounded-2xl border border-slate-200 dark:border-slate-600 hover:border-purple-400 dark:hover:border-purple-500 hover:shadow-md hover:-translate-y-1 transition-all duration-300"
+          >
+            <div className="flex items-center mb-4">
+              <div className="p-3 bg-purple-100 dark:bg-purple-900/40 rounded-xl text-purple-600 dark:text-purple-400 group-hover:scale-110 transition-transform">
+                <FileText className="w-6 h-6" />
+              </div>
+              <div className="ml-4">
+                <h3 className="font-bold text-slate-900 dark:text-white group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors">Projects</h3>
+                <p className="text-sm text-slate-500 dark:text-slate-400">Manage projects</p>
+              </div>
+            </div>
+            <div className="text-xs text-purple-600 dark:text-purple-400 font-medium flex items-center">
+              Manage items <span className="ml-1 transition-transform group-hover:translate-x-1">→</span>
+            </div>
+          </a>
         </div>
       </div>
     </div >

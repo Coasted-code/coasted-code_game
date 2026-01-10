@@ -166,6 +166,13 @@ export default function StudentOverview() {
       icon: MessageSquare,
       href: '/student/messages',
       color: 'bg-indigo-100 text-indigo-600 dark:bg-indigo-900/30 dark:text-indigo-400'
+    },
+    {
+      title: 'View Assignments',
+      description: 'Check your pending work',
+      icon: FileText,
+      href: '/student/assignments',
+      color: 'bg-amber-100 text-amber-600 dark:bg-amber-900/30 dark:text-amber-400'
     }
   ]
 
