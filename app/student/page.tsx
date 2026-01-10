@@ -3,14 +3,14 @@
 import { useState, useEffect } from 'react'
 import { useAuth } from '@/lib/supabase/auth'
 import { supabase } from '@/lib/supabase/client'
-import { 
-  BookOpen, 
-  Folder, 
-  CheckSquare, 
-  FileText, 
-  MessageSquare, 
-  Gamepad2, 
-  Shield, 
+import {
+  BookOpen,
+  Folder,
+  CheckSquare,
+  FileText,
+  MessageSquare,
+  Gamepad2,
+  Shield,
   Settings,
   TrendingUp,
   Clock,
@@ -73,7 +73,7 @@ export default function StudentOverview() {
         // Use API endpoint to fetch age group and meet link (bypasses RLS)
         const response = await fetch(`/api/student/meet-link?student_email=${encodeURIComponent(user.email)}`);
         const data = await response.json();
-        
+
         if (data.success) {
           if (data.ageGroup) {
             setStudentAgeGroup(data.ageGroup);
@@ -85,7 +85,7 @@ export default function StudentOverview() {
         } else {
           console.error('Meet link API error:', data.error);
         }
-        
+
         // Also fetch student name directly
         const { data: enrollment, error: enrollmentError } = await supabase
           .from('enrollments')
@@ -129,7 +129,7 @@ export default function StudentOverview() {
       try {
         const response = await fetch(`/api/student/schedule?student_email=${encodeURIComponent(user.email)}`);
         const data = await response.json();
-        
+
         if (data.success) {
           setScheduledPrograms(data.schedule || []);
         }
@@ -151,21 +151,21 @@ export default function StudentOverview() {
       description: 'Resume your current module',
       icon: BookOpen,
       href: '/student/modules',
-      color: 'bg-blue-500 hover:bg-blue-600'
+      color: 'bg-blue-100 text-blue-600 dark:bg-blue-900/30 dark:text-blue-400'
     },
     {
       title: 'View Projects',
       description: 'Check your project progress',
       icon: Folder,
       href: '/student/projects',
-      color: 'bg-green-500 hover:bg-green-600'
+      color: 'bg-sky-100 text-sky-600 dark:bg-sky-900/30 dark:text-sky-400'
     },
     {
       title: 'Messages',
       description: 'Read instructor messages',
       icon: MessageSquare,
       href: '/student/messages',
-      color: 'bg-orange-500 hover:bg-orange-600'
+      color: 'bg-indigo-100 text-indigo-600 dark:bg-indigo-900/30 dark:text-indigo-400'
     }
   ]
 
@@ -189,13 +189,13 @@ export default function StudentOverview() {
   return (
     <div className="space-y-6">
       {/* Welcome Header */}
-      <div className="bg-gradient-to-r from-blue-600 to-purple-600 rounded-2xl p-6 text-white">
+      <div className="bg-gradient-to-r from-blue-600 to-cyan-600 rounded-2xl p-6 text-white shadow-lg">
         <div className="flex items-center justify-between">
           <div>
             <h1 className="text-2xl font-bold mb-2">
               Welcome back, {studentName}! 👋
             </h1>
-            <p className="text-blue-100">
+            <p className="text-blue-50">
               Ready to continue your coding journey? Let's make today productive!
             </p>
           </div>
@@ -212,63 +212,65 @@ export default function StudentOverview() {
         </div>
       </div>
 
-      {/* Join Class Section - Always Visible */}
-      <div className="bg-gradient-to-br from-green-500 via-emerald-500 to-teal-600 rounded-2xl shadow-xl border-2 border-green-400/50 p-6 mb-6">
-        <div className="flex items-center justify-between mb-4">
+      {/* Join Class Section - High Class Style */}
+      <div className="bg-white dark:bg-slate-800 rounded-2xl shadow-xl border border-blue-100 dark:border-slate-700 p-6 mb-6 overflow-hidden relative group">
+        <div className="absolute top-0 right-0 w-64 h-64 bg-blue-500/5 rounded-full blur-3xl -tranislate-y-1/2 translate-x-1/2"></div>
+
+        <div className="flex items-center justify-between mb-6 relative z-10">
           <div className="flex items-center gap-4">
-            <div className="w-16 h-16 rounded-xl bg-white/20 backdrop-blur-sm flex items-center justify-center border-2 border-white/30">
-              <Video className="w-8 h-8 text-white" />
+            <div className="w-14 h-14 rounded-xl bg-blue-600 flex items-center justify-center shadow-lg shadow-blue-500/20">
+              <Video className="w-7 h-7 text-white" />
             </div>
             <div>
-              <h2 className="text-2xl font-bold text-white mb-1">Join Class</h2>
-              <p className="text-green-50 text-sm">
-                {scheduledMeets.length > 0 
+              <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-1">Live Classes</h2>
+              <p className="text-slate-500 dark:text-slate-400 text-sm">
+                {scheduledMeets.length > 0
                   ? `${scheduledMeets.length} scheduled class${scheduledMeets.length !== 1 ? 'es' : ''} available`
                   : 'Your instructor will schedule classes here'}
               </p>
             </div>
           </div>
           {studentAgeGroup && (
-            <span className="hidden md:inline-flex items-center px-4 py-2 bg-white/20 backdrop-blur-sm text-white text-sm font-medium rounded-lg border border-white/30">
+            <span className="hidden md:inline-flex items-center px-4 py-2 bg-slate-50 dark:bg-slate-700/50 text-slate-700 dark:text-slate-300 text-sm font-medium rounded-lg border border-slate-200 dark:border-slate-600">
               Age Group: {studentAgeGroup}
             </span>
           )}
         </div>
 
         {scheduledMeets.length > 0 ? (
-          <div className="space-y-3">
+          <div className="space-y-3 relative z-10">
             {scheduledMeets.slice(0, 3).map((meet) => (
-              <div key={meet.id} className="bg-white/95 backdrop-blur-sm rounded-xl p-4 border border-white/30 shadow-lg">
+              <div key={meet.id} className="bg-slate-50 dark:bg-slate-900/50 rounded-xl p-4 border border-slate-200 dark:border-slate-700 transition-all hover:border-blue-300 dark:hover:border-blue-700">
                 <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
                   <div className="flex-1">
-                    <h3 className="font-bold text-slate-900 mb-1 text-lg">{meet.title || 'Scheduled Class'}</h3>
+                    <h3 className="font-bold text-slate-900 dark:text-white mb-1 text-lg">{meet.title || 'Scheduled Class'}</h3>
                     {meet.description && (
-                      <p className="text-sm text-slate-600 mb-2">{meet.description}</p>
+                      <p className="text-sm text-slate-600 dark:text-slate-400 mb-2">{meet.description}</p>
                     )}
-                    <div className="flex flex-wrap items-center gap-4 text-sm text-slate-600">
+                    <div className="flex flex-wrap items-center gap-4 text-sm text-slate-600 dark:text-slate-400">
                       <div className="flex items-center gap-1">
-                        <Calendar className="w-4 h-4 text-emerald-600" />
-                        <span className="font-medium">{new Date(meet.startTime).toLocaleDateString('en-US', { 
+                        <Calendar className="w-4 h-4 text-blue-600" />
+                        <span className="font-medium">{new Date(meet.startTime).toLocaleDateString('en-US', {
                           weekday: 'short',
-                          month: 'short', 
-                          day: 'numeric' 
+                          month: 'short',
+                          day: 'numeric'
                         })}</span>
                       </div>
                       <div className="flex items-center gap-1">
-                        <Clock className="w-4 h-4 text-emerald-600" />
-                        <span className="font-medium">{new Date(meet.startTime).toLocaleTimeString('en-US', { 
-                          hour: '2-digit', 
+                        <Clock className="w-4 h-4 text-blue-600" />
+                        <span className="font-medium">{new Date(meet.startTime).toLocaleTimeString('en-US', {
+                          hour: '2-digit',
                           minute: '2-digit',
                           hour12: true
-                        })} - {new Date(meet.endTime).toLocaleTimeString('en-US', { 
-                          hour: '2-digit', 
+                        })} - {new Date(meet.endTime).toLocaleTimeString('en-US', {
+                          hour: '2-digit',
                           minute: '2-digit',
                           hour12: true
                         })}</span>
                       </div>
                       {meet.instructor && (
                         <div className="flex items-center gap-1">
-                          <Users className="w-4 h-4 text-emerald-600" />
+                          <Users className="w-4 h-4 text-blue-600" />
                           <span className="font-medium">{meet.instructor.name}</span>
                         </div>
                       )}
@@ -278,34 +280,31 @@ export default function StudentOverview() {
                     href={meet.meetingLink}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-bold px-6 py-3 rounded-xl transition-all shadow-lg hover:shadow-xl transform hover:scale-105 text-base"
+                    className="inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold px-6 py-3 rounded-xl transition-all shadow-md hover:shadow-lg text-sm"
                   >
-                    <Video className="w-5 h-5" />
+                    <Video className="w-4 h-4" />
                     <span>Join Class</span>
-                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                    </svg>
                   </a>
                 </div>
               </div>
             ))}
             {scheduledMeets.length > 3 && (
               <div className="text-center pt-2">
-                <p className="text-white/80 text-sm">
+                <p className="text-slate-500 text-sm">
                   +{scheduledMeets.length - 3} more scheduled class{scheduledMeets.length - 3 !== 1 ? 'es' : ''}
                 </p>
               </div>
             )}
           </div>
         ) : (
-          <div className="bg-white/95 backdrop-blur-sm rounded-xl p-6 border border-white/30 text-center">
-            <div className="flex flex-col items-center justify-center py-4">
-              <div className="w-16 h-16 rounded-full bg-emerald-100 flex items-center justify-center mb-4">
-                <Video className="w-8 h-8 text-emerald-600" />
+          <div className="bg-slate-50 dark:bg-slate-900/50 rounded-xl p-8 border border-slate-200 dark:border-slate-700 text-center relative z-10">
+            <div className="flex flex-col items-center justify-center">
+              <div className="w-16 h-16 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center mb-4">
+                <Video className="w-8 h-8 text-slate-400" />
               </div>
-              <h3 className="text-lg font-semibold text-slate-900 mb-2">No Classes Scheduled Yet</h3>
-              <p className="text-slate-600 text-sm mb-4 max-w-md">
-                Your instructor will schedule classes here. Check back soon for upcoming sessions!
+              <h3 className="text-lg font-semibold text-slate-900 dark:text-white mb-2">No Classes Scheduled</h3>
+              <p className="text-slate-600 dark:text-slate-400 text-sm mb-4 max-w-md mx-auto">
+                Check back later. Your instructors will post live sessions here.
               </p>
               {studentAgeGroup && (
                 <p className="text-xs text-slate-500">
@@ -331,8 +330,8 @@ export default function StudentOverview() {
           </div>
           <div className="mt-2">
             <div className="w-full bg-slate-200 dark:bg-slate-700 rounded-full h-2">
-              <div 
-                className="bg-blue-500 h-2 rounded-full" 
+              <div
+                className="bg-blue-500 h-2 rounded-full"
                 style={{ width: `${(stats.completedModules / stats.totalModules) * 100}%` }}
               ></div>
             </div>
@@ -347,12 +346,12 @@ export default function StudentOverview() {
                 {stats.completedProjects}/{stats.totalProjects}
               </p>
             </div>
-            <Folder className="w-8 h-8 text-green-500" />
+            <Folder className="w-8 h-8 text-sky-500" />
           </div>
           <div className="mt-2">
             <div className="w-full bg-slate-200 dark:bg-slate-700 rounded-full h-2">
-              <div 
-                className="bg-green-500 h-2 rounded-full" 
+              <div
+                className="bg-sky-500 h-2 rounded-full"
                 style={{ width: `${(stats.completedProjects / stats.totalProjects) * 100}%` }}
               ></div>
             </div>
@@ -367,12 +366,12 @@ export default function StudentOverview() {
                 {stats.completedTasks}/{stats.totalTasks}
               </p>
             </div>
-            <CheckSquare className="w-8 h-8 text-purple-500" />
+            <CheckSquare className="w-8 h-8 text-indigo-500" />
           </div>
           <div className="mt-2">
             <div className="w-full bg-slate-200 dark:bg-slate-700 rounded-full h-2">
-              <div 
-                className="bg-purple-500 h-2 rounded-full" 
+              <div
+                className="bg-indigo-500 h-2 rounded-full"
                 style={{ width: `${(stats.completedTasks / stats.totalTasks) * 100}%` }}
               ></div>
             </div>
@@ -388,7 +387,7 @@ export default function StudentOverview() {
               </p>
               <p className="text-xs text-slate-500 dark:text-slate-400">Pending</p>
             </div>
-            <FileText className="w-8 h-8 text-orange-500" />
+            <FileText className="w-8 h-8 text-slate-500" />
           </div>
         </div>
       </div>
@@ -406,7 +405,7 @@ export default function StudentOverview() {
                 className="bg-white dark:bg-slate-800 rounded-xl p-6 shadow-sm border border-slate-200 dark:border-slate-700 hover:shadow-md transition-all duration-200 group"
               >
                 <div className={`w-12 h-12 ${action.color} rounded-lg flex items-center justify-center mb-4 group-hover:scale-110 transition-transform`}>
-                  <Icon className="w-6 h-6 text-white" />
+                  <Icon className="w-6 h-6" />
                 </div>
                 <h3 className="font-semibold text-slate-900 dark:text-white mb-2">{action.title}</h3>
                 <p className="text-sm text-slate-600 dark:text-slate-400">{action.description}</p>
@@ -417,17 +416,17 @@ export default function StudentOverview() {
       </div>
 
 
-       {/* Scheduled Programs */}
-       {scheduledPrograms.length > 0 && (
-         <div className="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 p-6">
-           <div className="flex items-center justify-between mb-4">
-             <h2 className="text-lg font-semibold text-slate-900 dark:text-white">Upcoming Programs</h2>
-             {studentAgeGroup && (
-               <span className="text-xs text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-900/20 px-2 py-1 rounded-full">
-                 Age Group: {studentAgeGroup}
-               </span>
-             )}
-           </div>
+      {/* Scheduled Programs */}
+      {scheduledPrograms.length > 0 && (
+        <div className="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 p-6">
+          <div className="flex items-center justify-between mb-4">
+            <h2 className="text-lg font-semibold text-slate-900 dark:text-white">Upcoming Programs</h2>
+            {studentAgeGroup && (
+              <span className="text-xs text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-900/20 px-2 py-1 rounded-full">
+                Age Group: {studentAgeGroup}
+              </span>
+            )}
+          </div>
           <div className="space-y-4">
             {scheduledPrograms.slice(0, 3).map((program) => (
               <div key={program.id} className="flex items-center space-x-4 p-3 rounded-lg bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800">
