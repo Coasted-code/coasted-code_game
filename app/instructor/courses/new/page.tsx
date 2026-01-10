@@ -2,7 +2,25 @@
 
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
-import { Plus, X, Play, Eye, ArrowLeft, Save, Sparkles, Layout, Info } from 'lucide-react'
+import {
+  Plus,
+  X,
+  Play,
+  Eye,
+  ArrowLeft,
+  Save,
+  Sparkles,
+  Layout,
+  Info,
+  Target,
+  BookOpen,
+  Clock,
+  Users,
+  Activity,
+  Layers,
+  CheckCircle2,
+  AlertCircle
+} from 'lucide-react'
 import VideoPlayer from '@/lib/video-player'
 
 export default function NewCoursePage() {
@@ -54,14 +72,6 @@ export default function NewCoursePage() {
   }
   const removePrerequisite = (index: number) => setCourseData({ ...courseData, prerequisites: courseData.prerequisites.filter((_, i) => i !== index) })
 
-  const addTag = () => setCourseData({ ...courseData, tags: [...courseData.tags, ''] })
-  const updateTag = (index: number, value: string) => {
-    const tags = [...courseData.tags]
-    tags[index] = value
-    setCourseData({ ...courseData, tags: tags })
-  }
-  const removeTag = (index: number) => setCourseData({ ...courseData, tags: courseData.tags.filter((_, i) => i !== index) })
-
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setIsLoading(true)
@@ -69,9 +79,7 @@ export default function NewCoursePage() {
 
     try {
       const instructorData = localStorage.getItem('instructorData')
-      if (!instructorData) {
-        throw new Error('Please log in again')
-      }
+      if (!instructorData) throw new Error('Authentication session expired. Please sign in.')
       const { id: instructorId } = JSON.parse(instructorData)
 
       const response = await fetch('/api/instructor/courses', {
@@ -84,10 +92,10 @@ export default function NewCoursePage() {
       if (data.success) {
         router.push('/instructor/courses')
       } else {
-        setError(data.message || 'Failed to create course')
+        setError(data.message || 'Failed to initialize course module.')
       }
     } catch (err: any) {
-      setError(err.message || 'An unexpected error occurred')
+      setError(err.message || 'A transmission error occurred.')
     } finally {
       setIsLoading(false)
     }
@@ -95,154 +103,181 @@ export default function NewCoursePage() {
 
   if (!mounted) return null
 
+  const InputWrapper = ({ label, children, tip }: { label: string, children: React.ReactNode, tip?: string }) => (
+    <div className="space-y-3">
+      <div className="flex items-center justify-between px-1">
+        <label className="text-[11px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-[0.2em]">{label}</label>
+        {tip && <span className="text-[10px] text-slate-400 font-medium italic opacity-60">{tip}</span>}
+      </div>
+      {children}
+    </div>
+  )
+
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-900 text-gray-900 dark:text-slate-100 p-8 lg:p-12 space-y-12 relative overflow-hidden transition-colors duration-500">
-      {/* Animated background elements */}
+    <div className="min-h-screen p-8 lg:p-12 pb-24 space-y-12 relative overflow-hidden transition-colors duration-500 font-plus-jakarta">
+      {/* Background Decor */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-blue-500/10 dark:bg-blue-500/20 rounded-full blur-3xl animate-blob"></div>
-        <div className="absolute bottom-0 left-0 w-96 h-96 bg-purple-500/10 dark:bg-purple-500/20 rounded-full blur-3xl animate-blob animation-delay-2000"></div>
+        <div className="absolute top-[10%] right-[10%] w-[500px] h-[500px] bg-blue-500/[0.03] rounded-full blur-[120px]"></div>
+        <div className="absolute bottom-[10%] left-[10%] w-[400px] h-[400px] bg-indigo-500/[0.03] rounded-full blur-[100px]"></div>
       </div>
 
       <div className="relative z-10 max-w-5xl mx-auto space-y-12">
         {/* Header */}
-        <div className="bg-white/80 dark:bg-white/5 backdrop-blur-xl rounded-[2.5rem] p-10 border border-gray-200 dark:border-white/10 relative overflow-hidden shadow-2xl transition-all">
-          <div className="absolute top-0 right-0 w-64 h-64 bg-blue-500/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
-          <div className="flex flex-col md:flex-row items-center gap-8 relative z-10">
+        <div className="cc-glass rounded-[3rem] p-10 lg:p-16 border shadow-2xl relative overflow-hidden group">
+          <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-blue-500/[0.05] dark:bg-blue-400/[0.02] rounded-full blur-[80px] -translate-y-1/2 translate-x-1/2"></div>
+          <div className="flex flex-col md:flex-row items-center gap-10 relative z-10">
             <button
               onClick={() => router.push('/instructor/courses')}
-              className="p-3 hover:bg-gray-100 dark:hover:bg-white/10 rounded-2xl transition-all text-gray-500 dark:text-slate-400 group border border-gray-200 dark:border-white/5"
+              className="p-4 bg-white/50 dark:bg-white/[0.03] hover:bg-white dark:hover:bg-white/[0.08] rounded-[1.5rem] transition-all text-slate-400 hover:text-blue-500 border border-slate-200 dark:border-white/10 shadow-sm group"
             >
               <ArrowLeft className="w-6 h-6 group-hover:-translate-x-1 transition-transform" />
             </button>
             <div>
-              <h1 className="text-4xl lg:text-5xl font-light tracking-tight text-gray-900 dark:text-white">Initialize Digital Module</h1>
-              <p className="text-gray-500 dark:text-slate-400 text-lg font-light mt-1">Configure pedagogical parameters for local deployment.</p>
+              <div className="flex items-center gap-3 mb-3">
+                <div className="w-2 h-2 rounded-full bg-blue-500 animate-pulse"></div>
+                <span className="text-[10px] font-bold text-slate-500 uppercase tracking-[0.3em]">New Module Initialization</span>
+              </div>
+              <h1 className="text-5xl lg:text-6xl font-bold tracking-tight text-slate-900 dark:text-white leading-tight">Create <span className="text-blue-600 dark:text-blue-400">Course</span></h1>
+              <p className="text-slate-500 dark:text-slate-400 text-lg font-light mt-2 max-w-xl">Configure structural identity and digital assets for your new curriculum module.</p>
             </div>
           </div>
         </div>
 
         {error && (
-          <div className="bg-red-500/10 border border-red-500/20 text-red-600 dark:text-red-200 px-6 py-4 rounded-[1.5rem] backdrop-blur-sm flex items-center gap-3">
-            <Info className="w-5 h-5" />
-            <p className="font-medium">{error}</p>
+          <div className="bg-red-500/[0.08] border border-red-500/20 text-red-600 dark:text-red-400 px-8 py-5 rounded-[2rem] backdrop-blur-md flex items-center gap-4 animate-in slide-in-from-top-4 duration-500">
+            <AlertCircle className="w-6 h-6" />
+            <p className="font-semibold tracking-tight">{error}</p>
           </div>
         )}
 
-        <form onSubmit={handleSubmit} className="space-y-12 pb-24">
-          {/* Section 1: Core Logistics */}
-          <div className="bg-white/80 dark:bg-white/5 backdrop-blur-md rounded-[2.5rem] p-10 lg:p-12 border border-gray-200 dark:border-white/10 shadow-xl space-y-10">
-            <div className="flex items-center gap-4">
-              <div className="w-12 h-12 bg-blue-600 dark:bg-blue-500 text-white rounded-[1.25rem] flex items-center justify-center font-bold shadow-lg shadow-blue-900/20">1</div>
-              <h2 className="text-2xl font-light text-gray-900 dark:text-white">Core Protocol Identity</h2>
+        <form onSubmit={handleSubmit} className="space-y-16">
+          {/* Section 1: Core Parameters */}
+          <div className="cc-glass rounded-[3.5rem] p-12 lg:p-16 border shadow-2xl space-y-12">
+            <div className="flex items-center gap-5">
+              <div className="w-14 h-14 bg-gradient-to-br from-blue-600 to-indigo-600 text-white rounded-[1.5rem] flex items-center justify-center text-xl font-bold shadow-xl shadow-blue-900/40 ring-1 ring-white/20">01</div>
+              <div>
+                <h2 className="text-3xl font-bold text-slate-900 dark:text-white tracking-tight">Identity & Logistics</h2>
+                <p className="text-slate-500 text-sm font-medium">Define the core metadata for this module.</p>
+              </div>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
-              <div className="md:col-span-2 space-y-3">
-                <label className="text-[10px] font-bold text-gray-400 dark:text-slate-500 uppercase tracking-widest ml-1">Module Title</label>
-                <input
-                  type="text"
-                  required
-                  value={courseData.title}
-                  onChange={(e) => setCourseData({ ...courseData, title: e.target.value })}
-                  className="w-full px-6 py-5 bg-gray-50 dark:bg-slate-800/50 border border-gray-200 dark:border-white/10 rounded-2xl focus:ring-2 focus:ring-blue-500 focus:border-transparent text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-slate-500 transition-all font-light"
-                  placeholder="e.g., Quantum Mechanics for Biological Entities"
-                />
+              <div className="md:col-span-2">
+                <InputWrapper label="Module Title" tip="Professional & descriptive">
+                  <input
+                    type="text"
+                    required
+                    value={courseData.title}
+                    onChange={(e) => setCourseData({ ...courseData, title: e.target.value })}
+                    className="cc-input w-full px-8 py-5 bg-white/50 dark:bg-[#0B0F1A]/50 border-slate-200 dark:border-white/10 rounded-2xl text-lg font-medium"
+                    placeholder="e.g., Introduction to Neural Networks"
+                  />
+                </InputWrapper>
               </div>
 
-              <div className="space-y-3">
-                <label className="text-[10px] font-bold text-gray-400 dark:text-slate-500 uppercase tracking-widest ml-1">Demographic Focus</label>
-                <div className="relative">
-                  <select
-                    value={courseData.age_group}
-                    onChange={(e) => setCourseData({ ...courseData, age_group: e.target.value })}
-                    className="w-full px-6 py-5 bg-gray-50 dark:bg-slate-800/50 border border-gray-200 dark:border-white/10 rounded-2xl focus:ring-2 focus:ring-blue-500 focus:border-transparent text-gray-900 dark:text-white transition-all appearance-none cursor-pointer font-light"
-                  >
-                    <option value="6-9">Ages 6-9 (Early Elementary)</option>
-                    <option value="10-13">Ages 10-13 (Middle School)</option>
-                    <option value="14-17">Ages 14-17 (High School)</option>
-                  </select>
-                </div>
-              </div>
-
-              <div className="space-y-3">
-                <label className="text-[10px] font-bold text-gray-400 dark:text-slate-500 uppercase tracking-widest ml-1">Complexity Gradient</label>
-                <select
-                  value={courseData.difficulty_level}
-                  onChange={(e) => setCourseData({ ...courseData, difficulty_level: parseInt(e.target.value) })}
-                  className="w-full px-6 py-5 bg-gray-50 dark:bg-slate-800/50 border border-gray-200 dark:border-white/10 rounded-2xl focus:ring-2 focus:ring-blue-500 focus:border-transparent text-gray-900 dark:text-white transition-all appearance-none cursor-pointer font-light"
-                >
-                  <option value={1}>1 - Intro</option>
-                  <option value={2}>2 - Foundation</option>
-                  <option value={3}>3 - Intermediate</option>
-                  <option value={4}>4 - Advanced</option>
-                  <option value={5}>5 - Mastery</option>
-                </select>
-              </div>
-
-              <div className="md:col-span-2 space-y-3">
-                <label className="text-[10px] font-bold text-gray-400 dark:text-slate-500 uppercase tracking-widest ml-1">Structural Classification</label>
+              <InputWrapper label="Course Category" tip="System classification">
                 <select
                   value={courseData.category}
                   onChange={(e) => setCourseData({ ...courseData, category: e.target.value })}
-                  className="w-full px-6 py-5 bg-gray-50 dark:bg-slate-800/50 border border-gray-200 dark:border-white/10 rounded-2xl focus:ring-2 focus:ring-blue-500 focus:border-transparent text-gray-900 dark:text-white transition-all appearance-none cursor-pointer font-light"
+                  className="cc-input w-full px-8 py-5 bg-white/50 dark:bg-[#0B0F1A]/50 border-slate-200 dark:border-white/10 rounded-2xl appearance-none cursor-pointer font-medium"
                 >
-                  <option value="coding">Coding</option>
-                  <option value="robotics">Robotics</option>
+                  <option value="coding">Coding & Development</option>
+                  <option value="robotics">Robotics Engineering</option>
                   <option value="ai">Artificial Intelligence</option>
-                  <option value="general">General Science</option>
+                  <option value="general">General Technology</option>
                 </select>
-              </div>
+              </InputWrapper>
+
+              <InputWrapper label="Age Group" tip="Target demographic">
+                <select
+                  value={courseData.age_group}
+                  onChange={(e) => setCourseData({ ...courseData, age_group: e.target.value })}
+                  className="cc-input w-full px-8 py-5 bg-white/50 dark:bg-[#0B0F1A]/50 border-slate-200 dark:border-white/10 rounded-2xl appearance-none cursor-pointer font-medium"
+                >
+                  <option value="6-9">Ages 6 - 9 (Early Learner)</option>
+                  <option value="10-13">Ages 10 - 13 (Intermediate)</option>
+                  <option value="14-17">Ages 14 - 17 (Advanced)</option>
+                </select>
+              </InputWrapper>
+
+              <InputWrapper label="Difficulty Level" tip="Mastery depth">
+                <div className="flex items-center gap-4 bg-white/50 dark:bg-[#0B0F1A]/50 border border-slate-200 dark:border-white/10 rounded-2xl p-2 px-6">
+                  <span className="text-sm font-bold text-slate-400">1</span>
+                  <input
+                    type="range"
+                    min="1"
+                    max="5"
+                    step="1"
+                    value={courseData.difficulty_level}
+                    onChange={(e) => setCourseData({ ...courseData, difficulty_level: parseInt(e.target.value) })}
+                    className="flex-1 h-1.5 bg-slate-200 dark:bg-slate-800 rounded-full appearance-none cursor-pointer accent-blue-600"
+                  />
+                  <span className="text-sm font-bold text-blue-600 dark:text-blue-400">Lv.{courseData.difficulty_level}</span>
+                </div>
+              </InputWrapper>
+
+              <InputWrapper label="Duration (Weeks)" tip="Instructional cycle">
+                <input
+                  type="number"
+                  min="1"
+                  value={courseData.duration_weeks}
+                  onChange={(e) => setCourseData({ ...courseData, duration_weeks: parseInt(e.target.value) || 1 })}
+                  className="cc-input w-full px-8 py-5 bg-white/50 dark:bg-[#0B0F1A]/50 border-slate-200 dark:border-white/10 rounded-2xl font-bold"
+                />
+              </InputWrapper>
             </div>
 
-            <div className="space-y-3">
-              <label className="text-[10px] font-bold text-gray-400 dark:text-slate-500 uppercase tracking-widest ml-1">Abstract Implementation</label>
+            <InputWrapper label="Module Abstract" tip="High-level description">
               <textarea
                 required
-                rows={6}
+                rows={5}
                 value={courseData.description}
                 onChange={(e) => setCourseData({ ...courseData, description: e.target.value })}
-                className="w-full px-6 py-5 bg-gray-50 dark:bg-slate-800/50 border border-gray-200 dark:border-white/10 rounded-2xl focus:ring-2 focus:ring-blue-500 focus:border-transparent text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-slate-500 transition-all resize-none font-light leading-relaxed"
-                placeholder="Declare the modules pedagogical intent and structural overview..."
+                className="cc-input w-full px-8 py-5 bg-white/50 dark:bg-[#0B0F1A]/50 border-slate-200 dark:border-white/10 rounded-3xl resize-none font-light leading-relaxed text-base"
+                placeholder="Describe the learning path and key takeaways of this module..."
               />
-            </div>
+            </InputWrapper>
           </div>
 
-          {/* Section 2: Endpoints */}
-          <div className="bg-white/80 dark:bg-white/5 backdrop-blur-md rounded-[2.5rem] p-10 lg:p-12 border border-gray-200 dark:border-white/10 shadow-xl space-y-10">
+          {/* Section 2: Learning Outcomes */}
+          <div className="cc-glass rounded-[3.5rem] p-12 lg:p-16 border shadow-2xl space-y-12">
             <div className="flex items-center justify-between">
-              <div className="flex items-center gap-4">
-                <div className="w-12 h-12 bg-emerald-600 dark:bg-emerald-500 text-white rounded-[1.25rem] flex items-center justify-center font-bold shadow-lg shadow-emerald-900/20">2</div>
-                <h2 className="text-2xl font-light text-gray-900 dark:text-white">Success Verification Endpoints</h2>
+              <div className="flex items-center gap-5">
+                <div className="w-14 h-14 bg-gradient-to-br from-emerald-600 to-teal-600 text-white rounded-[1.5rem] flex items-center justify-center text-xl font-bold shadow-xl shadow-emerald-900/40 ring-1 ring-white/20">02</div>
+                <div>
+                  <h2 className="text-3xl font-bold text-slate-900 dark:text-white tracking-tight">Learning Outcomes</h2>
+                  <p className="text-slate-500 text-sm font-medium">Define verifiable achievement markers.</p>
+                </div>
               </div>
               <button
                 type="button"
                 onClick={addObjective}
-                className="text-xs font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-widest flex items-center gap-2 hover:opacity-70 transition-opacity"
+                className="p-3 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 rounded-xl hover:bg-emerald-500/20 transition-all border border-emerald-500/20"
               >
-                <Plus className="w-4 h-4" /> Add Array Endpoint
+                <Plus className="w-5 h-5" />
               </button>
             </div>
 
             <div className="space-y-4">
               {courseData.learning_objectives.map((objective, index) => (
-                <div key={index} className="flex gap-4 group">
+                <div key={index} className="flex gap-4 group animate-in slide-in-from-left-4 duration-300">
                   <div className="flex-1 relative">
-                    <span className="absolute left-6 top-1/2 -translate-y-1/2 text-[10px] font-mono text-gray-400 dark:text-slate-500">
-                      {index + 1}.
-                    </span>
+                    <div className="absolute left-6 top-1/2 -translate-y-1/2 w-8 h-8 rounded-lg bg-slate-100 dark:bg-white/5 flex items-center justify-center text-[11px] font-bold text-slate-400 border border-slate-200 dark:border-white/5">
+                      {index + 1}
+                    </div>
                     <input
                       type="text"
                       value={objective}
                       onChange={(e) => updateObjective(index, e.target.value)}
-                      className="w-full pl-12 pr-6 py-5 bg-gray-50 dark:bg-slate-800/50 border border-gray-200 dark:border-white/10 rounded-2xl focus:ring-2 focus:ring-emerald-500 focus:border-transparent text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-slate-500 transition-all font-light"
-                      placeholder="Declare verified outcome..."
+                      className="cc-input w-full pl-20 pr-8 py-5 bg-white/50 dark:bg-[#0B0F1A]/50 border-slate-200 dark:border-white/10 rounded-2xl font-medium"
+                      placeholder="e.g., Master the fundamentals of state management"
                     />
                   </div>
                   {courseData.learning_objectives.length > 1 && (
                     <button
                       type="button"
                       onClick={() => removeObjective(index)}
-                      className="p-4 text-gray-400 hover:text-red-500 hover:bg-red-500/10 rounded-2xl transition-all"
+                      className="p-5 text-slate-300 hover:text-red-500 hover:bg-red-500/5 rounded-2xl transition-all"
                     >
                       <X className="w-6 h-6" />
                     </button>
@@ -252,51 +287,58 @@ export default function NewCoursePage() {
             </div>
           </div>
 
-          {/* Section 3: Media */}
-          <div className="bg-white/80 dark:bg-white/5 backdrop-blur-md rounded-[2.5rem] p-10 lg:p-12 border border-gray-200 dark:border-white/10 shadow-xl space-y-10">
+          {/* Section 3: Digital Instruction (Videos) */}
+          <div className="cc-glass rounded-[3.5rem] p-12 lg:p-16 border shadow-2xl space-y-12">
             <div className="flex items-center justify-between">
-              <div className="flex items-center gap-4">
-                <div className="w-12 h-12 bg-purple-600 dark:bg-purple-500 text-white rounded-[1.25rem] flex items-center justify-center font-bold shadow-lg shadow-purple-900/20">3</div>
-                <h2 className="text-2xl font-light text-gray-900 dark:text-white">Digital Instruction Assets</h2>
+              <div className="flex items-center gap-5">
+                <div className="w-14 h-14 bg-gradient-to-br from-purple-600 to-indigo-600 text-white rounded-[1.5rem] flex items-center justify-center text-xl font-bold shadow-xl shadow-purple-900/40 ring-1 ring-white/20">03</div>
+                <div>
+                  <h2 className="text-3xl font-bold text-slate-900 dark:text-white tracking-tight">Instructional Assets</h2>
+                  <p className="text-slate-500 text-sm font-medium">Embed digital instruction and video streams.</p>
+                </div>
               </div>
               <button
                 type="button"
                 onClick={addVideoLink}
-                className="text-xs font-bold text-purple-600 dark:text-purple-400 uppercase tracking-widest flex items-center gap-2 hover:opacity-70 transition-opacity"
+                className="p-3 bg-purple-500/10 text-purple-600 dark:text-purple-400 rounded-xl hover:bg-purple-500/20 transition-all border border-purple-500/20"
               >
-                <Plus className="w-4 h-4" /> Initialize Stream
+                <Plus className="w-5 h-5" />
               </button>
             </div>
 
-            <div className="space-y-8">
+            <div className="grid grid-cols-1 gap-10">
               {courseData.video_links.map((link, index) => (
-                <div key={index} className="border border-gray-200 dark:border-white/10 rounded-[2rem] overflow-hidden bg-gray-100 dark:bg-slate-800/30">
-                  <div className="bg-white/50 dark:bg-white/5 px-8 py-4 border-b border-gray-200 dark:border-white/5 flex items-center justify-between">
-                    <div className="flex items-center gap-3 text-purple-600 dark:text-purple-300 text-[10px] font-bold uppercase tracking-widest">
-                      <Play className="w-4 h-4" />
-                      Digital Asset {index + 1}
+                <div key={index} className="group relative bg-white/40 dark:bg-[#0B0F1A]/30 rounded-[2.5rem] border border-slate-200 dark:border-white/10 overflow-hidden shadow-inner">
+                  <div className="p-8 border-b border-slate-100 dark:border-white/[0.05] flex items-center justify-between bg-white/20">
+                    <div className="flex items-center gap-3">
+                      <div className="p-2 bg-purple-500/10 rounded-lg">
+                        <Play className="w-4 h-4 text-purple-600 dark:text-purple-400" />
+                      </div>
+                      <h4 className="text-sm font-bold text-slate-900 dark:text-white uppercase tracking-widest">Asset #{index + 1}</h4>
                     </div>
                     {courseData.video_links.length > 1 && (
                       <button
                         type="button"
                         onClick={() => removeVideoLink(index)}
-                        className="p-2 text-gray-400 hover:text-red-500 transition-colors"
+                        className="p-2 text-slate-400 hover:text-red-500 transition-colors"
                       >
-                        <X className="w-4 h-4" />
+                        <X className="w-5 h-5" />
                       </button>
                     )}
                   </div>
-                  <div className="p-8 space-y-6">
-                    <input
-                      type="url"
-                      value={link}
-                      onChange={(e) => updateVideoLink(index, e.target.value)}
-                      className="w-full px-6 py-4 bg-white dark:bg-slate-900/50 border border-gray-200 dark:border-white/10 rounded-2xl focus:ring-2 focus:ring-purple-500 focus:border-transparent text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-slate-500 font-light text-sm"
-                      placeholder="Input secure broadcast URL..."
-                    />
+                  <div className="p-10 space-y-8">
+                    <InputWrapper label="Transmission URL (Youtube/Vimeo)">
+                      <input
+                        type="url"
+                        value={link}
+                        onChange={(e) => updateVideoLink(index, e.target.value)}
+                        className="cc-input w-full px-8 py-5 bg-white dark:bg-slate-900/50 border-slate-200 dark:border-white/10 rounded-2xl font-mono text-xs"
+                        placeholder="https://youtube.com/watch?v=..."
+                      />
+                    </InputWrapper>
                     {link.trim() && (
-                      <div className="rounded-[1.5rem] overflow-hidden border border-gray-200 dark:border-white/10 bg-white dark:bg-black/40 shadow-inner">
-                        <VideoPlayer url={link} title={`Stream Validation ${index + 1}`} className="max-h-96" />
+                      <div className="rounded-3xl overflow-hidden border border-slate-200 dark:border-white/10 shadow-2xl bg-black animate-in zoom-in-95 duration-500">
+                        <VideoPlayer url={link} title={`Stream Preview ${index + 1}`} className="aspect-video" />
                       </div>
                     )}
                   </div>
@@ -305,87 +347,40 @@ export default function NewCoursePage() {
             </div>
           </div>
 
-          {/* Section 4: Secondary Protocols */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
-            <div className="bg-white/80 dark:bg-white/5 backdrop-blur-md rounded-[2.5rem] p-10 border border-gray-200 dark:border-white/10 shadow-xl space-y-10">
-              <div className="flex items-center gap-4">
-                <div className="w-10 h-10 bg-amber-500 text-white rounded-xl flex items-center justify-center font-bold shadow-lg shadow-amber-900/20">4</div>
-                <h2 className="text-xl font-light text-gray-900 dark:text-white">Deployment Logistics</h2>
+          {/* Footer Control Bar */}
+          <div className="cc-glass rounded-[3rem] p-10 lg:p-12 border shadow-2xl flex flex-col md:flex-row items-center justify-between gap-8 sticky bottom-8 z-[70]">
+            <div className="flex items-center gap-6">
+              <div className="hidden sm:flex flex-col">
+                <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest leading-none mb-1">Status</p>
+                <div className="flex items-center gap-2">
+                  <div className="w-2 h-2 rounded-full bg-blue-500"></div>
+                  <span className="text-sm font-bold text-slate-700 dark:text-slate-200">Awaiting Commit</span>
+                </div>
               </div>
-              <div className="space-y-8">
-                <div className="space-y-3">
-                  <label className="text-[10px] font-bold text-gray-400 dark:text-slate-500 uppercase tracking-widest ml-1">Cycle Count (Weeks)</label>
-                  <input
-                    type="number"
-                    min="1"
-                    value={courseData.duration_weeks}
-                    onChange={(e) => setCourseData({ ...courseData, duration_weeks: parseInt(e.target.value) || 1 })}
-                    className="w-full px-6 py-4 bg-gray-50 dark:bg-slate-800/50 border border-gray-200 dark:border-white/10 rounded-2xl focus:ring-2 focus:ring-blue-500 focus:border-transparent text-gray-900 dark:text-white transition-all font-light"
-                  />
-                </div>
-                <div className="space-y-3">
-                  <label className="text-[10px] font-bold text-gray-400 dark:text-slate-500 uppercase tracking-widest ml-1">Constituent Cap</label>
-                  <input
-                    type="number"
-                    min="1"
-                    value={courseData.max_students}
-                    onChange={(e) => setCourseData({ ...courseData, max_students: parseInt(e.target.value) || 1 })}
-                    className="w-full px-6 py-4 bg-gray-50 dark:bg-slate-800/50 border border-gray-200 dark:border-white/10 rounded-2xl focus:ring-2 focus:ring-blue-500 focus:border-transparent text-gray-900 dark:text-white transition-all font-light"
-                  />
-                </div>
+              <div className="w-px h-10 bg-slate-200 dark:bg-white/10 hidden sm:block"></div>
+              <div className="flex items-center gap-2 text-slate-400 dark:text-slate-500">
+                <Info className="w-4 h-4" />
+                <p className="text-xs italic font-medium">Auto-saving locally...</p>
               </div>
             </div>
 
-            <div className="bg-white/80 dark:bg-white/5 backdrop-blur-md rounded-[2.5rem] p-10 border border-gray-200 dark:border-white/10 shadow-xl space-y-10">
-              <div className="flex items-center gap-4">
-                <div className="w-10 h-10 bg-pink-500 text-white rounded-xl flex items-center justify-center font-bold shadow-lg shadow-pink-900/20">5</div>
-                <h2 className="text-xl font-light text-gray-900 dark:text-white">Prerequisites</h2>
-              </div>
-              <div className="space-y-4">
-                {courseData.prerequisites.map((prerequisite, index) => (
-                  <div key={index} className="flex gap-4">
-                    <input
-                      type="text"
-                      value={prerequisite}
-                      onChange={(e) => updatePrerequisite(index, e.target.value)}
-                      className="w-full px-6 py-4 bg-gray-50 dark:bg-slate-800/50 border border-gray-200 dark:border-white/10 rounded-2xl focus:ring-2 focus:ring-blue-500 focus:border-transparent text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-slate-500 transition-all font-light text-sm"
-                      placeholder="e.g., Basic computer literacy..."
-                    />
-                    {courseData.prerequisites.length > 1 && (
-                      <button type="button" onClick={() => removePrerequisite(index)} className="p-3 text-gray-400 hover:text-red-500">
-                        <X className="w-5 h-5" />
-                      </button>
-                    )}
-                  </div>
-                ))}
-                <button
-                  type="button"
-                  onClick={addPrerequisite}
-                  className="text-[10px] font-bold text-pink-500 dark:text-pink-400 uppercase tracking-widest flex items-center gap-2 hover:opacity-70 p-1"
-                >
-                  <Plus className="w-3 h-3" /> Add Requirement
-                </button>
-              </div>
+            <div className="flex items-center gap-4 w-full md:w-auto">
+              <button
+                type="button"
+                onClick={() => router.back()}
+                className="flex-1 md:flex-none px-10 py-5 bg-slate-100 dark:bg-white/[0.05] text-slate-600 dark:text-slate-300 rounded-[1.5rem] hover:bg-slate-200 dark:hover:bg-white/[0.1] transition-all font-bold text-sm uppercase tracking-widest"
+              >
+                Discard
+              </button>
+              <button
+                type="submit"
+                disabled={isLoading}
+                className="flex-1 md:flex-none px-12 py-5 bg-blue-600 text-white rounded-[1.5rem] hover:bg-blue-500 shadow-xl shadow-blue-900/40 disabled:opacity-50 transition-all font-bold text-sm uppercase tracking-widest flex items-center justify-center gap-3 active:scale-95 translate-y-[-2px] hover:translate-y-[-4px]"
+              >
+                {isLoading ? 'Syncing...' : 'Commit Module'}
+                <Save className="w-5 h-5" />
+              </button>
             </div>
-          </div>
-
-          {/* Footer Actions */}
-          <div className="flex flex-col sm:flex-row justify-end gap-6 pt-12 border-t border-gray-200 dark:border-white/10">
-            <button
-              type="button"
-              onClick={() => router.back()}
-              className="px-10 py-5 bg-white dark:bg-white/5 border border-gray-200 dark:border-white/10 text-gray-500 dark:text-slate-300 rounded-[1.5rem] hover:bg-gray-50 dark:hover:bg-white/10 transition-all font-medium"
-            >
-              Cancel Operation
-            </button>
-            <button
-              type="submit"
-              disabled={isLoading}
-              className="px-12 py-5 bg-blue-600 text-white rounded-[1.5rem] hover:bg-blue-500 shadow-2xl shadow-blue-900/40 disabled:opacity-50 transition-all font-medium flex items-center gap-3 active:scale-95"
-            >
-              {isLoading ? 'Synchronizing Registry...' : 'Commt Module to Primary Registry'}
-              <Save className="w-5 h-5" />
-            </button>
           </div>
         </form>
       </div>
@@ -397,7 +392,6 @@ export default function NewCoursePage() {
           66% { transform: translate(-20px, 20px) scale(0.9); }
         }
         .animate-blob { animation: blob 20s infinite; }
-        .animation-delay-2000 { animation-delay: 4s; }
       `}</style>
     </div>
   )

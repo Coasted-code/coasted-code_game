@@ -3,7 +3,20 @@
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
-import { GraduationCap, Mail, Lock, Eye, EyeOff, AlertCircle, Sparkles, ArrowRight, Shield } from 'lucide-react'
+import {
+  GraduationCap,
+  Mail,
+  Lock,
+  Eye,
+  EyeOff,
+  AlertCircle,
+  Sparkles,
+  ArrowRight,
+  Shield,
+  Zap,
+  Globe,
+  Monitor
+} from 'lucide-react'
 
 export default function InstructorLogin() {
   const [formData, setFormData] = useState({
@@ -21,7 +34,6 @@ export default function InstructorLogin() {
     setError('')
 
     try {
-      console.log('Attempting login with:', formData.email)
       const response = await fetch('/api/instructor/simple-auth', {
         method: 'POST',
         headers: {
@@ -31,200 +43,151 @@ export default function InstructorLogin() {
       })
 
       const data = await response.json()
-      console.log('Login response:', data)
 
       if (response.ok && data.success) {
-        // Store token and instructor data
         localStorage.setItem('instructorToken', data.token)
         localStorage.setItem('instructorData', JSON.stringify(data.instructor))
-        console.log('Login successful, redirecting to dashboard')
-
-        // Redirect to dashboard
         router.push('/instructor/dashboard')
       } else {
         const errorMessage = data.error === 'Invalid credentials'
-          ? 'Invalid email or password. Please check your credentials or create a new account.'
-          : (data.error || 'Login failed')
+          ? 'Invalid telemetry markers. Re-validate your identity.'
+          : (data.error || 'Authentication sequence failed.')
         setError(errorMessage)
-        console.error('Login failed:', data.error)
       }
     } catch (error) {
       console.error('Login error:', error)
-      setError('Network error. Please try again.')
+      setError('Connection protocol error. Please try again.')
     } finally {
       setIsLoading(false)
     }
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-blue-950 to-indigo-950 flex items-center justify-center p-4 relative overflow-hidden">
-      {/* Animated background elements */}
+    <div className="min-h-screen bg-[#0B0F1A] flex items-center justify-center p-6 relative overflow-hidden font-plus-jakarta">
+      {/* Background Decor */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute -top-40 -right-40 w-96 h-96 bg-blue-500 rounded-full mix-blend-overlay filter blur-3xl opacity-10 animate-blob"></div>
-        <div className="absolute -bottom-40 -left-40 w-96 h-96 bg-indigo-500 rounded-full mix-blend-overlay filter blur-3xl opacity-10 animate-blob animation-delay-2000"></div>
-        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-cyan-500 rounded-full mix-blend-overlay filter blur-3xl opacity-10 animate-blob animation-delay-4000"></div>
+        <div className="absolute top-[-10%] right-[-10%] w-[800px] h-[800px] bg-blue-500/[0.05] rounded-full blur-[120px] animate-pulse"></div>
+        <div className="absolute bottom-[-10%] left-[-10%] w-[600px] h-[600px] bg-indigo-500/[0.05] rounded-full blur-[100px] animate-pulse animation-delay-2000"></div>
       </div>
 
-      <div className="w-full max-w-md bg-white/10 backdrop-blur-xl rounded-2xl shadow-2xl border border-white/10 p-8 md:p-10 relative z-10">
-        {/* Header */}
-        <div className="text-center mb-8">
-          <div className="flex justify-center mb-6">
-            <div className="relative">
-              <div className="w-20 h-20 bg-gradient-to-br from-blue-600 via-indigo-600 to-cyan-600 rounded-2xl flex items-center justify-center shadow-lg transform hover:scale-105 transition-transform duration-300 ring-4 ring-white/10">
-                <GraduationCap className="w-10 h-10 text-white" />
+      <div className="w-full max-w-[500px] relative z-10 space-y-12">
+        {/* Logo/Header */}
+        <div className="text-center space-y-6">
+          <div className="flex justify-center">
+            <div className="relative group">
+              <div className="w-24 h-24 bg-blue-600 rounded-[2.5rem] flex items-center justify-center shadow-[0_20px_50px_rgba(37,99,235,0.4)] group-hover:scale-105 transition-all duration-500 group-hover:rotate-6">
+                <GraduationCap className="w-12 h-12 text-white" />
               </div>
-              <div className="absolute -top-2 -right-2 w-8 h-8 bg-amber-400 rounded-full flex items-center justify-center animate-pulse shadow-lg ring-2 ring-amber-200/50">
-                <Sparkles className="w-5 h-5 text-amber-900" />
+              <div className="absolute -bottom-2 -right-2 p-3 bg-amber-400 rounded-2xl shadow-xl shadow-amber-900/20 border-4 border-[#0B0F1A]">
+                <Zap className="w-4 h-4 text-amber-900" />
               </div>
             </div>
           </div>
-          <h1 className="text-4xl font-bold text-white mb-2 tracking-tight">
-            Instructor Portal
-          </h1>
-          <p className="text-slate-300 font-light">
-            Sign in to manage your curriculum
-          </p>
+          <div className="space-y-2">
+            <h1 className="text-4xl font-bold text-white uppercase tracking-tight">Access <span className="text-blue-500">Node</span></h1>
+            <p className="text-slate-500 font-light italic leading-relaxed">Authorized Instructor Protocol Authorization Required.</p>
+          </div>
         </div>
 
-        {/* Login Form */}
-        <form onSubmit={handleSubmit} className="space-y-6">
-          {error && (
-            <div className="bg-red-500/10 border-l-4 border-red-500 text-red-100 px-5 py-4 rounded-lg flex items-start gap-3 backdrop-blur-sm">
-              <AlertCircle className="w-5 h-5 mt-0.5 flex-shrink-0" />
-              <div>
-                <p className="font-medium">Authentication Error</p>
-                <p className="text-sm mt-1 opacity-90">{error}</p>
+        {/* Login Card */}
+        <div className="cc-glass rounded-[3.5rem] p-10 lg:p-14 border border-white/[0.05] shadow-2xl relative overflow-hidden bg-white/[0.02]">
+          <form onSubmit={handleSubmit} className="space-y-10 relative z-10">
+            {error && (
+              <div className="bg-red-500/10 border border-red-500/20 text-red-500 p-6 rounded-3xl flex items-start gap-4 animate-in slide-in-from-top-2 duration-500">
+                <AlertCircle className="w-5 h-5 mt-0.5 shrink-0" />
+                <p className="text-[11px] font-bold uppercase tracking-widest leading-relaxed">{error}</p>
+              </div>
+            )}
+
+            <div className="space-y-8">
+              <div className="space-y-3">
+                <label className="text-[10px] font-bold text-slate-500 uppercase tracking-[0.3em] ml-2 block">Identity Token (Email)</label>
+                <div className="relative group">
+                  <Mail className="absolute left-6 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500 group-focus-within:text-blue-500 transition-colors" />
+                  <input
+                    type="email"
+                    required
+                    value={formData.email}
+                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                    className="cc-input w-full pl-14 pr-6 py-5 bg-white/[0.03] border-white/10 rounded-2xl text-white font-medium"
+                    placeholder="professor@university.edu"
+                  />
+                </div>
+              </div>
+
+              <div className="space-y-3">
+                <div className="flex items-center justify-between px-2">
+                  <label className="text-[10px] font-bold text-slate-500 uppercase tracking-[0.3em] block">Encryption Key (Password)</label>
+                  <Link href="/instructor/forgot-password" title="Recovery" className="text-[10px] font-bold text-blue-500 hover:text-blue-400 uppercase tracking-widest transition-colors">Recovery</Link>
+                </div>
+                <div className="relative group">
+                  <Lock className="absolute left-6 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500 group-focus-within:text-blue-500 transition-colors" />
+                  <input
+                    type={showPassword ? 'text' : 'password'}
+                    required
+                    value={formData.password}
+                    onChange={(e) => setFormData({ ...formData, password: e.target.value })}
+                    className="cc-input w-full pl-14 pr-16 py-5 bg-white/[0.03] border-white/10 rounded-2xl text-white font-medium"
+                    placeholder="••••••••••••"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword(!showPassword)}
+                    className="absolute right-6 top-1/2 -translate-y-1/2 text-slate-500 hover:text-white transition-colors p-1"
+                  >
+                    {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
+                  </button>
+                </div>
               </div>
             </div>
-          )}
 
-          <div className="space-y-2">
-            <label className="block text-sm font-medium text-slate-300 mb-2 flex items-center gap-2">
-              <Mail className="w-4 h-4 text-cyan-400" />
-              Email Address
-            </label>
-            <input
-              type="email"
-              required
-              value={formData.email}
-              onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-              className="w-full px-4 py-3.5 bg-slate-900/50 border border-slate-700 rounded-xl focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 text-white placeholder-slate-500 transition-all hover:bg-slate-900/70"
-              placeholder="e.g. professor@university.edu"
-            />
-          </div>
+            <button
+              type="submit"
+              disabled={isLoading || !formData.email || !formData.password}
+              className="w-full cc-btn-primary py-6 rounded-[2rem] shadow-[0_20px_50px_rgba(37,99,235,0.3)] disabled:opacity-50 transition-all font-bold text-[11px] uppercase tracking-[0.3em] active:scale-95 flex items-center justify-center gap-3 group"
+            >
+              {isLoading ? (
+                <Loader2 className="w-6 h-6 animate-spin" />
+              ) : (
+                <>
+                  <span>Initialize Access</span>
+                  <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                </>
+              )}
+            </button>
+          </form>
 
-          <div className="space-y-2">
-            <label className="block text-sm font-medium text-slate-300 mb-2 flex items-center gap-2">
-              <Lock className="w-4 h-4 text-cyan-400" />
-              Password
-            </label>
-            <div className="relative">
-              <input
-                type={showPassword ? 'text' : 'password'}
-                required
-                value={formData.password}
-                onChange={(e) => setFormData({ ...formData, password: e.target.value })}
-                className="w-full px-4 py-3.5 bg-slate-900/50 border border-slate-700 rounded-xl focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 text-white placeholder-slate-500 transition-all hover:bg-slate-900/70 pr-12"
-                placeholder="• • • • • • • •"
-              />
-              <button
-                type="button"
-                onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-3 top-1/2 transform -translate-y-1/2 text-slate-400 hover:text-white transition-colors p-1"
-              >
-                {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
-              </button>
-            </div>
-          </div>
-
-          <div className="flex items-center justify-between">
-            <label className="flex items-center group cursor-pointer">
-              <input
-                type="checkbox"
-                className="w-4 h-4 text-cyan-600 border-slate-700 rounded focus:ring-cyan-500 bg-slate-900/50 group-hover:bg-slate-900 transition-colors"
-              />
-              <span className="ml-2 text-sm text-slate-400 group-hover:text-slate-300 transition-colors">Remember me</span>
-            </label>
-            <Link href="/instructor/forgot-password" className="text-sm text-cyan-400 hover:text-cyan-300 font-medium transition-colors">
-              Forgot password?
+          {/* Footer Link */}
+          <div className="mt-12 pt-10 border-t border-white/[0.05] text-center">
+            <p className="text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-6">Unauthorized in matrix?</p>
+            <Link
+              href="/instructor/signup"
+              className="inline-flex items-center justify-center w-full px-8 py-5 border-2 border-white/10 text-white rounded-[1.75rem] hover:bg-white/[0.05] hover:border-blue-500/50 transition-all font-bold text-[11px] uppercase tracking-widest active:scale-95 group"
+            >
+              <Monitor className="w-4 h-4 mr-3 text-blue-500 group-hover:scale-110 transition-transform" />
+              <span>Apply for Authorization</span>
             </Link>
           </div>
-
-          <button
-            type="submit"
-            disabled={isLoading || !formData.email || !formData.password}
-            className="w-full bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-600 text-white py-4 px-6 rounded-xl hover:from-blue-500 hover:via-indigo-500 hover:to-cyan-500 focus:ring-4 focus:ring-cyan-500/20 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300 transform hover:scale-[1.02] active:scale-[0.98] shadow-lg shadow-blue-900/20 font-semibold text-lg flex items-center justify-center gap-2 border border-white/10"
-          >
-            {isLoading ? (
-              <>
-                <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-white"></div>
-                <span>Verifying Credentials...</span>
-              </>
-            ) : (
-              <>
-                <span>Access Dashboard</span>
-                <ArrowRight className="w-5 h-5" />
-              </>
-            )}
-          </button>
-        </form>
-
-        {/* Divider */}
-        <div className="relative my-8">
-          <div className="absolute inset-0 flex items-center">
-            <div className="w-full border-t border-slate-700"></div>
-          </div>
-          <div className="relative flex justify-center text-sm">
-            <span className="px-4 bg-transparent text-slate-500 backdrop-blur-sm">New to Coasted Code?</span>
-          </div>
         </div>
 
-        {/* Sign Up Link */}
-        <div className="text-center">
-          <Link
-            href="/instructor/signup"
-            className="inline-flex items-center justify-center w-full px-6 py-3 border-2 border-slate-700 text-slate-300 rounded-xl hover:bg-slate-800/50 hover:text-white hover:border-cyan-500/50 transition-all duration-300 font-semibold group backdrop-blur-sm"
-          >
-            <GraduationCap className="w-5 h-5 mr-2 group-hover:text-cyan-400 transition-colors" />
-            <span>Apply as Instructor</span>
-          </Link>
-        </div>
-
-        {/* Footer */}
-        <div className="mt-8 pt-6 border-t border-slate-700/50">
-          <div className="text-center">
-            <div className="flex items-center justify-center gap-2 text-xs text-slate-400 mb-3">
-              <Shield className="w-3 h-3 text-cyan-500" />
-              <span className="font-medium text-slate-300">Bank-Grade Encryption</span>
-            </div>
-            <p className="text-xs text-slate-500">
-              Copyright © 2024 Coasted Code. All rights reserved.
-            </p>
+        {/* Security Disclaimers */}
+        <div className="flex items-center justify-center gap-10 text-[9px] font-bold text-slate-600 uppercase tracking-[0.3em]">
+          <div className="flex items-center gap-2">
+            <Shield className="w-3 h-3 text-blue-500" /> AES-256 Encrypted
+          </div>
+          <div className="flex items-center gap-2">
+            <Globe className="w-3 h-3 text-emerald-500" /> Localized Registry
           </div>
         </div>
       </div>
 
       <style jsx>{`
         @keyframes blob {
-          0%, 100% {
-            transform: translate(0, 0) scale(1);
-          }
-          33% {
-            transform: translate(30px, -50px) scale(1.1);
-          }
-          66% {
-            transform: translate(-20px, 20px) scale(0.9);
-          }
+          0%, 100% { transform: translate(0, 0) scale(1); }
+          33% { transform: translate(30px, -50px) scale(1.1); }
+          66% { transform: translate(-20px, 20px) scale(0.9); }
         }
-        .animate-blob {
-          animation: blob 10s infinite;
-        }
-        .animation-delay-2000 {
-          animation-delay: 2s;
-        }
-        .animation-delay-4000 {
-          animation-delay: 4s;
-        }
+        .animate-blob { animation: blob 15s infinite; }
       `}</style>
     </div>
   )
