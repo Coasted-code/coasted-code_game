@@ -5,34 +5,38 @@
 /* CSS Variables for theming */
 :root {
   color-scheme: light dark;
-  
-  /* Light theme colors */
-  --background: 0 0% 100%;
+
+  /* Light theme colors - Professional Blue & Slate */
+  --background: 210 40% 98%;
   --foreground: 222.2 84% 4.9%;
   --card: 0 0% 100%;
   --card-foreground: 222.2 84% 4.9%;
   --popover: 0 0% 100%;
   --popover-foreground: 222.2 84% 4.9%;
   --primary: 221.2 83.2% 53.3%;
+  /* Blue-600 */
   --primary-foreground: 210 40% 98%;
-  --secondary: 210 40% 96%;
-  --secondary-foreground: 222.2 84% 4.9%;
-  --muted: 210 40% 96%;
+  --secondary: 210 40% 96.1%;
+  --secondary-foreground: 222.2 47.4% 11.2%;
+  --muted: 210 40% 96.1%;
   --muted-foreground: 215.4 16.3% 46.9%;
-  --accent: 210 40% 96%;
-  --accent-foreground: 222.2 84% 4.9%;
+  --accent: 210 40% 96.1%;
+  --accent-foreground: 222.2 47.4% 11.2%;
   --destructive: 0 84.2% 60.2%;
   --destructive-foreground: 210 40% 98%;
   --border: 214.3 31.8% 91.4%;
   --input: 214.3 31.8% 91.4%;
   --ring: 221.2 83.2% 53.3%;
   --radius: 0.75rem;
-  
-  /* Custom colors */
-  --gradient-primary: linear-gradient(135deg, #3b82f6, #10b981);
-  --gradient-secondary: linear-gradient(135deg, #8b5cf6, #06b6d4);
-  --gradient-accent: linear-gradient(135deg, #f59e0b, #ef4444);
-  
+
+  /* Custom colors - Blue/Cyan/Slate Palette */
+  --gradient-primary: linear-gradient(135deg, #2563eb, #0ea5e9);
+  /* Blue to Sky */
+  --gradient-secondary: linear-gradient(135deg, #0f172a, #334155);
+  /* Slate 900 to 700 */
+  --gradient-accent: linear-gradient(135deg, #0ea5e9, #6366f1);
+  /* Sky to Indigo */
+
   /* Shadows */
   --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
   --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
@@ -42,7 +46,7 @@
 }
 
 .dark {
-  /* Dark theme colors */
+  /* Dark theme colors - Slate & Blue */
   --background: 222.2 84% 4.9%;
   --foreground: 210 40% 98%;
   --card: 222.2 84% 4.9%;
@@ -50,7 +54,7 @@
   --popover: 222.2 84% 4.9%;
   --popover-foreground: 210 40% 98%;
   --primary: 217.2 91.2% 59.8%;
-  --primary-foreground: 222.2 84% 4.9%;
+  --primary-foreground: 222.2 47.4% 11.2%;
   --secondary: 217.2 32.6% 17.5%;
   --secondary-foreground: 210 40% 98%;
   --muted: 217.2 32.6% 17.5%;
@@ -62,12 +66,12 @@
   --border: 217.2 32.6% 17.5%;
   --input: 217.2 32.6% 17.5%;
   --ring: 224.3 76.3% 94.1%;
-  
+
   /* Custom dark colors */
-  --gradient-primary: linear-gradient(135deg, #60a5fa, #34d399);
-  --gradient-secondary: linear-gradient(135deg, #a78bfa, #22d3ee);
-  --gradient-accent: linear-gradient(135deg, #fbbf24, #f87171);
-  
+  --gradient-primary: linear-gradient(135deg, #3b82f6, #06b6d4);
+  --gradient-secondary: linear-gradient(135deg, #cbd5e1, #94a3b8);
+  --gradient-accent: linear-gradient(135deg, #60a5fa, #818cf8);
+
   /* Dark shadows */
   --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.3);
   --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.4), 0 1px 2px -1px rgb(0 0 0 / 0.4);
@@ -88,17 +92,19 @@ body {
 }
 
 /* Enhanced background gradients */
-html, body {
+html,
+body {
   background:
-    radial-gradient(1200px 600px at 10% -10%, rgba(59,130,246,0.08), transparent 60%),
-    radial-gradient(1200px 600px at 110% 10%, rgba(16,185,129,0.08), transparent 60%),
+    radial-gradient(1200px 600px at 10% -10%, rgba(59, 130, 246, 0.08), transparent 60%),
+    radial-gradient(1200px 600px at 110% 10%, rgba(16, 185, 129, 0.08), transparent 60%),
     hsl(var(--background));
 }
 
-.dark html, .dark body {
+.dark html,
+.dark body {
   background:
-    radial-gradient(1200px 600px at 10% -10%, rgba(96,165,250,0.12), transparent 60%),
-    radial-gradient(1200px 600px at 110% 10%, rgba(52,211,153,0.12), transparent 60%),
+    radial-gradient(1200px 600px at 10% -10%, rgba(96, 165, 250, 0.12), transparent 60%),
+    radial-gradient(1200px 600px at 110% 10%, rgba(52, 211, 153, 0.12), transparent 60%),
     hsl(var(--background));
 }
 
@@ -118,14 +124,14 @@ html, body {
 
 .cc-glass {
   backdrop-filter: saturate(180%) blur(10px);
-  background: linear-gradient(180deg, rgba(255,255,255,0.75), rgba(255,255,255,0.55));
-  border: 1px solid rgba(255,255,255,0.4);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0.55));
+  border: 1px solid rgba(255, 255, 255, 0.4);
   transition: all 0.3s ease;
 }
 
 .dark .cc-glass {
-  background: linear-gradient(180deg, rgba(30,41,59,0.75), rgba(30,41,59,0.55));
-  border: 1px solid rgba(51,65,85,0.4);
+  background: linear-gradient(180deg, rgba(30, 41, 59, 0.75), rgba(30, 41, 59, 0.55));
+  border: 1px solid rgba(51, 65, 85, 0.4);
 }
 
 /* Enhanced buttons */
@@ -162,36 +168,24 @@ html, body {
   background-color: hsl(var(--secondary) / 0.8);
 }
 
-/* Enhanced CTA ring animation */
+/* Enhanced CTA ring animation - CLEAN VERSION */
 .cc-cta-ring {
   position: relative;
   isolation: isolate;
 }
 
-.cc-cta-ring::before {
-  content: "";
-  position: absolute; 
-  inset: -2px;
-  z-index: -1; 
-  border-radius: 18px;
-  background: conic-gradient(from 0deg, #60a5fa, #34d399, #fbbf24, #60a5fa);
-  animation: spin 6s linear infinite;
-  filter: blur(6px); 
-  opacity: .6;
-  transition: opacity 0.3s ease;
-}
-
-.cc-cta-ring:hover::before {
-  opacity: .8;
-}
-
-@keyframes spin { 
-  to { transform: rotate(360deg); }
-}
+/* Animation removed for cleaner UI as requested */
 
 @keyframes gradient-shift {
-  0%, 100% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
+
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
 }
 
 @keyframes fade-in-up {
@@ -199,6 +193,7 @@ html, body {
     opacity: 0;
     transform: translateY(16px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -210,18 +205,39 @@ html, body {
 }
 
 @keyframes float-slow {
-  0%, 100% { transform: translate(0, 0); }
-  50% { transform: translate(100px, -50px); }
+
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+
+  50% {
+    transform: translate(100px, -50px);
+  }
 }
 
 @keyframes float-medium {
-  0%, 100% { transform: translate(0, 0); }
-  50% { transform: translate(-100px, 50px); }
+
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+
+  50% {
+    transform: translate(-100px, 50px);
+  }
 }
 
 @keyframes float-fast {
-  0%, 100% { transform: translate(0, 0); }
-  50% { transform: translate(80px, -30px); }
+
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+
+  50% {
+    transform: translate(80px, -30px);
+  }
 }
 
 .animate-float-slow {
@@ -306,7 +322,7 @@ html, body {
 }
 
 /* Accessible focus ring */
-:where(button,a,input,select,textarea,summary):focus-visible {
+:where(button, a, input, select, textarea, summary):focus-visible {
   outline: none;
   @apply ring-2 ring-offset-2 rounded-lg;
   ring-color: hsl(var(--ring));
@@ -315,9 +331,9 @@ html, body {
 
 /* Reduce motion respect */
 @media (prefers-reduced-motion: reduce) {
-  * { 
-    animation: none !important; 
-    transition: none !important; 
+  * {
+    animation: none !important;
+    transition: none !important;
   }
 }
 

@@ -3,18 +3,17 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
 import Section from '@/components/Section'
+import { Phone, Mail, MessageCircle } from 'lucide-react'
 
 const PHONE = process.env.NEXT_PUBLIC_PHONE || '+233 54 384 5970'
 const PHONE_TEL = (process.env.NEXT_PUBLIC_PHONE || '+233543845970').replace(/\s+/g, '')
-const EMAIL = process.env.NEXT_PUBLIC_EMAIL || 'hello@coastedcode.org'
+const EMAIL = process.env.NEXT_PUBLIC_EMAIL || 'info@coastedcode.com'
 
 export default function ContactPage() {
   return (
     <main>
       {/* HERO */}
       <Section id="contact" className="relative overflow-hidden pb-6">
-        <div className="pointer-events-none absolute -left-24 -top-28 h-80 w-80 rounded-full bg-blue-200/50 blur-3xl dark:bg-blue-900/30" />
-        <div className="pointer-events-none absolute -right-32 top-1/2 h-96 w-96 rounded-full bg-emerald-200/60 blur-3xl dark:bg-emerald-900/30" />
         <div className="grid items-center gap-10 lg:grid-cols-2">
           <motion.div
             initial={{ opacity: 0, y: 14 }}
@@ -34,19 +33,19 @@ export default function ContactPage() {
                 title="Call"
                 desc={PHONE}
                 href={`tel:${PHONE_TEL}`}
-                emoji="📞"
+                emoji={<Phone className="w-6 h-6 text-blue-600" />}
               />
               <ContactTile
                 title="Email"
                 desc={EMAIL}
                 href={`mailto:${EMAIL}`}
-                emoji="✉️"
+                emoji={<Mail className="w-6 h-6 text-blue-600" />}
               />
               <ContactTile
                 title="WhatsApp"
                 desc="+233 WhatsApp"
-                href={`https://wa.me/${PHONE_TEL.replace('+','')}`}
-                emoji="💬"
+                href={`https://wa.me/${PHONE_TEL.replace('+', '')}`}
+                emoji={<MessageCircle className="w-6 h-6 text-blue-600" />}
                 target="_blank"
               />
             </div>
@@ -64,7 +63,7 @@ export default function ContactPage() {
                   <div className="text-sm font-semibold">Cape Coast, Ghana</div>
                   <div className="text-xs text-slate-500 dark:text-slate-400">Hybrid: online + in‑person labs</div>
                 </div>
-                <span className="rounded-full bg-emerald-600/10 px-3 py-1 text-xs font-semibold text-emerald-700 dark:text-emerald-300">
+                <span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700 dark:bg-blue-900/30 dark:text-blue-300">
                   Open for partners
                 </span>
               </div>
@@ -127,7 +126,7 @@ export default function ContactPage() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.45, delay: 0.1 }}
-              className="rounded-3xl border bg-gradient-to-br from-blue-600 to-emerald-600 p-6 text-white shadow-sm dark:border-slate-800"
+              className="rounded-3xl border bg-slate-900 p-6 text-white shadow-sm dark:border-slate-800"
             >
               <div className="text-lg font-semibold">For Schools</div>
               <p className="mt-1 text-sm text-blue-50">
@@ -148,7 +147,7 @@ export default function ContactPage() {
 
 function ContactTile({
   title, desc, href, emoji, target
-}: { title: string; desc: string; href: string; emoji: string; target?: string }) {
+}: { title: string; desc: string; href: string; emoji: React.ReactNode; target?: string }) {
   return (
     <motion.a
       initial={{ y: 8, opacity: 0 }}
@@ -157,10 +156,10 @@ function ContactTile({
       href={href}
       target={target}
       rel={target === '_blank' ? 'noopener noreferrer' : undefined}
-      className="group rounded-2xl border p-4 transition hover:-translate-y-0.5 hover:shadow-sm dark:border-slate-800"
+      className="group rounded-2xl border p-4 transition hover:-translate-y-0.5 hover:shadow-sm dark:border-slate-800 hover:border-blue-200 dark:hover:border-blue-900"
     >
-      <div className="text-xl" aria-hidden>{emoji}</div>
-      <div className="mt-2 font-semibold">{title}</div>
+      <div className="rounded-lg bg-blue-50 w-12 h-12 flex items-center justify-center dark:bg-slate-800">{emoji}</div>
+      <div className="mt-4 font-semibold">{title}</div>
       <div className="text-sm text-slate-600 group-hover:text-slate-800 dark:text-slate-300 dark:group-hover:text-slate-200">
         {desc}
       </div>
@@ -178,7 +177,7 @@ function Card({ title, children }: { title: string; children: React.ReactNode })
 }
 
 function ContactForm() {
-  const [status, setStatus] = useState<'idle'|'loading'|'ok'|'error'>('idle')
+  const [status, setStatus] = useState<'idle' | 'loading' | 'ok' | 'error'>('idle')
   const [form, setForm] = useState({ name: '', email: '', phone: '', subject: '', message: '' })
 
   const canSubmit =

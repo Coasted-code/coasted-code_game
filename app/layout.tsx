@@ -9,6 +9,9 @@ import { generateMetadata as generateSEOMetadata, generateStructuredData } from 
 import GoogleAnalytics from '@/components/GoogleAnalytics'
 import { Analytics } from '@vercel/analytics/next'
 import { SpeedInsights } from '@vercel/speed-insights/next'
+import { Inter } from 'next/font/google'
+
+const inter = Inter({ subsets: ['latin'] })
 
 export const metadata: Metadata = {
   ...generateSEOMetadata({
@@ -67,7 +70,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* Preload critical resources */}
         <link rel="preload" href="/icon.svg" as="image" type="image/svg+xml" />
         <link rel="preload" href="/logo1.png" as="image" type="image/png" />
-        
+
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -81,14 +84,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           }}
         />
       </head>
-      <body suppressHydrationWarning>
+      <body suppressHydrationWarning className={inter.className}>
         {/* Google Analytics */}
         {process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID && (
           <Suspense fallback={null}>
             <GoogleAnalytics measurementId={process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID} />
           </Suspense>
         )}
-        
+
         <ThemeProvider>
           <AuthProvider>
             <ConditionalLayout>
@@ -96,12 +99,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </ConditionalLayout>
           </AuthProvider>
         </ThemeProvider>
-        <Script 
-          src="https://js.paystack.co/v1/inline.js" 
+        <Script
+          src="https://js.paystack.co/v1/inline.js"
           strategy="lazyOnload"
         />
       </body>
-      
+
       {/* Vercel Analytics - Must be outside body tag for Next.js 16 */}
       <Analytics />
       <SpeedInsights />

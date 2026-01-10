@@ -15,7 +15,7 @@ export async function GET(request: NextRequest) {
 
     // Get student's age group
     let studentAgeGroup = null
-    
+
     const { data: enrollment, error: enrollmentError } = await supabaseAdmin
       .from('enrollments')
       .select('age_band')
@@ -55,7 +55,7 @@ export async function GET(request: NextRequest) {
       `)
       .eq('age_group', studentAgeGroup)
       .not('meeting_link', 'is', null)
-      .gte('start_time', new Date().toISOString())
+      .gte('end_time', new Date().toISOString())
       .order('start_time', { ascending: true })
 
     if (error) {

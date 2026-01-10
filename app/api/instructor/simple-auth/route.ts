@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { supabaseAdmin } from '@/lib/supabase'
 import jwt from 'jsonwebtoken'
+import bcrypt from 'bcryptjs'
 
 export const runtime = 'nodejs'
 
@@ -22,8 +23,8 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Invalid credentials' }, { status: 401 })
     }
 
-    // Simple password comparison for testing
-    const isValidPassword = password === 'instructor123'
+    // Verify password using bcrypt
+    const isValidPassword = await bcrypt.compare(password, instructor.password_hash)
 
     if (!isValidPassword) {
       console.log('Invalid password for instructor:', email)
@@ -34,8 +35,8 @@ export async function POST(request: NextRequest) {
     const JWT_SECRET = process.env.JWT_SECRET || 'coasted-code-instructor-secret-key-2024'
 
     const token = jwt.sign(
-      { 
-        instructorId: instructor.id, 
+      {
+        instructorId: instructor.id,
         email: instructor.email,
         type: 'instructor'
       },

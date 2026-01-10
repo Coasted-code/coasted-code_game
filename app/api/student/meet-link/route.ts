@@ -1,6 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { supabaseAdmin } from '@/lib/supabase'
-import { getMeetLinkForAgeGroup } from '@/lib/config/meet-links'
 
 export const runtime = 'nodejs'
 
@@ -16,7 +15,7 @@ export async function GET(request: NextRequest) {
 
     // Get student's age group from enrollment data or users table
     let studentAgeGroup = null
-    
+
     // First try enrollments table
     const { data: enrollment, error: enrollmentError } = await supabaseAdmin
       .from('enrollments')
@@ -43,7 +42,7 @@ export async function GET(request: NextRequest) {
 
     if (!studentAgeGroup) {
       // Return success with null values so frontend can handle gracefully
-      return NextResponse.json({ 
+      return NextResponse.json({
         success: true,
         ageGroup: null,
         meetLink: null,
@@ -51,7 +50,20 @@ export async function GET(request: NextRequest) {
       })
     }
 
-    const meetLink = getMeetLinkForAgeGroup(studentAgeGroup)
+    // Get the latest meeting link from the instructor schedule for this age group
+    // This makes the link persistent regardless of the class time
+    const { data: scheduleData, error: scheduleError } = await supabaseAdmin
+      .from('instructor_schedule')
+      .select('meeting_link')
+      .eq('age_group', studentAgeGroup)
+      .not('meeting_link', 'is', null)
+      .order('created_at', { ascending: false })
+      .limit(1)
+      .maybeSingle()
+
+    const meetLink = scheduleData?.meeting_link || null
+
+    console.log(`Fetched persistent link for age group ${studentAgeGroup}:`, meetLink ? 'Found' : 'Not found')
 
     return NextResponse.json({
       success: true,
@@ -62,8 +74,8 @@ export async function GET(request: NextRequest) {
 
   } catch (error: any) {
     console.error('Meet link fetch error:', error)
-    return NextResponse.json({ 
-      error: 'Internal server error: ' + error.message 
+    return NextResponse.json({
+      error: 'Internal server error: ' + error.message
     }, { status: 500 })
   }
 }

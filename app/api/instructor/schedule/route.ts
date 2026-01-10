@@ -9,7 +9,7 @@ export async function GET(request: NextRequest) {
     console.log('Schedule API: Verifying instructor token...')
     const instructor = await verifyInstructorToken(request)
     console.log('Schedule API: Instructor verification result:', instructor ? 'Success' : 'Failed')
-    
+
     if (!instructor) {
       console.log('Schedule API: No valid instructor token found')
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
@@ -68,7 +68,7 @@ export async function POST(request: NextRequest) {
     // datetime-local doesn't include timezone, so we treat it as local time
     let startTimeISO: string
     let endTimeISO: string
-    
+
     try {
       // If it's already in ISO format with timezone, use it directly
       if (start_time.includes('Z') || start_time.includes('+') || start_time.includes('-', 10)) {
@@ -81,7 +81,7 @@ export async function POST(request: NextRequest) {
         }
         startTimeISO = startDate.toISOString()
       }
-      
+
       if (end_time.includes('Z') || end_time.includes('+') || end_time.includes('-', 10)) {
         endTimeISO = new Date(end_time).toISOString()
       } else {
@@ -126,6 +126,89 @@ export async function POST(request: NextRequest) {
 
   } catch (error) {
     console.error('Schedule creation error:', error)
+    return NextResponse.json({ error: 'Internal server error' }, { status: 500 })
+  }
+}
+
+export async function PUT(request: NextRequest) {
+  try {
+    const instructor = await verifyInstructorToken(request)
+    if (!instructor) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+    }
+
+    const scheduleData = await request.json()
+    const {
+      id,
+      title,
+      description,
+      start_time,
+      end_time,
+      event_type,
+      age_group,
+      max_students,
+      meeting_link,
+      is_recurring,
+      recurrence_pattern
+    } = scheduleData
+
+    if (!id) {
+      return NextResponse.json({ error: 'Event ID is required' }, { status: 400 })
+    }
+
+    // Convert datetime-local format to ISO string (same logic as POST)
+    let startTimeISO: string
+    let endTimeISO: string
+
+    try {
+      if (start_time.includes('Z') || start_time.includes('+') || start_time.includes('-', 10)) {
+        startTimeISO = new Date(start_time).toISOString()
+      } else {
+        const startDate = new Date(start_time)
+        if (isNaN(startDate.getTime())) throw new Error('Invalid start time')
+        startTimeISO = startDate.toISOString()
+      }
+
+      if (end_time.includes('Z') || end_time.includes('+') || end_time.includes('-', 10)) {
+        endTimeISO = new Date(end_time).toISOString()
+      } else {
+        const endDate = new Date(end_time)
+        if (isNaN(endDate.getTime())) throw new Error('Invalid end time')
+        endTimeISO = endDate.toISOString()
+      }
+    } catch (error) {
+      return NextResponse.json({ error: 'Invalid date format' }, { status: 400 })
+    }
+
+    // Verify ownership and update
+    const { data: updatedEvent, error } = await supabaseAdmin
+      .from('instructor_schedule')
+      .update({
+        title,
+        description: description || null,
+        start_time: startTimeISO,
+        end_time: endTimeISO,
+        event_type: event_type || 'class',
+        age_group: age_group && age_group !== 'all' ? age_group : null,
+        max_students: max_students || null,
+        meeting_link: meeting_link || null,
+        is_recurring: is_recurring || false,
+        recurrence_pattern: is_recurring && recurrence_pattern ? { pattern: recurrence_pattern } : null
+      })
+      .eq('id', id)
+      .eq('instructor_id', instructor.instructorId)
+      .select()
+      .single()
+
+    if (error) {
+      console.error('Failed to update schedule:', error)
+      return NextResponse.json({ error: 'Failed to update schedule' }, { status: 500 })
+    }
+
+    return NextResponse.json({ success: true, event: updatedEvent })
+
+  } catch (error) {
+    console.error('Schedule update error:', error)
     return NextResponse.json({ error: 'Internal server error' }, { status: 500 })
   }
 }

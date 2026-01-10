@@ -1,7 +1,7 @@
 'use client';
 import { useSearchParams } from 'next/navigation';
 import { Suspense, useMemo, useState } from 'react';
-import { 
+import {
   Gift,
   Clock,
   Users,
@@ -20,7 +20,7 @@ function EnrollContent() {
   const selectedCourse = useMemo(() => COURSES.find(c => c.id === defaultAge), [defaultAge]);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-purple-50 to-indigo-100 dark:from-slate-900 dark:via-slate-800 dark:to-slate-900">
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-slate-50 to-cyan-50 dark:from-slate-900 dark:via-slate-800 dark:to-slate-900">
       {/* Header */}
       <div className="bg-white/80 dark:bg-slate-800/80 backdrop-blur-xl border-b border-white/20 dark:border-slate-700/20">
         <div className="container mx-auto px-4 sm:px-6 py-4 sm:py-8">
@@ -115,7 +115,7 @@ function EnrollContent() {
           {/* What's Included */}
           <div className="mt-6 sm:mt-8 bg-white/80 dark:bg-slate-800/80 backdrop-blur-xl rounded-xl sm:rounded-2xl p-4 sm:p-8 border border-white/20 dark:border-slate-700/20">
             <h3 className="text-lg sm:text-xl font-semibold text-slate-900 dark:text-white mb-4 sm:mb-6 flex items-center gap-2">
-              <Gift className="w-4 h-4 sm:w-5 sm:h-5 text-purple-500" />
+              <Gift className="w-4 h-4 sm:w-5 sm:h-5 text-blue-500" />
               What's Included
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
@@ -138,8 +138,8 @@ function EnrollContent() {
                 </div>
               </div>
               <div className="flex items-center gap-2 sm:gap-3">
-                <div className="w-6 h-6 sm:w-8 sm:h-8 bg-purple-100 dark:bg-purple-900/30 rounded-full flex items-center justify-center flex-shrink-0">
-                  <Award className="w-3 h-3 sm:w-4 sm:h-4 text-purple-600 dark:text-purple-400" />
+                <div className="w-6 h-6 sm:w-8 sm:h-8 bg-sky-100 dark:bg-sky-900/30 rounded-full flex items-center justify-center flex-shrink-0">
+                  <Award className="w-3 h-3 sm:w-4 sm:h-4 text-sky-600 dark:text-sky-400" />
                 </div>
                 <div className="min-w-0 flex-1">
                   <h4 className="font-medium text-slate-900 dark:text-white text-sm sm:text-base">Course Access</h4>
@@ -147,8 +147,8 @@ function EnrollContent() {
                 </div>
               </div>
               <div className="flex items-center gap-2 sm:gap-3">
-                <div className="w-6 h-6 sm:w-8 sm:h-8 bg-orange-100 dark:bg-orange-900/30 rounded-full flex items-center justify-center flex-shrink-0">
-                  <Clock className="w-3 h-3 sm:w-4 sm:h-4 text-orange-600 dark:text-orange-400" />
+                <div className="w-6 h-6 sm:w-8 sm:h-8 bg-slate-100 dark:bg-slate-800/50 rounded-full flex items-center justify-center flex-shrink-0">
+                  <Clock className="w-3 h-3 sm:w-4 sm:h-4 text-slate-600 dark:text-slate-400" />
                 </div>
                 <div className="min-w-0 flex-1">
                   <h4 className="font-medium text-slate-900 dark:text-white text-sm sm:text-base">30-Day Trial</h4>

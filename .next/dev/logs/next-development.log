@@ -1,0 +1,318 @@
+[00:00:03.821] Server  LOG     
+[00:00:03.822] Server  LOG        We detected TypeScript in your project and reconfigured your tsconfig.json file for you. Strict-mode is set to false by default.
+[00:00:03.823] Server  LOG        The following suggested values were added to your tsconfig.json. These values can be changed to fit your project's needs:
+
+[00:00:03.824] Server  LOG        	- include was updated to add '.next/dev/types/**/*.ts'
+[00:00:03.825] Server  LOG     
+[00:00:03.826] Server  LOG        The following mandatory changes were made to your tsconfig.json:
+
+[00:00:03.827] Server  LOG        	- jsx was set to react-jsx (next.js uses the React automatic runtime)
+[00:00:03.827] Server  LOG     
+[00:00:05.455] Server  LOG      ✓ Ready in 4.2s
+[00:00:09.108] Server  LOG      ○ Compiling / ...
+[00:00:25.534] Server  LOG     Supabase Config: {}
+[00:00:33.740] Browser LOG     Supabase Config: {"hasAnonKey":true,"hasServiceKey":true,"hasUrl":true,"url":"https://aotcrxiqwdmndiarpjko.supabase.co"}
+[00:00:33.740] Browser WARN    Multiple GoTrueClient instances detected in the same browser context. It is not an error, but this should be avoided as it may produce undefined behavior when used concurrently under the same storage key.
+[00:00:34.666] Browser LOG     🚀 Initializing Supabase authentication...
+[00:00:34.666] Browser LOG     === AUTH STATE CHANGE ===
+[00:00:34.666] Browser LOG     Event: INITIAL_SESSION
+[00:00:34.666] Browser LOG     Session: None
+[00:00:34.666] Browser LOG     User: None
+[00:00:34.666] Browser LOG     ========================
+[00:00:34.666] Browser LOG     Chatbot component mounted, isOpen: false
+[00:00:35.665] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[00:00:35.665] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/","route":"/"}
+[00:00:35.665] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/ color: rgb(120, 120, 120) color: inherit {"dp":"/","o":"http://localhost:3000/","r":"","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1768024301972}
+[00:00:35.665] Browser LOG     %c[Vercel Speed Insights]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[00:00:47.929] Browser LOG     %c[Vercel Speed Insights]%c [vitals] color: rgb(120, 120, 120) color: inherit {"metrics":[{"href":"http://localhost:3000/","id":"v3-1768024302006-1109970289136","route":"/","type":"TTFB","value":20396}],"scriptVersion":"0.1.3","sdkName":"@vercel/speed-insights/next","sdkVersion":"1.3.1","speed":"3g"}
+[00:01:12.681] Browser LOG     %c[Vercel Speed Insights]%c [vitals] color: rgb(120, 120, 120) color: inherit {"metrics":[{"attribution":{"eventTarget":"","eventType":"click"},"href":"http://localhost:3000/","id":"v3-1768024302006-6590431739943","route":"/","type":"INP","value":232}],"scriptVersion":"0.1.3","sdkName":"@vercel/speed-insights/next","sdkVersion":"1.3.1","speed":"3g"}
+[00:04:00.609] Server  LOG      ✓ Compiled in 1785ms
+[00:04:20.684] Server  LOG      ✓ Compiled in 3.2s
+[00:04:58.167] Server  LOG      ✓ Compiled in 3.2s
+[00:05:10.433] Browser WARN    Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
+[00:05:10.433] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/courses color: rgb(120, 120, 120) color: inherit {"dp":"/courses","o":"http://localhost:3000/courses","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1768024576928}
+[00:05:15.800] Server  LOG      ✓ Compiled in 5.1s
+[00:05:25.442] Server  LOG      ○ Compiling /schools ...
+[00:05:27.991] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/schools color: rgb(120, 120, 120) color: inherit {"dp":"/schools","o":"http://localhost:3000/schools","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1768024594481}
+[00:05:32.082] Browser LOG     %c[Vercel Speed Insights]%c [vitals] color: rgb(120, 120, 120) color: inherit {"metrics":[{"attribution":{"eventTarget":"","eventType":"click"},"href":"http://localhost:3000/schools","id":"v3-1768024302006-6590431739943","route":"/schools","type":"INP","value":256}],"scriptVersion":"0.1.3","sdkName":"@vercel/speed-insights/next","sdkVersion":"1.3.1","speed":"3g"}
+[00:07:24.195] Server  LOG      ○ Compiling /team ...
+[00:07:26.102] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/team color: rgb(120, 120, 120) color: inherit {"dp":"/team","o":"http://localhost:3000/team","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1768024712591}
+[00:07:43.264] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/ color: rgb(120, 120, 120) color: inherit {"dp":"/","o":"http://localhost:3000/","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1768024729755}
+[00:08:01.665] Browser LOG     %c[Vercel Speed Insights]%c [vitals] color: rgb(120, 120, 120) color: inherit {"metrics":[{"attribution":{"eventTarget":"a.rounded-xl.px-4.py-2.text-sm.font-medium.transition-all.duration-300.hover:scale-105.whitespace-nowrap.bg-gradient-to-r.from-blue-500.to-purple-500.text-white.shadow-lg","eventType":"click"},"href":"http://localhost:3000/","id":"v3-1768024302006-6590431739943","route":"/","type":"INP","value":264}],"scriptVersion":"0.1.3","sdkName":"@vercel/speed-insights/next","sdkVersion":"1.3.1","speed":"3g"}
+[00:09:02.462] Server  LOG      ✓ Compiled in 1200ms
+[00:09:03.147] Server  LOG     Supabase Config: {}
+[00:09:08.661] Browser LOG     Supabase Config: {"hasAnonKey":true,"hasServiceKey":true,"hasUrl":true,"url":"https://aotcrxiqwdmndiarpjko.supabase.co"}
+[00:09:08.661] Browser WARN    Multiple GoTrueClient instances detected in the same browser context. It is not an error, but this should be avoided as it may produce undefined behavior when used concurrently under the same storage key.
+[00:09:08.661] Browser LOG     🚀 Initializing Supabase authentication...
+[00:09:08.661] Browser LOG     === AUTH STATE CHANGE ===
+[00:09:08.661] Browser LOG     Event: INITIAL_SESSION
+[00:09:08.661] Browser LOG     Session: None
+[00:09:08.661] Browser LOG     User: None
+[00:09:08.661] Browser LOG     ========================
+[00:09:08.661] Browser LOG     Chatbot component mounted, isOpen: false
+[00:09:08.661] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[00:09:08.661] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/","route":"/"}
+[00:09:08.661] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/ color: rgb(120, 120, 120) color: inherit {"dp":"/","o":"http://localhost:3000/","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1768024815046}
+[00:09:08.661] Browser LOG     %c[Vercel Speed Insights]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[00:09:31.875] Server  LOG      ✓ Compiled in 1194ms
+[00:09:34.293] Server  LOG      ✓ Compiled in 1502ms
+[00:09:36.274] Server  LOG      ✓ Compiled in 1323ms
+[00:11:20.431] Browser LOG     %c[Vercel Speed Insights]%c [vitals] color: rgb(120, 120, 120) color: inherit {"metrics":[{"href":"http://localhost:3000/","id":"v3-1768024815049-4580745578831","route":"/","type":"TTFB","value":944}],"scriptVersion":"0.1.3","sdkName":"@vercel/speed-insights/next","sdkVersion":"1.3.1","speed":"3g"}
+[00:11:37.184] Browser WARN    Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
+[00:11:37.184] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/courses color: rgb(120, 120, 120) color: inherit {"dp":"/courses","o":"http://localhost:3000/courses","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1768024963672}
+[00:11:47.578] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/schools color: rgb(120, 120, 120) color: inherit {"dp":"/schools","o":"http://localhost:3000/schools","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1768024974056}
+[00:11:50.602] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/team color: rgb(120, 120, 120) color: inherit {"dp":"/team","o":"http://localhost:3000/team","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1768024977091}
+[00:11:56.922] Server  ERROR    ⨯ ./app/contact/page.tsx:79:17
+Parsing ecmascript source code failed
+  77 |             </div>
+  78 |           </motion.div>
+> 79 |       </Section>
+     |                 ^
+> 80 |
+     | ^
+> 81 |       {/* FORM + INFO */}
+     | ^^^^^^^
+  82 |       <Section className="pt-0">
+  83 |         <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr]">
+  84 |           <motion.div
+
+Expected '</', got 'jsx text (
+
+      )'
+
+
+[00:11:57.191] Browser ERROR   ./app/contact/page.tsx:79:17
+Parsing ecmascript source code failed
+  77 |             </div>
+  78 |           </motion.div>
+> 79 |       </Section>
+     |                 ^
+> 80 |
+     | ^
+> 81 |       {/* FORM + INFO */}
+     | ^^^^^^^
+  82 |       <Section className="pt-0">
+  83 |         <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr]">
+  84 |           <motion.div
+
+Expected '</', got 'jsx text (
+
+      )'
+[00:11:59.252] Browser ERROR   ./app/contact/page.tsx:79:17
+Parsing ecmascript source code failed
+  77 |             </div>
+  78 |           </motion.div>
+> 79 |       </Section>
+     |                 ^
+> 80 |
+     | ^
+> 81 |       {/* FORM + INFO */}
+     | ^^^^^^^
+  82 |       <Section className="pt-0">
+  83 |         <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr]">
+  84 |           <motion.div
+
+Expected '</', got 'jsx text (
+
+      )'
+[00:11:59.561] Browser ERROR   ./app/contact/page.tsx:79:17
+Parsing ecmascript source code failed
+  77 |             </div>
+  78 |           </motion.div>
+> 79 |       </Section>
+     |                 ^
+> 80 |
+     | ^
+> 81 |       {/* FORM + INFO */}
+     | ^^^^^^^
+  82 |       <Section className="pt-0">
+  83 |         <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr]">
+  84 |           <motion.div
+
+Expected '</', got 'jsx text (
+
+      )'
+[00:11:59.989] Server  LOG      ○ Compiling /_error ...
+[00:12:01.999] Server  INFO    Time 44.0672
+[00:12:02.145] Server  ERROR    ⨯ ./app/contact/page.tsx:79:17
+Parsing ecmascript source code failed
+  77 |             </div>
+  78 |           </motion.div>
+> 79 |       </Section>
+     |                 ^
+> 80 |
+     | ^
+> 81 |       {/* FORM + INFO */}
+     | ^^^^^^^
+  82 |       <Section className="pt-0">
+  83 |         <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr]">
+  84 |           <motion.div
+
+Expected '</', got 'jsx text (
+
+      )'
+
+
+[00:12:02.169] Browser ERROR   ./app/contact/page.tsx:79:17
+Parsing ecmascript source code failed
+  77 |             </div>
+  78 |           </motion.div>
+> 79 |       </Section>
+     |                 ^
+> 80 |
+     | ^
+> 81 |       {/* FORM + INFO */}
+     | ^^^^^^^
+  82 |       <Section className="pt-0">
+  83 |         <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr]">
+  84 |           <motion.div
+
+Expected '</', got 'jsx text (
+
+      )'
+[00:12:02.220] Server  INFO    Time 4.731
+[00:12:03.631] Browser ERROR   uncaughtError: Error: ./app/contact/page.tsx:79:17
+Parsing ecmascript source code failed
+  77 |             </div>
+  78 |           </motion.div>
+> 79 |       </Section>
+     |                 ^
+> 80 |
+     | ^
+> 81 |       {/* FORM + INFO */}
+     | ^^^^^^^
+  82 |       <Section className="pt-0">
+  83 |         <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr]">
+  84 |           <motion.div
+
+Expected '</', got 'jsx text (
+
+      )'
+
+
+[00:12:03.852] Browser ERROR   ./app/contact/page.tsx:79:17
+Parsing ecmascript source code failed
+  77 |             </div>
+  78 |           </motion.div>
+> 79 |       </Section>
+     |                 ^
+> 80 |
+     | ^
+> 81 |       {/* FORM + INFO */}
+     | ^^^^^^^
+  82 |       <Section className="pt-0">
+  83 |         <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr]">
+  84 |           <motion.div
+
+Expected '</', got 'jsx text (
+
+      )'
+[00:12:04.170] Browser ERROR   ./app/contact/page.tsx:79:17
+Parsing ecmascript source code failed
+  77 |             </div>
+  78 |           </motion.div>
+> 79 |       </Section>
+     |                 ^
+> 80 |
+     | ^
+> 81 |       {/* FORM + INFO */}
+     | ^^^^^^^
+  82 |       <Section className="pt-0">
+  83 |         <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr]">
+  84 |           <motion.div
+
+Expected '</', got 'jsx text (
+
+      )'
+[00:14:29.945] Browser ERROR   ./app/contact/page.tsx:79:17
+Parsing ecmascript source code failed
+  77 |             </div>
+  78 |           </motion.div>
+> 79 |       </Section>
+     |                 ^
+> 80 |
+     | ^
+> 81 |       {/* FORM + INFO */}
+     | ^^^^^^^
+  82 |       <Section className="pt-0">
+  83 |         <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr]">
+  84 |           <motion.div
+
+Expected '</', got 'jsx text (
+
+      )'
+[00:14:57.052] Server  LOG      ✓ Compiled in 1522ms
+[00:14:58.620] Server  LOG     Supabase Config: {}
+[00:15:02.668] Browser LOG     Supabase Config: {"hasAnonKey":true,"hasServiceKey":true,"hasUrl":true,"url":"https://aotcrxiqwdmndiarpjko.supabase.co"}
+[00:15:02.668] Browser WARN    Multiple GoTrueClient instances detected in the same browser context. It is not an error, but this should be avoided as it may produce undefined behavior when used concurrently under the same storage key.
+[00:15:02.668] Browser LOG     🚀 Initializing Supabase authentication...
+[00:15:02.668] Browser LOG     === AUTH STATE CHANGE ===
+[00:15:02.668] Browser LOG     Event: INITIAL_SESSION
+[00:15:02.668] Browser LOG     Session: None
+[00:15:02.669] Browser LOG     User: None
+[00:15:02.669] Browser LOG     ========================
+[00:15:03.667] Browser LOG     Chatbot component mounted, isOpen: false
+[00:15:03.667] Browser LOG     [2;38;2;124;124;124m%s[0m Chatbot component mounted, isOpen: false
+[00:15:03.667] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[00:15:03.667] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/contact","route":"/contact"}
+[00:15:03.667] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/contact color: rgb(120, 120, 120) color: inherit {"dp":"/contact","o":"http://localhost:3000/contact","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1768025169346}
+[00:15:03.667] Browser LOG     %c[Vercel Speed Insights]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[00:15:16.493] Server  LOG      ✓ Compiled in 1422ms
+[00:15:16.661] Browser ERROR   ./components/Navbar.tsx:63:19
+Parsing ecmascript source code failed
+  61 |             <Link
+  62 |               href="/" 
+> 63 |                   ? 'bg-slate-900 text-white shadow-lg dark:bg-white dark:text-slate-900'
+     |                   ^
+  64 |             >
+  65 |             Home
+  66 |           </Link>
+
+Expected '</', got '?'
+
+Import traces:
+  Client Component Browser:
+    ./components/Navbar.tsx [Client Component Browser]
+    ./components/ConditionalLayout.tsx [Client Component Browser]
+    ./components/ConditionalLayout.tsx [Server Component]
+    ./app/layout.tsx [Server Component]
+
+  Client Component SSR:
+    ./components/Navbar.tsx [Client Component SSR]
+    ./components/ConditionalLayout.tsx [Client Component SSR]
+    ./components/ConditionalLayout.tsx [Server Component]
+    ./app/layout.tsx [Server Component]
+[00:15:37.667] Browser ERROR   ./components/Navbar.tsx:63:19
+Parsing ecmascript source code failed
+  61 |             <Link
+  62 |               href="/" 
+> 63 |                   ? 'bg-slate-900 text-white shadow-lg dark:bg-white dark:text-slate-900'
+     |                   ^
+  64 |             >
+  65 |             Home
+  66 |           </Link>
+
+Expected '</', got '?'
+
+Import traces:
+  Client Component Browser:
+    ./components/Navbar.tsx [Client Component Browser]
+    ./components/ConditionalLayout.tsx [Client Component Browser]
+    ./components/ConditionalLayout.tsx [Server Component]
+    ./app/layout.tsx [Server Component]
+
+  Client Component SSR:
+    ./components/Navbar.tsx [Client Component SSR]
+    ./components/ConditionalLayout.tsx [Client Component SSR]
+    ./components/ConditionalLayout.tsx [Server Component]
+    ./app/layout.tsx [Server Component]
+[00:15:53.497] Server  LOG      ✓ Compiled in 1445ms
+[00:16:20.244] Server  LOG      ✓ Compiled in 1352ms
+[00:16:50.676] Browser LOG     %c[Vercel Speed Insights]%c [vitals] color: rgb(120, 120, 120) color: inherit {"metrics":[{"href":"http://localhost:3000/contact","id":"v3-1768025169347-1892910796051","route":"/contact","type":"TTFB","value":1825}],"scriptVersion":"0.1.3","sdkName":"@vercel/speed-insights/next","sdkVersion":"1.3.1","speed":"4g"}
+[00:16:57.999] Browser WARN    Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
+[00:16:57.999] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/ color: rgb(120, 120, 120) color: inherit {"dp":"/","o":"http://localhost:3000/","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1768025284495}
+[00:17:13.247] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/courses color: rgb(120, 120, 120) color: inherit {"dp":"/courses","o":"http://localhost:3000/courses","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1768025299751}
+[00:17:25.921] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/schools color: rgb(120, 120, 120) color: inherit {"dp":"/schools","o":"http://localhost:3000/schools","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1768025312418}
+[00:17:29.815] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/team color: rgb(120, 120, 120) color: inherit {"dp":"/team","o":"http://localhost:3000/team","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1768025316296}
+[00:17:37.672] Browser LOG     %c[Vercel Speed Insights]%c [vitals] color: rgb(120, 120, 120) color: inherit {"metrics":[{"attribution":{"eventTarget":"a.rounded-xl.px-4.py-2.text-sm.font-medium.transition-all.duration-300.hover:scale-105.whitespace-nowrap.text-foreground.hover:text-blue-600.dark:hover:text-blue-400","eventType":"click"},"href":"http://localhost:3000/team","id":"v3-1768025169347-2903260762859","route":"/team","type":"INP","value":296}],"scriptVersion":"0.1.3","sdkName":"@vercel/speed-insights/next","sdkVersion":"1.3.1","speed":"3g"}
+[00:19:35.335] Server  LOG      ✓ Compiled in 4.6s

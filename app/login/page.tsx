@@ -30,19 +30,19 @@ export default function LoginPage() {
       console.log('Attempting student login with:', email);
       // Use Supabase Auth for students
       const { user, error } = await signIn(email, password);
-      
+
       console.log('Student login result:', { user: user?.email, error: error?.message });
-      
+
       if (error) {
         console.log('Student login failed with error:', error.message);
         setError(error.message || 'Login failed. Please try again.');
       } else if (user) {
         console.log('Student login successful, redirecting...');
         setMessage('Login successful! Redirecting...');
-        
+
         // Track student login
         trackStudentLogin();
-        
+
         setTimeout(() => {
           router.push('/student');
         }, 1000);
@@ -67,7 +67,7 @@ export default function LoginPage() {
       const timeoutId = setTimeout(() => {
         router.push('/student');
       }, 0);
-      
+
       return () => clearTimeout(timeoutId);
     }
   }, [isClient, user, router]);
@@ -75,7 +75,7 @@ export default function LoginPage() {
   // Show loading while redirecting - only check user state after client-side hydration
   if (isClient && user) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-blue-50 via-purple-50 to-indigo-100 dark:from-slate-900 dark:via-slate-800 dark:to-slate-900 relative overflow-hidden">
+      <div className="min-h-screen bg-gradient-to-br from-blue-50 via-slate-50 to-cyan-50 dark:from-slate-900 dark:via-slate-800 dark:to-slate-900 relative overflow-hidden">
         <div className="relative min-h-screen flex items-center justify-center">
           <div className="text-center">
             <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto mb-4"></div>
@@ -87,15 +87,15 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-purple-50 to-indigo-100 dark:from-slate-900 dark:via-slate-800 dark:to-slate-900 relative overflow-hidden">
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-slate-50 to-cyan-50 dark:from-slate-900 dark:via-slate-800 dark:to-slate-900 relative overflow-hidden">
       {/* Enhanced Background Pattern */}
       <div className="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg%20width%3D%2260%22%20height%3D%2260%22%20viewBox%3D%220%200%2060%2060%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%3Cg%20fill%3D%22none%22%20fill-rule%3D%22evenodd%22%3E%3Cg%20fill%3D%22%239C92AC%22%20fill-opacity%3D%220.03%22%3E%3Ccircle%20cx%3D%2230%22%20cy%3D%2230%22%20r%3D%221.5%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')] opacity-60"></div>
-      
+
       {/* Floating Elements */}
       <div className="absolute top-20 left-20 w-32 h-32 bg-blue-200/20 dark:bg-blue-400/10 rounded-full blur-xl animate-pulse"></div>
-      <div className="absolute bottom-20 right-20 w-40 h-40 bg-purple-200/20 dark:bg-purple-400/10 rounded-full blur-xl animate-pulse delay-1000"></div>
+      <div className="absolute bottom-20 right-20 w-40 h-40 bg-cyan-200/20 dark:bg-cyan-400/10 rounded-full blur-xl animate-pulse delay-1000"></div>
       <div className="absolute top-1/2 left-10 w-24 h-24 bg-indigo-200/20 dark:bg-indigo-400/10 rounded-full blur-xl animate-pulse delay-500"></div>
-      
+
       <div className="relative min-h-screen flex">
         {/* Left Side - Enhanced Branding */}
         <div className="hidden lg:flex lg:w-1/2 flex-col justify-center px-12 xl:px-20">
@@ -103,7 +103,7 @@ export default function LoginPage() {
             {/* Enhanced Logo */}
             <div className="flex items-center gap-4 mb-10">
               <div className="relative">
-                <div className="w-16 h-16 bg-gradient-to-br from-blue-600 via-indigo-600 to-purple-600 rounded-2xl flex items-center justify-center shadow-lg">
+                <div className="w-16 h-16 bg-gradient-to-br from-blue-600 via-blue-500 to-indigo-600 rounded-2xl flex items-center justify-center shadow-lg">
                   <Code className="w-8 h-8 text-white" />
                 </div>
                 <div className="absolute -top-1 -right-1 w-4 h-4 bg-green-400 rounded-full border-2 border-white dark:border-slate-900"></div>
@@ -119,12 +119,12 @@ export default function LoginPage() {
               <h2 className="text-5xl xl:text-6xl font-bold text-slate-900 dark:text-white leading-tight mb-8">
                 Welcome back,
                 <br />
-                <span className="bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 bg-clip-text text-transparent">
+                <span className="bg-gradient-to-r from-blue-600 via-cyan-600 to-indigo-600 bg-clip-text text-transparent">
                   let's continue building.
                 </span>
               </h2>
               <p className="text-xl text-slate-600 dark:text-slate-300 leading-relaxed max-w-lg">
-                Sign in with your enrollment credentials to access your student portal, 
+                Sign in with your enrollment credentials to access your student portal,
                 interactive lessons, and track your coding progress.
               </p>
             </div>
@@ -150,7 +150,7 @@ export default function LoginPage() {
                 </div>
               </div>
               <div className="flex items-center gap-4 p-4 bg-white/50 dark:bg-slate-800/50 backdrop-blur-sm rounded-2xl border border-white/20 dark:border-slate-700/30">
-                <div className="w-12 h-12 bg-gradient-to-br from-purple-500 to-purple-600 rounded-xl flex items-center justify-center shadow-lg">
+                <div className="w-12 h-12 bg-gradient-to-br from-sky-500 to-blue-500 rounded-xl flex items-center justify-center shadow-lg">
                   <Award className="w-6 h-6 text-white" />
                 </div>
                 <div>
@@ -180,8 +180,8 @@ export default function LoginPage() {
             <div className="bg-white/90 dark:bg-slate-800/90 backdrop-blur-2xl rounded-3xl shadow-2xl border border-white/30 dark:border-slate-700/50 p-10 relative overflow-hidden">
               {/* Card Background Pattern */}
               <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-blue-500/10 to-indigo-500/10 rounded-full -translate-y-16 translate-x-16"></div>
-              <div className="absolute bottom-0 left-0 w-24 h-24 bg-gradient-to-tr from-purple-500/10 to-pink-500/10 rounded-full translate-y-12 -translate-x-12"></div>
-              
+              <div className="absolute bottom-0 left-0 w-24 h-24 bg-gradient-to-tr from-cyan-500/10 to-sky-500/10 rounded-full translate-y-12 -translate-x-12"></div>
+
               <div className="relative">
                 <div className="text-center mb-10">
                   <div className="w-16 h-16 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg">
@@ -269,7 +269,7 @@ export default function LoginPage() {
                   <button
                     type="submit"
                     disabled={isLoading}
-                    className="w-full bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 hover:from-blue-700 hover:via-indigo-700 hover:to-purple-700 text-white font-bold py-4 px-6 rounded-2xl transition-all duration-300 flex items-center justify-center gap-3 disabled:opacity-50 disabled:cursor-not-allowed shadow-xl hover:shadow-2xl transform hover:-translate-y-1 text-lg"
+                    className="w-full bg-gradient-to-r from-blue-600 via-cyan-600 to-indigo-600 hover:from-blue-700 hover:via-cyan-700 hover:to-indigo-700 text-white font-bold py-4 px-6 rounded-2xl transition-all duration-300 flex items-center justify-center gap-3 disabled:opacity-50 disabled:cursor-not-allowed shadow-xl hover:shadow-2xl transform hover:-translate-y-1 text-lg"
                   >
                     {isLoading ? (
                       <>
@@ -288,8 +288,8 @@ export default function LoginPage() {
                   <div className="text-center pt-6">
                     <p className="text-slate-600 dark:text-slate-400 text-lg">
                       Don't have an account?{' '}
-                      <Link 
-                        href="/enroll" 
+                      <Link
+                        href="/enroll"
                         className="font-bold text-blue-600 hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300 transition-colors hover:underline"
                       >
                         Enroll now
