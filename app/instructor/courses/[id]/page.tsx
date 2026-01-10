@@ -27,7 +27,9 @@ import {
   Activity,
   ArrowRight,
   ShieldCheck,
-  Video
+  Video,
+  AlertCircle,
+  Zap
 } from 'lucide-react'
 
 export default function CourseDetailsPage() {
