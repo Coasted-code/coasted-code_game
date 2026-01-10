@@ -1,9 +1,9 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import { 
-  MessageSquare, 
-  Send, 
+import {
+  MessageSquare,
+  Send,
   Search,
   MoreVertical,
   Paperclip,
@@ -14,8 +14,15 @@ import {
   Loader2,
   User,
   Trash2,
-  X
+  X,
+  ChevronLeft,
+  Sparkles,
+  SearchIcon,
+  Trash,
+  Layout,
+  Info
 } from 'lucide-react'
+import { useRouter } from 'next/navigation'
 
 interface Message {
   id: string
@@ -34,6 +41,7 @@ interface Conversation {
 }
 
 export default function InstructorMessagesPage() {
+  const router = useRouter()
   const [searchTerm, setSearchTerm] = useState('')
   const [selectedConversation, setSelectedConversation] = useState<Conversation | null>(null)
   const [newMessage, setNewMessage] = useState('')
@@ -57,13 +65,11 @@ export default function InstructorMessagesPage() {
   useEffect(() => {
     if (selectedConversation && instructorEmail) {
       fetchMessages()
-      // Poll for new messages every 5 seconds
       const interval = setInterval(fetchMessages, 5000)
       return () => clearInterval(interval)
     }
   }, [selectedConversation, instructorEmail])
 
-  // Close menu when clicking outside
   useEffect(() => {
     const handleClickOutside = () => setShowClearConfirm(false)
     if (showClearConfirm) {
@@ -83,7 +89,7 @@ export default function InstructorMessagesPage() {
 
       const response = await fetch(`/api/messages?user_email=${encodeURIComponent(email)}&user_type=instructor`)
       const data = await response.json()
-      
+
       if (data.success) {
         setConversations(data.conversations || [])
         if (data.conversations && data.conversations.length > 0 && !selectedConversation) {
@@ -109,7 +115,7 @@ export default function InstructorMessagesPage() {
 
       const response = await fetch(`/api/messages?user_email=${encodeURIComponent(email)}&user_type=instructor`)
       const data = await response.json()
-      
+
       if (data.success) {
         const conv = data.conversations.find((c: any) => c.studentEmail === selectedConversation.studentEmail)
         if (conv) {
@@ -117,11 +123,11 @@ export default function InstructorMessagesPage() {
             id: msg.id,
             sender: msg.sender_type === 'student' ? 'Student' : 'You',
             content: msg.message,
-            timestamp: formatTime(msg.created_at),
+            timestamp: formatTimestamp(msg.created_at),
             isRead: msg.read,
             isStudent: msg.sender_type === 'student'
           }))
-          setMessages(formatted.reverse()) // Show oldest first
+          setMessages(formatted.reverse())
         }
       }
     } catch (error) {
@@ -134,21 +140,11 @@ export default function InstructorMessagesPage() {
 
     try {
       setSending(true)
-      
-      // Get instructor ID from localStorage (stored during login)
       const instructorData = localStorage.getItem('instructorData')
-      if (!instructorData) {
-        console.error('No instructor data found')
-        return
-      }
+      if (!instructorData) return
 
       const parsed = JSON.parse(instructorData)
       const instructorId = parsed.id
-
-      if (!instructorId) {
-        console.error('No instructor ID found in stored data')
-        return
-      }
 
       const response = await fetch('/api/messages', {
         method: 'POST',
@@ -166,8 +162,6 @@ export default function InstructorMessagesPage() {
         setNewMessage('')
         fetchMessages()
         fetchConversations()
-      } else {
-        console.error('Failed to send message:', data.error)
       }
     } catch (error) {
       console.error('Error sending message:', error)
@@ -189,12 +183,9 @@ export default function InstructorMessagesPage() {
       if (data.success) {
         fetchMessages()
         fetchConversations()
-      } else {
-        alert('Failed to delete message')
       }
     } catch (error) {
       console.error('Error deleting message:', error)
-      alert('Failed to delete message')
     } finally {
       setDeletingMessageId(null)
     }
@@ -220,16 +211,18 @@ export default function InstructorMessagesPage() {
         setShowClearConfirm(false)
         setSelectedConversation(null)
         fetchConversations()
-      } else {
-        alert('Failed to clear conversation')
       }
     } catch (error) {
       console.error('Error clearing conversation:', error)
-      alert('Failed to clear conversation')
     }
   }
 
-  const formatTime = (timeString: string) => {
+  const formatTimestamp = (timeString: string) => {
+    const date = new Date(timeString)
+    return date.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' })
+  }
+
+  const formatRelativeTime = (timeString: string) => {
     const date = new Date(timeString)
     const now = new Date()
     const diff = now.getTime() - date.getTime()
@@ -238,9 +231,9 @@ export default function InstructorMessagesPage() {
     const days = Math.floor(hours / 24)
 
     if (minutes < 1) return 'Just now'
-    if (minutes < 60) return `${minutes}m ago`
-    if (hours < 24) return `${hours}h ago`
-    if (days < 7) return `${days}d ago`
+    if (minutes < 60) return `${minutes}m`
+    if (hours < 24) return `${hours}h`
+    if (days < 7) return `${days}d`
     return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
   }
 
@@ -249,132 +242,161 @@ export default function InstructorMessagesPage() {
   )
 
   return (
-    <div className="h-full flex flex-col">
+    <div className="h-screen bg-slate-900 text-slate-100 flex flex-col relative overflow-hidden">
+      {/* Animated background elements */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute -top-40 -right-40 w-96 h-96 bg-blue-500 rounded-full mix-blend-overlay filter blur-3xl opacity-10 animate-blob"></div>
+        <div className="absolute -bottom-40 -left-40 w-96 h-96 bg-purple-500 rounded-full mix-blend-overlay filter blur-3xl opacity-10 animate-blob animation-delay-2000"></div>
+      </div>
+
       {/* Header */}
-      <div className="flex items-center justify-between p-4 sm:p-6 border-b border-gray-200 dark:border-slate-700">
-        <div>
-          <h1 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white">Messages</h1>
-          <p className="text-sm sm:text-base text-gray-600 dark:text-gray-400">Communicate with your students</p>
+      <div className="relative z-10 px-8 py-6 border-b border-white/10 bg-white/5 backdrop-blur-xl flex items-center justify-between">
+        <div className="flex items-center gap-6">
+          <button
+            onClick={() => router.push('/instructor/dashboard')}
+            className="p-2 hover:bg-white/10 rounded-xl transition-all text-slate-400 hover:text-white"
+          >
+            <ChevronLeft className="w-6 h-6" />
+          </button>
+          <div>
+            <h1 className="text-2xl font-light tracking-tight text-white">Communications Hub</h1>
+            <p className="text-slate-400 text-xs font-light uppercase tracking-widest mt-1">Direct Student Engagement</p>
+          </div>
+        </div>
+
+        <div className="flex items-center gap-4">
+          {!loading && (
+            <div className="hidden md:flex items-center gap-2 px-4 py-2 bg-emerald-500/10 text-emerald-400 rounded-lg border border-emerald-500/20 text-xs font-medium">
+              <div className="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></div>
+              Live Channel Active
+            </div>
+          )}
         </div>
       </div>
 
-      <div className="flex-1 flex flex-col lg:flex-row">
-        {/* Conversations List */}
-        <div className="w-full lg:w-80 border-b lg:border-b-0 lg:border-r border-gray-200 dark:border-slate-700 flex flex-col">
-          {/* Search */}
-          <div className="p-3 sm:p-4 border-b border-gray-200 dark:border-slate-700">
-            <div className="relative">
-              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400 dark:text-gray-500" />
+      <div className="flex-1 flex overflow-hidden relative z-10">
+        {/* Sidebar: Conversation List */}
+        <div className="w-full lg:w-96 border-r border-white/10 flex flex-col bg-slate-900/50 backdrop-blur-md">
+          {/* Search Box */}
+          <div className="p-6 border-b border-white/5">
+            <div className="relative group">
+              <SearchIcon className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-500 group-focus-within:text-blue-400 transition-colors" />
               <input
                 type="text"
-                placeholder="Search students..."
+                placeholder="Lookup student..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="w-full pl-10 pr-4 py-2 border border-gray-300 dark:border-slate-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white dark:bg-slate-700 text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-300 text-sm sm:text-base"
+                className="w-full pl-12 pr-4 py-3 bg-slate-800/50 border border-white/10 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent text-white placeholder-slate-500 transition-all font-light text-sm"
               />
             </div>
           </div>
 
-          {/* Conversations */}
-          <div className="flex-1 overflow-y-auto max-h-64 lg:max-h-none">
+          {/* Conversations Scroll Area */}
+          <div className="flex-1 overflow-y-auto custom-scrollbar">
             {loading ? (
-              <div className="flex items-center justify-center p-4">
-                <Loader2 className="w-6 h-6 text-blue-600 animate-spin" />
+              <div className="flex flex-col items-center justify-center h-full gap-4 text-slate-500 font-light">
+                <Loader2 className="w-8 h-8 text-blue-500 animate-spin" />
+                <span className="text-xs uppercase tracking-widest">Loading Threads...</span>
               </div>
             ) : filteredConversations.length === 0 ? (
-              <div className="p-4 text-center">
-                <MessageSquare className="h-8 w-8 text-gray-400 dark:text-gray-500 mx-auto mb-2" />
-                <p className="text-sm text-gray-600 dark:text-gray-400">No conversations yet</p>
+              <div className="flex flex-col items-center justify-center h-full p-8 text-center gap-4">
+                <div className="p-4 bg-white/5 rounded-2xl border border-white/5">
+                  <MessageSquare className="h-8 w-8 text-slate-600" />
+                </div>
+                <div>
+                  <p className="text-slate-400 font-light">No historical records</p>
+                  <p className="text-[10px] text-slate-600 uppercase tracking-widest mt-1">Start a new dialog</p>
+                </div>
               </div>
             ) : (
-              filteredConversations.map((conversation) => (
-                <div
-                  key={conversation.studentEmail}
-                  onClick={() => setSelectedConversation(conversation)}
-                  className={`p-3 sm:p-4 border-b border-gray-100 dark:border-slate-700 cursor-pointer hover:bg-gray-50 dark:hover:bg-slate-700/50 transition-colors ${
-                    selectedConversation?.studentEmail === conversation.studentEmail ? 'bg-blue-50 dark:bg-blue-900/20' : ''
-                  }`}
-                >
-                  <div className="flex items-start justify-between">
+              <div className="divide-y divide-white/5">
+                {filteredConversations.map((conversation) => (
+                  <div
+                    key={conversation.studentEmail}
+                    onClick={() => setSelectedConversation(conversation)}
+                    className={`p-6 cursor-pointer transition-all relative group flex items-start gap-4 ${selectedConversation?.studentEmail === conversation.studentEmail
+                        ? 'bg-blue-600/10 border-r-2 border-r-blue-500'
+                        : 'hover:bg-white/5 border-r-2 border-r-transparent'
+                      }`}
+                  >
+                    <div className="w-12 h-12 bg-gradient-to-br from-slate-700 to-slate-800 rounded-xl flex items-center justify-center border border-white/10 group-hover:scale-105 transition-transform">
+                      <User className="w-6 h-6 text-slate-400" />
+                    </div>
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center justify-between mb-1">
-                        <h3 className="font-semibold text-gray-900 dark:text-white truncate text-sm sm:text-base">
+                        <h3 className={`font-medium truncate text-sm ${selectedConversation?.studentEmail === conversation.studentEmail ? 'text-white' : 'text-slate-300'}`}>
                           {conversation.studentEmail}
                         </h3>
-                        <span className="text-xs text-gray-500 dark:text-gray-400 ml-2">
-                          {conversation.lastMessage ? formatTime(conversation.lastMessage.created_at) : 'New'}
+                        <span className="text-[10px] text-slate-600 font-mono">
+                          {conversation.lastMessage ? formatRelativeTime(conversation.lastMessage.created_at) : ''}
                         </span>
                       </div>
-                      <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-400 truncate">
-                        {conversation.lastMessage?.message || 'No messages yet'}
+                      <p className="text-xs text-slate-500 truncate font-light leading-relaxed">
+                        {conversation.lastMessage?.message || 'New encryption protocol established...'}
                       </p>
                     </div>
                     {conversation.unreadCount > 0 && (
-                      <div className="ml-2 flex-shrink-0">
-                        <span className="inline-flex items-center justify-center px-2 py-1 text-xs font-bold leading-none text-white bg-blue-600 rounded-full">
-                          {conversation.unreadCount}
-                        </span>
-                      </div>
+                      <div className="w-2 h-2 bg-blue-500 rounded-full shadow-[0_0_8px_rgba(59,130,246,0.5)] mt-1.5"></div>
                     )}
                   </div>
-                </div>
-              ))
+                ))}
+              </div>
             )}
           </div>
         </div>
 
-        {/* Messages Area */}
-        <div className="flex-1 flex flex-col min-h-0">
+        {/* Main: Chat Workspace */}
+        <div className="flex-1 flex flex-col bg-slate-900/30">
           {selectedConversation ? (
             <>
-              {/* Messages Header */}
-              <div className="p-3 sm:p-4 border-b border-gray-200 dark:border-slate-700">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2 sm:gap-3">
-                    <div className="w-8 h-8 sm:w-10 sm:h-10 bg-gradient-to-br from-green-500 to-emerald-600 rounded-full flex items-center justify-center">
-                      <User className="w-4 h-4 sm:w-5 sm:h-5 text-white" />
-                    </div>
-                    <div>
-                      <h3 className="font-semibold text-gray-900 dark:text-white text-sm sm:text-base">
-                        {selectedConversation.studentEmail}
-                      </h3>
-                      <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400">Student</p>
+              {/* Chat Header */}
+              <div className="px-8 py-4 border-b border-white/10 bg-white/5 flex items-center justify-between">
+                <div className="flex items-center gap-4">
+                  <div className="w-10 h-10 bg-emerald-500/20 rounded-xl flex items-center justify-center border border-emerald-500/20">
+                    <User className="w-5 h-5 text-emerald-400" />
+                  </div>
+                  <div>
+                    <h3 className="font-medium text-white text-sm">{selectedConversation.studentEmail}</h3>
+                    <div className="flex items-center gap-1.5">
+                      <span className="w-1.5 h-1.5 bg-emerald-500 rounded-full"></span>
+                      <span className="text-[10px] text-emerald-400 font-bold uppercase tracking-widest">Authorized Student</span>
                     </div>
                   </div>
-                  <div className="relative">
-                    <button 
-                      onClick={(e) => {
-                        e.stopPropagation()
-                        setShowClearConfirm(!showClearConfirm)
-                      }}
-                      className="p-1 sm:p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-slate-700 transition-colors"
-                    >
-                      <MoreVertical className="h-4 w-4 sm:h-5 sm:w-5 text-gray-500 dark:text-gray-400" />
-                    </button>
-                    {showClearConfirm && (
-                      <div className="absolute right-0 top-full mt-2 bg-white dark:bg-slate-800 rounded-lg shadow-lg border border-gray-200 dark:border-slate-700 z-10 min-w-[200px]">
-                        <button
-                          onClick={(e) => {
-                            e.stopPropagation()
-                            handleClearConversation()
-                          }}
-                          className="w-full px-4 py-2 text-left text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 flex items-center gap-2 rounded-lg"
-                        >
-                          <Trash2 className="w-4 h-4" />
-                          Clear Conversation
-                        </button>
-                      </div>
-                    )}
-                  </div>
+                </div>
+
+                <div className="relative">
+                  <button
+                    onClick={(e) => {
+                      e.stopPropagation()
+                      setShowClearConfirm(!showClearConfirm)
+                    }}
+                    className="p-2 hover:bg-white/10 rounded-xl transition-all text-slate-400 hover:text-white"
+                  >
+                    <MoreVertical className="h-5 w-5" />
+                  </button>
+                  {showClearConfirm && (
+                    <div className="absolute right-0 top-full mt-2 bg-slate-800 border border-white/10 rounded-2xl shadow-2xl z-20 min-w-[200px] overflow-hidden animate-scale-up">
+                      <button
+                        onClick={(e) => {
+                          e.stopPropagation()
+                          handleClearConversation()
+                        }}
+                        className="w-full px-5 py-3 text-left text-red-400 hover:bg-white/5 flex items-center gap-3 text-sm transition-colors"
+                      >
+                        <Trash className="w-4 h-4" />
+                        Purge History
+                      </button>
+                    </div>
+                  )}
                 </div>
               </div>
 
-              {/* Messages */}
-              <div className="flex-1 overflow-y-auto p-3 sm:p-4 space-y-3 sm:space-y-4">
+              {/* Chat Window */}
+              <div className="flex-1 overflow-y-auto p-8 space-y-6 custom-scrollbar">
                 {messages.length === 0 ? (
-                  <div className="text-center py-8">
-                    <MessageSquare className="h-12 w-12 text-gray-400 dark:text-gray-500 mx-auto mb-3" />
-                    <p className="text-sm text-gray-600 dark:text-gray-400">No messages yet</p>
+                  <div className="h-full flex flex-col items-center justify-center text-center gap-4 opacity-50">
+                    <Sparkles className="w-12 h-12 text-slate-600" />
+                    <p className="text-slate-500 font-light italic">Beginning of communications...</p>
                   </div>
                 ) : (
                   messages.map((message) => (
@@ -382,38 +404,30 @@ export default function InstructorMessagesPage() {
                       key={message.id}
                       className={`flex ${message.isStudent ? 'justify-start' : 'justify-end'} group`}
                     >
-                      <div className={`max-w-[75%] sm:max-w-xs lg:max-w-md px-3 sm:px-4 py-2 rounded-lg relative ${
-                        message.isStudent
-                          ? 'bg-gray-100 dark:bg-slate-700 text-gray-900 dark:text-white'
-                          : 'bg-blue-600 text-white'
-                      }`}>
-                        <p className="text-xs sm:text-sm break-words">{message.content}</p>
-                        <div className={`flex items-center justify-between mt-1 text-xs ${
-                          message.isStudent ? 'text-gray-500 dark:text-gray-400' : 'text-blue-100'
-                        }`}>
-                          <span>{formatTime(message.timestamp)}</span>
-                          <div className="flex items-center gap-2">
-                            {!message.isStudent && (
-                              <div className="flex items-center gap-1">
-                                {message.isRead ? (
-                                  <CheckCheck className="h-3 w-3" />
-                                ) : (
-                                  <Check className="h-3 w-3" />
-                                )}
-                              </div>
-                            )}
-                            <button
-                              onClick={() => handleDeleteMessage(message.id)}
-                              disabled={deletingMessageId === message.id}
-                              className="opacity-0 group-hover:opacity-100 transition-opacity p-1 hover:bg-black/10 dark:hover:bg-white/10 rounded"
-                              title="Delete message"
-                            >
-                              {deletingMessageId === message.id ? (
-                                <Loader2 className="h-3 w-3 animate-spin" />
-                              ) : (
-                                <Trash2 className="h-3 w-3" />
+                      <div className={`max-w-[70%] space-y-2`}>
+                        <div className={`px-6 py-4 rounded-3xl relative shadow-lg ${message.isStudent
+                            ? 'bg-white/5 border border-white/10 text-slate-200 rounded-bl-none'
+                            : 'bg-blue-600 text-white rounded-br-none shadow-blue-900/40'
+                          }`}>
+                          <p className="text-sm font-light leading-relaxed">{message.content}</p>
+                          <div className={`flex items-center justify-between mt-3 gap-4`}>
+                            <span className={`text-[10px] font-mono ${message.isStudent ? 'text-slate-500' : 'text-blue-100/70'}`}>
+                              {message.timestamp}
+                            </span>
+                            <div className="flex items-center gap-3">
+                              {!message.isStudent && (
+                                <div className="flex items-center">
+                                  {message.isRead ? <CheckCheck className="h-3 w-3 text-white" /> : <Check className="h-3 w-3 text-white/50" />}
+                                </div>
                               )}
-                            </button>
+                              <button
+                                onClick={() => handleDeleteMessage(message.id)}
+                                disabled={deletingMessageId === message.id}
+                                className={`opacity-0 group-hover:opacity-100 transition-opacity p-1.5 rounded-lg hover:bg-black/10`}
+                              >
+                                {deletingMessageId === message.id ? <Loader2 className="h-3 w-3 animate-spin" /> : <Trash2 className="h-3 w-3" />}
+                              </button>
+                            </div>
                           </div>
                         </div>
                       </div>
@@ -422,53 +436,78 @@ export default function InstructorMessagesPage() {
                 )}
               </div>
 
-              {/* Message Input */}
-              <div className="p-3 sm:p-4 border-t border-gray-200 dark:border-slate-700">
-                <div className="flex items-center gap-2">
-                  <button className="p-1.5 sm:p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-slate-700 transition-colors">
-                    <Paperclip className="h-4 w-4 sm:h-5 sm:w-5 text-gray-500 dark:text-gray-400" />
+              {/* Input Workspace */}
+              <div className="p-8 bg-white/5 backdrop-blur-md border-t border-white/10">
+                <div className="max-w-4xl mx-auto flex items-end gap-4 bg-slate-800/50 border border-white/10 rounded-3xl p-4 focus-within:ring-2 focus-within:ring-blue-500/50 transition-all">
+                  <button className="p-3 hover:bg-white/5 rounded-2xl transition-all text-slate-500 hover:text-white">
+                    <Paperclip className="h-5 w-5" />
                   </button>
-                  <div className="flex-1 relative">
-                    <input
-                      type="text"
-                      placeholder="Type your message..."
-                      value={newMessage}
-                      onChange={(e) => setNewMessage(e.target.value)}
-                      onKeyPress={(e) => e.key === 'Enter' && !e.shiftKey && handleSendMessage()}
-                      className="w-full px-3 sm:px-4 py-2 border border-gray-300 dark:border-slate-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white dark:bg-slate-700 text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-300 text-sm sm:text-base"
-                    />
-                  </div>
-                  <button className="p-1.5 sm:p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-slate-700 transition-colors">
-                    <Smile className="h-4 w-4 sm:h-5 sm:w-5 text-gray-500 dark:text-gray-400" />
+                  <textarea
+                    rows={1}
+                    placeholder="Compose message..."
+                    value={newMessage}
+                    onChange={(e) => setNewMessage(e.target.value)}
+                    onKeyPress={(e) => {
+                      if (e.key === 'Enter' && !e.shiftKey) {
+                        e.preventDefault();
+                        handleSendMessage();
+                      }
+                    }}
+                    className="flex-1 bg-transparent border-none focus:ring-0 text-white placeholder-slate-500 font-light py-3 resize-none custom-scrollbar max-h-32 text-sm"
+                  />
+                  <button className="p-3 hover:bg-white/5 rounded-2xl transition-all text-slate-500 hover:text-white">
+                    <Smile className="h-5 w-5" />
                   </button>
                   <button
                     onClick={handleSendMessage}
                     disabled={!newMessage.trim() || sending}
-                    className="p-1.5 sm:p-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="p-4 bg-blue-600 text-white rounded-2xl hover:bg-blue-500 disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-lg shadow-blue-900/40 border border-blue-400/20"
                   >
-                    {sending ? (
-                      <Loader2 className="h-4 w-4 sm:h-5 sm:w-5 animate-spin" />
-                    ) : (
-                      <Send className="h-4 w-4 sm:h-5 sm:w-5" />
-                    )}
+                    {sending ? <Loader2 className="h-5 w-5 animate-spin" /> : <Send className="h-5 w-5" />}
                   </button>
+                </div>
+                <div className="max-w-4xl mx-auto px-6 mt-3 flex items-center gap-4 text-[10px] text-slate-600 uppercase tracking-[0.2em] font-bold">
+                  <div className="flex items-center gap-1.5">
+                    <Clock className="w-3 h-3" /> Encrypted Session
+                  </div>
+                  <div className="flex items-center gap-1.5">
+                    <CheckCheck className="w-3 h-3" /> Persistent Logging
+                  </div>
                 </div>
               </div>
             </>
           ) : (
-            <div className="flex-1 flex items-center justify-center p-4">
-              <div className="text-center">
-                <MessageSquare className="h-12 w-12 sm:h-16 sm:w-16 text-gray-400 dark:text-gray-500 mx-auto mb-3 sm:mb-4" />
-                <h3 className="text-base sm:text-lg font-medium text-gray-900 dark:text-white mb-2">Select a conversation</h3>
-                <p className="text-sm text-gray-600 dark:text-gray-400">
-                  Choose a student to start messaging
-                </p>
+            <div className="flex-1 flex flex-col items-center justify-center p-8 bg-slate-900/20">
+              <div className="w-64 h-64 bg-slate-800/10 rounded-full absolute mix-blend-overlay filter blur-[120px] opacity-20"></div>
+              <div className="relative text-center space-y-6">
+                <div className="w-24 h-24 bg-white/5 rounded-3xl flex items-center justify-center mx-auto border border-white/5 shadow-2xl">
+                  <MessageSquare className="h-10 w-10 text-slate-600" />
+                </div>
+                <div>
+                  <h3 className="text-2xl font-light text-white mb-2">Workspace Idle</h3>
+                  <p className="text-slate-500 font-light max-w-xs mx-auto">Select a student thread from the peripheral to initialize communications.</p>
+                </div>
               </div>
             </div>
           )}
         </div>
       </div>
+
+      <style jsx>{`
+        @keyframes blob {
+          0%, 100% { transform: translate(0, 0) scale(1); }
+          33% { transform: translate(30px, -50px) scale(1.1); }
+          66% { transform: translate(-20px, 20px) scale(0.9); }
+        }
+        .animate-blob { animation: blob 15s infinite; }
+        .animation-delay-2000 { animation-delay: 3s; }
+        @keyframes scale-up { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+        .animate-scale-up { animation: scale-up 0.2s cubic-bezier(0.16, 1, 0.3, 1); }
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.05); border-radius: 10px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.1); }
+      `}</style>
     </div>
   )
 }
-
