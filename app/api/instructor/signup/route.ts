@@ -6,7 +6,9 @@ export const runtime = 'nodejs'
 
 export async function POST(request: NextRequest) {
   try {
-    const { email, password, name, bio, specialization } = await request.json()
+    const body = await request.json()
+    const { password, name, bio, specialization } = body
+    const email = body.email?.toLowerCase()
 
     // Validate required fields
     if (!email || !password || !name) {

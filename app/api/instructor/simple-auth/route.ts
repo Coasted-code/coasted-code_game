@@ -7,7 +7,9 @@ export const runtime = 'nodejs'
 
 export async function POST(request: NextRequest) {
   try {
-    const { email, password } = await request.json()
+    const body = await request.json()
+    const { password } = body
+    const email = body.email?.toLowerCase()
 
     console.log('Simple auth attempt:', { email })
 

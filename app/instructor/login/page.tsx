@@ -38,11 +38,14 @@ export default function InstructorLogin() {
         localStorage.setItem('instructorToken', data.token)
         localStorage.setItem('instructorData', JSON.stringify(data.instructor))
         console.log('Login successful, redirecting to dashboard')
-        
+
         // Redirect to dashboard
         router.push('/instructor/dashboard')
       } else {
-        setError(data.error || 'Login failed')
+        const errorMessage = data.error === 'Invalid credentials'
+          ? 'Invalid email or password. Please check your credentials or create a new account.'
+          : (data.error || 'Login failed')
+        setError(errorMessage)
         console.error('Login failed:', data.error)
       }
     } catch (error) {
@@ -104,7 +107,7 @@ export default function InstructorLogin() {
               type="email"
               required
               value={formData.email}
-              onChange={(e) => setFormData({...formData, email: e.target.value})}
+              onChange={(e) => setFormData({ ...formData, email: e.target.value })}
               className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all hover:border-gray-300"
               placeholder="instructor@coastedcode.com"
             />
@@ -120,7 +123,7 @@ export default function InstructorLogin() {
                 type={showPassword ? 'text' : 'password'}
                 required
                 value={formData.password}
-                onChange={(e) => setFormData({...formData, password: e.target.value})}
+                onChange={(e) => setFormData({ ...formData, password: e.target.value })}
                 className="w-full px-4 py-3 pr-12 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all hover:border-gray-300"
                 placeholder="Enter your password"
               />
