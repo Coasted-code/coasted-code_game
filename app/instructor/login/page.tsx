@@ -4,19 +4,15 @@ import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import {
-  GraduationCap,
   Mail,
   Lock,
   Eye,
   EyeOff,
   AlertCircle,
-  Sparkles,
   ArrowRight,
-  Shield,
-  Zap,
-  Globe,
-  Monitor,
-  Loader2
+  CheckCircle2,
+  Loader2,
+  ShieldCheck
 } from 'lucide-react'
 
 export default function InstructorLogin() {
@@ -51,90 +47,82 @@ export default function InstructorLogin() {
         router.push('/instructor/dashboard')
       } else {
         const errorMessage = data.error === 'Invalid credentials'
-          ? 'Invalid telemetry markers. Re-validate your identity.'
-          : (data.error || 'Authentication sequence failed.')
+          ? 'Invalid email or password. Please try again.'
+          : (data.error || 'Authentication failed.')
         setError(errorMessage)
       }
     } catch (error) {
       console.error('Login error:', error)
-      setError('Connection protocol error. Please try again.')
+      setError('Connection error. Please try again.')
     } finally {
       setIsLoading(false)
     }
   }
 
   return (
-    <div className="min-h-screen bg-[#0B0F1A] flex items-center justify-center p-6 relative overflow-hidden font-plus-jakarta">
-      {/* Background Decor */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-[-10%] right-[-10%] w-[800px] h-[800px] bg-blue-500/[0.05] rounded-full blur-[120px] animate-pulse"></div>
-        <div className="absolute bottom-[-10%] left-[-10%] w-[600px] h-[600px] bg-indigo-500/[0.05] rounded-full blur-[100px] animate-pulse animation-delay-2000"></div>
-      </div>
+    <div className="min-h-screen bg-slate-50 flex flex-col items-center justify-center p-6 font-plus-jakarta relative overflow-hidden">
+      {/* Background Pattern */}
+      <div className="absolute inset-0 z-0 opacity-[0.03]" style={{
+        backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23000000' fill-opacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`
+      }}></div>
 
-      <div className="w-full max-w-[500px] relative z-10 space-y-12">
-        {/* Logo/Header */}
-        <div className="text-center space-y-6">
-          <div className="flex justify-center">
-            <div className="relative group">
-              <div className="w-24 h-24 bg-blue-600 rounded-[2.5rem] flex items-center justify-center shadow-[0_20px_50px_rgba(37,99,235,0.4)] group-hover:scale-105 transition-all duration-500 group-hover:rotate-6">
-                <GraduationCap className="w-12 h-12 text-white" />
-              </div>
-              <div className="absolute -bottom-2 -right-2 p-3 bg-amber-400 rounded-2xl shadow-xl shadow-amber-900/20 border-4 border-[#0B0F1A]">
-                <Zap className="w-4 h-4 text-amber-900" />
-              </div>
-            </div>
+      <div className="w-full max-w-[420px] relative z-10">
+        {/* Header */}
+        <div className="text-center mb-10">
+          <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-blue-600 shadow-xl shadow-blue-600/20 mb-6">
+            <ShieldCheck className="w-8 h-8 text-white" />
           </div>
-          <div className="space-y-2">
-            <h1 className="text-4xl font-bold text-white uppercase tracking-tight">Access <span className="text-blue-500">Node</span></h1>
-            <p className="text-slate-500 font-light italic leading-relaxed">Authorized Instructor Protocol Authorization Required.</p>
-          </div>
+          <h1 className="text-3xl font-bold text-slate-900 tracking-tight mb-2">Instructor Portal</h1>
+          <p className="text-slate-500 text-sm">Sign in to manage your courses and students</p>
         </div>
 
         {/* Login Card */}
-        <div className="cc-glass rounded-[3.5rem] p-10 lg:p-14 border border-white/[0.05] shadow-2xl relative overflow-hidden bg-white/[0.02]">
-          <form onSubmit={handleSubmit} className="space-y-10 relative z-10">
+        <div className="bg-white rounded-[2rem] p-8 shadow-[0_20px_50px_-12px_rgba(0,0,0,0.1)] border border-slate-100">
+          <form onSubmit={handleSubmit} className="space-y-6">
             {error && (
-              <div className="bg-red-500/10 border border-red-500/20 text-red-500 p-6 rounded-3xl flex items-start gap-4 animate-in slide-in-from-top-2 duration-500">
+              <div className="bg-red-50 border border-red-100 text-red-600 px-4 py-3 rounded-xl flex items-start gap-3 text-sm font-medium animate-in slide-in-from-top-2">
                 <AlertCircle className="w-5 h-5 mt-0.5 shrink-0" />
-                <p className="text-[11px] font-bold uppercase tracking-widest leading-relaxed">{error}</p>
+                <p>{error}</p>
               </div>
             )}
 
-            <div className="space-y-8">
-              <div className="space-y-3">
-                <label className="text-[10px] font-bold text-slate-500 uppercase tracking-[0.3em] ml-2 block">Identity Token (Email)</label>
+            <div className="space-y-4">
+              <div className="space-y-2">
+                <label className="text-xs font-bold text-slate-700 uppercase tracking-wider ml-1">Email Address</label>
                 <div className="relative group">
-                  <Mail className="absolute left-6 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500 group-focus-within:text-blue-500 transition-colors" />
+                  <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400 group-focus-within:text-blue-500 transition-colors" />
                   <input
                     type="email"
                     required
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    className="cc-input w-full pl-14 pr-6 py-5 bg-white/[0.03] border-white/10 rounded-2xl text-white font-medium"
-                    placeholder="professor@university.edu"
+                    className="w-full pl-12 pr-4 py-3.5 bg-slate-50 border-2 border-slate-100 rounded-xl text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-blue-500 focus:bg-white transition-all font-medium"
+                    placeholder="instructor@coasted.com"
                   />
                 </div>
               </div>
 
-              <div className="space-y-3">
-                <div className="flex items-center justify-between px-2">
-                  <label className="text-[10px] font-bold text-slate-500 uppercase tracking-[0.3em] block">Encryption Key (Password)</label>
-                  <Link href="/instructor/forgot-password" title="Recovery" className="text-[10px] font-bold text-blue-500 hover:text-blue-400 uppercase tracking-widest transition-colors">Recovery</Link>
+              <div className="space-y-2">
+                <div className="flex items-center justify-between px-1">
+                  <label className="text-xs font-bold text-slate-700 uppercase tracking-wider">Password</label>
+                  <Link href="/instructor/forgot-password" text-xs font-semibold text-blue-600 hover:text-blue-700 transition-colors>
+                    Forgot Password?
+                  </Link>
                 </div>
                 <div className="relative group">
-                  <Lock className="absolute left-6 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500 group-focus-within:text-blue-500 transition-colors" />
+                  <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400 group-focus-within:text-blue-500 transition-colors" />
                   <input
                     type={showPassword ? 'text' : 'password'}
                     required
                     value={formData.password}
                     onChange={(e) => setFormData({ ...formData, password: e.target.value })}
-                    className="cc-input w-full pl-14 pr-16 py-5 bg-white/[0.03] border-white/10 rounded-2xl text-white font-medium"
-                    placeholder="••••••••••••"
+                    className="w-full pl-12 pr-12 py-3.5 bg-slate-50 border-2 border-slate-100 rounded-xl text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-blue-500 focus:bg-white transition-all font-medium"
+                    placeholder="••••••••"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-6 top-1/2 -translate-y-1/2 text-slate-500 hover:text-white transition-colors p-1"
+                    className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 transition-colors p-1"
                   >
                     {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
                   </button>
@@ -145,51 +133,37 @@ export default function InstructorLogin() {
             <button
               type="submit"
               disabled={isLoading || !formData.email || !formData.password}
-              className="w-full cc-btn-primary py-6 rounded-[2rem] shadow-[0_20px_50px_rgba(37,99,235,0.3)] disabled:opacity-50 transition-all font-bold text-[11px] uppercase tracking-[0.3em] active:scale-95 flex items-center justify-center gap-3 group"
+              className="w-full bg-blue-600 hover:bg-blue-700 text-white py-4 rounded-xl shadow-lg shadow-blue-600/20 disabled:opacity-50 disabled:shadow-none transition-all font-bold text-sm tracking-wide active:scale-[0.98] flex items-center justify-center gap-2"
             >
               {isLoading ? (
-                <Loader2 className="w-6 h-6 animate-spin" />
+                <Loader2 className="w-5 h-5 animate-spin" />
               ) : (
                 <>
-                  <span>Initialize Access</span>
-                  <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                  <span>Sign In to Dashboard</span>
+                  <ArrowRight className="w-5 h-5" />
                 </>
               )}
             </button>
           </form>
 
-          {/* Footer Link */}
-          <div className="mt-12 pt-10 border-t border-white/[0.05] text-center">
-            <p className="text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-6">Unauthorized in matrix?</p>
+          <div className="mt-8 pt-6 border-t border-slate-100 text-center">
+            <p className="text-slate-500 text-sm mb-4">Don't have an instructor account?</p>
             <Link
               href="/instructor/signup"
-              className="inline-flex items-center justify-center w-full px-8 py-5 border-2 border-white/10 text-white rounded-[1.75rem] hover:bg-white/[0.05] hover:border-blue-500/50 transition-all font-bold text-[11px] uppercase tracking-widest active:scale-95 group"
+              className="inline-flex items-center justify-center px-6 py-2.5 border-2 border-slate-200 rounded-xl text-slate-700 font-bold text-sm hover:border-slate-300 hover:bg-slate-50 transition-all"
             >
-              <Monitor className="w-4 h-4 mr-3 text-blue-500 group-hover:scale-110 transition-transform" />
-              <span>Apply for Authorization</span>
+              Apply as Instructor
             </Link>
           </div>
         </div>
 
-        {/* Security Disclaimers */}
-        <div className="flex items-center justify-center gap-10 text-[9px] font-bold text-slate-600 uppercase tracking-[0.3em]">
-          <div className="flex items-center gap-2">
-            <Shield className="w-3 h-3 text-blue-500" /> AES-256 Encrypted
-          </div>
-          <div className="flex items-center gap-2">
-            <Globe className="w-3 h-3 text-emerald-500" /> Localized Registry
-          </div>
+        <div className="mt-8 text-center">
+          <p className="text-xs text-slate-400 font-medium">
+            &copy; {new Date().getFullYear()} Coasted. Secure Instructor Access.
+          </p>
         </div>
       </div>
-
-      <style jsx>{`
-        @keyframes blob {
-          0%, 100% { transform: translate(0, 0) scale(1); }
-          33% { transform: translate(30px, -50px) scale(1.1); }
-          66% { transform: translate(-20px, 20px) scale(0.9); }
-        }
-        .animate-blob { animation: blob 15s infinite; }
-      `}</style>
     </div>
   )
 }
+
