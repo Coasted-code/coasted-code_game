@@ -30,7 +30,8 @@ import {
   Zap,
   TrendingUp,
   ShieldCheck,
-  Search
+  Search,
+  ArrowRight
 } from 'lucide-react'
 
 export default function ProjectsPage() {
