@@ -105,7 +105,7 @@ export default function InstructorLogin() {
               <div className="space-y-2">
                 <div className="flex items-center justify-between px-1">
                   <label className="text-xs font-bold text-slate-700 uppercase tracking-wider">Password</label>
-                  <Link href="/instructor/forgot-password" text-xs font-semibold text-blue-600 hover:text-blue-700 transition-colors>
+                  <Link href="/instructor/forgot-password" className="text-xs font-semibold text-blue-600 hover:text-blue-700 transition-colors">
                     Forgot Password?
                   </Link>
                 </div>
