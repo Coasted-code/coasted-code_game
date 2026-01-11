@@ -31,7 +31,8 @@ import {
   AlertCircle,
   Zap,
   ArrowLeft,
-  Monitor
+  Monitor,
+  ChevronRight
 } from 'lucide-react'
 
 export default function CourseDetailsPage() {
