@@ -152,7 +152,7 @@ export default function InstructorDashboard() {
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-blue-500"></span>
               </span>
-              <span className="text-xs font-bold text-blue-600 dark:text-blue-400 uppercase tracking-widest">Instructor Node Active</span>
+              <span className="text-xs font-bold text-blue-600 dark:text-blue-400 uppercase tracking-widest">Instructor Portal Active</span>
             </div>
             <div>
               <h1 className="text-5xl lg:text-7xl font-bold text-slate-900 dark:text-white tracking-tight leading-[1.1]">
@@ -162,7 +162,7 @@ export default function InstructorDashboard() {
                 </span>
               </h1>
               <p className="text-lg lg:text-xl text-slate-500 dark:text-slate-400 mt-6 font-light max-w-2xl leading-relaxed">
-                Your pedagogical dashboard is synced. You have <span className="font-semibold text-slate-900 dark:text-white">{stats.upcomingClasses} classes</span> scheduled for today.
+                Your dashboard is ready. You have <span className="font-semibold text-slate-900 dark:text-white">{stats.upcomingClasses} classes</span> scheduled for today.
               </p>
             </div>
           </div>
@@ -175,8 +175,8 @@ export default function InstructorDashboard() {
                   key={group}
                   onClick={() => setSelectedAgeGroup(group)}
                   className={`px-5 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all duration-300 whitespace-nowrap ${selectedAgeGroup === group
-                      ? 'bg-white dark:bg-blue-600 text-slate-900 dark:text-white shadow-lg shadow-slate-200/50 dark:shadow-blue-900/50 scale-[1.02]'
-                      : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-white/50 dark:hover:bg-white/5'
+                    ? 'bg-white dark:bg-blue-600 text-slate-900 dark:text-white shadow-lg shadow-slate-200/50 dark:shadow-blue-900/50 scale-[1.02]'
+                    : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-white/50 dark:hover:bg-white/5'
                     }`}
                 >
                   {group === 'all' ? 'All Classes' : `${group} Years`}
@@ -200,7 +200,7 @@ export default function InstructorDashboard() {
               >
                 <span className="flex items-center justify-center gap-3">
                   <Plus className="w-5 h-5" />
-                  New Module
+                  New Course
                 </span>
               </button>
             </div>
@@ -260,7 +260,7 @@ export default function InstructorDashboard() {
                 onClick={() => router.push('/instructor/courses')}
                 className="text-xs font-bold text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 uppercase tracking-widest transition-colors flex items-center gap-2 group"
               >
-                View Registry <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                View All <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </button>
             </div>
 
@@ -299,7 +299,7 @@ export default function InstructorDashboard() {
                           {course.title}
                         </h3>
                         <p className="text-sm text-slate-500 dark:text-slate-400 font-medium mt-1 truncate max-w-md opacity-80">
-                          {course.description || 'No description available for this module.'}
+                          {course.description || 'No description available for this course.'}
                         </p>
                       </div>
 
@@ -314,15 +314,15 @@ export default function InstructorDashboard() {
                   <div className="w-20 h-20 bg-slate-50 dark:bg-white/5 rounded-3xl flex items-center justify-center mx-auto mb-6 text-slate-300 dark:text-slate-600 animate-float-medium">
                     <Filter className="w-10 h-10" />
                   </div>
-                  <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-2">No active modules</h3>
+                  <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-2">No active courses</h3>
                   <p className="text-slate-500 dark:text-slate-400 text-sm mb-8 max-w-xs mx-auto">
-                    {selectedAgeGroup !== 'all' ? `No modules found for age group ${selectedAgeGroup}.` : 'Initialize your first curriculum node.'}
+                    {selectedAgeGroup !== 'all' ? `No courses found for age group ${selectedAgeGroup}.` : 'Create your first course.'}
                   </p>
                   <button
                     onClick={() => router.push('/instructor/courses/new')}
                     className="cc-btn-primary px-8 py-3 rounded-2xl text-xs font-bold uppercase tracking-widest"
                   >
-                    Create Module
+                    Create Course
                   </button>
                 </div>
               )}
@@ -409,15 +409,15 @@ export default function InstructorDashboard() {
                 <div className="w-16 h-16 bg-white/20 rounded-2xl flex items-center justify-center mx-auto mb-6 backdrop-blur-md border border-white/20 shadow-inner group-hover:rotate-12 transition-transform duration-700">
                   <MessageSquare className="w-8 h-8 text-white" />
                 </div>
-                <h3 className="text-2xl font-bold text-white mb-3">Ops Center</h3>
+                <h3 className="text-2xl font-bold text-white mb-3">Messages</h3>
                 <p className="text-blue-100 text-sm mb-8 leading-relaxed font-medium">
-                  Direct communication channels with constituent nodes and guardians.
+                  Direct communication channels with students and guardians.
                 </p>
                 <button
                   onClick={() => router.push('/instructor/messages')}
                   className="w-full py-4 bg-white text-blue-600 font-bold text-xs uppercase tracking-widest rounded-2xl hover:bg-white/90 shadow-2xl transition-colors active:scale-95"
                 >
-                  Open Comms
+                  View Messages
                 </button>
               </div>
             </div>

@@ -94,10 +94,10 @@ export default function NewCoursePage() {
       if (data.success) {
         router.push('/instructor/courses')
       } else {
-        setError(data.message || 'Failed to initialize course module.')
+        setError(data.message || 'Failed to create course.')
       }
     } catch (err: any) {
-      setError(err.message || 'A transmission error occurred.')
+      setError(err.message || 'An error occurred.')
     } finally {
       setIsLoading(false)
     }
@@ -137,10 +137,10 @@ export default function NewCoursePage() {
             <div className="space-y-4">
               <div className="flex items-center gap-4">
                 <div className="w-1.5 h-1.5 rounded-full bg-blue-500 shadow-[0_0_10px_rgba(59,130,246,0.6)] animate-pulse"></div>
-                <span className="text-[10px] font-bold text-slate-500 dark:text-slate-500 uppercase tracking-[0.4em] leading-none">Initialization Sequence</span>
+                <span className="text-[10px] font-bold text-slate-500 dark:text-slate-500 uppercase tracking-[0.4em] leading-none">New Course</span>
               </div>
-              <h1 className="text-6xl lg:text-7xl font-semibold tracking-tight text-slate-900 dark:text-white leading-none">Create <span className="text-blue-600 dark:text-blue-400">Module</span></h1>
-              <p className="text-slate-500 dark:text-slate-400 text-xl font-light leading-relaxed max-w-2xl italic opacity-80">Configure structural identity and digital assets for your new curriculum node.</p>
+              <h1 className="text-6xl lg:text-7xl font-semibold tracking-tight text-slate-900 dark:text-white leading-none">Create <span className="text-blue-600 dark:text-blue-400">Course</span></h1>
+              <p className="text-slate-500 dark:text-slate-400 text-xl font-light leading-relaxed max-w-2xl italic opacity-80">Configure details and resources for your new curriculum.</p>
             </div>
           </div>
         </div>
@@ -158,14 +158,14 @@ export default function NewCoursePage() {
             <div className="flex items-center gap-8">
               <div className="w-16 h-16 bg-slate-900 dark:bg-white text-white dark:text-slate-900 rounded-[2rem] flex items-center justify-center text-2xl font-semibold shadow-2xl border border-white/10 dark:border-black/10 transition-transform hover:rotate-6 duration-700">01</div>
               <div className="space-y-1">
-                <h2 className="text-4xl font-semibold text-slate-900 dark:text-white tracking-tight leading-none">Identity</h2>
-                <p className="text-slate-500 text-sm font-medium uppercase tracking-widest opacity-60">Core System Metadata</p>
+                <h2 className="text-4xl font-semibold text-slate-900 dark:text-white tracking-tight leading-none">Details</h2>
+                <p className="text-slate-500 text-sm font-medium uppercase tracking-widest opacity-60">Basic Info</p>
               </div>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
               <div className="md:col-span-2">
-                <InputWrapper label="Module Title" tip="Descriptive Registry">
+                <InputWrapper label="Course Title">
                   <input
                     type="text"
                     required
@@ -177,7 +177,7 @@ export default function NewCoursePage() {
                 </InputWrapper>
               </div>
 
-              <InputWrapper label="Category" tip="Logic Group">
+              <InputWrapper label="Category">
                 <select
                   value={courseData.category}
                   onChange={(e) => setCourseData({ ...courseData, category: e.target.value })}
@@ -190,7 +190,7 @@ export default function NewCoursePage() {
                 </select>
               </InputWrapper>
 
-              <InputWrapper label="Age Group" tip="Tier Target">
+              <InputWrapper label="Age Group">
                 <select
                   value={courseData.age_group}
                   onChange={(e) => setCourseData({ ...courseData, age_group: e.target.value })}
@@ -202,7 +202,7 @@ export default function NewCoursePage() {
                 </select>
               </InputWrapper>
 
-              <InputWrapper label="Difficulty" tip="Mastery Level">
+              <InputWrapper label="Difficulty">
                 <div className="flex items-center gap-6 bg-white/60 dark:bg-white/[0.02] border border-slate-100 dark:border-white/5 rounded-[2rem] p-4 px-10 shadow-inner">
                   <span className="text-xs font-bold text-slate-400">1</span>
                   <input
@@ -218,7 +218,7 @@ export default function NewCoursePage() {
                 </div>
               </InputWrapper>
 
-              <InputWrapper label="Duration (Weeks)" tip="Time Scale">
+              <InputWrapper label="Duration (Weeks)">
                 <input
                   type="number"
                   min="1"
@@ -229,14 +229,14 @@ export default function NewCoursePage() {
               </InputWrapper>
             </div>
 
-            <InputWrapper label="Abstract" tip="Module Summary">
+            <InputWrapper label="Description">
               <textarea
                 required
                 rows={6}
                 value={courseData.description}
                 onChange={(e) => setCourseData({ ...courseData, description: e.target.value })}
                 className="w-full px-10 py-8 bg-white/60 dark:bg-white/[0.02] border border-slate-100 dark:border-white/5 rounded-[2.5rem] text-[16px] font-light leading-relaxed outline-none focus:ring-2 focus:ring-blue-500/20 transition-all placeholder:italic shadow-inner resize-none"
-                placeholder="Describe the pedagogical path and key deliverables..."
+                placeholder="Describe the course content and goals..."
               />
             </InputWrapper>
           </div>
@@ -247,8 +247,8 @@ export default function NewCoursePage() {
               <div className="flex items-center gap-8">
                 <div className="w-16 h-16 bg-slate-900 dark:bg-white text-white dark:text-slate-900 rounded-[2rem] flex items-center justify-center text-2xl font-semibold shadow-2xl border border-white/10 dark:border-black/10 transition-transform hover:rotate-6 duration-700">02</div>
                 <div className="space-y-1">
-                  <h2 className="text-4xl font-semibold text-slate-900 dark:text-white tracking-tight leading-none">Outcomes</h2>
-                  <p className="text-slate-500 text-sm font-medium uppercase tracking-widest opacity-60">Achievement Markers</p>
+                  <h2 className="text-4xl font-semibold text-slate-900 dark:text-white tracking-tight leading-none">Objectives</h2>
+                  <p className="text-slate-500 text-sm font-medium uppercase tracking-widest opacity-60">What students will learn</p>
                 </div>
               </div>
               <button
@@ -272,7 +272,7 @@ export default function NewCoursePage() {
                       value={objective}
                       onChange={(e) => updateObjective(index, e.target.value)}
                       className="w-full pl-24 pr-10 py-6 bg-white/60 dark:bg-white/[0.02] border border-slate-100 dark:border-white/5 rounded-[2rem] text-[15px] font-semibold outline-none focus:ring-2 focus:ring-blue-500/20 transition-all placeholder:opacity-20 shadow-inner"
-                      placeholder="e.g., Master state management protocols"
+                      placeholder="e.g., Master state management"
                     />
                   </div>
                   {courseData.learning_objectives.length > 1 && (
@@ -295,8 +295,8 @@ export default function NewCoursePage() {
               <div className="flex items-center gap-8">
                 <div className="w-16 h-16 bg-slate-900 dark:bg-white text-white dark:text-slate-900 rounded-[2rem] flex items-center justify-center text-2xl font-semibold shadow-2xl border border-white/10 dark:border-black/10 transition-transform hover:rotate-6 duration-700">03</div>
                 <div className="space-y-1">
-                  <h2 className="text-4xl font-semibold text-slate-900 dark:text-white tracking-tight leading-none">Assets</h2>
-                  <p className="text-slate-500 text-sm font-medium uppercase tracking-widest opacity-60">Digital Transmission</p>
+                  <h2 className="text-4xl font-semibold text-slate-900 dark:text-white tracking-tight leading-none">Resources</h2>
+                  <p className="text-slate-500 text-sm font-medium uppercase tracking-widest opacity-60">Videos and Links</p>
                 </div>
               </div>
               <button
@@ -316,7 +316,7 @@ export default function NewCoursePage() {
                       <div className="w-12 h-12 bg-slate-900 dark:bg-white rounded-2xl flex items-center justify-center text-white dark:text-slate-900 transition-transform group-hover:rotate-12 duration-700 shadow-xl">
                         <Link2 strokeWidth={1.5} className="w-6 h-6" />
                       </div>
-                      <h4 className="text-sm font-bold text-slate-900 dark:text-white uppercase tracking-[0.3em]">Asset Node #{index + 1}</h4>
+                      <h4 className="text-sm font-bold text-slate-900 dark:text-white uppercase tracking-[0.3em]">Resource #{index + 1}</h4>
                     </div>
                     {courseData.video_links.length > 1 && (
                       <button
@@ -354,16 +354,16 @@ export default function NewCoursePage() {
           <div className="cc-glass rounded-[4rem] p-10 lg:p-16 border-none shadow-2xl flex flex-col md:flex-row items-center justify-between gap-12 sticky bottom-10 z-[70] bg-white/80 dark:bg-[#0B0F1A]/80 backdrop-blur-3xl border border-white/10">
             <div className="flex items-center gap-10">
               <div className="hidden sm:flex flex-col space-y-2">
-                <p className="text-[10px] font-bold text-slate-400 uppercase tracking-[0.4em] leading-none mb-1 opacity-60">System Status</p>
+                <p className="text-[10px] font-bold text-slate-400 uppercase tracking-[0.4em] leading-none mb-1 opacity-60">Status</p>
                 <div className="flex items-center gap-3">
                   <div className="w-2 h-2 rounded-full bg-blue-500 shadow-[0_0_10px_rgba(59,130,246,0.5)]"></div>
-                  <span className="text-[14px] font-semibold text-slate-900 dark:text-white uppercase tracking-widest">Awaiting Commit</span>
+                  <span className="text-[14px] font-semibold text-slate-900 dark:text-white uppercase tracking-widest">Draft</span>
                 </div>
               </div>
               <div className="w-px h-12 bg-slate-100 dark:bg-white/10 hidden sm:block"></div>
               <div className="flex items-center gap-4 text-slate-400 dark:text-slate-500">
                 <Info strokeWidth={1.5} className="w-5 h-5 opacity-60" />
-                <p className="text-[13px] italic font-light">Temporal cache active...</p>
+                <p className="text-[13px] italic font-light">Changes saved locally</p>
               </div>
             </div>
 
@@ -373,14 +373,14 @@ export default function NewCoursePage() {
                 onClick={() => router.back()}
                 className="flex-1 md:flex-none px-12 py-6 bg-slate-50 dark:bg-white/[0.03] text-slate-500 dark:text-slate-400 rounded-[2rem] hover:bg-slate-900 hover:text-white dark:hover:bg-white dark:hover:text-slate-900 transition-all font-bold text-[11px] uppercase tracking-[0.3em] active:scale-95 shadow-sm"
               >
-                Discard
+                Cancel
               </button>
               <button
                 type="submit"
                 disabled={isLoading}
                 className="flex-1 md:flex-none px-16 py-6 bg-slate-900 dark:bg-white text-white dark:text-slate-900 rounded-[2rem] hover:scale-[1.02] shadow-2xl disabled:opacity-50 transition-all font-bold text-[11px] uppercase tracking-[0.3em] flex items-center justify-center gap-4 active:scale-95 group"
               >
-                {isLoading ? 'Syncing...' : 'Commit Node'}
+                {isLoading ? 'Creating...' : 'Create Course'}
                 <Save strokeWidth={2} className="w-5 h-5 group-hover:rotate-12 transition-transform duration-500" />
               </button>
             </div>

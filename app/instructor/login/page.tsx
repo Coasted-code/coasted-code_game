@@ -85,7 +85,7 @@ export default function InstructorLogin() {
             </div>
           </div>
           <h1 className="text-4xl font-bold text-slate-900 dark:text-white tracking-tight mb-3">Instructor Portal</h1>
-          <p className="text-slate-500 dark:text-slate-400 text-sm font-medium">Identify yourself to access the command center</p>
+          <p className="text-slate-500 dark:text-slate-400 text-sm font-medium">Sign in to access your dashboard</p>
         </div>
 
         {/* Login Card - Glassmorphism */}
@@ -157,7 +157,7 @@ export default function InstructorLogin() {
                 <Loader2 className="w-5 h-5 animate-spin" />
               ) : (
                 <>
-                  <span>Initialize Session</span>
+                  <span>Sign In</span>
                   <ArrowRight className="w-5 h-5 group-hover/btn:translate-x-1 transition-transform" />
                 </>
               )}
@@ -177,7 +177,7 @@ export default function InstructorLogin() {
 
         <div className="mt-8 text-center animate-in fade-in slide-in-from-bottom-4 delay-200 duration-1000">
           <p className="text-[10px] text-slate-400 dark:text-slate-500 font-bold uppercase tracking-[0.2em] opacity-60">
-            &copy; {new Date().getFullYear()} Coasted Intelligence Systems
+            &copy; {new Date().getFullYear()} Coasted
           </p>
         </div>
       </div>
