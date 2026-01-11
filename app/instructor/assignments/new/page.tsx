@@ -17,7 +17,8 @@ import {
   ShieldCheck,
   ArrowRight,
   Monitor,
-  Trash2
+  Trash2,
+  Activity
 } from 'lucide-react'
 
 export default function NewAssignmentPage() {
