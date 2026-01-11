@@ -30,7 +30,8 @@ import {
   Video,
   AlertCircle,
   Zap,
-  ArrowLeft
+  ArrowLeft,
+  Monitor
 } from 'lucide-react'
 
 export default function CourseDetailsPage() {
