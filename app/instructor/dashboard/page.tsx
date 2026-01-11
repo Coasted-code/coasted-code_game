@@ -140,8 +140,8 @@ export default function InstructorDashboard() {
               <div className={`p-3 rounded-xl ${stat.bg}`}>
                 <stat.icon className={`w-6 h-6 ${stat.color}`} />
               </div>
-              <span className={`text-xs font-bold px-2 py-1 rounded-full ${stat.value > 0 ? 'bg-green-50 text-green-600' : 'bg-slate-50 text-slate-500'}`}>
-                {stat.value > 0 ? '+2.5%' : '0%'}
+              <span className={`text-xs font-bold px-2 py-1 rounded-full ${parseInt(stat.value.toString()) > 0 ? 'bg-green-50 text-green-600' : 'bg-slate-50 text-slate-500'}`}>
+                {parseInt(stat.value.toString()) > 0 ? '+2.5%' : '0%'}
               </span>
             </div>
             <div>
