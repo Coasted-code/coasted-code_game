@@ -136,8 +136,8 @@ export default function InstructorLayout({
                 key={item.href}
                 href={item.href}
                 className={`flex items-center gap-3 px-3 py-3 rounded-xl transition-all ${isActive
-                    ? 'bg-blue-50 text-blue-700'
-                    : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
+                  ? 'bg-blue-50 text-blue-700'
+                  : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
                   }`}
                 title={!isSidebarOpen ? item.name : ''}
               >
@@ -210,7 +210,7 @@ export default function InstructorLayout({
                     Sign Out
                   </button>
                 </div>
-                ,)}
+              )}
             </div>
           </div>
         </header>
