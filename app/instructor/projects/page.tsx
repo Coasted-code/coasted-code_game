@@ -29,7 +29,8 @@ import {
   Radio,
   Zap,
   TrendingUp,
-  ShieldCheck
+  ShieldCheck,
+  Search
 } from 'lucide-react'
 
 export default function ProjectsPage() {
