@@ -14,7 +14,8 @@ import {
   Sparkles,
   TrendingUp,
   Activity,
-  Shield
+  Shield,
+  Filter
 } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 
@@ -27,8 +28,15 @@ export default function InstructorDashboard() {
     upcomingClasses: 0,
     completionRate: 0
   })
-  const [recentCourses, setRecentCourses] = useState([])
-  const [upcomingSchedule, setUpcomingSchedule] = useState([])
+
+  const [allCourses, setAllCourses] = useState([]) // Store all courses
+  const [allSchedule, setAllSchedule] = useState([]) // Store all schedule events
+
+  const [recentCourses, setRecentCourses] = useState([]) // Filtered courses
+  const [upcomingSchedule, setUpcomingSchedule] = useState([]) // Filtered schedule
+
+  const [selectedAgeGroup, setSelectedAgeGroup] = useState('all') // 'all' | '6-9' | '10-13' | '14-17'
+
   const [loading, setLoading] = useState(true)
   const [mounted, setMounted] = useState(false)
 
@@ -57,6 +65,7 @@ export default function InstructorDashboard() {
 
         if (coursesResponse.ok) {
           const coursesData = await coursesResponse.json()
+          setAllCourses(coursesData.courses || [])
           setRecentCourses(coursesData.courses?.slice(0, 3) || [])
           setStats(prev => ({
             ...prev,
@@ -73,9 +82,10 @@ export default function InstructorDashboard() {
           const scheduleData = await scheduleResponse.json()
           const upcoming = scheduleData.schedule?.filter((event: any) =>
             new Date(event.start_time) > new Date()
-          ).slice(0, 3) || []
+          ) || []
 
-          setUpcomingSchedule(upcoming)
+          setAllSchedule(upcoming)
+          setUpcomingSchedule(upcoming.slice(0, 3))
           setStats(prev => ({ ...prev, upcomingClasses: upcoming.length }))
         }
 
@@ -90,6 +100,24 @@ export default function InstructorDashboard() {
 
     fetchDashboardData()
   }, [])
+
+  // Filter Logic
+  useEffect(() => {
+    if (selectedAgeGroup === 'all') {
+      setRecentCourses(allCourses.slice(0, 3))
+      setUpcomingSchedule(allSchedule.slice(0, 3))
+      return
+    }
+
+    const filteredCourses = allCourses.filter((c: any) => c.age_group === selectedAgeGroup)
+    const filteredSchedule = allSchedule.filter((s: any) => s.age_group === selectedAgeGroup)
+
+    setRecentCourses(filteredCourses.slice(0, 3))
+    setUpcomingSchedule(filteredSchedule.slice(0, 3))
+
+    // Optional: Update stats based on filter? kept global for now, user might want global stats.
+
+  }, [selectedAgeGroup, allCourses, allSchedule])
 
   if (!mounted) return null
 
@@ -115,7 +143,7 @@ export default function InstructorDashboard() {
         <div className="absolute top-[40%] left-[30%] w-[800px] h-[800px] bg-emerald-500/[0.02] dark:bg-emerald-500/[0.04] rounded-full blur-[180px] animate-float-fast"></div>
       </div>
 
-      <div className="relative z-10 max-w-7xl mx-auto space-y-20">
+      <div className="relative z-10 max-w-7xl mx-auto space-y-12">
         {/* Header Section */}
         <div className="flex flex-col xl:flex-row xl:items-end justify-between gap-12 animate-in slide-in-from-bottom-4 duration-700">
           <div className="space-y-6">
@@ -139,25 +167,43 @@ export default function InstructorDashboard() {
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-4">
-            <button
-              onClick={() => router.push('/instructor/schedule')}
-              className="cc-btn-outline px-8 py-4 rounded-[2rem] text-sm font-bold uppercase tracking-wider backdrop-blur-md bg-white/40 dark:bg-white/5 border-slate-200 dark:border-white/10 hover:border-slate-300 dark:hover:border-white/20 hover:bg-white/60 dark:hover:bg-white/10"
-            >
-              <span className="flex items-center gap-3">
-                <Calendar className="w-4 h-4" />
-                Schedule
-              </span>
-            </button>
-            <button
-              onClick={() => router.push('/instructor/courses/new')}
-              className="cc-btn-primary px-10 py-4 rounded-[2rem] text-sm font-bold uppercase tracking-wider shadow-xl shadow-blue-500/20 hover:shadow-blue-500/30 hover:-translate-y-1"
-            >
-              <span className="flex items-center gap-3">
-                <Plus className="w-5 h-5" />
-                New Module
-              </span>
-            </button>
+          <div className="space-y-6 w-full xl:w-auto">
+            {/* Age Group Selector - Glass Pill */}
+            <div className="p-1.5 bg-slate-100/50 dark:bg-white/5 backdrop-blur-xl border border-white/20 dark:border-white/5 rounded-2xl flex items-center overflow-x-auto no-scrollbar">
+              {['all', '6-9', '10-13', '14-17'].map((group) => (
+                <button
+                  key={group}
+                  onClick={() => setSelectedAgeGroup(group)}
+                  className={`px-5 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all duration-300 whitespace-nowrap ${selectedAgeGroup === group
+                      ? 'bg-white dark:bg-blue-600 text-slate-900 dark:text-white shadow-lg shadow-slate-200/50 dark:shadow-blue-900/50 scale-[1.02]'
+                      : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-white/50 dark:hover:bg-white/5'
+                    }`}
+                >
+                  {group === 'all' ? 'All Classes' : `${group} Years`}
+                </button>
+              ))}
+            </div>
+
+            <div className="flex flex-wrap items-center gap-4">
+              <button
+                onClick={() => router.push('/instructor/schedule')}
+                className="flex-1 xl:flex-none cc-btn-outline px-8 py-3.5 rounded-[1.5rem] text-xs font-bold uppercase tracking-wider backdrop-blur-md bg-white/40 dark:bg-white/5 border-slate-200 dark:border-white/10 hover:border-slate-300 dark:hover:border-white/20 hover:bg-white/60 dark:hover:bg-white/10"
+              >
+                <span className="flex items-center justify-center gap-3">
+                  <Calendar className="w-4 h-4" />
+                  Schedule
+                </span>
+              </button>
+              <button
+                onClick={() => router.push('/instructor/courses/new')}
+                className="flex-1 xl:flex-none cc-btn-primary px-10 py-3.5 rounded-[1.5rem] text-xs font-bold uppercase tracking-wider shadow-xl shadow-blue-500/20 hover:shadow-blue-500/30 hover:-translate-y-1"
+              >
+                <span className="flex items-center justify-center gap-3">
+                  <Plus className="w-5 h-5" />
+                  New Module
+                </span>
+              </button>
+            </div>
           </div>
         </div>
 
@@ -208,6 +254,7 @@ export default function InstructorDashboard() {
               <h2 className="text-2xl font-bold text-slate-900 dark:text-white tracking-tight flex items-center gap-3">
                 <Sparkles className="w-5 h-5 text-blue-500" />
                 Active Modules
+                {selectedAgeGroup !== 'all' && <span className="px-2 py-0.5 rounded-lg bg-blue-500/10 text-blue-600 dark:text-blue-400 text-[10px] uppercase font-bold tracking-widest">{selectedAgeGroup} Yrs</span>}
               </h2>
               <button
                 onClick={() => router.push('/instructor/courses')}
@@ -217,14 +264,14 @@ export default function InstructorDashboard() {
               </button>
             </div>
 
-            <div className="cc-glass rounded-[3rem] p-2 border-white/20 dark:border-white/5 overflow-hidden">
+            <div className="cc-glass rounded-[3rem] p-2 border-white/20 dark:border-white/5 overflow-hidden min-h-[200px]">
               {recentCourses.length > 0 ? (
                 <div className="grid gap-2">
                   {recentCourses.map((course: any, i) => (
                     <div
                       key={i}
                       onClick={() => router.push(`/instructor/courses/${course.id}`)}
-                      className="group flex items-center gap-6 p-6 rounded-[2.5rem] hover:bg-white/40 dark:hover:bg-white/5 transition-all duration-300 cursor-pointer border border-transparent hover:border-white/20 dark:hover:border-white/5"
+                      className="group flex items-center gap-6 p-6 rounded-[2.5rem] hover:bg-white/40 dark:hover:bg-white/5 transition-all duration-300 cursor-pointer border border-transparent hover:border-white/20 dark:hover:border-white/5 animate-in fade-in slide-in-from-bottom-2"
                     >
                       <div className="w-24 h-24 rounded-[1.5rem] overflow-hidden relative shadow-lg group-hover:shadow-xl transition-shadow flex-shrink-0">
                         {course.course_image ? (
@@ -242,10 +289,11 @@ export default function InstructorDashboard() {
                           <span className="px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-[9px] font-bold text-blue-600 dark:text-blue-400 uppercase tracking-widest">
                             {course.category || 'Core'}
                           </span>
-                          <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider flex items-center gap-1">
-                            <Users className="w-3 h-3" />
-                            {course._count?.student_enrollments || 0} enrolled
-                          </span>
+                          {course.age_group && (
+                            <span className="px-3 py-1 rounded-full bg-purple-500/10 border border-purple-500/20 text-[9px] font-bold text-purple-600 dark:text-purple-400 uppercase tracking-widest">
+                              {course.age_group} Yrs
+                            </span>
+                          )}
                         </div>
                         <h3 className="text-xl font-bold text-slate-900 dark:text-white truncate group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
                           {course.title}
@@ -264,10 +312,12 @@ export default function InstructorDashboard() {
               ) : (
                 <div className="py-24 text-center">
                   <div className="w-20 h-20 bg-slate-50 dark:bg-white/5 rounded-3xl flex items-center justify-center mx-auto mb-6 text-slate-300 dark:text-slate-600 animate-float-medium">
-                    <BookOpen className="w-10 h-10" />
+                    <Filter className="w-10 h-10" />
                   </div>
                   <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-2">No active modules</h3>
-                  <p className="text-slate-500 dark:text-slate-400 text-sm mb-8 max-w-xs mx-auto">Initialize your first curriculum node to begin tracking analytics.</p>
+                  <p className="text-slate-500 dark:text-slate-400 text-sm mb-8 max-w-xs mx-auto">
+                    {selectedAgeGroup !== 'all' ? `No modules found for age group ${selectedAgeGroup}.` : 'Initialize your first curriculum node.'}
+                  </p>
                   <button
                     onClick={() => router.push('/instructor/courses/new')}
                     className="cc-btn-primary px-8 py-3 rounded-2xl text-xs font-bold uppercase tracking-widest"
@@ -297,15 +347,23 @@ export default function InstructorDashboard() {
                 {upcomingSchedule.length > 0 ? (
                   <div className="space-y-8 relative z-10">
                     {upcomingSchedule.map((event: any, i) => (
-                      <div key={i} className="flex gap-6 items-start group">
+                      <div key={i} className="flex gap-6 items-start group animate-in fade-in slide-in-from-right-4">
                         <div className="flex flex-col items-center">
                           <div className="w-3 h-3 rounded-full bg-purple-500 shadow-[0_0_15px_rgba(168,85,247,0.5)] group-hover:scale-125 transition-transform"></div>
                           {i !== upcomingSchedule.length - 1 && <div className="w-0.5 h-16 bg-gradient-to-b from-purple-500/50 to-transparent my-2 rounded-full"></div>}
                         </div>
                         <div className="flex-1 pb-2">
-                          <span className="inline-block px-2 py-1 rounded-lg bg-white/50 dark:bg-white/5 border border-purple-500/10 text-[10px] font-bold text-purple-600 dark:text-purple-400 mb-2 font-mono">
-                            {new Date(event.start_time).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
-                          </span>
+                          <div className="flex items-center gap-2 mb-2">
+                            <span className="inline-block px-2 py-1 rounded-lg bg-white/50 dark:bg-white/5 border border-purple-500/10 text-[10px] font-bold text-purple-600 dark:text-purple-400 font-mono">
+                              {new Date(event.start_time).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                            </span>
+                            {event.age_group && (
+                              <span className="inline-block px-2 py-1 rounded-lg bg-emerald-500/10 border border-emerald-500/10 text-[9px] font-bold text-emerald-600 dark:text-emerald-400 uppercase">
+                                {event.age_group}
+                              </span>
+                            )}
+                          </div>
+
                           <h4 className="text-lg font-bold text-slate-900 dark:text-white leading-tight group-hover:text-purple-500 transition-colors">
                             {event.title}
                           </h4>
@@ -322,7 +380,9 @@ export default function InstructorDashboard() {
                       <Clock className="w-8 h-8 text-slate-300 dark:text-slate-600" />
                     </div>
                     <p className="font-bold text-slate-900 dark:text-white">All Clear</p>
-                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">No pending lectures for this cycle.</p>
+                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                      {selectedAgeGroup !== 'all' ? `No classes for ${selectedAgeGroup} group.` : 'No pending lectures.'}
+                    </p>
                   </div>
                 )}
 
