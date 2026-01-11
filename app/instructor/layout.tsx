@@ -34,43 +34,40 @@ export default function InstructorLayout({
 
   useEffect(() => {
     const checkAuth = () => {
-      if (typeof window !== 'undefined') {
-        const path = window.location.pathname
-        if (path === '/instructor/login' || path === '/instructor/signup' || path.includes('/minimal-login')) {
-          setLoading(false)
-          return
-        }
+      // Allow access to auth pages without checks
+      if (pathname === '/instructor/login' || pathname === '/instructor/signup' || pathname.includes('/minimal-login')) {
+        setLoading(false)
+        return
       }
 
       const token = localStorage.getItem('instructorToken')
-      if (!token) {
+      const instructorData = localStorage.getItem('instructorData')
+
+      if (!token || !instructorData) {
+        console.log('Missing auth credentials, redirecting...')
         router.push('/instructor/login')
         setLoading(false)
         return
       }
 
-      const instructorData = localStorage.getItem('instructorData')
-      if (instructorData) {
-        try {
-          const parsedData = JSON.parse(instructorData)
-          setInstructor(parsedData)
-          setLoading(false)
-        } catch (error) {
-          console.error('Error parsing instructor data:', error)
-          localStorage.removeItem('instructorToken')
-          localStorage.removeItem('instructorData')
-          router.push('/instructor/login')
-          setLoading(false)
+      try {
+        const parsedData = JSON.parse(instructorData)
+        if (!parsedData || !parsedData.id) {
+          throw new Error('Invalid instructor data structure')
         }
-      } else {
+        setInstructor(parsedData)
+        setLoading(false)
+      } catch (error) {
+        console.error('Error parsing instructor data:', error)
+        localStorage.removeItem('instructorToken')
+        localStorage.removeItem('instructorData')
         router.push('/instructor/login')
         setLoading(false)
       }
     }
 
-    const timer = setTimeout(checkAuth, 100)
-    return () => clearTimeout(timer)
-  }, [router])
+    checkAuth()
+  }, [pathname, router])
 
   const logout = () => {
     localStorage.removeItem('instructorToken')
@@ -80,6 +77,7 @@ export default function InstructorLayout({
 
   const isAuthPage = pathname === '/instructor/login' || pathname === '/instructor/signup' || pathname.includes('/minimal-login')
 
+  // Render children directly for auth pages
   if (isAuthPage) {
     return <>{children}</>
   }
@@ -96,7 +94,20 @@ export default function InstructorLayout({
   }
 
   if (!instructor) {
-    return null // Will redirect in useEffect
+    return (
+      <div className="flex items-center justify-center min-h-screen bg-slate-50">
+        <div className="text-center p-8">
+          <h2 className="text-xl font-bold text-slate-900 mb-2">Session Expired</h2>
+          <p className="text-slate-500 mb-6">Redirecting to login...</p>
+          <button
+            onClick={logout}
+            className="px-6 py-2 bg-blue-600 text-white rounded-lg font-bold hover:bg-blue-700 transition-colors"
+          >
+            Go to Login
+          </button>
+        </div>
+      </div>
+    )
   }
 
   const navItems = [
