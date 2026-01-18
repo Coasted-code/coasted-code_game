@@ -16,6 +16,7 @@ import {
   AlertCircle,
   MoreVertical,
   Clock,
+  ArrowUpRight,
   Download
 } from 'lucide-react'
 
