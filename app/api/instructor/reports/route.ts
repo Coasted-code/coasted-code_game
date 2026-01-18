@@ -9,7 +9,7 @@ export async function POST(request: Request) {
             instructorId,
             topicsCovered,
             attendanceCount,
-            engagementRating,
+            studentEngagementRating, // Fixed: match frontend key
             challenges,
             recommendations,
             nextSteps,
@@ -29,7 +29,7 @@ export async function POST(request: Request) {
                 instructor_id: instructorId,
                 topics_covered: topicsCovered,
                 attendance_count: parseInt(attendanceCount),
-                student_engagement_rating: parseInt(engagementRating),
+                student_engagement_rating: parseInt(studentEngagementRating),
                 challenges,
                 recommendations,
                 next_steps: nextSteps,

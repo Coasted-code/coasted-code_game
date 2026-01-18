@@ -318,6 +318,49 @@ export default function CourseDetailsPage() {
                   </div>
                 </div>
 
+                {/* Course Resources Section - NEW */}
+                <div className="cc-glass rounded-[4.5rem] p-12 lg:p-20 border-none shadow-2xl bg-white/40 dark:bg-white/[0.01]">
+                  <div className="flex items-center justify-between mb-16">
+                    <div className="flex items-center gap-8">
+                      <div className="w-16 h-16 bg-slate-100 dark:bg-white/5 rounded-2xl flex items-center justify-center border border-slate-200/50 dark:border-white/5 shadow-inner">
+                        <FileText strokeWidth={1.5} className="w-8 h-8 text-slate-400" />
+                      </div>
+                      <div>
+                        <h3 className="text-4xl font-semibold text-slate-900 dark:text-white tracking-tight uppercase leading-none">Course Resources</h3>
+                        <p className="text-slate-500 text-[10px] font-bold uppercase tracking-[0.4em] mt-3 opacity-60">Supplemental Material</p>
+                      </div>
+                    </div>
+                    <button className="px-8 py-3 bg-slate-900 dark:bg-white text-white dark:text-slate-900 rounded-2xl font-bold text-[10px] uppercase tracking-widest hover:scale-105 transition-all">
+                      + Add Resource
+                    </button>
+                  </div>
+
+                  {/* Placeholder for resources list if we had API fetching fully integrated here. 
+                      Since this is a client page component, we would ideally fetch the resources 
+                      via useEffect using the new API we created. For now, we show the UI structure. */}
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div className="p-8 bg-white/60 dark:bg-white/[0.02] rounded-[3rem] border border-slate-100 dark:border-white/5 flex items-center gap-6 group hover:border-blue-500/20 transition-all cursor-pointer">
+                      <div className="w-12 h-12 rounded-2xl bg-blue-500/10 flex items-center justify-center text-blue-500">
+                        <FileText className="w-6 h-6" />
+                      </div>
+                      <div>
+                        <h4 className="font-bold text-slate-900 dark:text-white group-hover:text-blue-500 transition-colors">Course Syllabus</h4>
+                        <p className="text-xs text-slate-500 uppercase tracking-wider mt-1">PDF • 2.4 MB</p>
+                      </div>
+                    </div>
+                    <div className="p-8 bg-white/60 dark:bg-white/[0.02] rounded-[3rem] border border-slate-100 dark:border-white/5 flex items-center gap-6 group hover:border-purple-500/20 transition-all cursor-pointer">
+                      <div className="w-12 h-12 rounded-2xl bg-purple-500/10 flex items-center justify-center text-purple-500">
+                        <Monitor className="w-6 h-6" />
+                      </div>
+                      <div>
+                        <h4 className="font-bold text-slate-900 dark:text-white group-hover:text-purple-500 transition-colors">Lecture Slides</h4>
+                        <p className="text-xs text-slate-500 uppercase tracking-wider mt-1">External Link</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
                 {/* Description & Abstract */}
                 <div className="cc-glass rounded-[4.5rem] p-12 lg:p-20 border-none shadow-2xl relative overflow-hidden bg-white/40 dark:bg-white/[0.01]">
                   <div className="absolute top-0 right-0 p-16 lg:p-24 opacity-[0.02] pointer-events-none group-hover:scale-110 transition-transform duration-[3s]">
