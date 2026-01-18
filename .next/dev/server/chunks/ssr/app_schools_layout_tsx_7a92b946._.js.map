@@ -1,6 +1,0 @@
-{
-  "version": 3,
-  "sources": [],
-  "sections": [
-    {"offset": {"line": 4, "column": 0}, "map": {"version":3,"sources":["file:///C:/Users/HP/coasted_v2/coasted/app/schools/layout.tsx"],"sourcesContent":["import { Metadata } from 'next'\r\nimport { generateMetadata as generateSEOMetadata } from '@/lib/seo'\r\n\r\nexport const metadata: Metadata = generateSEOMetadata({\r\n  title: 'School Partnerships - Coasted Code',\r\n  description: 'Partner with Coasted Code to bring cutting-edge technology education to your school. Custom coding programs, teacher training, and curriculum integration.',\r\n  keywords: [\r\n    'school partnerships',\r\n    'coding education schools',\r\n    'STEM curriculum integration',\r\n    'technology education partnerships',\r\n    'coding programs schools',\r\n    'robotics education schools',\r\n    'AI education partnerships',\r\n    'school technology programs',\r\n    'coding curriculum schools',\r\n    'STEM education partnerships'\r\n  ],\r\n  url: '/schools'\r\n})\r\n\r\nexport default function SchoolsLayout({\r\n  children,\r\n}: {\r\n  children: React.ReactNode\r\n}) {\r\n  return children\r\n}\r\n"],"names":[],"mappings":";;;;;;AACA;;AAEO,MAAM,WAAqB,IAAA,8HAAmB,EAAC;IACpD,OAAO;IACP,aAAa;IACb,UAAU;QACR;QACA;QACA;QACA;QACA;QACA;QACA;QACA;QACA;QACA;KACD;IACD,KAAK;AACP;AAEe,SAAS,cAAc,EACpC,QAAQ,EAGT;IACC,OAAO;AACT"}}]
-}
