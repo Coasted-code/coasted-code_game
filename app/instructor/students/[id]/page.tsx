@@ -22,28 +22,34 @@ export default function StudentProfilePage() {
     const [loading, setLoading] = useState(true)
 
     useEffect(() => {
-        // Determine student ID and fetch details.
-        // NOTE: In a real scenario, we would have a dedicated API for single student details
-        // For now, we reuse the list API or assume we can filter locally if the list is cached, 
-        // but better to fetch fresh. I will mock the fetch for now as the dedicated endpoint might not exist.
+        const fetchStudentData = async () => {
+            try {
+                const token = localStorage.getItem('instructorToken')
+                if (!token) return
 
-        // Simulate fetch delay
-        setTimeout(() => {
-            setStudent({
-                id: studentId,
-                name: 'Alex Rivera',
-                age_group: '10-13',
-                email: 'alex.r@example.com',
-                cohort: 'Spring 2025',
-                attendance_rate: '92%'
-            })
-            setAttendance([
-                { date: '2025-01-15', status: 'present', class: 'Intro to Python' },
-                { date: '2025-01-12', status: 'present', class: 'Web Basics' },
-                { date: '2025-01-08', status: 'absent', class: 'CSS Layouts' },
-            ])
-            setLoading(false)
-        }, 800)
+                const res = await fetch(`/api/instructor/students/${studentId}`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                })
+
+                if (res.ok) {
+                    const data = await res.json()
+                    setStudent(data.student)
+                    setAttendance(data.attendance.map((a: any) => ({
+                        date: a.date,
+                        status: a.status,
+                        class: a.courses?.title || 'Unknown Class'
+                    })))
+                } else {
+                    console.error('Failed to fetch student')
+                }
+            } catch (error) {
+                console.error(error)
+            } finally {
+                setLoading(false)
+            }
+        }
+
+        fetchStudentData()
     }, [studentId])
 
     if (loading) {
@@ -143,8 +149,8 @@ export default function StudentProfilePage() {
                                     </div>
                                     <div>
                                         <span className={`px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-widest ${record.status === 'present'
-                                                ? 'bg-emerald-500/10 text-emerald-600'
-                                                : 'bg-red-500/10 text-red-600'
+                                            ? 'bg-emerald-500/10 text-emerald-600'
+                                            : 'bg-red-500/10 text-red-600'
                                             }`}>
                                             {record.status}
                                         </span>
