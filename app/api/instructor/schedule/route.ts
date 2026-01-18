@@ -16,12 +16,11 @@ export async function GET(request: NextRequest) {
     }
 
     // Get events for this instructor from database
-    // Only fetch events that belong to this instructor and have valid instructor_id
     const { data: schedule, error } = await supabaseAdmin
       .from('instructor_schedule')
       .select('*')
       .eq('instructor_id', instructor.instructorId)
-      .not('instructor_id', 'is', null) // Ensure instructor_id is not null
+      .not('instructor_id', 'is', null)
       .order('start_time', { ascending: true })
 
     if (error) {
@@ -29,9 +28,45 @@ export async function GET(request: NextRequest) {
       return NextResponse.json({ error: 'Failed to fetch schedule' }, { status: 500 })
     }
 
-    console.log(`Loaded ${schedule?.length || 0} events for instructor ${instructor.instructorId}`)
+    // Fetch assigned meetings from Lead Instructor
+    const { data: meetingInvites, error: meetingError } = await supabaseAdmin
+      .from('meeting_participants')
+      .select(`
+        meeting_id,
+        status,
+        meetings (
+            id,
+            title,
+            agenda,
+            start_time,
+            end_time,
+            meeting_link,
+            created_by
+        )
+      `)
+      .eq('instructor_id', instructor.instructorId)
 
-    return NextResponse.json({ success: true, schedule: schedule || [] })
+    // Transform meetings to match schedule event structure
+    const joinedMeetings = meetingInvites?.map((invite: any) => ({
+      id: invite.meetings?.id,
+      title: `[MEETING] ${invite.meetings?.title}`,
+      description: invite.meetings?.agenda,
+      start_time: invite.meetings?.start_time,
+      end_time: invite.meetings?.end_time,
+      event_type: 'meeting',
+      meeting_link: invite.meetings?.meeting_link,
+      is_recurring: false,
+      age_group: null,
+      max_students: null
+    })) || []
+
+    const combinedSchedule = [...(schedule || []), ...joinedMeetings].sort((a, b) =>
+      new Date(a.start_time).getTime() - new Date(b.start_time).getTime()
+    )
+
+    console.log(`Loaded ${schedule?.length || 0} events and ${joinedMeetings.length} meetings`)
+
+    return NextResponse.json({ success: true, schedule: combinedSchedule })
 
   } catch (error) {
     console.error('Schedule fetch error:', error)

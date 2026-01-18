@@ -359,26 +359,30 @@ export default function InstructorDashboard() {
                     {upcomingSchedule.map((event: any, i) => (
                       <div key={i} className="flex gap-6 items-start group animate-in fade-in slide-in-from-right-4">
                         <div className="flex flex-col items-center">
-                          <div className="w-3 h-3 rounded-full bg-purple-500 shadow-[0_0_15px_rgba(168,85,247,0.5)] group-hover:scale-125 transition-transform"></div>
-                          {i !== upcomingSchedule.length - 1 && <div className="w-0.5 h-16 bg-gradient-to-b from-purple-500/50 to-transparent my-2 rounded-full"></div>}
+                          <div className={`w-3 h-3 rounded-full ${event.event_type === 'meeting' ? 'bg-blue-500 shadow-[0_0_15px_rgba(59,130,246,0.5)]' : 'bg-purple-500 shadow-[0_0_15px_rgba(168,85,247,0.5)]'} group-hover:scale-125 transition-transform`}></div>
+                          {i !== upcomingSchedule.length - 1 && <div className={`w-0.5 h-16 bg-gradient-to-b ${event.event_type === 'meeting' ? 'from-blue-500/50' : 'from-purple-500/50'} to-transparent my-2 rounded-full`}></div>}
                         </div>
                         <div className="flex-1 pb-2">
                           <div className="flex items-center gap-2 mb-2">
-                            <span className="inline-block px-2 py-1 rounded-lg bg-white/50 dark:bg-white/5 border border-purple-500/10 text-[10px] font-bold text-purple-600 dark:text-purple-400 font-mono">
+                            <span className={`inline-block px-2 py-1 rounded-lg ${event.event_type === 'meeting' ? 'bg-blue-500/10 border-blue-500/10 text-blue-600 dark:text-blue-400' : 'bg-white/50 dark:bg-white/5 border-purple-500/10 text-purple-600 dark:text-purple-400'} border text-[10px] font-bold font-mono`}>
                               {new Date(event.start_time).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                             </span>
-                            {event.age_group && (
+                            {event.event_type === 'meeting' ? (
+                              <span className="inline-block px-2 py-1 rounded-lg bg-blue-500/10 border border-blue-500/10 text-[9px] font-bold text-blue-600 dark:text-blue-400 uppercase">
+                                Meeting
+                              </span>
+                            ) : event.age_group && (
                               <span className="inline-block px-2 py-1 rounded-lg bg-emerald-500/10 border border-emerald-500/10 text-[9px] font-bold text-emerald-600 dark:text-emerald-400 uppercase">
                                 {event.age_group}
                               </span>
                             )}
                           </div>
 
-                          <h4 className="text-lg font-bold text-slate-900 dark:text-white leading-tight group-hover:text-purple-500 transition-colors">
-                            {event.title}
+                          <h4 className={`text-lg font-bold ${event.event_type === 'meeting' ? 'text-blue-600 dark:text-blue-400' : 'text-slate-900 dark:text-white'} leading-tight group-hover:text-purple-500 transition-colors`}>
+                            {event.title.replace('[MEETING] ', '')}
                           </h4>
                           <p className="text-xs font-medium text-slate-400 mt-1 uppercase tracking-wide">
-                            Lecture Hall A
+                            {event.event_type === 'meeting' ? 'Online Conference' : 'Lecture Hall A'}
                           </p>
                         </div>
                       </div>
