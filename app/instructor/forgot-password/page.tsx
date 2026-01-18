@@ -27,11 +27,11 @@ export default function ForgotPasswordPage() {
                 setStatus('success')
             } else {
                 setStatus('error')
-                setError(data.error || 'Recovery protocol failed.')
+                setError(data.error || 'Recovery failed.')
             }
         } catch (err) {
             setStatus('error')
-            setError('Connection protocol error. Please try again.')
+            setError('Connection error. Please try again.')
         }
     }
 
@@ -46,16 +46,16 @@ export default function ForgotPasswordPage() {
                     <div className="w-24 h-24 bg-emerald-500/10 rounded-[2.5rem] flex items-center justify-center mx-auto mb-8 border border-emerald-500/20 shadow-[0_20px_40px_rgba(16,185,129,0.1)]">
                         <CheckCircle className="w-12 h-12 text-emerald-500" />
                     </div>
-                    <h2 className="text-3xl font-bold text-white mb-4 uppercase tracking-tight">Transmission Sent</h2>
+                    <h2 className="text-3xl font-bold text-white mb-4 uppercase tracking-tight">Email Sent</h2>
                     <p className="text-slate-400 font-light italic mb-10 leading-relaxed text-sm">
-                        Recovery directives localized and transmitted to <span className="text-emerald-400 font-medium">[{email}]</span>. Check your secure terminal.
+                        Recovery instructions sent to <span className="text-emerald-400 font-medium">[{email}]</span>. Check your inbox.
                     </p>
                     <Link
                         href="/instructor/login"
                         className="inline-flex items-center gap-3 text-white font-bold text-[11px] uppercase tracking-[0.3em] hover:text-blue-500 transition-all border border-white/5 py-4 px-8 rounded-2xl bg-white/[0.03] hover:bg-white/[0.05] active:scale-95 group"
                     >
                         <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
-                        Return to Access Node
+                        Return to Login
                     </Link>
                 </div>
             </div>
@@ -84,8 +84,8 @@ export default function ForgotPasswordPage() {
                         </div>
                     </div>
                     <div className="space-y-2">
-                        <h1 className="text-4xl font-bold text-white uppercase tracking-tight">Identity <span className="text-blue-500">Recovery</span></h1>
-                        <p className="text-slate-500 font-light italic leading-relaxed">System override initialization. Enter authorized identifier.</p>
+                        <h1 className="text-4xl font-bold text-white uppercase tracking-tight">Forgot <span className="text-blue-500">Password?</span></h1>
+                        <p className="text-slate-500 font-light italic leading-relaxed">Enter your email to reset your password.</p>
                     </div>
                 </div>
 
@@ -98,7 +98,7 @@ export default function ForgotPasswordPage() {
                         )}
 
                         <div className="space-y-4">
-                            <label className="text-[10px] font-bold text-slate-500 uppercase tracking-[0.3em] ml-2 block">Identity Token (Email)</label>
+                            <label className="text-[10px] font-bold text-slate-500 uppercase tracking-[0.3em] ml-2 block">Email Address</label>
                             <div className="relative group">
                                 <Mail className="absolute left-6 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500 group-focus-within:text-blue-500 transition-colors" />
                                 <input
@@ -121,7 +121,7 @@ export default function ForgotPasswordPage() {
                                 <Loader2 className="w-6 h-6 animate-spin" />
                             ) : (
                                 <>
-                                    <span>Initialize Recovery</span>
+                                    <span>Reset Password</span>
                                     <ArrowRight className="w-5 h-5 group-hover:translate-x-1.5 transition-transform" />
                                 </>
                             )}
@@ -134,7 +134,7 @@ export default function ForgotPasswordPage() {
                             className="inline-flex items-center gap-3 text-slate-500 hover:text-white transition-all font-bold text-[10px] uppercase tracking-widest group"
                         >
                             <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
-                            Return to Access Node
+                            Return to Login
                         </Link>
                     </div>
                 </div>

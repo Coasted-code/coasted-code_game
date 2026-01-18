@@ -24,7 +24,8 @@ import {
   Monitor,
   Trash2,
   ArrowLeft,
-  CalendarDays
+  CalendarDays,
+  FileText
 } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 
@@ -52,6 +53,20 @@ export default function SchedulePage() {
   })
   const [editingId, setEditingId] = useState<string | null>(null)
   const [isSubmitting, setIsSubmitting] = useState(false)
+
+  // Report State
+  const [showReportModal, setShowReportModal] = useState(false)
+  const [reportingEventId, setReportingEventId] = useState<string | null>(null)
+  const [pdfFile, setPdfFile] = useState<File | null>(null)
+  const [reportData, setReportData] = useState({
+    attendanceCount: 0,
+    topicsCovered: '',
+    studentEngagementRating: 5,
+    challenges: '',
+    recommendations: '',
+    nextSteps: ''
+  })
+
 
   useEffect(() => {
     setMounted(true)
@@ -134,6 +149,60 @@ export default function SchedulePage() {
       }
     } catch (error) {
       console.error('Failed to delete event:', error)
+    }
+  }
+
+  const handleOpenReport = (event: any) => {
+    setReportingEventId(event.id)
+    setReportData({
+      attendanceCount: event.max_students || 0,
+      topicsCovered: '',
+      studentEngagementRating: 5,
+      challenges: '',
+      recommendations: '',
+      nextSteps: ''
+    })
+    setPdfFile(null)
+    setShowReportModal(true)
+  }
+
+  const submitReport = async (e: React.FormEvent) => {
+    e.preventDefault()
+    setIsSubmitting(true)
+
+    try {
+      const token = localStorage.getItem('instructorToken')
+      const instructorData = localStorage.getItem('instructorData')
+      if (!token || !instructorData) return
+
+      const { id: instructorId } = JSON.parse(instructorData)
+
+      const response = await fetch('/api/instructor/reports', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${token}`
+        },
+        body: JSON.stringify({
+          classId: reportingEventId,
+          instructorId,
+          ...reportData,
+          pdfUrl: pdfFile ? `https://fake-url.com/${pdfFile.name}` : null // Placeholder until storage logic
+        })
+      })
+
+      if (response.ok) {
+        setShowReportModal(false)
+        alert('Report submitted successfully!')
+      } else {
+        const err = await response.json()
+        alert(err.error || 'Failed to submit report')
+      }
+    } catch (error) {
+      console.error(error)
+      alert('Error submitting report')
+    } finally {
+      setIsSubmitting(false)
     }
   }
 
@@ -234,8 +303,8 @@ export default function SchedulePage() {
               key={age}
               onClick={() => setFilterAgeGroup(age)}
               className={`px-6 py-3 rounded-2xl text-xs font-bold uppercase tracking-widest transition-all ${filterAgeGroup === age
-                  ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-900 shadow-lg'
-                  : 'bg-white/40 dark:bg-white/5 text-slate-500 hover:bg-white hover:text-slate-900 dark:hover:bg-white/10 dark:hover:text-white'
+                ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-900 shadow-lg'
+                : 'bg-white/40 dark:bg-white/5 text-slate-500 hover:bg-white hover:text-slate-900 dark:hover:bg-white/10 dark:hover:text-white'
                 }`}
             >
               {age === 'all' ? 'All Groups' : `${age} Years`}
@@ -309,6 +378,15 @@ export default function SchedulePage() {
                         </div>
 
                         <div className="flex items-center gap-3">
+                          {new Date(event.end_time) < new Date() && (
+                            <button
+                              onClick={() => handleOpenReport(event)}
+                              className="w-12 h-12 flex items-center justify-center bg-white dark:bg-white/5 rounded-full text-slate-400 hover:text-emerald-600 dark:hover:text-emerald-400 hover:scale-110 transition-all shadow-sm"
+                              title="Submit Report"
+                            >
+                              <FileText strokeWidth={2} className="w-5 h-5" />
+                            </button>
+                          )}
                           <button
                             onClick={() => {
                               setEditingId(event.id)
@@ -475,6 +553,115 @@ export default function SchedulePage() {
                   <>
                     <Save className="w-5 h-5" />
                     <span>{editingId ? 'Save Changes' : 'Create Session'}</span>
+                  </>
+                )}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Report Modal */}
+      {showReportModal && (
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 lg:p-12">
+          <div className="absolute inset-0 bg-slate-900/60 backdrop-blur-md animate-in fade-in duration-500" onClick={() => setShowReportModal(false)}></div>
+          <div className="relative w-full max-w-3xl bg-white dark:bg-[#0B0F1A] rounded-[3rem] shadow-2xl overflow-hidden flex flex-col max-h-[90vh] animate-in zoom-in-95 duration-500">
+            <div className="p-8 lg:p-10 border-b border-slate-100 dark:border-white/5 flex items-center justify-between bg-white/50 dark:bg-white/[0.02] backdrop-blur-xl">
+              <div>
+                <h3 className="text-2xl font-bold text-slate-900 dark:text-white tracking-tight">End of Class Report</h3>
+                <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mt-1">Submit Feedback</p>
+              </div>
+              <button
+                onClick={() => setShowReportModal(false)}
+                className="w-10 h-10 flex items-center justify-center rounded-full bg-slate-100 dark:bg-white/5 text-slate-500 hover:bg-slate-200 dark:hover:bg-white/10 transition-colors"
+              >
+                <X strokeWidth={2.5} className="w-5 h-5" />
+              </button>
+            </div>
+
+            <form onSubmit={submitReport} className="flex-1 overflow-y-auto p-8 lg:p-10 space-y-8 custom-scrollbar">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div className="space-y-3">
+                  <label className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest">Attendance</label>
+                  <input
+                    type="number"
+                    required
+                    value={reportData.attendanceCount}
+                    onChange={(e) => setReportData({ ...reportData, attendanceCount: parseInt(e.target.value) })}
+                    className="w-full px-6 py-4 bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-2xl text-lg font-semibold outline-none focus:ring-2 focus:ring-blue-500/20 transition-all"
+                  />
+                </div>
+                <div className="space-y-3">
+                  <label className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest">Engagement (1-5)</label>
+                  <select
+                    value={reportData.studentEngagementRating}
+                    onChange={(e) => setReportData({ ...reportData, studentEngagementRating: parseInt(e.target.value) })}
+                    className="w-full px-6 py-4 bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-2xl text-lg font-semibold outline-none focus:ring-2 focus:ring-blue-500/20 transition-all appearance-none"
+                  >
+                    {[1, 2, 3, 4, 5].map(n => <option key={n} value={n}>{n}</option>)}
+                  </select>
+                </div>
+              </div>
+
+              <div className="space-y-3">
+                <label className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest">Topics Covered</label>
+                <textarea
+                  required
+                  rows={3}
+                  value={reportData.topicsCovered}
+                  onChange={(e) => setReportData({ ...reportData, topicsCovered: e.target.value })}
+                  className="w-full px-6 py-4 bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-2xl font-medium outline-none focus:ring-2 focus:ring-blue-500/20 transition-all resize-none"
+                />
+              </div>
+
+              <div className="space-y-3">
+                <label className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest">Challenges Faced</label>
+                <textarea
+                  rows={3}
+                  value={reportData.challenges}
+                  onChange={(e) => setReportData({ ...reportData, challenges: e.target.value })}
+                  className="w-full px-6 py-4 bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-2xl font-medium outline-none focus:ring-2 focus:ring-blue-500/20 transition-all resize-none"
+                />
+              </div>
+
+              <div className="space-y-3">
+                <label className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest">Recommendations/Next Steps</label>
+                <textarea
+                  rows={3}
+                  value={reportData.recommendations}
+                  onChange={(e) => setReportData({ ...reportData, recommendations: e.target.value })}
+                  className="w-full px-6 py-4 bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-2xl font-medium outline-none focus:ring-2 focus:ring-blue-500/20 transition-all resize-none"
+                />
+              </div>
+
+              <div className="space-y-3">
+                <label className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest">Upload PDF Report</label>
+                <div className="relative">
+                  <input
+                    type="file"
+                    accept=".pdf"
+                    onChange={(e) => setPdfFile(e.target.files?.[0] || null)}
+                    className="w-full px-6 py-4 bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-2xl font-medium file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100 dark:file:bg-white/10 dark:file:text-white"
+                  />
+                  {pdfFile && (
+                    <div className="absolute top-1/2 right-4 -translate-y-1/2 text-emerald-500 flex items-center gap-1 text-xs font-bold">
+                      <ShieldCheck className="w-4 h-4" /> Ready
+                    </div>
+                  )}
+                </div>
+              </div>
+            </form>
+
+            <div className="p-8 lg:p-10 border-t border-slate-100 dark:border-white/5 bg-slate-50/50 dark:bg-white/[0.02]">
+              <button
+                onClick={submitReport}
+                disabled={isSubmitting}
+                className="w-full py-5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-2xl font-bold text-xs uppercase tracking-widest shadow-xl active:scale-[0.98] transition-all flex items-center justify-center gap-3 disabled:opacity-50"
+              >
+                {isSubmitting ? <Loader2 className="w-5 h-5 animate-spin" /> : (
+                  <>
+                    <Save className="w-5 h-5" />
+                    <span>Submit Report</span>
                   </>
                 )}
               </button>

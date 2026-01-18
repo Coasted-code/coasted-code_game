@@ -1,318 +1,471 @@
-[00:00:03.821] Server  LOG     
-[00:00:03.822] Server  LOG        We detected TypeScript in your project and reconfigured your tsconfig.json file for you. Strict-mode is set to false by default.
-[00:00:03.823] Server  LOG        The following suggested values were added to your tsconfig.json. These values can be changed to fit your project's needs:
-
-[00:00:03.824] Server  LOG        	- include was updated to add '.next/dev/types/**/*.ts'
-[00:00:03.825] Server  LOG     
-[00:00:03.826] Server  LOG        The following mandatory changes were made to your tsconfig.json:
-
-[00:00:03.827] Server  LOG        	- jsx was set to react-jsx (next.js uses the React automatic runtime)
-[00:00:03.827] Server  LOG     
-[00:00:05.455] Server  LOG      ✓ Ready in 4.2s
-[00:00:09.108] Server  LOG      ○ Compiling / ...
-[00:00:25.534] Server  LOG     Supabase Config: {}
-[00:00:33.740] Browser LOG     Supabase Config: {"hasAnonKey":true,"hasServiceKey":true,"hasUrl":true,"url":"https://aotcrxiqwdmndiarpjko.supabase.co"}
-[00:00:33.740] Browser WARN    Multiple GoTrueClient instances detected in the same browser context. It is not an error, but this should be avoided as it may produce undefined behavior when used concurrently under the same storage key.
-[00:00:34.666] Browser LOG     🚀 Initializing Supabase authentication...
-[00:00:34.666] Browser LOG     === AUTH STATE CHANGE ===
-[00:00:34.666] Browser LOG     Event: INITIAL_SESSION
-[00:00:34.666] Browser LOG     Session: None
-[00:00:34.666] Browser LOG     User: None
-[00:00:34.666] Browser LOG     ========================
-[00:00:34.666] Browser LOG     Chatbot component mounted, isOpen: false
-[00:00:35.665] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
-[00:00:35.665] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/","route":"/"}
-[00:00:35.665] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/ color: rgb(120, 120, 120) color: inherit {"dp":"/","o":"http://localhost:3000/","r":"","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1768024301972}
-[00:00:35.665] Browser LOG     %c[Vercel Speed Insights]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
-[00:00:47.929] Browser LOG     %c[Vercel Speed Insights]%c [vitals] color: rgb(120, 120, 120) color: inherit {"metrics":[{"href":"http://localhost:3000/","id":"v3-1768024302006-1109970289136","route":"/","type":"TTFB","value":20396}],"scriptVersion":"0.1.3","sdkName":"@vercel/speed-insights/next","sdkVersion":"1.3.1","speed":"3g"}
-[00:01:12.681] Browser LOG     %c[Vercel Speed Insights]%c [vitals] color: rgb(120, 120, 120) color: inherit {"metrics":[{"attribution":{"eventTarget":"","eventType":"click"},"href":"http://localhost:3000/","id":"v3-1768024302006-6590431739943","route":"/","type":"INP","value":232}],"scriptVersion":"0.1.3","sdkName":"@vercel/speed-insights/next","sdkVersion":"1.3.1","speed":"3g"}
-[00:04:00.609] Server  LOG      ✓ Compiled in 1785ms
-[00:04:20.684] Server  LOG      ✓ Compiled in 3.2s
-[00:04:58.167] Server  LOG      ✓ Compiled in 3.2s
-[00:05:10.433] Browser WARN    Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
-[00:05:10.433] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/courses color: rgb(120, 120, 120) color: inherit {"dp":"/courses","o":"http://localhost:3000/courses","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1768024576928}
-[00:05:15.800] Server  LOG      ✓ Compiled in 5.1s
-[00:05:25.442] Server  LOG      ○ Compiling /schools ...
-[00:05:27.991] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/schools color: rgb(120, 120, 120) color: inherit {"dp":"/schools","o":"http://localhost:3000/schools","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1768024594481}
-[00:05:32.082] Browser LOG     %c[Vercel Speed Insights]%c [vitals] color: rgb(120, 120, 120) color: inherit {"metrics":[{"attribution":{"eventTarget":"","eventType":"click"},"href":"http://localhost:3000/schools","id":"v3-1768024302006-6590431739943","route":"/schools","type":"INP","value":256}],"scriptVersion":"0.1.3","sdkName":"@vercel/speed-insights/next","sdkVersion":"1.3.1","speed":"3g"}
-[00:07:24.195] Server  LOG      ○ Compiling /team ...
-[00:07:26.102] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/team color: rgb(120, 120, 120) color: inherit {"dp":"/team","o":"http://localhost:3000/team","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1768024712591}
-[00:07:43.264] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/ color: rgb(120, 120, 120) color: inherit {"dp":"/","o":"http://localhost:3000/","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1768024729755}
-[00:08:01.665] Browser LOG     %c[Vercel Speed Insights]%c [vitals] color: rgb(120, 120, 120) color: inherit {"metrics":[{"attribution":{"eventTarget":"a.rounded-xl.px-4.py-2.text-sm.font-medium.transition-all.duration-300.hover:scale-105.whitespace-nowrap.bg-gradient-to-r.from-blue-500.to-purple-500.text-white.shadow-lg","eventType":"click"},"href":"http://localhost:3000/","id":"v3-1768024302006-6590431739943","route":"/","type":"INP","value":264}],"scriptVersion":"0.1.3","sdkName":"@vercel/speed-insights/next","sdkVersion":"1.3.1","speed":"3g"}
-[00:09:02.462] Server  LOG      ✓ Compiled in 1200ms
-[00:09:03.147] Server  LOG     Supabase Config: {}
-[00:09:08.661] Browser LOG     Supabase Config: {"hasAnonKey":true,"hasServiceKey":true,"hasUrl":true,"url":"https://aotcrxiqwdmndiarpjko.supabase.co"}
-[00:09:08.661] Browser WARN    Multiple GoTrueClient instances detected in the same browser context. It is not an error, but this should be avoided as it may produce undefined behavior when used concurrently under the same storage key.
-[00:09:08.661] Browser LOG     🚀 Initializing Supabase authentication...
-[00:09:08.661] Browser LOG     === AUTH STATE CHANGE ===
-[00:09:08.661] Browser LOG     Event: INITIAL_SESSION
-[00:09:08.661] Browser LOG     Session: None
-[00:09:08.661] Browser LOG     User: None
-[00:09:08.661] Browser LOG     ========================
-[00:09:08.661] Browser LOG     Chatbot component mounted, isOpen: false
-[00:09:08.661] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
-[00:09:08.661] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/","route":"/"}
-[00:09:08.661] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/ color: rgb(120, 120, 120) color: inherit {"dp":"/","o":"http://localhost:3000/","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1768024815046}
-[00:09:08.661] Browser LOG     %c[Vercel Speed Insights]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
-[00:09:31.875] Server  LOG      ✓ Compiled in 1194ms
-[00:09:34.293] Server  LOG      ✓ Compiled in 1502ms
-[00:09:36.274] Server  LOG      ✓ Compiled in 1323ms
-[00:11:20.431] Browser LOG     %c[Vercel Speed Insights]%c [vitals] color: rgb(120, 120, 120) color: inherit {"metrics":[{"href":"http://localhost:3000/","id":"v3-1768024815049-4580745578831","route":"/","type":"TTFB","value":944}],"scriptVersion":"0.1.3","sdkName":"@vercel/speed-insights/next","sdkVersion":"1.3.1","speed":"3g"}
-[00:11:37.184] Browser WARN    Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
-[00:11:37.184] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/courses color: rgb(120, 120, 120) color: inherit {"dp":"/courses","o":"http://localhost:3000/courses","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1768024963672}
-[00:11:47.578] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/schools color: rgb(120, 120, 120) color: inherit {"dp":"/schools","o":"http://localhost:3000/schools","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1768024974056}
-[00:11:50.602] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/team color: rgb(120, 120, 120) color: inherit {"dp":"/team","o":"http://localhost:3000/team","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1768024977091}
-[00:11:56.922] Server  ERROR    ⨯ ./app/contact/page.tsx:79:17
+[00:00:02.979] Server  LOG      ✓ Ready in 2.1s
+[00:00:10.092] Server  LOG      ○ Compiling / ...
+[00:00:16.401] Server  LOG     Supabase Config: {}
+[00:00:19.973] Browser LOG     Supabase Config: {"hasAnonKey":true,"hasServiceKey":true,"hasUrl":true,"url":"https://aotcrxiqwdmndiarpjko.supabase.co"}
+[00:00:19.973] Browser WARN    Multiple GoTrueClient instances detected in the same browser context. It is not an error, but this should be avoided as it may produce undefined behavior when used concurrently under the same storage key.
+[00:00:20.185] Browser LOG     🚀 Initializing Supabase authentication...
+[00:00:20.381] Browser LOG     Chatbot component mounted, isOpen: false
+[00:00:20.381] Browser LOG     [2;38;2;124;124;124m%s[0m Chatbot component mounted, isOpen: false
+[00:00:20.381] Browser LOG     === AUTH STATE CHANGE ===
+[00:00:20.382] Browser LOG     Event: INITIAL_SESSION
+[00:00:20.382] Browser LOG     Session: None
+[00:00:20.382] Browser LOG     User: None
+[00:00:20.382] Browser LOG     ========================
+[00:00:20.926] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[00:00:20.926] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/","route":"/"}
+[00:00:20.926] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/ color: rgb(120, 120, 120) color: inherit {"dp":"/","o":"http://localhost:3000/","r":"","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1768751348731}
+[00:00:20.926] Browser LOG     %c[Vercel Speed Insights]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[00:00:34.590] Browser LOG     Supabase Config: {"hasAnonKey":true,"hasServiceKey":true,"hasUrl":true,"url":"https://aotcrxiqwdmndiarpjko.supabase.co"}
+[00:00:34.590] Browser WARN    Multiple GoTrueClient instances detected in the same browser context. It is not an error, but this should be avoided as it may produce undefined behavior when used concurrently under the same storage key.
+[00:00:34.769] Browser LOG     🚀 Initializing Supabase authentication...
+[00:00:35.232] Browser LOG     Chatbot component mounted, isOpen: false
+[00:00:35.232] Browser LOG     [2;38;2;124;124;124m%s[0m Chatbot component mounted, isOpen: false
+[00:00:35.601] Browser LOG     === AUTH STATE CHANGE ===
+[00:00:35.601] Browser LOG     Event: INITIAL_SESSION
+[00:00:35.601] Browser LOG     Session: None
+[00:00:35.601] Browser LOG     User: None
+[00:00:35.601] Browser LOG     ========================
+[00:00:35.601] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[00:00:35.601] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/instructor/login","route":"/instructor/login"}
+[00:00:35.601] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/instructor/login color: rgb(120, 120, 120) color: inherit {"dp":"/instructor/login","o":"http://localhost:3000/instructor/login","r":"","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1768751363247}
+[00:00:35.601] Browser LOG     %c[Vercel Speed Insights]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[00:01:07.464] Server  LOG     Supabase Config: {}
+[00:01:07.594] Server  LOG     Simple auth attempt: {}
+[00:01:09.129] Server  LOG     Simple auth successful: {}
+[00:01:10.736] Browser LOG     %c[Vercel Speed Insights]%c [vitals] color: rgb(120, 120, 120) color: inherit {"metrics":[{"href":"http://localhost:3000/instructor/login","id":"v3-1768751363248-5491074639260","route":"/instructor/login","type":"FCP","value":1984},{"href":"http://localhost:3000/instructor/login","id":"v3-1768751363249-2892848814226","route":"/instructor/login","type":"TTFB","value":1448},{"attribution":{"eventTarget":"h1.text-4xl.font-bold.text-slate-900.dark:text-white.tracking-tight.mb-3"},"href":"http://localhost:3000/instructor/login","id":"v3-1768751363248-4767639964042","route":"/instructor/login","type":"LCP","value":1984},{"attribution":{"eventTarget":"input.w-full.pl-16.pr-4.py-4.bg-slate-50/50.dark:bg-black/20.border.border-slate-200.dark:border-white/10.rounded-2xl.text-slate-900.dark:text-white.placeholder:text-slate-400.focus:outline-none.focus:border-blue-500/50.focus:ring-4.focus:ring-blue-500/10.transition-all.font-semibold","eventType":"pointerdown"},"href":"http://localhost:3000/instructor/login","id":"v3-1768751363248-8925187503156","route":"/instructor/login","type":"FID","value":2.39}],"scriptVersion":"0.1.3","sdkName":"@vercel/speed-insights/next","sdkVersion":"1.3.1","speed":"3g"}
+[00:01:10.736] Browser LOG     Chatbot component mounted, isOpen: false
+[00:01:10.736] Browser LOG     [2;38;2;124;124;124m%s[0m Chatbot component mounted, isOpen: false
+[00:01:10.736] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/lead-instructor/dashboard color: rgb(120, 120, 120) color: inherit {"dp":"/lead-instructor/dashboard","o":"http://localhost:3000/lead-instructor/dashboard","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1768751398434}
+[00:01:10.736] Browser WARN    Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
+[00:01:18.715] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/lead-instructor/reports color: rgb(120, 120, 120) color: inherit {"dp":"/lead-instructor/reports","o":"http://localhost:3000/lead-instructor/reports","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1768751406522}
+[00:01:20.376] Browser ERROR   Global error caught: {}
+[00:01:20.376] Browser ERROR   Global error caught: {}
+[00:01:30.385] Browser LOG     %c[Vercel Speed Insights]%c [vitals] color: rgb(120, 120, 120) color: inherit {"metrics":[{"attribution":{"eventTarget":"","eventType":"keypress"},"href":"http://localhost:3000/lead-instructor/reports","id":"v3-1768751363249-7672260636604","route":"/lead-instructor/reports","type":"INP","value":80},{"attribution":{"eventTarget":"nav.hidden.md:flex.items-center.justify-center.flex-1.mx-8>div.flex.items-center.gap-2"},"href":"http://localhost:3000/lead-instructor/reports","id":"v3-1768751363249-4145334048526","route":"/lead-instructor/reports","type":"CLS","value":0.0003}],"scriptVersion":"0.1.3","sdkName":"@vercel/speed-insights/next","sdkVersion":"1.3.1","speed":"4g"}
+[00:02:20.403] Server  LOG      ✓ Compiled in 1028ms
+[00:04:44.901] Server  LOG     Supabase Config: {}
+[00:04:47.970] Browser LOG     Supabase Config: {"hasAnonKey":true,"hasServiceKey":true,"hasUrl":true,"url":"https://aotcrxiqwdmndiarpjko.supabase.co"}
+[00:04:47.970] Browser WARN    Multiple GoTrueClient instances detected in the same browser context. It is not an error, but this should be avoided as it may produce undefined behavior when used concurrently under the same storage key.
+[00:04:48.194] Browser LOG     🚀 Initializing Supabase authentication...
+[00:04:48.628] Browser LOG     === AUTH STATE CHANGE ===
+[00:04:48.628] Browser LOG     Event: INITIAL_SESSION
+[00:04:48.628] Browser LOG     Session: None
+[00:04:48.628] Browser LOG     User: None
+[00:04:48.628] Browser LOG     ========================
+[00:04:48.628] Browser LOG     Chatbot component mounted, isOpen: false
+[00:04:48.628] Browser LOG     [2;38;2;124;124;124m%s[0m Chatbot component mounted, isOpen: false
+[00:04:48.732] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[00:04:48.732] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/lead-instructor/reports","route":"/lead-instructor/reports"}
+[00:04:48.732] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/lead-instructor/reports color: rgb(120, 120, 120) color: inherit {"dp":"/lead-instructor/reports","o":"http://localhost:3000/lead-instructor/reports","r":"","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1768751616540}
+[00:04:48.732] Browser LOG     %c[Vercel Speed Insights]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[00:04:53.453] Browser LOG     %c[Vercel Speed Insights]%c [vitals] color: rgb(120, 120, 120) color: inherit {"metrics":[{"href":"http://localhost:3000/lead-instructor/reports","id":"v3-1768751616541-5404462737395","route":"/lead-instructor/reports","type":"FCP","value":2948},{"href":"http://localhost:3000/lead-instructor/reports","id":"v3-1768751616542-4929021348942","route":"/lead-instructor/reports","type":"TTFB","value":660},{"attribution":{"eventTarget":"div.space-y-8>h1.text-3xl.font-bold.text-slate-900.dark:text-white"},"href":"http://localhost:3000/lead-instructor/reports","id":"v3-1768751616541-1624225449647","route":"/lead-instructor/reports","type":"LCP","value":4808},{"attribution":{"eventTarget":"span.font-bold.text-sm.whitespace-nowrap.transition-all.duration-300.opacity-100","eventType":"pointerdown"},"href":"http://localhost:3000/lead-instructor/reports","id":"v3-1768751616541-7670320857359","route":"/lead-instructor/reports","type":"FID","value":5.2}],"scriptVersion":"0.1.3","sdkName":"@vercel/speed-insights/next","sdkVersion":"1.3.1","speed":"4g"}
+[00:04:53.454] Browser WARN    Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
+[00:04:53.455] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/lead-instructor/meetings color: rgb(120, 120, 120) color: inherit {"dp":"/lead-instructor/meetings","o":"http://localhost:3000/lead-instructor/meetings","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1768751621258}
+[00:05:11.391] Browser LOG     %c[Vercel Speed Insights]%c [vitals] color: rgb(120, 120, 120) color: inherit {"metrics":[{"attribution":{"eventTarget":"button.px-6.py-3.bg-blue-600.hover:bg-blue-700.text-white.rounded-xl.text-sm.font-bold.flex.items-center.gap-2.shadow-lg.hover:shadow-blue-500/25.transition-all","eventType":"click"},"href":"http://localhost:3000/lead-instructor/meetings","id":"v3-1768751616542-3303308556537","route":"/lead-instructor/meetings","type":"INP","value":104},{"attribution":{"eventTarget":"nav.hidden.md:flex.items-center.justify-center.flex-1.mx-8>div.flex.items-center.gap-2"},"href":"http://localhost:3000/lead-instructor/meetings","id":"v3-1768751616542-5046410951928","route":"/lead-instructor/meetings","type":"CLS","value":0.0006}],"scriptVersion":"0.1.3","sdkName":"@vercel/speed-insights/next","sdkVersion":"1.3.1","speed":"4g"}
+[00:05:30.963] Browser LOG     Chatbot component mounted, isOpen: false
+[00:05:30.963] Browser LOG     [2;38;2;124;124;124m%s[0m Chatbot component mounted, isOpen: false
+[00:05:30.963] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/instructor/dashboard color: rgb(120, 120, 120) color: inherit {"dp":"/instructor/dashboard","o":"http://localhost:3000/instructor/dashboard","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1768751658763}
+[00:05:31.416] Server  LOG     Auth header present: true
+[00:05:31.418] Server  LOG     Token length: 269
+[00:05:31.419] Server  LOG     JWT_SECRET used: "Default secret"
+[00:05:31.433] Server  LOG     Token decoded successfully: {}
+[00:05:32.178] Server  LOG     Auth header present: true
+[00:05:32.179] Server  LOG     Token length: 269
+[00:05:32.182] Server  LOG     JWT_SECRET used: "Default secret"
+[00:05:32.184] Server  LOG     Token decoded successfully: {}
+[00:05:32.498] Server  LOG     Schedule API: Verifying instructor token...
+[00:05:32.500] Server  LOG     Auth header present: true
+[00:05:32.501] Server  LOG     Token length: 269
+[00:05:32.502] Server  LOG     JWT_SECRET used: "Default secret"
+[00:05:32.505] Server  LOG     Token decoded successfully: {}
+[00:05:32.507] Server  LOG     Schedule API: Instructor verification result: "Success"
+[00:05:33.044] Server  LOG     Loaded 0 events for instructor 507d8d58-a75e-4d2b-bd17-a039b60bc798
+[00:05:33.083] Server  LOG     Schedule API: Verifying instructor token...
+[00:05:33.084] Server  LOG     Auth header present: true
+[00:05:33.086] Server  LOG     Token length: 269
+[00:05:33.088] Server  LOG     JWT_SECRET used: "Default secret"
+[00:05:33.090] Server  LOG     Token decoded successfully: {}
+[00:05:33.091] Server  LOG     Schedule API: Instructor verification result: "Success"
+[00:05:33.395] Server  LOG     Loaded 0 events for instructor 507d8d58-a75e-4d2b-bd17-a039b60bc798
+[00:05:49.521] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/instructor/login color: rgb(120, 120, 120) color: inherit {"dp":"/instructor/login","o":"http://localhost:3000/instructor/login","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1768751677326}
+[00:06:10.663] Server  LOG     Simple auth attempt: {}
+[00:06:11.788] Server  LOG     Invalid password for instructor: "frederickminta@gmail.com"
+[00:06:30.387] Browser LOG     %c[Vercel Speed Insights]%c [vitals] color: rgb(120, 120, 120) color: inherit {"metrics":[{"attribution":{"eventTarget":"button.fixed.bottom-6.right-6.w-16.h-16.bg-gradient-to-r.from-blue-600.to-indigo-600.hover:from-blue-700.hover:to-indigo-700.text-white.rounded-full.shadow-2xl.hover:shadow-3xl.transition-all.duration-300.flex.items-center.justify-center.group.z-[9999].border-2.border-white"},"href":"http://localhost:3000/instructor/login","id":"v3-1768751616542-5046410951928","route":"/instructor/login","type":"CLS","value":0.0127}],"scriptVersion":"0.1.3","sdkName":"@vercel/speed-insights/next","sdkVersion":"1.3.1","speed":"4g"}
+[00:08:03.218] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:08:03.629] Browser LOG     Supabase Config: {"hasAnonKey":true,"hasServiceKey":true,"hasUrl":true,"url":"https://aotcrxiqwdmndiarpjko.supabase.co"}
+[00:08:03.629] Browser WARN    Multiple GoTrueClient instances detected in the same browser context. It is not an error, but this should be avoided as it may produce undefined behavior when used concurrently under the same storage key.
+[00:08:03.629] Browser LOG     🚀 Initializing Supabase authentication...
+[00:08:03.629] Browser LOG     === AUTH STATE CHANGE ===
+[00:08:03.629] Browser LOG     Event: INITIAL_SESSION
+[00:08:03.629] Browser LOG     Session: None
+[00:08:03.629] Browser LOG     User: None
+[00:08:03.629] Browser LOG     ========================
+[00:08:03.629] Browser LOG     Chatbot component mounted, isOpen: false
+[00:08:03.629] Browser LOG     Chatbot component mounted, isOpen: false
+[00:08:03.629] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[00:08:03.629] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/instructor/login","route":"/instructor/login"}
+[00:08:03.629] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/instructor/login color: rgb(120, 120, 120) color: inherit {"dp":"/instructor/login","o":"http://localhost:3000/instructor/login","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1768751811431}
+[00:08:03.629] Browser LOG     %c[Vercel Speed Insights]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[00:09:31.062] Server  LOG      ✓ Compiled in 1515ms
+[00:09:31.261] Browser ERROR   ./app/instructor/dashboard/page.tsx:202:22
 Parsing ecmascript source code failed
-  77 |             </div>
-  78 |           </motion.div>
-> 79 |       </Section>
-     |                 ^
-> 80 |
-     | ^
-> 81 |       {/* FORM + INFO */}
-     | ^^^^^^^
-  82 |       <Section className="pt-0">
-  83 |         <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr]">
-  84 |           <motion.div
+  200 |                 New Course
+  201 |               </span>
+> 202 |             </button>
+      |                      ^
+> 203 |             <button
+      | ^^^^^^^^^^^^^
+  204 |               onClick={() => router.push('/instructor/schedule')}
+  205 |               className="flex-1 xl:flex-none cc-btn-primary px-10 py-3.5 rounded-[1.5rem] text-xs font-bold uppercase tracking-wider shadow-xl shadow-purple-500/20 hover:shadow-purple-500/30 hover:-translate-y-1 bg-gradient-to-r from-purple-600 to-indigo-600 border-none"
+  206 |             >
 
 Expected '</', got 'jsx text (
-
-      )'
-
-
-[00:11:57.191] Browser ERROR   ./app/contact/page.tsx:79:17
-Parsing ecmascript source code failed
-  77 |             </div>
-  78 |           </motion.div>
-> 79 |       </Section>
-     |                 ^
-> 80 |
-     | ^
-> 81 |       {/* FORM + INFO */}
-     | ^^^^^^^
-  82 |       <Section className="pt-0">
-  83 |         <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr]">
-  84 |           <motion.div
-
-Expected '</', got 'jsx text (
-
-      )'
-[00:11:59.252] Browser ERROR   ./app/contact/page.tsx:79:17
-Parsing ecmascript source code failed
-  77 |             </div>
-  78 |           </motion.div>
-> 79 |       </Section>
-     |                 ^
-> 80 |
-     | ^
-> 81 |       {/* FORM + INFO */}
-     | ^^^^^^^
-  82 |       <Section className="pt-0">
-  83 |         <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr]">
-  84 |           <motion.div
-
-Expected '</', got 'jsx text (
-
-      )'
-[00:11:59.561] Browser ERROR   ./app/contact/page.tsx:79:17
-Parsing ecmascript source code failed
-  77 |             </div>
-  78 |           </motion.div>
-> 79 |       </Section>
-     |                 ^
-> 80 |
-     | ^
-> 81 |       {/* FORM + INFO */}
-     | ^^^^^^^
-  82 |       <Section className="pt-0">
-  83 |         <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr]">
-  84 |           <motion.div
-
-Expected '</', got 'jsx text (
-
-      )'
-[00:11:59.989] Server  LOG      ○ Compiling /_error ...
-[00:12:01.999] Server  INFO    Time 44.0672
-[00:12:02.145] Server  ERROR    ⨯ ./app/contact/page.tsx:79:17
-Parsing ecmascript source code failed
-  77 |             </div>
-  78 |           </motion.div>
-> 79 |       </Section>
-     |                 ^
-> 80 |
-     | ^
-> 81 |       {/* FORM + INFO */}
-     | ^^^^^^^
-  82 |       <Section className="pt-0">
-  83 |         <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr]">
-  84 |           <motion.div
-
-Expected '</', got 'jsx text (
-
-      )'
-
-
-[00:12:02.169] Browser ERROR   ./app/contact/page.tsx:79:17
-Parsing ecmascript source code failed
-  77 |             </div>
-  78 |           </motion.div>
-> 79 |       </Section>
-     |                 ^
-> 80 |
-     | ^
-> 81 |       {/* FORM + INFO */}
-     | ^^^^^^^
-  82 |       <Section className="pt-0">
-  83 |         <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr]">
-  84 |           <motion.div
-
-Expected '</', got 'jsx text (
-
-      )'
-[00:12:02.220] Server  INFO    Time 4.731
-[00:12:03.631] Browser ERROR   uncaughtError: Error: ./app/contact/page.tsx:79:17
-Parsing ecmascript source code failed
-  77 |             </div>
-  78 |           </motion.div>
-> 79 |       </Section>
-     |                 ^
-> 80 |
-     | ^
-> 81 |       {/* FORM + INFO */}
-     | ^^^^^^^
-  82 |       <Section className="pt-0">
-  83 |         <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr]">
-  84 |           <motion.div
-
-Expected '</', got 'jsx text (
-
-      )'
-
-
-[00:12:03.852] Browser ERROR   ./app/contact/page.tsx:79:17
-Parsing ecmascript source code failed
-  77 |             </div>
-  78 |           </motion.div>
-> 79 |       </Section>
-     |                 ^
-> 80 |
-     | ^
-> 81 |       {/* FORM + INFO */}
-     | ^^^^^^^
-  82 |       <Section className="pt-0">
-  83 |         <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr]">
-  84 |           <motion.div
-
-Expected '</', got 'jsx text (
-
-      )'
-[00:12:04.170] Browser ERROR   ./app/contact/page.tsx:79:17
-Parsing ecmascript source code failed
-  77 |             </div>
-  78 |           </motion.div>
-> 79 |       </Section>
-     |                 ^
-> 80 |
-     | ^
-> 81 |       {/* FORM + INFO */}
-     | ^^^^^^^
-  82 |       <Section className="pt-0">
-  83 |         <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr]">
-  84 |           <motion.div
-
-Expected '</', got 'jsx text (
-
-      )'
-[00:14:29.945] Browser ERROR   ./app/contact/page.tsx:79:17
-Parsing ecmascript source code failed
-  77 |             </div>
-  78 |           </motion.div>
-> 79 |       </Section>
-     |                 ^
-> 80 |
-     | ^
-> 81 |       {/* FORM + INFO */}
-     | ^^^^^^^
-  82 |       <Section className="pt-0">
-  83 |         <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr]">
-  84 |           <motion.div
-
-Expected '</', got 'jsx text (
-
-      )'
-[00:14:57.052] Server  LOG      ✓ Compiled in 1522ms
-[00:14:58.620] Server  LOG     Supabase Config: {}
-[00:15:02.668] Browser LOG     Supabase Config: {"hasAnonKey":true,"hasServiceKey":true,"hasUrl":true,"url":"https://aotcrxiqwdmndiarpjko.supabase.co"}
-[00:15:02.668] Browser WARN    Multiple GoTrueClient instances detected in the same browser context. It is not an error, but this should be avoided as it may produce undefined behavior when used concurrently under the same storage key.
-[00:15:02.668] Browser LOG     🚀 Initializing Supabase authentication...
-[00:15:02.668] Browser LOG     === AUTH STATE CHANGE ===
-[00:15:02.668] Browser LOG     Event: INITIAL_SESSION
-[00:15:02.668] Browser LOG     Session: None
-[00:15:02.669] Browser LOG     User: None
-[00:15:02.669] Browser LOG     ========================
-[00:15:03.667] Browser LOG     Chatbot component mounted, isOpen: false
-[00:15:03.667] Browser LOG     [2;38;2;124;124;124m%s[0m Chatbot component mounted, isOpen: false
-[00:15:03.667] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
-[00:15:03.667] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/contact","route":"/contact"}
-[00:15:03.667] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/contact color: rgb(120, 120, 120) color: inherit {"dp":"/contact","o":"http://localhost:3000/contact","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1768025169346}
-[00:15:03.667] Browser LOG     %c[Vercel Speed Insights]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
-[00:15:16.493] Server  LOG      ✓ Compiled in 1422ms
-[00:15:16.661] Browser ERROR   ./components/Navbar.tsx:63:19
-Parsing ecmascript source code failed
-  61 |             <Link
-  62 |               href="/" 
-> 63 |                   ? 'bg-slate-900 text-white shadow-lg dark:bg-white dark:text-slate-900'
-     |                   ^
-  64 |             >
-  65 |             Home
-  66 |           </Link>
-
-Expected '</', got '?'
+            )'
 
 Import traces:
   Client Component Browser:
-    ./components/Navbar.tsx [Client Component Browser]
-    ./components/ConditionalLayout.tsx [Client Component Browser]
-    ./components/ConditionalLayout.tsx [Server Component]
-    ./app/layout.tsx [Server Component]
+    ./app/instructor/dashboard/page.tsx [Client Component Browser]
+    ./app/instructor/dashboard/page.tsx [Server Component]
 
   Client Component SSR:
-    ./components/Navbar.tsx [Client Component SSR]
-    ./components/ConditionalLayout.tsx [Client Component SSR]
-    ./components/ConditionalLayout.tsx [Server Component]
-    ./app/layout.tsx [Server Component]
-[00:15:37.667] Browser ERROR   ./components/Navbar.tsx:63:19
+    ./app/instructor/dashboard/page.tsx [Client Component SSR]
+    ./app/instructor/dashboard/page.tsx [Server Component]
+[00:09:32.385] Browser ERROR   ./app/instructor/dashboard/page.tsx:202:22
 Parsing ecmascript source code failed
-  61 |             <Link
-  62 |               href="/" 
-> 63 |                   ? 'bg-slate-900 text-white shadow-lg dark:bg-white dark:text-slate-900'
-     |                   ^
-  64 |             >
-  65 |             Home
-  66 |           </Link>
+  200 |                 New Course
+  201 |               </span>
+> 202 |             </button>
+      |                      ^
+> 203 |             <button
+      | ^^^^^^^^^^^^^
+  204 |               onClick={() => router.push('/instructor/schedule')}
+  205 |               className="flex-1 xl:flex-none cc-btn-primary px-10 py-3.5 rounded-[1.5rem] text-xs font-bold uppercase tracking-wider shadow-xl shadow-purple-500/20 hover:shadow-purple-500/30 hover:-translate-y-1 bg-gradient-to-r from-purple-600 to-indigo-600 border-none"
+  206 |             >
 
-Expected '</', got '?'
+Expected '</', got 'jsx text (
+            )'
 
 Import traces:
   Client Component Browser:
-    ./components/Navbar.tsx [Client Component Browser]
-    ./components/ConditionalLayout.tsx [Client Component Browser]
-    ./components/ConditionalLayout.tsx [Server Component]
-    ./app/layout.tsx [Server Component]
+    ./app/instructor/dashboard/page.tsx [Client Component Browser]
+    ./app/instructor/dashboard/page.tsx [Server Component]
 
   Client Component SSR:
-    ./components/Navbar.tsx [Client Component SSR]
-    ./components/ConditionalLayout.tsx [Client Component SSR]
-    ./components/ConditionalLayout.tsx [Server Component]
-    ./app/layout.tsx [Server Component]
-[00:15:53.497] Server  LOG      ✓ Compiled in 1445ms
-[00:16:20.244] Server  LOG      ✓ Compiled in 1352ms
-[00:16:50.676] Browser LOG     %c[Vercel Speed Insights]%c [vitals] color: rgb(120, 120, 120) color: inherit {"metrics":[{"href":"http://localhost:3000/contact","id":"v3-1768025169347-1892910796051","route":"/contact","type":"TTFB","value":1825}],"scriptVersion":"0.1.3","sdkName":"@vercel/speed-insights/next","sdkVersion":"1.3.1","speed":"4g"}
-[00:16:57.999] Browser WARN    Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
-[00:16:57.999] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/ color: rgb(120, 120, 120) color: inherit {"dp":"/","o":"http://localhost:3000/","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1768025284495}
-[00:17:13.247] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/courses color: rgb(120, 120, 120) color: inherit {"dp":"/courses","o":"http://localhost:3000/courses","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1768025299751}
-[00:17:25.921] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/schools color: rgb(120, 120, 120) color: inherit {"dp":"/schools","o":"http://localhost:3000/schools","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1768025312418}
-[00:17:29.815] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/team color: rgb(120, 120, 120) color: inherit {"dp":"/team","o":"http://localhost:3000/team","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1768025316296}
-[00:17:37.672] Browser LOG     %c[Vercel Speed Insights]%c [vitals] color: rgb(120, 120, 120) color: inherit {"metrics":[{"attribution":{"eventTarget":"a.rounded-xl.px-4.py-2.text-sm.font-medium.transition-all.duration-300.hover:scale-105.whitespace-nowrap.text-foreground.hover:text-blue-600.dark:hover:text-blue-400","eventType":"click"},"href":"http://localhost:3000/team","id":"v3-1768025169347-2903260762859","route":"/team","type":"INP","value":296}],"scriptVersion":"0.1.3","sdkName":"@vercel/speed-insights/next","sdkVersion":"1.3.1","speed":"3g"}
-[00:19:35.335] Server  LOG      ✓ Compiled in 4.6s
+    ./app/instructor/dashboard/page.tsx [Client Component SSR]
+    ./app/instructor/dashboard/page.tsx [Server Component]
+[00:10:23.389] Browser LOG     %c[Vercel Speed Insights]%c [vitals] color: rgb(120, 120, 120) color: inherit {"metrics":[{"attribution":{"eventTarget":"script>nextjs-portal","eventType":"click"},"href":"http://localhost:3000/instructor/login","id":"v3-1768751616542-3303308556537","route":"/instructor/login","type":"INP","value":112}],"scriptVersion":"0.1.3","sdkName":"@vercel/speed-insights/next","sdkVersion":"1.3.1","speed":"4g"}
+[00:11:16.054] Server  LOG      ✓ Compiled in 1935ms
+[00:11:48.557] Server  LOG     Simple auth attempt: {}
+[00:11:49.498] Server  LOG     Invalid password for instructor: "frederickminta@gmail.com"
+[00:12:10.597] Server  LOG     Simple auth attempt: {}
+[00:12:11.779] Server  LOG     Simple auth successful: {}
+[00:12:12.945] Server  LOG     Auth header present: true
+[00:12:12.948] Server  LOG     Token length: 273
+[00:12:12.951] Server  LOG     JWT_SECRET used: "Default secret"
+[00:12:12.956] Server  LOG     Token decoded successfully: {}
+[00:12:12.977] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/instructor/dashboard color: rgb(120, 120, 120) color: inherit {"dp":"/instructor/dashboard","o":"http://localhost:3000/instructor/dashboard","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1768752060755}
+[00:12:13.535] Server  LOG     Auth header present: true
+[00:12:13.536] Server  LOG     Token length: 273
+[00:12:13.553] Server  LOG     JWT_SECRET used: "Default secret"
+[00:12:13.630] Server  LOG     Token decoded successfully: {}
+[00:12:13.696] Server  LOG     Schedule API: Verifying instructor token...
+[00:12:13.701] Server  LOG     Auth header present: true
+[00:12:13.718] Server  LOG     Token length: 273
+[00:12:13.721] Server  LOG     JWT_SECRET used: "Default secret"
+[00:12:13.736] Server  LOG     Token decoded successfully: {}
+[00:12:13.738] Server  LOG     Schedule API: Instructor verification result: "Success"
+[00:12:14.697] Server  LOG     Loaded 2 events for instructor 510656fb-57fe-4576-9b6a-166191435fb0
+[00:12:14.729] Server  LOG     Schedule API: Verifying instructor token...
+[00:12:14.732] Server  LOG     Auth header present: true
+[00:12:14.735] Server  LOG     Token length: 273
+[00:12:14.738] Server  LOG     JWT_SECRET used: "Default secret"
+[00:12:14.742] Server  LOG     Token decoded successfully: {}
+[00:12:14.748] Server  LOG     Schedule API: Instructor verification result: "Success"
+[00:12:15.086] Server  LOG     Loaded 2 events for instructor 510656fb-57fe-4576-9b6a-166191435fb0
+[00:12:25.887] Server  LOG     Auth header present: true
+[00:12:25.888] Server  LOG     Token length: 273
+[00:12:25.890] Server  LOG     JWT_SECRET used: "Default secret"
+[00:12:25.893] Server  LOG     Token decoded successfully: {}
+[00:12:25.914] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/instructor/courses color: rgb(120, 120, 120) color: inherit {"dp":"/instructor/courses","o":"http://localhost:3000/instructor/courses","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1768752073684}
+[00:12:26.818] Server  LOG     Auth header present: true
+[00:12:26.822] Server  LOG     Token length: 273
+[00:12:26.838] Server  LOG     JWT_SECRET used: "Default secret"
+[00:12:26.873] Server  LOG     Token decoded successfully: {}
+[00:12:35.660] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/instructor/schedule color: rgb(120, 120, 120) color: inherit {"dp":"/instructor/schedule","o":"http://localhost:3000/instructor/schedule","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1768752083160}
+[00:12:35.849] Server  LOG     Schedule API: Verifying instructor token...
+[00:12:35.857] Server  LOG     Auth header present: true
+[00:12:35.862] Server  LOG     Token length: 273
+[00:12:35.879] Server  LOG     JWT_SECRET used: "Default secret"
+[00:12:35.905] Server  LOG     Token decoded successfully: {}
+[00:12:35.968] Server  LOG     Schedule API: Instructor verification result: "Success"
+[00:12:36.550] Server  LOG     Loaded 2 events for instructor 510656fb-57fe-4576-9b6a-166191435fb0
+[00:12:36.883] Server  LOG     Schedule API: Verifying instructor token...
+[00:12:36.904] Server  LOG     Auth header present: true
+[00:12:36.985] Server  LOG     Token length: 273
+[00:12:36.997] Server  LOG     JWT_SECRET used: "Default secret"
+[00:12:37.003] Server  LOG     Token decoded successfully: {}
+[00:12:37.017] Server  LOG     Schedule API: Instructor verification result: "Success"
+[00:12:37.240] Server  LOG     Loaded 2 events for instructor 510656fb-57fe-4576-9b6a-166191435fb0
+[00:12:38.383] Browser LOG     %c[Vercel Speed Insights]%c [vitals] color: rgb(120, 120, 120) color: inherit {"metrics":[{"attribution":{"eventTarget":"","eventType":"keypress"},"href":"http://localhost:3000/instructor/schedule","id":"v3-1768751616542-3303308556537","route":"/instructor/schedule","type":"INP","value":120},{"attribution":{"eventTarget":"div.flex.items-center.gap-6"},"href":"http://localhost:3000/instructor/schedule","id":"v3-1768751616542-5046410951928","route":"/instructor/schedule","type":"CLS","value":0.0133}],"scriptVersion":"0.1.3","sdkName":"@vercel/speed-insights/next","sdkVersion":"1.3.1","speed":"4g"}
+[00:13:15.079] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/instructor/assignments color: rgb(120, 120, 120) color: inherit {"dp":"/instructor/assignments","o":"http://localhost:3000/instructor/assignments","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1768752122784}
+[00:13:15.773] Server  LOG     Auth header present: true
+[00:13:15.775] Server  LOG     Token length: 273
+[00:13:15.777] Server  LOG     JWT_SECRET used: "Default secret"
+[00:13:15.779] Server  LOG     Token decoded successfully: {}
+[00:13:15.964] Server  LOG     Auth header present: true
+[00:13:15.965] Server  LOG     Token length: 273
+[00:13:15.968] Server  LOG     JWT_SECRET used: "Default secret"
+[00:13:15.971] Server  LOG     Token decoded successfully: {}
+[00:13:17.098] Server  LOG     Auth header present: true
+[00:13:17.101] Server  LOG     Token length: 273
+[00:13:17.108] Server  LOG     JWT_SECRET used: "Default secret"
+[00:13:17.113] Server  LOG     Token decoded successfully: {}
+[00:13:17.210] Server  LOG     Auth header present: true
+[00:13:17.211] Server  LOG     Token length: 273
+[00:13:17.211] Server  LOG     JWT_SECRET used: "Default secret"
+[00:13:17.214] Server  LOG     Token decoded successfully: {}
+[00:13:25.527] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/instructor/assignments/new color: rgb(120, 120, 120) color: inherit {"dp":"/instructor/assignments/new","o":"http://localhost:3000/instructor/assignments/new","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1768752133193}
+[00:17:27.463] Server  LOG      ✓ Compiled in 6.7s
+[00:19:37.842] Server  LOG      ✓ Compiled in 9.1s
+[00:20:50.104] Server  LOG     Supabase Config: {}
+[00:21:01.169] Browser LOG     Supabase Config: {"hasAnonKey":true,"hasServiceKey":true,"hasUrl":true,"url":"https://aotcrxiqwdmndiarpjko.supabase.co"}
+[00:21:01.170] Browser WARN    Multiple GoTrueClient instances detected in the same browser context. It is not an error, but this should be avoided as it may produce undefined behavior when used concurrently under the same storage key.
+[00:21:01.603] Browser LOG     🚀 Initializing Supabase authentication...
+[00:21:02.568] Browser LOG     Chatbot component mounted, isOpen: false
+[00:21:02.568] Browser LOG     [2;38;2;124;124;124m%s[0m Chatbot component mounted, isOpen: false
+[00:21:02.568] Browser LOG     === AUTH STATE CHANGE ===
+[00:21:02.568] Browser LOG     Event: INITIAL_SESSION
+[00:21:02.568] Browser LOG     Session: None
+[00:21:02.568] Browser LOG     User: None
+[00:21:02.568] Browser LOG     ========================
+[00:21:03.000] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[00:21:03.000] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/instructor/assignments/new","route":"/instructor/assignments/new"}
+[00:21:03.000] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/instructor/assignments/new color: rgb(120, 120, 120) color: inherit {"dp":"/instructor/assignments/new","o":"http://localhost:3000/instructor/assignments/new","r":"","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1768752590802}
+[00:21:03.000] Browser LOG     %c[Vercel Speed Insights]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[00:22:44.200] Server  LOG     Auth header present: true
+[00:22:44.212] Server  LOG     Token length: 273
+[00:22:44.224] Server  LOG     JWT_SECRET used: "Default secret"
+[00:22:44.279] Server  LOG     Token decoded successfully: {}
+[00:22:44.684] Server  LOG     Auth header present: true
+[00:22:44.732] Server  LOG     Token length: 273
+[00:22:44.806] Server  LOG     JWT_SECRET used: "Default secret"
+[00:22:44.842] Server  LOG     Token decoded successfully: {}
+[00:22:45.014] Browser LOG     %c[Vercel Speed Insights]%c [vitals] color: rgb(120, 120, 120) color: inherit {"metrics":[{"href":"http://localhost:3000/instructor/assignments/new","id":"v3-1768752590804-8983349885441","route":"/instructor/assignments/new","type":"FCP","value":10800},{"href":"http://localhost:3000/instructor/assignments/new","id":"v3-1768752590804-2138616450104","route":"/instructor/assignments/new","type":"TTFB","value":7188},{"attribution":{"eventTarget":"h1.jsx-6eac4555ffad91b2.text-6xl.lg:text-7xl.font-semibold.tracking-tight.text-slate-900.dark:text-white.leading-none.uppercase.tracking-tight"},"href":"http://localhost:3000/instructor/assignments/new","id":"v3-1768752590804-8408080255508","route":"/instructor/assignments/new","type":"LCP","value":18400},{"attribution":{"eventTarget":"input.jsx-6eac4555ffad91b2.w-full.px-12.py-8.bg-white/60.dark:bg-white/[0.02].border.border-slate-100.dark:border-white/5.rounded-[2.5rem].text-3xl.font-semibold.outline-none.focus:ring-4.focus:ring-blue-500/10.transition-all.placeholder:opacity-20.shadow-inner","eventType":"pointerdown"},"href":"http://localhost:3000/instructor/assignments/new","id":"v3-1768752590804-4096294638620","route":"/instructor/assignments/new","type":"FID","value":27.59}],"scriptVersion":"0.1.3","sdkName":"@vercel/speed-insights/next","sdkVersion":"1.3.1","speed":"3g"}
+[00:22:45.015] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/instructor/assignments color: rgb(120, 120, 120) color: inherit {"dp":"/instructor/assignments","o":"http://localhost:3000/instructor/assignments","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1768752691922}
+[00:22:46.363] Server  LOG     Auth header present: true
+[00:22:46.366] Server  LOG     Token length: 273
+[00:22:46.369] Server  LOG     JWT_SECRET used: "Default secret"
+[00:22:46.376] Server  LOG     Token decoded successfully: {}
+[00:22:46.576] Server  LOG     Auth header present: true
+[00:22:46.585] Server  LOG     Token length: 273
+[00:22:46.587] Server  LOG     JWT_SECRET used: "Default secret"
+[00:22:46.671] Server  LOG     Token decoded successfully: {}
+[00:23:01.765] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/instructor/projects color: rgb(120, 120, 120) color: inherit {"dp":"/instructor/projects","o":"http://localhost:3000/instructor/projects","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1768752709544}
+[00:23:03.319] Server  LOG     Auth header present: true
+[00:23:03.324] Server  LOG     Token length: 273
+[00:23:03.326] Server  LOG     JWT_SECRET used: "Default secret"
+[00:23:03.329] Server  LOG     Token decoded successfully: {}
+[00:23:03.961] Server  LOG     Auth header present: true
+[00:23:03.963] Server  LOG     Token length: 273
+[00:23:03.966] Server  LOG     JWT_SECRET used: "Default secret"
+[00:23:03.972] Server  LOG     Token decoded successfully: {}
+[00:23:04.917] Server  LOG     Auth header present: true
+[00:23:04.922] Server  LOG     Token length: 273
+[00:23:04.932] Server  LOG     JWT_SECRET used: "Default secret"
+[00:23:04.978] Server  LOG     Token decoded successfully: {}
+[00:23:05.067] Server  LOG     Auth header present: true
+[00:23:05.070] Server  LOG     Token length: 273
+[00:23:05.082] Server  LOG     JWT_SECRET used: "Default secret"
+[00:23:05.086] Server  LOG     Token decoded successfully: {}
+[00:23:38.900] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/instructor/settings color: rgb(120, 120, 120) color: inherit {"dp":"/instructor/settings","o":"http://localhost:3000/instructor/settings","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1768752746644}
+[00:23:50.752] Server  LOG      ✓ Compiled in 12s
+[00:23:52.122] Server  LOG     Auth header present: true
+[00:23:52.164] Server  LOG     Token length: 273
+[00:23:52.267] Server  LOG     JWT_SECRET used: "Default secret"
+[00:23:52.271] Server  LOG     Token decoded successfully: {}
+[00:23:52.655] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/instructor/projects color: rgb(120, 120, 120) color: inherit {"dp":"/instructor/projects","o":"http://localhost:3000/instructor/projects","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1768752759565}
+[00:23:53.213] Server  LOG     Auth header present: true
+[00:23:53.281] Server  LOG     Token length: 273
+[00:23:53.344] Server  LOG     JWT_SECRET used: "Default secret"
+[00:23:53.406] Server  LOG     Token decoded successfully: {}
+[00:23:54.258] Server  LOG     Auth header present: true
+[00:23:54.310] Server  LOG     Token length: 273
+[00:23:54.333] Server  LOG     JWT_SECRET used: "Default secret"
+[00:23:54.420] Server  LOG     Token decoded successfully: {}
+[00:23:54.912] Server  LOG     Auth header present: true
+[00:23:54.974] Server  LOG     Token length: 273
+[00:23:54.978] Server  LOG     JWT_SECRET used: "Default secret"
+[00:23:55.021] Server  LOG     Token decoded successfully: {}
+[00:24:20.613] Browser WARN    Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
+[00:24:20.613] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/instructor/messages color: rgb(120, 120, 120) color: inherit {"dp":"/instructor/messages","o":"http://localhost:3000/instructor/messages","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1768752788412}
+[00:24:38.845] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/instructor/students color: rgb(120, 120, 120) color: inherit {"dp":"/instructor/students","o":"http://localhost:3000/instructor/students","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1768752806618}
+[00:24:41.651] Server  LOG     Auth header present: true
+[00:24:41.655] Server  LOG     Token length: 273
+[00:24:41.686] Server  LOG     JWT_SECRET used: "Default secret"
+[00:24:41.695] Server  LOG     Token decoded successfully: {}
+[00:24:42.529] Server  ERROR   Students fetch error: {}
+[00:24:42.614] Server  LOG     Auth header present: true
+[00:24:42.617] Server  LOG     Token length: 273
+[00:24:42.623] Server  LOG     JWT_SECRET used: "Default secret"
+[00:24:42.629] Server  LOG     Token decoded successfully: {}
+[00:24:42.948] Server  ERROR   Students fetch error: {}
+[00:24:45.387] Server  LOG      ✓ Compiled in 6.8s
+[00:24:50.836] Server  LOG     Auth header present: true
+[00:24:50.839] Server  LOG     Token length: 273
+[00:24:50.842] Server  LOG     JWT_SECRET used: "Default secret"
+[00:24:50.848] Server  LOG     Token decoded successfully: {}
+[00:24:50.860] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/instructor/dashboard color: rgb(120, 120, 120) color: inherit {"dp":"/instructor/dashboard","o":"http://localhost:3000/instructor/dashboard","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1768752818645}
+[00:24:51.823] Server  LOG     Auth header present: true
+[00:24:51.830] Server  LOG     Token length: 273
+[00:24:51.834] Server  LOG     JWT_SECRET used: "Default secret"
+[00:24:51.840] Server  LOG     Token decoded successfully: {}
+[00:24:51.995] Server  LOG     Schedule API: Verifying instructor token...
+[00:24:51.999] Server  LOG     Auth header present: true
+[00:24:52.012] Server  LOG     Token length: 273
+[00:24:52.016] Server  LOG     JWT_SECRET used: "Default secret"
+[00:24:52.020] Server  LOG     Token decoded successfully: {}
+[00:24:52.029] Server  LOG     Schedule API: Instructor verification result: "Success"
+[00:24:52.582] Server  LOG     Loaded 2 events for instructor 510656fb-57fe-4576-9b6a-166191435fb0
+[00:24:52.942] Server  LOG     Schedule API: Verifying instructor token...
+[00:24:52.944] Server  LOG     Auth header present: true
+[00:24:52.954] Server  LOG     Token length: 273
+[00:24:52.956] Server  LOG     JWT_SECRET used: "Default secret"
+[00:24:52.960] Server  LOG     Token decoded successfully: {}
+[00:24:52.963] Server  LOG     Schedule API: Instructor verification result: "Success"
+[00:24:53.366] Server  LOG     Loaded 2 events for instructor 510656fb-57fe-4576-9b6a-166191435fb0
+[00:25:03.131] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/instructor/courses/new color: rgb(120, 120, 120) color: inherit {"dp":"/instructor/courses/new","o":"http://localhost:3000/instructor/courses/new","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1768752830672}
+[00:27:35.168] Server  LOG     Supabase Config: {}
+[00:27:41.935] Browser LOG     Supabase Config: {"hasAnonKey":true,"hasServiceKey":true,"hasUrl":true,"url":"https://aotcrxiqwdmndiarpjko.supabase.co"}
+[00:27:41.935] Browser WARN    Multiple GoTrueClient instances detected in the same browser context. It is not an error, but this should be avoided as it may produce undefined behavior when used concurrently under the same storage key.
+[00:27:41.935] Browser LOG     🚀 Initializing Supabase authentication...
+[00:27:42.598] Browser LOG     Chatbot component mounted, isOpen: false
+[00:27:42.598] Browser LOG     [2;38;2;124;124;124m%s[0m Chatbot component mounted, isOpen: false
+[00:27:42.598] Browser LOG     === AUTH STATE CHANGE ===
+[00:27:42.598] Browser LOG     Event: INITIAL_SESSION
+[00:27:42.598] Browser LOG     Session: None
+[00:27:42.599] Browser LOG     User: None
+[00:27:42.599] Browser LOG     ========================
+[00:27:42.928] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[00:27:42.928] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/instructor/courses/new","route":"/instructor/courses/new"}
+[00:27:42.928] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/instructor/courses/new color: rgb(120, 120, 120) color: inherit {"dp":"/instructor/courses/new","o":"http://localhost:3000/instructor/courses/new","r":"","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1768752990730}
+[00:27:42.928] Browser LOG     %c[Vercel Speed Insights]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[00:27:48.762] Browser LOG     %c[Vercel Speed Insights]%c [vitals] color: rgb(120, 120, 120) color: inherit {"metrics":[{"href":"http://localhost:3000/instructor/courses/new","id":"v3-1768752990732-4604284183983","route":"/instructor/courses/new","type":"FCP","value":5408},{"href":"http://localhost:3000/instructor/courses/new","id":"v3-1768752990733-4359020656029","route":"/instructor/courses/new","type":"TTFB","value":2686},{"attribution":{"eventTarget":"h1.jsx-7bdfcf8ac6916171.text-6xl.lg:text-7xl.font-semibold.tracking-tight.text-slate-900.dark:text-white.leading-none"},"href":"http://localhost:3000/instructor/courses/new","id":"v3-1768752990732-7189278875036","route":"/instructor/courses/new","type":"LCP","value":9228},{"attribution":{"eventTarget":"span.font-bold.text-sm.whitespace-nowrap.transition-all.duration-300.opacity-100","eventType":"pointerdown"},"href":"http://localhost:3000/instructor/courses/new","id":"v3-1768752990732-6057058674740","route":"/instructor/courses/new","type":"FID","value":11.09}],"scriptVersion":"0.1.3","sdkName":"@vercel/speed-insights/next","sdkVersion":"1.3.1","speed":"3g"}
+[00:27:48.762] Browser WARN    Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
+[00:27:48.762] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/instructor/messages color: rgb(120, 120, 120) color: inherit {"dp":"/instructor/messages","o":"http://localhost:3000/instructor/messages","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1768752996541}
+[00:27:52.794] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/instructor/projects color: rgb(120, 120, 120) color: inherit {"dp":"/instructor/projects","o":"http://localhost:3000/instructor/projects","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1768753000586}
+[00:27:52.833] Server  LOG     Auth header present: true
+[00:27:52.837] Server  LOG     Token length: 273
+[00:27:52.840] Server  LOG     JWT_SECRET used: "Default secret"
+[00:27:52.846] Server  LOG     Token decoded successfully: {}
+[00:27:52.934] Server  LOG     Auth header present: true
+[00:27:52.936] Server  LOG     Token length: 273
+[00:27:52.949] Server  LOG     JWT_SECRET used: "Default secret"
+[00:27:52.953] Server  LOG     Token decoded successfully: {}
+[00:27:54.546] Server  LOG     Auth header present: true
+[00:27:54.587] Server  LOG     Token length: 273
+[00:27:54.593] Server  LOG     JWT_SECRET used: "Default secret"
+[00:27:54.656] Server  LOG     Token decoded successfully: {}
+[00:27:54.769] Server  LOG     Auth header present: true
+[00:27:54.771] Server  LOG     Token length: 273
+[00:27:54.773] Server  LOG     JWT_SECRET used: "Default secret"
+[00:27:54.785] Server  LOG     Token decoded successfully: {}
+[00:28:07.705] Server  LOG     Auth header present: true
+[00:28:07.712] Server  LOG     Token length: 273
+[00:28:07.714] Server  LOG     JWT_SECRET used: "Default secret"
+[00:28:07.729] Server  LOG     Token decoded successfully: {}
+[00:28:07.824] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/instructor/students color: rgb(120, 120, 120) color: inherit {"dp":"/instructor/students","o":"http://localhost:3000/instructor/students","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1768753015492}
+[00:28:08.564] Server  ERROR   Students fetch error: {}
+[00:28:08.867] Server  LOG     Auth header present: true
+[00:28:08.874] Server  LOG     Token length: 273
+[00:28:08.882] Server  LOG     JWT_SECRET used: "Default secret"
+[00:28:08.901] Server  LOG     Token decoded successfully: {}
+[00:28:09.196] Server  ERROR   Students fetch error: {}
+[00:28:12.191] Server  LOG     Auth header present: true
+[00:28:12.193] Server  LOG     Token length: 273
+[00:28:12.194] Server  LOG     JWT_SECRET used: "Default secret"
+[00:28:12.199] Server  LOG     Token decoded successfully: {}
+[00:28:12.320] Server  LOG     Auth header present: true
+[00:28:12.323] Server  LOG     Token length: 273
+[00:28:12.326] Server  LOG     JWT_SECRET used: "Default secret"
+[00:28:12.393] Server  LOG     Token decoded successfully: {}
+[00:28:12.469] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/instructor/projects color: rgb(120, 120, 120) color: inherit {"dp":"/instructor/projects","o":"http://localhost:3000/instructor/projects","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1768753020038}
+[00:28:12.714] Server  LOG     Auth header present: true
+[00:28:12.716] Server  LOG     Token length: 273
+[00:28:12.720] Server  LOG     JWT_SECRET used: "Default secret"
+[00:28:12.726] Server  LOG     Token decoded successfully: {}
+[00:28:13.974] Server  LOG     Auth header present: true
+[00:28:13.976] Server  LOG     Token length: 273
+[00:28:13.979] Server  LOG     JWT_SECRET used: "Default secret"
+[00:28:13.997] Server  LOG     Token decoded successfully: {}
+[00:28:43.136] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/instructor/messages color: rgb(120, 120, 120) color: inherit {"dp":"/instructor/messages","o":"http://localhost:3000/instructor/messages","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1768753050942}
+[00:28:46.271] Server  LOG     Auth header present: true
+[00:28:46.275] Server  LOG     Token length: 273
+[00:28:46.402] Server  LOG     JWT_SECRET used: "Default secret"
+[00:28:46.407] Server  LOG     Token decoded successfully: {}
+[00:28:46.580] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/instructor/students color: rgb(120, 120, 120) color: inherit {"dp":"/instructor/students","o":"http://localhost:3000/instructor/students","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1768753054123}
+[00:28:47.162] Server  ERROR   Students fetch error: {}
+[00:28:47.461] Server  LOG     Auth header present: true
+[00:28:47.470] Server  LOG     Token length: 273
+[00:28:47.488] Server  LOG     JWT_SECRET used: "Default secret"
+[00:28:47.506] Server  LOG     Token decoded successfully: {}
+[00:28:47.952] Server  ERROR   Students fetch error: {}
+[00:29:32.385] Browser LOG     %c[Vercel Speed Insights]%c [vitals] color: rgb(120, 120, 120) color: inherit {"metrics":[{"attribution":{"eventTarget":"body.inter_5901b7c6-module__ec5Qua__variable.plus_jakarta_sans_177f9698-module__DUJM9a__variable.inter_5901b7c6-module__ec5Qua__className.antialiased","eventType":"keyup"},"href":"http://localhost:3000/instructor/students","id":"v3-1768752990732-1740118846136","route":"/instructor/students","type":"INP","value":136},{"attribution":{"eventTarget":"div.flex.items-center.gap-6"},"href":"http://localhost:3000/instructor/students","id":"v3-1768752990733-3927266467333","route":"/instructor/students","type":"CLS","value":0.0325}],"scriptVersion":"0.1.3","sdkName":"@vercel/speed-insights/next","sdkVersion":"1.3.1","speed":"3g"}
+[00:30:58.275] Server  LOG      ✓ Compiled in 12s
+[00:31:00.161] Server  LOG     Auth header present: true
+[00:31:00.167] Server  LOG     Token length: 273
+[00:31:00.177] Server  LOG     JWT_SECRET used: "Default secret"
+[00:31:00.201] Server  LOG     Token decoded successfully: {}
+[00:31:00.984] Server  ERROR   Students fetch error: {}
+[00:31:57.033] Server  LOG      ✓ Compiled in 1541ms
+[00:33:02.958] Server  LOG     Auth header present: true
+[00:33:02.960] Server  LOG     Token length: 273
+[00:33:03.020] Server  LOG     JWT_SECRET used: "Default secret"
+[00:33:03.035] Server  LOG     Token decoded successfully: {}
+[00:33:03.082] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/instructor/projects color: rgb(120, 120, 120) color: inherit {"dp":"/instructor/projects","o":"http://localhost:3000/instructor/projects","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1768753310777}
+[00:33:04.758] Server  LOG     Auth header present: true
+[00:33:04.759] Server  LOG     Token length: 273
+[00:33:04.760] Server  LOG     JWT_SECRET used: "Default secret"
+[00:33:04.761] Server  LOG     Token decoded successfully: {}
+[00:33:09.408] Server  LOG     Auth header present: true
+[00:33:09.409] Server  LOG     Token length: 273
+[00:33:09.410] Server  LOG     JWT_SECRET used: "Default secret"
+[00:33:09.414] Server  LOG     Token decoded successfully: {}
+[00:33:09.489] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/instructor/assignments color: rgb(120, 120, 120) color: inherit {"dp":"/instructor/assignments","o":"http://localhost:3000/instructor/assignments","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1768753317249}
+[00:33:10.955] Server  LOG     Auth header present: true
+[00:33:10.957] Server  LOG     Token length: 273
+[00:33:10.959] Server  LOG     JWT_SECRET used: "Default secret"
+[00:33:10.962] Server  LOG     Token decoded successfully: {}
+[00:33:20.669] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/instructor/assignments/new color: rgb(120, 120, 120) color: inherit {"dp":"/instructor/assignments/new","o":"http://localhost:3000/instructor/assignments/new","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1768753328390}
+[02:34:51.163] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/instructor/projects color: rgb(120, 120, 120) color: inherit {"dp":"/instructor/projects","o":"http://localhost:3000/instructor/projects","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1768760618749}
+[02:34:52.342] Server  LOG     Auth header present: true
+[02:34:52.359] Server  LOG     Token length: 273
+[02:34:52.375] Server  LOG     JWT_SECRET used: "Default secret"
+[02:34:52.644] Server  LOG     Token decoded successfully: {}
+[02:34:54.998] Server  LOG     Auth header present: true
+[02:34:55.001] Server  LOG     Token length: 273
+[02:34:55.003] Server  LOG     JWT_SECRET used: "Default secret"
+[02:34:55.128] Server  LOG     Token decoded successfully: {}
+[02:35:04.477] Browser LOG     %c[Vercel Speed Insights]%c [vitals] color: rgb(120, 120, 120) color: inherit {"metrics":[{"attribution":{"eventTarget":"span.font-bold.text-sm.whitespace-nowrap.transition-all.duration-300.opacity-100","eventType":"pointerdown"},"href":"http://localhost:3000/instructor/projects","id":"v3-1768752990732-1740118846136","route":"/instructor/projects","type":"INP","value":152}],"scriptVersion":"0.1.3","sdkName":"@vercel/speed-insights/next","sdkVersion":"1.3.1","speed":"3g"}
+[02:48:19.625] Server  LOG     Auth header present: true
+[02:48:19.627] Server  LOG     Token length: 273
+[02:48:19.628] Server  LOG     JWT_SECRET used: "Default secret"
+[02:48:19.631] Server  LOG     Token decoded successfully: {}
+[02:48:19.641] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://localhost:3000/instructor/dashboard color: rgb(120, 120, 120) color: inherit {"dp":"/instructor/dashboard","o":"http://localhost:3000/instructor/dashboard","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1768761427435}
+[02:48:20.940] Server  LOG     Auth header present: true
+[02:48:20.941] Server  LOG     Token length: 273
+[02:48:20.942] Server  LOG     JWT_SECRET used: "Default secret"
+[02:48:20.944] Server  LOG     Token decoded successfully: {}
+[02:48:20.965] Server  LOG     Schedule API: Verifying instructor token...
+[02:48:20.967] Server  LOG     Auth header present: true
+[02:48:20.968] Server  LOG     Token length: 273
+[02:48:20.969] Server  LOG     JWT_SECRET used: "Default secret"
+[02:48:20.971] Server  LOG     Token decoded successfully: {}
+[02:48:20.972] Server  LOG     Schedule API: Instructor verification result: "Success"
+[02:48:21.583] Server  LOG     Loaded 2 events for instructor 510656fb-57fe-4576-9b6a-166191435fb0
+[02:48:21.615] Server  LOG     Schedule API: Verifying instructor token...
+[02:48:21.616] Server  LOG     Auth header present: true
+[02:48:21.618] Server  LOG     Token length: 273
+[02:48:21.619] Server  LOG     JWT_SECRET used: "Default secret"
+[02:48:21.621] Server  LOG     Token decoded successfully: {}
+[02:48:21.622] Server  LOG     Schedule API: Instructor verification result: "Success"
+[02:48:21.952] Server  LOG     Loaded 2 events for instructor 510656fb-57fe-4576-9b6a-166191435fb0
+[02:58:27.392] Browser LOG     %c[Vercel Speed Insights]%c [vitals] color: rgb(120, 120, 120) color: inherit {"metrics":[{"attribution":{"eventTarget":"nav.flex-1.p-4.space-y-2.overflow-y-auto","eventType":"pointerdown"},"href":"http://localhost:3000/instructor/dashboard","id":"v3-1768752990732-1740118846136","route":"/instructor/dashboard","type":"INP","value":256}],"scriptVersion":"0.1.3","sdkName":"@vercel/speed-insights/next","sdkVersion":"1.3.1","speed":"3g"}

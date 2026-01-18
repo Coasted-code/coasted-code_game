@@ -15,7 +15,8 @@ import {
   TrendingUp,
   Activity,
   Shield,
-  Filter
+  Filter,
+  FileText
 } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 
@@ -203,6 +204,15 @@ export default function InstructorDashboard() {
                   New Course
                 </span>
               </button>
+              <button
+                onClick={() => router.push('/instructor/schedule')}
+                className="flex-1 xl:flex-none cc-btn-primary px-10 py-3.5 rounded-[1.5rem] text-xs font-bold uppercase tracking-wider shadow-xl shadow-purple-500/20 hover:shadow-purple-500/30 hover:-translate-y-1 bg-gradient-to-r from-purple-600 to-indigo-600 border-none"
+              >
+                <span className="flex items-center justify-center gap-3">
+                  <FileText className="w-5 h-5" />
+                  Submit Report
+                </span>
+              </button>
             </div>
           </div>
         </div>
@@ -253,7 +263,7 @@ export default function InstructorDashboard() {
             <div className="flex items-center justify-between px-2">
               <h2 className="text-2xl font-bold text-slate-900 dark:text-white tracking-tight flex items-center gap-3">
                 <Sparkles className="w-5 h-5 text-blue-500" />
-                Active Modules
+                Active Courses
                 {selectedAgeGroup !== 'all' && <span className="px-2 py-0.5 rounded-lg bg-blue-500/10 text-blue-600 dark:text-blue-400 text-[10px] uppercase font-bold tracking-widest">{selectedAgeGroup} Yrs</span>}
               </h2>
               <button
@@ -336,7 +346,7 @@ export default function InstructorDashboard() {
               <div className="flex items-center justify-between px-2">
                 <h2 className="text-2xl font-bold text-slate-900 dark:text-white tracking-tight flex items-center gap-3">
                   <Clock className="w-5 h-5 text-purple-500" />
-                  Timeline
+                  Upcoming Classes
                 </h2>
                 <button onClick={() => router.push('/instructor/schedule')} className="text-slate-300 hover:text-purple-500 transition-colors">
                   <MoreVertical className="w-5 h-5" />
@@ -379,7 +389,7 @@ export default function InstructorDashboard() {
                     <div className="w-16 h-16 rounded-2xl bg-slate-50 dark:bg-white/5 flex items-center justify-center mb-4">
                       <Clock className="w-8 h-8 text-slate-300 dark:text-slate-600" />
                     </div>
-                    <p className="font-bold text-slate-900 dark:text-white">All Clear</p>
+                    <p className="font-bold text-slate-900 dark:text-white">No Upcoming Classes</p>
                     <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
                       {selectedAgeGroup !== 'all' ? `No classes for ${selectedAgeGroup} group.` : 'No pending lectures.'}
                     </p>
@@ -424,6 +434,6 @@ export default function InstructorDashboard() {
           </div>
         </div>
       </div>
-    </div>
+    </div >
   )
 }

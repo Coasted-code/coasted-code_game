@@ -4,25 +4,17 @@ import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import {
   Code,
-  ChevronLeft,
+  ArrowLeft,
   Save,
-  Sparkles,
   Layout,
-  Target,
-  Clock,
-  BarChart3,
   Info,
+  Clock,
+  Target,
   Calendar,
   Zap,
   ShieldCheck,
-  BrainCircuit,
-  Settings,
-  ArrowRight,
-  Plus,
-  ArrowLeft,
   Activity,
-  Cpu,
-  Monitor
+  Layers
 } from 'lucide-react'
 
 export default function NewProjectPage() {
@@ -80,11 +72,11 @@ export default function NewProjectPage() {
       if (response.ok && data.success) {
         router.push('/instructor/projects')
       } else {
-        setError(data.error || 'Failed to initialize project registry.')
+        setError(data.error || 'Failed to create project')
       }
     } catch (error) {
       console.error('Failed to create project:', error)
-      setError('Connection protocol error. Please re-validate.')
+      setError('Network error. Please verify parameters.')
     } finally {
       setIsSubmitting(false)
     }
@@ -92,249 +84,226 @@ export default function NewProjectPage() {
 
   if (!mounted) return null
 
-  const InputWrapper = ({ label, children, tip }: { label: string, children: React.ReactNode, tip?: string }) => (
-    <div className="space-y-4">
-      <div className="flex items-center justify-between px-2">
-        <label className="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-[0.4em] leading-none">{label}</label>
-        {tip && <span className="text-[9px] text-slate-400 font-bold uppercase tracking-widest opacity-40">{tip}</span>}
-      </div>
-      {children}
+  const InputLabel = ({ label, tip }: { label: string, tip?: string }) => (
+    <div className="flex items-center justify-between mb-2">
+      <label className="text-sm font-bold text-slate-700 dark:text-slate-300">{label}</label>
+      {tip && <span className="text-xs text-slate-400 font-medium">{tip}</span>}
     </div>
   )
 
   return (
-    <div className="min-h-screen p-8 lg:p-12 pb-40 space-y-20 relative overflow-hidden transition-colors duration-700 font-plus-jakarta">
-      {/* Background Decor */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-[5%] right-[5%] w-[800px] h-[800px] bg-blue-500/[0.02] rounded-full blur-[140px]"></div>
-        <div className="absolute bottom-[5%] left-[5%] w-[600px] h-[600px] bg-purple-500/[0.02] rounded-full blur-[140px]"></div>
-      </div>
+    <div className="min-h-screen bg-slate-50 dark:bg-[#0B0F1A] font-plus-jakarta pb-32 transition-colors duration-300">
 
-      <div className="relative z-10 max-w-7xl mx-auto space-y-20">
-        {/* Header Section */}
-        <div className="cc-glass rounded-[4rem] p-12 lg:p-20 border-none shadow-2xl relative overflow-hidden group bg-white/40 dark:bg-white/[0.01]">
-          <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-blue-500/[0.02] dark:bg-blue-400/[0.01] rounded-full blur-[120px] -translate-y-1/2 translate-x-1/2"></div>
-          <div className="flex flex-col md:flex-row items-center justify-between gap-16 relative z-10">
-            <div className="flex items-center gap-12">
-              <button
-                onClick={() => router.push('/instructor/projects')}
-                className="p-5 bg-white/60 dark:bg-white/[0.03] hover:bg-slate-900 hover:text-white dark:hover:bg-white dark:hover:text-slate-900 rounded-[2rem] transition-all text-slate-400 border border-slate-100 dark:border-white/5 shadow-sm active:scale-90"
-              >
-                <ArrowLeft strokeWidth={1.5} className="w-7 h-7" />
-              </button>
-              <div className="space-y-4">
-                <div className="flex items-center gap-4">
-                  <div className="w-1.5 h-1.5 rounded-full bg-blue-500 shadow-[0_0_10px_rgba(59,130,246,0.6)] animate-pulse"></div>
-                  <span className="text-[10px] font-bold text-slate-500 dark:text-slate-500 uppercase tracking-[0.4em] leading-none">Initialization Sequence</span>
-                </div>
-                <h1 className="text-6xl lg:text-7xl font-semibold tracking-tight text-slate-900 dark:text-white leading-none uppercase tracking-tight">New Logic Node</h1>
-                <p className="text-slate-500 dark:text-slate-400 text-2xl font-light leading-relaxed max-w-2xl italic opacity-80">Configure technical specifications and implementation directives for a new engineering task.</p>
-              </div>
-            </div>
-            <div className="hidden lg:block">
-              <div className="w-32 h-32 bg-slate-900 dark:bg-white rounded-[3.5rem] flex items-center justify-center border border-white/10 dark:border-black/10 shadow-2xl transition-transform hover:rotate-6 duration-1000">
-                <BrainCircuit strokeWidth={1} className="w-16 h-16 text-white dark:text-slate-900" />
-              </div>
+      {/* Top Navigation */}
+      <div className="sticky top-0 z-30 bg-white/80 dark:bg-[#0B0F1A]/80 backdrop-blur-xl border-b border-slate-200 dark:border-slate-800">
+        <div className="max-w-5xl mx-auto px-6 h-20 flex items-center justify-between">
+          <div className="flex items-center gap-4">
+            <button
+              onClick={() => router.back()}
+              className="p-2 hover:bg-slate-100 dark:hover:bg-white/5 rounded-full transition-colors text-slate-500"
+            >
+              <ArrowLeft className="w-5 h-5" />
+            </button>
+            <h1 className="text-xl font-bold text-slate-900 dark:text-white tracking-tight">
+              Create Project
+            </h1>
+          </div>
+          <div className="flex items-center gap-3">
+            <div className="hidden md:flex items-center gap-2 px-3 py-1 bg-amber-500/10 text-amber-600 rounded-full text-xs font-bold">
+              <Activity className="w-3.5 h-3.5" />
+              <span>Draft Mode</span>
             </div>
           </div>
         </div>
+      </div>
+
+      <div className="max-w-5xl mx-auto px-6 py-10">
 
         {error && (
-          <div className="cc-glass p-8 lg:p-10 rounded-[3rem] border border-red-500/10 flex items-center gap-8 bg-red-600/[0.03] animate-in slide-in-from-top-4 duration-500">
-            <div className="w-16 h-16 bg-red-500/10 rounded-2xl flex items-center justify-center border border-red-500/10">
-              <Info strokeWidth={1.5} className="w-8 h-8 text-red-500" />
-            </div>
-            <div className="space-y-1">
-              <h4 className="text-sm font-bold text-red-600 uppercase tracking-widest leading-none">Registry Error</h4>
-              <p className="text-lg font-light text-slate-600 dark:text-slate-400 italic">{error}</p>
-            </div>
+          <div className="mb-8 p-4 bg-red-500/10 border border-red-500/20 rounded-xl flex items-center gap-3 text-red-600">
+            <Info className="w-5 h-5" />
+            <p className="text-sm font-medium">{error}</p>
           </div>
         )}
 
-        <form onSubmit={handleSubmit} className="grid grid-cols-1 lg:grid-cols-12 gap-16">
-          <div className="lg:col-span-8 space-y-16">
-            {/* Section 1: Spec Data */}
-            <div className="cc-glass rounded-[4rem] p-12 lg:p-20 border-none shadow-2xl space-y-16 bg-white/40 dark:bg-white/[0.01]">
-              <div className="flex items-center gap-8">
-                <div className="w-16 h-16 bg-slate-900 dark:bg-white text-white dark:text-slate-900 rounded-[2rem] flex items-center justify-center border border-white/10 dark:border-black/10 shadow-2xl transition-transform hover:rotate-6 duration-700">
-                  <Cpu strokeWidth={1.5} className="w-8 h-8" />
+        <form onSubmit={handleSubmit} className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+          {/* Main Content */}
+          <div className="lg:col-span-2 space-y-8">
+
+            {/* General Info Card */}
+            <div className="bg-white dark:bg-white/5 border border-slate-200 dark:border-white/5 rounded-2xl p-6 lg:p-8 shadow-sm">
+              <div className="flex items-center gap-3 mb-8">
+                <div className="p-2.5 bg-blue-600/10 text-blue-600 rounded-xl">
+                  <Code className="w-5 h-5" />
                 </div>
-                <h3 className="text-4xl font-semibold text-slate-900 dark:text-white tracking-tight uppercase leading-none">Technical Spec</h3>
+                <h3 className="text-lg font-bold text-slate-900 dark:text-white">Project Details</h3>
               </div>
 
-              <div className="space-y-12">
-                <InputWrapper label="Project Identifier" tip="Public Label">
+              <div className="space-y-6">
+                <div>
+                  <InputLabel label="Title" tip="Required" />
                   <input
                     type="text"
                     required
                     value={formData.title}
                     onChange={(e) => setFormData({ ...formData, title: e.target.value })}
-                    className="w-full px-12 py-8 bg-white/60 dark:bg-white/[0.02] border border-slate-100 dark:border-white/5 rounded-[2.5rem] text-3xl font-semibold outline-none focus:ring-4 focus:ring-blue-500/10 transition-all placeholder:opacity-20 shadow-inner"
-                    placeholder="e.g. Logic Core Expansion..."
+                    className="w-full px-4 py-3 bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-xl text-lg font-semibold placeholder:text-slate-400 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-none transition-all"
+                    placeholder="e.g. Build a Calculator App"
                   />
-                </InputWrapper>
+                </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
-                  <InputWrapper label="Cluster Demographic" tip="Target Audience">
+                <div>
+                  <InputLabel label="Description" tip="Brief summary" />
+                  <textarea
+                    required
+                    rows={3}
+                    value={formData.description}
+                    onChange={(e) => setFormData({ ...formData, description: e.target.value })}
+                    className="w-full px-4 py-3 bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-xl text-base placeholder:text-slate-400 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-none transition-all resize-none"
+                    placeholder="Briefly describe the project goals..."
+                  />
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div>
+                    <InputLabel label="Target Audience" />
                     <select
                       value={formData.age_group}
                       onChange={(e) => setFormData({ ...formData, age_group: e.target.value })}
-                      className="w-full px-12 py-7 bg-white/60 dark:bg-white/[0.02] border border-slate-100 dark:border-white/5 rounded-[2rem] text-xl font-semibold outline-none focus:ring-4 focus:ring-blue-500/10 transition-all appearance-none cursor-pointer"
+                      className="w-full px-4 py-3 bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-xl font-medium focus:ring-2 focus:ring-blue-500/20 outline-none cursor-pointer"
                     >
                       <option value="6-9">Ages 6 - 9</option>
                       <option value="10-13">Ages 10 - 13</option>
                       <option value="14-17">Ages 14 - 17</option>
                     </select>
-                  </InputWrapper>
-                  <InputWrapper label="Complexity Matrix" tip="Project Level">
+                  </div>
+                  <div>
+                    <InputLabel label="Difficulty" />
                     <select
                       value={formData.difficulty_level}
                       onChange={(e) => setFormData({ ...formData, difficulty_level: parseInt(e.target.value) })}
-                      className="w-full px-12 py-7 bg-white/60 dark:bg-white/[0.02] border border-slate-100 dark:border-white/5 rounded-[2rem] text-xl font-semibold outline-none focus:ring-4 focus:ring-blue-500/10 transition-all appearance-none cursor-pointer"
+                      className="w-full px-4 py-3 bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-xl font-medium focus:ring-2 focus:ring-blue-500/20 outline-none cursor-pointer"
                     >
-                      {[1, 2, 3, 4, 5].map(lv => <option key={lv} value={lv}>Complexity {lv}</option>)}
+                      {[1, 2, 3, 4, 5].map(lv => <option key={lv} value={lv}>Level {lv}</option>)}
                     </select>
-                  </InputWrapper>
+                  </div>
                 </div>
-
-                <InputWrapper label="Technical Abstract" tip="High-level Summary">
-                  <textarea
-                    required
-                    rows={4}
-                    value={formData.description}
-                    onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                    className="w-full px-12 py-10 bg-white/60 dark:bg-white/[0.02] border border-slate-100 dark:border-white/5 rounded-[3.5rem] text-2xl font-light leading-relaxed outline-none focus:ring-4 focus:ring-blue-500/10 transition-all placeholder:italic shadow-inner resize-none opacity-80"
-                    placeholder="Declare primary engineering goals..."
-                  />
-                </InputWrapper>
               </div>
             </div>
 
-            {/* Section 2: Instructions */}
-            <div className="cc-glass rounded-[4rem] p-12 lg:p-20 border-none shadow-2xl space-y-16 bg-white/40 dark:bg-white/[0.01]">
-              <div className="flex items-center gap-8">
-                <div className="w-16 h-16 bg-slate-900 dark:bg-white text-white dark:text-slate-900 rounded-[2rem] flex items-center justify-center border border-white/10 dark:border-black/10 shadow-2xl transition-transform hover:rotate-6 duration-700">
-                  <Layout strokeWidth={1.5} className="w-8 h-8" />
+            {/* Instructions Card */}
+            <div className="bg-white dark:bg-white/5 border border-slate-200 dark:border-white/5 rounded-2xl p-6 lg:p-8 shadow-sm">
+              <div className="flex items-center gap-3 mb-8">
+                <div className="p-2.5 bg-emerald-600/10 text-emerald-600 rounded-xl">
+                  <Layout className="w-5 h-5" />
                 </div>
-                <h3 className="text-4xl font-semibold text-slate-900 dark:text-white tracking-tight uppercase leading-none">Engineering Directives</h3>
+                <h3 className="text-lg font-bold text-slate-900 dark:text-white">Implementation Steps</h3>
               </div>
 
-              <InputWrapper label="Step-by-Step Logic" tip="Implementation Code">
+              <div>
+                <InputLabel label="Detailed Instructions" tip="Markdown supported" />
                 <textarea
                   required
-                  rows={10}
+                  rows={12}
                   value={formData.instructions}
                   onChange={(e) => setFormData({ ...formData, instructions: e.target.value })}
-                  className="w-full px-12 py-10 bg-white/60 dark:bg-white/[0.02] border border-slate-100 dark:border-white/5 rounded-[4rem] text-xl font-light leading-relaxed outline-none focus:ring-4 focus:ring-blue-500/10 transition-all placeholder:italic shadow-inner resize-none opacity-80"
-                  placeholder="Configure granular implementation steps for the engineering cluster..."
+                  className="w-full px-4 py-3 bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-xl text-base font-mono text-sm leading-relaxed placeholder:text-slate-400 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-none transition-all resize-y"
+                  placeholder="# Step 1..."
                 />
-              </InputWrapper>
+              </div>
             </div>
           </div>
 
-          <div className="lg:col-span-4 space-y-16">
-            {/* Sidebar: Logistics */}
-            <div className="cc-glass rounded-[4rem] p-12 border-none shadow-2xl space-y-16 h-fit sticky top-12 bg-white/40 dark:bg-white/[0.01] backdrop-blur-2xl">
-              <div className="space-y-1.5 px-2">
-                <p className="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-[0.4em] leading-none opacity-60">Logistics Hub</p>
-                <h4 className="text-xl font-semibold text-slate-900 dark:text-white uppercase tracking-tight">Node Meta</h4>
+          {/* Sidebar */}
+          <div className="space-y-6">
+
+            {/* Configuration Card */}
+            <div className="bg-white dark:bg-white/5 border border-slate-200 dark:border-white/5 rounded-2xl p-6 shadow-sm sticky top-24">
+              <div className="flex items-center gap-3 mb-6">
+                <Target className="w-5 h-5 text-slate-400" />
+                <h4 className="font-bold text-slate-900 dark:text-white">Settings</h4>
               </div>
 
-              <div className="space-y-12">
-                <InputWrapper label="Audit Deadline" tip="Target Horizon">
+              <div className="space-y-5">
+                <div>
+                  <InputLabel label="Due Date" />
                   <div className="relative">
-                    <Calendar strokeWidth={1.5} className="absolute left-8 top-1/2 -translate-y-1/2 w-6 h-6 text-slate-400" />
+                    <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
                     <input
                       type="date"
                       required
                       value={formData.due_date}
                       onChange={(e) => setFormData({ ...formData, due_date: e.target.value })}
-                      className="w-full pl-22 pr-10 py-7 bg-white/60 dark:bg-white/[0.02] border border-slate-100 dark:border-white/5 rounded-[2.5rem] text-lg font-bold outline-none focus:ring-4 focus:ring-blue-500/10 transition-all"
+                      className="w-full pl-10 pr-4 py-2.5 bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-xl text-sm font-medium focus:ring-2 focus:ring-blue-500/20 outline-none"
                     />
                   </div>
-                </InputWrapper>
+                </div>
 
-                <InputWrapper label="Execution Time" tip="Mins">
+                <div>
+                  <InputLabel label="Estimated Time (Mins)" />
                   <div className="relative">
-                    <Clock strokeWidth={1.5} className="absolute left-8 top-1/2 -translate-y-1/2 w-6 h-6 text-slate-400" />
+                    <Clock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
                     <input
                       type="number"
                       value={formData.estimated_time}
                       onChange={(e) => setFormData({ ...formData, estimated_time: e.target.value })}
-                      className="w-full pl-22 pr-10 py-7 bg-white/60 dark:bg-white/[0.02] border border-slate-100 dark:border-white/5 rounded-[2.5rem] text-lg font-bold outline-none focus:ring-4 focus:ring-blue-500/10 transition-all font-mono"
-                      placeholder="00"
+                      className="w-full pl-10 pr-4 py-2.5 bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-xl text-sm font-medium focus:ring-2 focus:ring-blue-500/20 outline-none"
+                      placeholder="120"
                     />
                   </div>
-                </InputWrapper>
+                </div>
 
-                <InputWrapper label="Success Ceiling" tip="Max Reward">
+                <div>
+                  <InputLabel label="Max Points" />
                   <div className="relative">
-                    <Zap strokeWidth={1.5} className="absolute left-8 top-1/2 -translate-y-1/2 w-6 h-6 text-slate-400" />
+                    <Zap className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
                     <input
                       type="number"
                       value={formData.max_score}
                       onChange={(e) => setFormData({ ...formData, max_score: parseInt(e.target.value) || 100 })}
-                      className="w-full pl-22 pr-10 py-7 bg-white/60 dark:bg-white/[0.02] border border-slate-100 dark:border-white/5 rounded-[2.5rem] text-lg font-bold outline-none focus:ring-4 focus:ring-blue-500/10 transition-all font-mono"
+                      className="w-full pl-10 pr-4 py-2.5 bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-xl text-sm font-medium focus:ring-2 focus:ring-blue-500/20 outline-none"
                     />
                   </div>
-                </InputWrapper>
-              </div>
-
-              <div className="p-8 bg-blue-600/[0.03] dark:bg-white/[0.02] rounded-[2.5rem] border border-blue-500/10 space-y-4">
-                <div className="flex items-center gap-4 text-blue-600 dark:text-blue-400">
-                  <ShieldCheck strokeWidth={1.5} className="w-6 h-6" />
-                  <span className="text-[10px] font-bold uppercase tracking-widest">Registry Shield</span>
                 </div>
-                <p className="text-[13px] text-slate-500 font-light italic leading-relaxed">
-                  Project configuration is cryptographically signed before registry commitment.
-                </p>
-              </div>
-            </div>
-          </div>
 
-          {/* Sticky Persistent Control Bar */}
-          <div className="fixed bottom-10 left-0 right-0 p-8 lg:px-12 bg-white/80 dark:bg-[#0B0F1A]/80 backdrop-blur-3xl border-t border-slate-200 dark:border-white/10 z-[90]">
-            <div className="max-w-7xl mx-auto flex items-center justify-between gap-12">
-              <div className="hidden md:flex items-center gap-6">
-                <div className="w-14 h-14 rounded-2xl bg-slate-50 dark:bg-white/[0.05] flex items-center justify-center border border-slate-200 dark:border-white/10 shadow-inner">
-                  <Activity strokeWidth={1.5} className="w-7 h-7 text-slate-400" />
-                </div>
-                <div>
-                  <p className="text-[9px] font-bold text-slate-400 uppercase tracking-widest leading-none mb-1">Node Status</p>
-                  <p className="text-sm font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-tight">Registry Staging</p>
+                <div className="pt-4 border-t border-slate-100 dark:border-white/5">
+                  <div className="flex gap-3 items-start p-3 bg-blue-50 dark:bg-blue-900/10 rounded-xl text-blue-700 dark:text-blue-400">
+                    <ShieldCheck className="w-5 h-5 shrink-0" />
+                    <p className="text-xs leading-relaxed font-medium">Project will be visible to students immediately upon creation.</p>
+                  </div>
                 </div>
               </div>
 
-              <div className="flex-1 md:flex-none flex items-center gap-8">
-                <button
-                  type="button"
-                  onClick={() => router.back()}
-                  className="px-10 py-6 bg-white dark:bg-white/[0.05] text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-white/10 rounded-[2rem] hover:bg-slate-900 hover:text-white transition-all font-bold text-[11px] uppercase tracking-[0.3em] active:scale-95 shadow-sm"
-                >
-                  Discard
-                </button>
+              <div className="mt-8 space-y-3">
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="flex-1 md:flex-none px-16 py-6 bg-slate-900 dark:bg-white text-white dark:text-slate-900 rounded-[2rem] hover:scale-[1.02] shadow-2xl disabled:opacity-50 transition-all font-bold text-[11px] uppercase tracking-[0.3em] flex items-center justify-center gap-4 active:scale-95 group"
+                  className="w-full py-3 bg-slate-900 dark:bg-white text-white dark:text-slate-900 rounded-xl font-bold text-sm shadow-xl shadow-slate-900/10 hover:shadow-slate-900/20 hover:scale-[1.02] active:scale-95 transition-all flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed"
                 >
-                  <span>{isSubmitting ? 'Syncing...' : 'Commit Registry'}</span>
-                  <Save strokeWidth={2} className="w-5 h-5 group-hover:rotate-12 transition-transform duration-500" />
+                  {isSubmitting ? (
+                    'Saving...'
+                  ) : (
+                    <>
+                      <Save className="w-4 h-4" />
+                      <span>Create Project</span>
+                    </>
+                  )}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => router.back()}
+                  className="w-full py-3 bg-white dark:bg-white/5 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-white/10 rounded-xl font-bold text-sm hover:bg-slate-50 dark:hover:bg-white/10 transition-colors"
+                >
+                  Cancel
                 </button>
               </div>
+
             </div>
           </div>
+
         </form>
       </div>
-
-      <style jsx>{`
-        @keyframes blob {
-          0%, 100% { transform: translate(0, 0) scale(1); }
-          33% { transform: translate(30px, -50px) scale(1.1); }
-          66% { transform: translate(-20px, 20px) scale(0.9); }
-        }
-        .animate-blob { animation: blob 15s infinite; }
-      `}</style>
     </div>
   )
 }

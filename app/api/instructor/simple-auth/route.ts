@@ -59,7 +59,8 @@ export async function POST(request: NextRequest) {
         specialization: instructor.specialization,
         profile_image: instructor.profile_image,
         timezone: instructor.timezone,
-        status: instructor.status
+        status: instructor.status,
+        role: instructor.role
       }
     })
 

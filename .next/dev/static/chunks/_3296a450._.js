@@ -113,7 +113,7 @@ function Navbar() {
                             children: [
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
                                     href: "/",
-                                    className: `rounded-xl px-4 py-2 text-sm font-medium transition-all duration-300 hover:scale-105 whitespace-nowrap ${isActive('/') ? 'bg-slate-900 text-white shadow-lg dark:bg-white dark:text-slate-900' : 'text-foreground hover:text-blue-600 dark:hover:text-blue-400'}`,
+                                    className: `rounded-xl px-4 py-2 text-sm font-medium transition-all duration-300 hover:scale-105 whitespace-nowrap ${isActive('/') ? 'bg-blue-600 text-white shadow-md dark:bg-white dark:text-slate-900' : 'text-foreground hover:text-blue-600 dark:hover:text-blue-400'}`,
                                     children: "Home"
                                 }, void 0, false, {
                                     fileName: "[project]/components/Navbar.tsx",
@@ -256,7 +256,7 @@ function Navbar() {
                     children: [
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
                             href: "/",
-                            className: `block rounded-xl px-4 py-3 text-sm font-medium transition-all duration-300 ${isActive('/') ? 'bg-slate-900 text-white shadow-lg dark:bg-white dark:text-slate-900' : 'text-foreground hover:text-blue-600 hover:bg-blue-50 dark:hover:text-blue-400 dark:hover:bg-slate-800'}`,
+                            className: `block rounded-xl px-4 py-3 text-sm font-medium transition-all duration-300 ${isActive('/') ? 'bg-blue-600 text-white shadow-md dark:bg-blue-500 dark:text-white' : 'text-foreground hover:text-blue-600 hover:bg-blue-50 dark:hover:text-blue-400 dark:hover:bg-slate-800'}`,
                             onClick: closeMobileMenu,
                             children: "Home"
                         }, void 0, false, {
@@ -266,7 +266,7 @@ function Navbar() {
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
                             href: "/courses",
-                            className: `block rounded-xl px-4 py-3 text-sm font-medium transition-all duration-300 ${isActive('/courses') ? 'bg-slate-900 text-white shadow-lg dark:bg-white dark:text-slate-900' : 'text-foreground hover:text-blue-600 hover:bg-blue-50 dark:hover:text-blue-400 dark:hover:bg-slate-800'}`,
+                            className: `block rounded-xl px-4 py-3 text-sm font-medium transition-all duration-300 ${isActive('/courses') ? 'bg-blue-600 text-white shadow-md dark:bg-blue-500 dark:text-white' : 'text-foreground hover:text-blue-600 hover:bg-blue-50 dark:hover:text-blue-400 dark:hover:bg-slate-800'}`,
                             onClick: closeMobileMenu,
                             children: "Courses"
                         }, void 0, false, {
@@ -276,7 +276,7 @@ function Navbar() {
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
                             href: "/schools",
-                            className: `block rounded-xl px-4 py-3 text-sm font-medium transition-all duration-300 ${isActive('/schools') ? 'bg-slate-900 text-white shadow-lg dark:bg-white dark:text-slate-900' : 'text-foreground hover:text-blue-600 hover:bg-blue-50 dark:hover:text-blue-400 dark:hover:bg-slate-800'}`,
+                            className: `block rounded-xl px-4 py-3 text-sm font-medium transition-all duration-300 ${isActive('/schools') ? 'bg-blue-600 text-white shadow-md dark:bg-blue-500 dark:text-white' : 'text-foreground hover:text-blue-600 hover:bg-blue-50 dark:hover:text-blue-400 dark:hover:bg-slate-800'}`,
                             onClick: closeMobileMenu,
                             children: "For Schools"
                         }, void 0, false, {
@@ -286,7 +286,7 @@ function Navbar() {
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
                             href: "/team",
-                            className: `block rounded-xl px-4 py-3 text-sm font-medium transition-all duration-300 ${isActive('/team') ? 'bg-slate-900 text-white shadow-lg dark:bg-white dark:text-slate-900' : 'text-foreground hover:text-blue-600 hover:bg-blue-50 dark:hover:text-blue-400 dark:hover:bg-slate-800'}`,
+                            className: `block rounded-xl px-4 py-3 text-sm font-medium transition-all duration-300 ${isActive('/team') ? 'bg-blue-600 text-white shadow-md dark:bg-blue-500 dark:text-white' : 'text-foreground hover:text-blue-600 hover:bg-blue-50 dark:hover:text-blue-400 dark:hover:bg-slate-800'}`,
                             onClick: closeMobileMenu,
                             children: "Team"
                         }, void 0, false, {
@@ -296,7 +296,7 @@ function Navbar() {
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
                             href: "/contact",
-                            className: `block rounded-xl px-4 py-3 text-sm font-medium transition-all duration-300 ${isActive('/contact') ? 'bg-slate-900 text-white shadow-lg dark:bg-white dark:text-slate-900' : 'text-foreground hover:text-blue-600 hover:bg-blue-50 dark:hover:text-blue-400 dark:hover:bg-slate-800'}`,
+                            className: `block rounded-xl px-4 py-3 text-sm font-medium transition-all duration-300 ${isActive('/contact') ? 'bg-blue-600 text-white shadow-md dark:bg-blue-500 dark:text-white' : 'text-foreground hover:text-blue-600 hover:bg-blue-50 dark:hover:text-blue-400 dark:hover:bg-slate-800'}`,
                             onClick: closeMobileMenu,
                             children: "Contact"
                         }, void 0, false, {

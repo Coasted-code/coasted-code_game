@@ -13,11 +13,13 @@ export interface Instructor {
   profile_image?: string
   timezone?: string
   status: string
+  role?: string
 }
 
 export interface InstructorTokenPayload {
   instructorId: string
   email: string
+  role: string
   iat?: number
   exp?: number
 }
@@ -26,7 +28,7 @@ export async function verifyInstructorToken(request: NextRequest): Promise<Instr
   try {
     const authHeader = request.headers.get('authorization')
     console.log('Auth header present:', !!authHeader)
-    
+
     if (!authHeader || !authHeader.startsWith('Bearer ')) {
       console.log('No valid authorization header found')
       return null
@@ -35,10 +37,10 @@ export async function verifyInstructorToken(request: NextRequest): Promise<Instr
     const token = authHeader.substring(7)
     console.log('Token length:', token.length)
     console.log('JWT_SECRET used:', JWT_SECRET === 'coasted-code-instructor-secret-key-2024' ? 'Default secret' : 'Custom secret')
-    
+
     const decoded = jwt.verify(token, JWT_SECRET) as InstructorTokenPayload
-    console.log('Token decoded successfully:', { instructorId: decoded.instructorId, email: decoded.email })
-    
+    console.log('Token decoded successfully:', { instructorId: decoded.instructorId, email: decoded.email, role: decoded.role })
+
     return decoded
   } catch (error) {
     if (error instanceof jwt.TokenExpiredError) {
@@ -54,9 +56,10 @@ export async function verifyInstructorToken(request: NextRequest): Promise<Instr
 
 export function generateInstructorToken(instructor: Instructor): string {
   return jwt.sign(
-    { 
-      instructorId: instructor.id, 
-      email: instructor.email
+    {
+      instructorId: instructor.id,
+      email: instructor.email,
+      role: instructor.role || 'instructor'
     },
     JWT_SECRET,
     { expiresIn: '7d' } // Extended to 7 days for better development experience
@@ -73,7 +76,7 @@ export async function verifyPassword(password: string, hash: string): Promise<bo
 
 export function createInstructorSession(instructor: Instructor) {
   const token = generateInstructorToken(instructor)
-  
+
   return {
     success: true,
     token,
@@ -85,7 +88,8 @@ export function createInstructorSession(instructor: Instructor) {
       specialization: instructor.specialization,
       profile_image: instructor.profile_image,
       timezone: instructor.timezone,
-      status: instructor.status
+      status: instructor.status,
+      role: instructor.role || 'instructor'
     }
   }
 }

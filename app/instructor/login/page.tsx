@@ -45,7 +45,11 @@ export default function InstructorLogin() {
       if (response.ok && data.success) {
         localStorage.setItem('instructorToken', data.token)
         localStorage.setItem('instructorData', JSON.stringify(data.instructor))
-        router.push('/instructor/dashboard')
+        if (data.instructor.role === 'lead_instructor') {
+          router.push('/lead-instructor/dashboard')
+        } else {
+          router.push('/instructor/dashboard')
+        }
       } else {
         const errorMessage = data.error === 'Invalid credentials'
           ? 'Invalid email or password. Please try again.'
