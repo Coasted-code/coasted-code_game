@@ -21,6 +21,7 @@ import {
   Github,
   Link as LinkIcon,
   ShieldCheck,
+  ArrowUpRight,
   Edit3
 } from 'lucide-react'
 
