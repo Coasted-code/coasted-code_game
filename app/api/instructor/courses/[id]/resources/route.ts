@@ -1,9 +1,9 @@
 import { supabaseAdmin } from '@/lib/supabase';
 import { NextResponse } from 'next/server';
 
-export async function POST(request: Request, { params }: { params: { id: string } }) {
+export async function POST(request: Request, context: { params: Promise<{ id: string }> }) {
     try {
-        const { id: courseId } = params;
+        const { id: courseId } = await context.params;
         const body = await request.json();
         const { title, url, resourceType, description } = body;
 
@@ -27,9 +27,9 @@ export async function POST(request: Request, { params }: { params: { id: string 
     }
 }
 
-export async function GET(request: Request, { params }: { params: { id: string } }) {
+export async function GET(request: Request, context: { params: Promise<{ id: string }> }) {
     try {
-        const { id: courseId } = params;
+        const { id: courseId } = await context.params;
 
         const { data, error } = await supabaseAdmin
             .from('course_resources')
