@@ -157,7 +157,7 @@ export async function PUT(request: NextRequest) {
 
     if (error) {
       console.error('Failed to update assignment:', error)
-      return NextResponse.json({ error: 'Failed to update assignment' }, { status: 500 })
+      return NextResponse.json({ error: `Failed to update assignment: ${error.message}` }, { status: 500 })
     }
 
     return NextResponse.json({ success: true, assignment })
