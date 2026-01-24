@@ -2,13 +2,13 @@
 
 import { useState, useEffect, useRef } from 'react'
 import { useParams, useRouter } from 'next/navigation'
-import { createClientComponentClient } from '@supabase/auth-helpers-nextjs'
+import { createClient } from '@/lib/supabase/browser-client'
 import { Users, Play, ArrowRight, Award, Trophy, Timer } from 'lucide-react'
 
 export default function HostGamePage() {
     const params = useParams()
     const router = useRouter()
-    const supabase = createClientComponentClient()
+    const supabase = createClient()
     const quizId = params.id as string
 
     const [loading, setLoading] = useState(true)

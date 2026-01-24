@@ -2,13 +2,13 @@
 
 import { useState, useEffect } from 'react'
 import { useParams, useRouter } from 'next/navigation'
-import { createClientComponentClient } from '@supabase/auth-helpers-nextjs'
+import { createClient } from '@/lib/supabase/browser-client'
 import { Loader2, Check, X } from 'lucide-react'
 
 export default function PlayGamePage() {
     const params = useParams()
     const router = useRouter()
-    const supabase = createClientComponentClient()
+    const supabase = createClient()
     const pin = params.pin as string
 
     const [nickname, setNickname] = useState('')
