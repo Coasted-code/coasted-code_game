@@ -15,29 +15,32 @@ export async function GET(request: NextRequest) {
     const { searchParams } = new URL(request.url)
     const id = searchParams.get('id')
 
-    let query = supabaseAdmin
-      .from('assignments')
-      .select('*')
 
     if (id) {
-      query = query.eq('id', id).single()
-    } else {
-      query = query
-        .eq('created_by', instructor.instructorId)
-        .order('created_at', { ascending: false })
-    }
+      const { data, error } = await supabaseAdmin
+        .from('assignments')
+        .select('*')
+        .eq('id', id)
+        .single()
 
-    const { data, error } = await query
+      if (error) {
+        console.error('Failed to fetch assignment:', error)
+        return NextResponse.json({ error: 'Failed to fetch assignment' }, { status: 500 })
+      }
 
-    if (error) {
-      console.error('Failed to fetch assignments:', error)
-      return NextResponse.json({ error: 'Failed to fetch assignments' }, { status: 500 })
-    }
-
-    // If fetching single, return as 'assignment', else 'assignments'
-    if (id) {
       return NextResponse.json({ success: true, assignment: data })
     } else {
+      const { data, error } = await supabaseAdmin
+        .from('assignments')
+        .select('*')
+        .eq('created_by', instructor.instructorId)
+        .order('created_at', { ascending: false })
+
+      if (error) {
+        console.error('Failed to fetch assignments:', error)
+        return NextResponse.json({ error: 'Failed to fetch assignments' }, { status: 500 })
+      }
+
       return NextResponse.json({ success: true, assignments: data })
     }
 
