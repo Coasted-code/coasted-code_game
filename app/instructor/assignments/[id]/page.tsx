@@ -53,15 +53,14 @@ export default function EditAssignmentPage() {
                 return
             }
 
-            // We can reuse the GET endpoint if it supports filtering or just filter client side for now since the list endpoint checks instructor
-            // A better way is to fetch all and find, or assume the GET endpoint we have returns all for this instructor
-            const response = await fetch('/api/instructor/assignments', {
+            // Fetch specific assignment by ID
+            const response = await fetch(`/api/instructor/assignments?id=${assignmentId}`, {
                 headers: { 'Authorization': `Bearer ${token}` }
             })
 
             if (response.ok) {
                 const data = await response.json()
-                const assignment = data.assignments?.find((a: any) => a.id === assignmentId)
+                const assignment = data.assignment
 
                 if (assignment) {
                     setFormData({

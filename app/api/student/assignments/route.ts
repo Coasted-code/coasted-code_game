@@ -38,11 +38,8 @@ export async function GET(request: NextRequest) {
       }
     }
 
-    // ALWAYS fetch all assignments, regardless of age group
-    // This ensures students can see all available assignments
-    console.log('Fetching all assignments...', { studentAgeGroup, studentEmail })
-
-    const { data: assignments, error } = await supabaseAdmin
+    // Filter by age group if available
+    let query = supabaseAdmin
       .from('assignments')
       .select(`
         *,
@@ -54,15 +51,19 @@ export async function GET(request: NextRequest) {
       `)
       .order('created_at', { ascending: false })
 
+    if (studentAgeGroup) {
+      console.log('Filtering assignments by age group:', studentAgeGroup)
+      query = query.eq('age_group', studentAgeGroup)
+    } else {
+      console.log('No age group found for student, showing all assignments')
+    }
+
+    const { data: assignments, error } = await query
+
     console.log(`Found ${assignments?.length || 0} assignments in database`, {
       studentAgeGroup,
       studentEmail,
-      assignmentsCount: assignments?.length || 0,
-      assignments: assignments?.map((a: any) => ({
-        id: a.id,
-        title: a.title,
-        age_group: a.age_group
-      }))
+      assignmentsCount: assignments?.length || 0
     })
 
     if (error) {
@@ -84,19 +85,11 @@ export async function GET(request: NextRequest) {
       .select('*')
       .eq('student_email', studentEmail)
 
-    // Combine assignments with submission status and filter overdue > 1 day
+    // Combine assignments with submission status
     const assignmentsWithStatus = assignments?.map(assignment => {
       const submission = submissions?.find(s => s.assignment_id === assignment.id)
       const dueDate = assignment.due_date ? new Date(assignment.due_date) : null
       const isOverdue = dueDate && dueDate < new Date() && !submission
-
-      // Filter out if overdue by more than 1 day (24 hours) and not submitted
-      if (isOverdue) {
-        const oneDayPastDue = new Date(dueDate.getTime() + 24 * 60 * 60 * 1000);
-        if (new Date() > oneDayPastDue) {
-          return null; // Hide this assignment
-        }
-      }
 
       return {
         id: assignment.id,

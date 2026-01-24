@@ -4,7 +4,7 @@ import { supabaseAdmin } from '@/lib/supabase'
 
 export const runtime = 'nodejs'
 
-// GET - Fetch assignments created by instructor
+// GET - Fetch assignments
 export async function GET(request: NextRequest) {
   try {
     const instructor = await verifyInstructorToken(request)
@@ -12,18 +12,34 @@ export async function GET(request: NextRequest) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
 
-    const { data: assignments, error } = await supabaseAdmin
+    const { searchParams } = new URL(request.url)
+    const id = searchParams.get('id')
+
+    let query = supabaseAdmin
       .from('assignments')
       .select('*')
-      .eq('created_by', instructor.instructorId)
-      .order('created_at', { ascending: false })
+
+    if (id) {
+      query = query.eq('id', id).single()
+    } else {
+      query = query
+        .eq('created_by', instructor.instructorId)
+        .order('created_at', { ascending: false })
+    }
+
+    const { data, error } = await query
 
     if (error) {
       console.error('Failed to fetch assignments:', error)
       return NextResponse.json({ error: 'Failed to fetch assignments' }, { status: 500 })
     }
 
-    return NextResponse.json({ success: true, assignments })
+    // If fetching single, return as 'assignment', else 'assignments'
+    if (id) {
+      return NextResponse.json({ success: true, assignment: data })
+    } else {
+      return NextResponse.json({ success: true, assignments: data })
+    }
 
   } catch (error) {
     console.error('Assignments fetch error:', error)
@@ -132,7 +148,7 @@ export async function PUT(request: NextRequest) {
         updated_at: new Date().toISOString()
       })
       .eq('id', id)
-      .eq('created_by', instructor.instructorId) // Ensure instructor owns it
+      // Removed .eq('created_by', instructor.instructorId) to allow editing shared assignments
       .select()
       .single()
 

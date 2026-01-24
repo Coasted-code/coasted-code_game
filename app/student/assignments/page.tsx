@@ -17,6 +17,10 @@ interface Assignment {
   submittedDate?: string;
   feedback?: string;
   attachments: string[];
+  submissionData?: {
+    text?: string;
+    files?: string[];
+  };
   instructor?: {
     name: string;
     email: string;
@@ -312,6 +316,29 @@ export default function AssignmentsPage() {
                     <div className="mt-4 p-3 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg">
                       <h4 className="text-sm font-medium text-green-900 dark:text-green-100 mb-1">✅ Instructor Feedback:</h4>
                       <p className="text-sm text-green-800 dark:text-green-200">{assignment.feedback}</p>
+                    </div>
+                  )}
+
+                  {(assignment.status === 'submitted' || assignment.status === 'graded') && assignment.submissionData && (
+                    <div className="mt-4 p-4 bg-slate-50 dark:bg-slate-700/50 border border-slate-200 dark:border-slate-700 rounded-lg">
+                      <h4 className="text-sm font-semibold text-slate-900 dark:text-white mb-2">My Submission:</h4>
+                      {assignment.submissionData.text && (
+                        <p className="text-sm text-slate-700 dark:text-slate-300 whitespace-pre-wrap mb-3">
+                          {assignment.submissionData.text}
+                        </p>
+                      )}
+
+                      {assignment.submissionData.files && assignment.submissionData.files.length > 0 && (
+                        <div className="flex flex-wrap gap-2 mt-2">
+                          <span className="text-xs font-medium text-slate-500 uppercase tracking-wider block w-full">Attached Files:</span>
+                          {assignment.submissionData.files.map((file, idx) => (
+                            <div key={idx} className="flex items-center gap-2 px-3 py-1.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-600 rounded-md">
+                              <FileText className="w-3.5 h-3.5 text-blue-500" />
+                              <span className="text-xs text-slate-700 dark:text-slate-300">{file}</span>
+                            </div>
+                          ))}
+                        </div>
+                      )}
                     </div>
                   )}
                 </div>
