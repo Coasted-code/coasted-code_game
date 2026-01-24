@@ -15,7 +15,7 @@ export async function GET(request: NextRequest) {
 
     // Get student's age group
     let studentAgeGroup = null
-    
+
     const { data: enrollment, error: enrollmentError } = await supabaseAdmin
       .from('enrollments')
       .select('age_band')
@@ -41,7 +41,7 @@ export async function GET(request: NextRequest) {
     // ALWAYS fetch all assignments, regardless of age group
     // This ensures students can see all available assignments
     console.log('Fetching all assignments...', { studentAgeGroup, studentEmail })
-    
+
     const { data: assignments, error } = await supabaseAdmin
       .from('assignments')
       .select(`
@@ -58,16 +58,24 @@ export async function GET(request: NextRequest) {
       studentAgeGroup,
       studentEmail,
       assignmentsCount: assignments?.length || 0,
-      assignments: assignments?.map((a: any) => ({ 
-        id: a.id, 
-        title: a.title, 
-        age_group: a.age_group 
+      assignments: assignments?.map((a: any) => ({
+        id: a.id,
+        title: a.title,
+        age_group: a.age_group
       }))
     })
 
     if (error) {
-      console.error('Failed to fetch assignments:', error)
-      return NextResponse.json({ error: 'Failed to fetch assignments' }, { status: 500 })
+      console.error('Failed to fetch assignments:', {
+        error,
+        details: error.details,
+        hint: error.hint,
+        message: error.message
+      })
+      return NextResponse.json({
+        error: 'Failed to fetch assignments',
+        details: error.message
+      }, { status: 500 })
     }
 
     // Fetch student submissions if any
@@ -81,7 +89,7 @@ export async function GET(request: NextRequest) {
       const submission = submissions?.find(s => s.assignment_id === assignment.id)
       const dueDate = assignment.due_date ? new Date(assignment.due_date) : null
       const isOverdue = dueDate && dueDate < new Date() && !submission
-      
+
       return {
         id: assignment.id,
         title: assignment.title,
@@ -90,7 +98,7 @@ export async function GET(request: NextRequest) {
         module: assignment.course_id || 'General',
         dueDate: assignment.due_date,
         points: assignment.max_score,
-        status: submission 
+        status: submission
           ? (submission.graded ? 'graded' : 'submitted')
           : (isOverdue ? 'overdue' : 'pending'),
         earnedPoints: submission?.score,
