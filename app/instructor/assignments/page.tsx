@@ -272,7 +272,7 @@ export default function AssignmentsPage() {
                     </button>
                     <button
                       onClick={() => router.push(`/instructor/assignments/${assignment.id}`)}
-                      className="w-full py-3 bg-white dark:bg-white/5 hover:bg-slate-100 dark:hover:bg-white/10 text-slate-700 dark:text-slate-300 rounded-xl font-semibold text-sm transition-all flex items-center justify-center gap-2 border border-slate-200 dark:border-slate-700"
+                      className="w-full py-3 bg-slate-900 dark:bg-white hover:bg-slate-800 dark:hover:bg-slate-200 text-white dark:text-slate-900 rounded-xl font-semibold text-sm transition-all flex items-center justify-center gap-2 shadow-sm"
                     >
                       <FileText className="w-4 h-4" />
                       <span>Edit Assignment</span>

@@ -46,7 +46,7 @@ export default function AssignmentsPage() {
       setLoading(true);
       const response = await fetch(`/api/student/assignments?student_email=${encodeURIComponent(user?.email || '')}`);
       const data = await response.json();
-      
+
       if (data.success) {
         setAssignments(data.assignments || []);
       } else {
@@ -63,7 +63,7 @@ export default function AssignmentsPage() {
 
   const filteredAssignments = assignments.filter(assignment => {
     const matchesSearch = assignment.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                         assignment.module.toLowerCase().includes(searchTerm.toLowerCase());
+      assignment.module.toLowerCase().includes(searchTerm.toLowerCase());
     const matchesStatus = selectedStatus === 'all' || assignment.status === selectedStatus;
     return matchesSearch && matchesStatus;
   });
@@ -223,7 +223,7 @@ export default function AssignmentsPage() {
             <FileText className="mx-auto h-12 w-12 text-gray-400 dark:text-gray-500" />
             <h3 className="mt-2 text-sm font-medium text-gray-900 dark:text-white">No assignments</h3>
             <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
-              {assignments.length === 0 
+              {assignments.length === 0
                 ? "You don't have any assignments yet. Check back when your instructor assigns coursework."
                 : "No assignments match your current filters."
               }
@@ -317,13 +317,13 @@ export default function AssignmentsPage() {
                 </div>
 
                 <div className="flex flex-col gap-2">
-                  {assignment.status === 'pending' && (
-                    <button 
+                  {(assignment.status === 'pending' || assignment.status === 'overdue') && (
+                    <button
                       onClick={() => setShowSubmitModal(assignment.id)}
-                      className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors text-sm font-medium flex items-center justify-center gap-2"
+                      className={`px-4 py-2 ${assignment.status === 'overdue' ? 'bg-amber-600 hover:bg-amber-700' : 'bg-blue-600 hover:bg-blue-700'} text-white rounded-lg transition-colors text-sm font-medium flex items-center justify-center gap-2`}
                     >
                       <Upload className="w-4 h-4" />
-                      Submit Assignment
+                      {assignment.status === 'overdue' ? 'Submit Late' : 'Submit Assignment'}
                     </button>
                   )}
                   {assignment.status === 'submitted' && (
