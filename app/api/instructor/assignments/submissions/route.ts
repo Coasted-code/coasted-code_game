@@ -60,15 +60,31 @@ export async function GET(request: NextRequest) {
       return NextResponse.json({ error: 'Failed to fetch submissions' }, { status: 500 })
     }
 
+    // Fetch student details
+    const studentEmails = submissions?.map(s => s.student_email) || []
+    let studentMap = new Map()
+
+    if (studentEmails.length > 0) {
+      const { data: students } = await supabaseAdmin
+        .from('users')
+        .select('email, name')
+        .in('email', studentEmails)
+
+      students?.forEach(student => {
+        studentMap.set(student.email, student.name)
+      })
+    }
+
     // Format submissions with assignment details
     const formattedSubmissions = submissions?.map((submission: any) => {
-      const assignment = Array.isArray(submission.assignments) 
-        ? submission.assignments[0] 
+      const assignment = Array.isArray(submission.assignments)
+        ? submission.assignments[0]
         : submission.assignments
 
       return {
         id: submission.id,
         assignment_id: submission.assignment_id,
+        student_name: studentMap.get(submission.student_email) || 'Unknown Student',
         student_email: submission.student_email,
         submission_data: submission.submission_data,
         attachments: submission.attachments || [],
@@ -133,8 +149,8 @@ export async function PUT(request: NextRequest) {
       return NextResponse.json({ error: 'Submission not found' }, { status: 404 })
     }
 
-    const assignment = Array.isArray(submission.assignments) 
-      ? submission.assignments[0] 
+    const assignment = Array.isArray(submission.assignments)
+      ? submission.assignments[0]
       : submission.assignments
 
     if (assignment.created_by !== instructor.instructorId) {

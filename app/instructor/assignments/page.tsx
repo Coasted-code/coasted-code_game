@@ -36,7 +36,11 @@ interface Submission {
   id: string
   student_name: string
   student_email: string
-  submission_url: string
+  submission_data?: {
+    text?: string
+    files?: string[]
+  }
+  attachments?: string[]
   status: 'submitted' | 'graded' | 'late'
   submitted_at: string
   grade: number | null
@@ -360,17 +364,31 @@ export default function AssignmentsPage() {
                       )}
                     </div>
 
-                    <div className="bg-slate-50 dark:bg-white/5 rounded-xl p-3 mb-4 flex items-center justify-between group-hover:bg-blue-50 dark:group-hover:bg-blue-900/20 transition-colors">
-                      <span className="text-xs font-medium text-slate-500 dark:text-slate-400 truncate max-w-[200px]">
-                        {sub.submission_url}
-                      </span>
-                      <a
-                        href={sub.submission_url}
-                        target="_blank"
-                        className="p-2 bg-white dark:bg-white/10 rounded-lg text-slate-600 hover:text-blue-600 dark:text-slate-300 dark:hover:text-blue-400 hover:shadow-sm transition-all"
-                      >
-                        <ArrowUpRight className="w-4 h-4" />
-                      </a>
+                    <div className="bg-slate-50 dark:bg-white/5 rounded-xl p-3 mb-4 group-hover:bg-blue-50 dark:group-hover:bg-blue-900/20 transition-colors">
+                      {sub.submission_data?.text && (
+                        <div className="mb-3">
+                          <p className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Submission Text:</p>
+                          <p className="text-sm text-slate-700 dark:text-slate-300 whitespace-pre-wrap max-h-40 overflow-y-auto">
+                            {sub.submission_data.text}
+                          </p>
+                        </div>
+                      )}
+
+                      {(sub.attachments?.length || 0) > 0 ? (
+                        <div>
+                          <p className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Attachments:</p>
+                          <div className="flex flex-wrap gap-2">
+                            {sub.attachments?.map((file, idx) => (
+                              <div key={idx} className="flex items-center gap-2 px-3 py-1.5 bg-white dark:bg-white/10 border border-slate-200 dark:border-white/10 rounded-lg">
+                                <FileText className="w-3.5 h-3.5 text-blue-500" />
+                                <span className="text-xs text-slate-700 dark:text-slate-300 truncate max-w-[150px]">{file}</span>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      ) : !sub.submission_data?.text && (
+                        <p className="text-sm text-slate-500 italic">No content submitted.</p>
+                      )}
                     </div>
 
                     {gradingSubmission === sub.id ? (
