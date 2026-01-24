@@ -17,7 +17,8 @@ import {
   ChevronDown,
   Bell,
   Search,
-  ShieldCheck
+  ShieldCheck,
+  Gamepad2
 } from 'lucide-react'
 
 export default function InstructorLayout({
@@ -116,6 +117,7 @@ export default function InstructorLayout({
     { name: 'Schedule', href: '/instructor/schedule', icon: Calendar },
     { name: 'Assignments', href: '/instructor/assignments', icon: FileText },
     { name: 'Projects', href: '/instructor/projects', icon: Code2 },
+    { name: 'Games', href: '/instructor/quizzes', icon: Gamepad2 },
     { name: 'Messages', href: '/instructor/messages', icon: MessageSquare },
     { name: 'Students', href: '/instructor/students', icon: Users },
     { name: 'Settings', href: '/instructor/settings', icon: Settings },
