@@ -270,6 +270,13 @@ export default function AssignmentsPage() {
                       <span>View Submissions</span>
                       <ArrowRight className="w-4 h-4" />
                     </button>
+                    <button
+                      onClick={() => router.push(`/instructor/assignments/${assignment.id}`)}
+                      className="w-full py-3 bg-white dark:bg-white/5 hover:bg-slate-100 dark:hover:bg-white/10 text-slate-700 dark:text-slate-300 rounded-xl font-semibold text-sm transition-all flex items-center justify-center gap-2 border border-slate-200 dark:border-slate-700"
+                    >
+                      <FileText className="w-4 h-4" />
+                      <span>Edit Assignment</span>
+                    </button>
                   </div>
                 </div>
               ))}

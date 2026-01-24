@@ -82,9 +82,69 @@ export async function POST(request: NextRequest) {
     }
 
     return NextResponse.json({ success: true, assignment })
-
   } catch (error) {
     console.error('Assignment creation error:', error)
+    return NextResponse.json({ error: 'Internal server error' }, { status: 500 })
+  }
+}
+
+// PUT - Update existing assignment
+export async function PUT(request: NextRequest) {
+  try {
+    const instructor = await verifyInstructorToken(request)
+    if (!instructor) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+    }
+
+    const assignmentData = await request.json()
+    const {
+      id,
+      title,
+      description,
+      instructions,
+      age_group,
+      difficulty_level,
+      estimated_time,
+      submission_type,
+      due_date,
+      max_score,
+      rubric,
+      course_id
+    } = assignmentData
+
+    if (!id || !title || !age_group) {
+      return NextResponse.json({ error: 'ID, Title and age group are required' }, { status: 400 })
+    }
+
+    const { data: assignment, error } = await supabaseAdmin
+      .from('assignments')
+      .update({
+        title,
+        description: description || null,
+        instructions: instructions || null,
+        age_group,
+        difficulty_level: difficulty_level || 1,
+        estimated_time: estimated_time || null,
+        submission_type: submission_type || 'document',
+        due_date: due_date || null,
+        max_score: max_score || 100,
+        rubric: rubric || null,
+        updated_at: new Date().toISOString()
+      })
+      .eq('id', id)
+      .eq('created_by', instructor.instructorId) // Ensure instructor owns it
+      .select()
+      .single()
+
+    if (error) {
+      console.error('Failed to update assignment:', error)
+      return NextResponse.json({ error: 'Failed to update assignment' }, { status: 500 })
+    }
+
+    return NextResponse.json({ success: true, assignment })
+
+  } catch (error) {
+    console.error('Assignment update error:', error)
     return NextResponse.json({ error: 'Internal server error' }, { status: 500 })
   }
 }

@@ -84,11 +84,19 @@ export async function GET(request: NextRequest) {
       .select('*')
       .eq('student_email', studentEmail)
 
-    // Combine assignments with submission status
+    // Combine assignments with submission status and filter overdue > 1 day
     const assignmentsWithStatus = assignments?.map(assignment => {
       const submission = submissions?.find(s => s.assignment_id === assignment.id)
       const dueDate = assignment.due_date ? new Date(assignment.due_date) : null
       const isOverdue = dueDate && dueDate < new Date() && !submission
+
+      // Filter out if overdue by more than 1 day (24 hours) and not submitted
+      if (isOverdue) {
+        const oneDayPastDue = new Date(dueDate.getTime() + 24 * 60 * 60 * 1000);
+        if (new Date() > oneDayPastDue) {
+          return null; // Hide this assignment
+        }
+      }
 
       return {
         id: assignment.id,
@@ -111,7 +119,7 @@ export async function GET(request: NextRequest) {
           email: assignment.instructors.email
         } : null
       }
-    }) || []
+    }).filter(Boolean) || []
 
     console.log('Returning assignments to student:', {
       totalAssignments: assignmentsWithStatus.length,
