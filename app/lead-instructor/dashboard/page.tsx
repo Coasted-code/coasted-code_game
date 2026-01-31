@@ -23,6 +23,11 @@ interface Student {
     status: string;
 }
 
+const getCohort = (dateString: string) => {
+    const year = new Date(dateString).getFullYear()
+    return year >= 2026 ? 'Cohort 2' : 'Cohort 1'
+}
+
 export default function LeadInstructorDashboard() {
     const router = useRouter()
     const [stats, setStats] = useState({
@@ -36,6 +41,10 @@ export default function LeadInstructorDashboard() {
     })
     const [students, setStudents] = useState<Student[]>([])
     const [loading, setLoading] = useState(true)
+
+    // Filters
+    const [filterAge, setFilterAge] = useState('all')
+    const [filterCohort, setFilterCohort] = useState('all')
 
     useEffect(() => {
         const fetchMetricsAndStudents = async () => {
@@ -70,6 +79,12 @@ export default function LeadInstructorDashboard() {
 
         fetchMetricsAndStudents()
     }, [])
+
+    const filteredStudents = students.filter(student => {
+        const matchesAge = filterAge === 'all' || student.age_band === filterAge
+        const matchesCohort = filterCohort === 'all' || getCohort(student.enrollment_date) === filterCohort
+        return matchesAge && matchesCohort
+    })
 
     if (loading) {
         return <div className="p-10 animate-pulse text-slate-400">Loading Dashboard...</div>
@@ -180,11 +195,47 @@ export default function LeadInstructorDashboard() {
 
             {/* Student Directory */}
             <div className="space-y-6">
-                <div className="flex items-center justify-between">
-                    <h2 className="text-2xl font-bold text-slate-900 dark:text-white tracking-tight">Enrolled Students</h2>
-                    <span className="px-3 py-1 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 rounded-full text-xs font-medium">
-                        {students.length} Total
-                    </span>
+                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div className="flex items-center gap-3">
+                        <h2 className="text-2xl font-bold text-slate-900 dark:text-white tracking-tight">Enrolled Students</h2>
+                        <span className="px-3 py-1 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 rounded-full text-xs font-medium">
+                            {filteredStudents.length} Students
+                        </span>
+                    </div>
+
+                    <div className="flex flex-wrap gap-2">
+                        {/* Age Filters */}
+                        <div className="flex p-1 bg-slate-100 dark:bg-slate-800 rounded-xl">
+                            {['all', '6-9', '10-13', '14-17'].map((age) => (
+                                <button
+                                    key={age}
+                                    onClick={() => setFilterAge(age)}
+                                    className={`px-4 py-2 rounded-lg text-xs font-bold transition-all ${filterAge === age
+                                            ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm'
+                                            : 'text-slate-500 hover:text-slate-700 dark:hover:text-slate-300'
+                                        }`}
+                                >
+                                    {age === 'all' ? 'All Ages' : age}
+                                </button>
+                            ))}
+                        </div>
+
+                        {/* Cohort Filters */}
+                        <div className="flex p-1 bg-slate-100 dark:bg-slate-800 rounded-xl">
+                            {['all', 'Cohort 1', 'Cohort 2'].map((cohort) => (
+                                <button
+                                    key={cohort}
+                                    onClick={() => setFilterCohort(cohort)}
+                                    className={`px-4 py-2 rounded-lg text-xs font-bold transition-all ${filterCohort === cohort
+                                            ? 'bg-blue-600 text-white shadow-sm'
+                                            : 'text-slate-500 hover:text-slate-700 dark:hover:text-slate-300'
+                                        }`}
+                                >
+                                    {cohort === 'all' ? 'All Cohorts' : cohort}
+                                </button>
+                            ))}
+                        </div>
+                    </div>
                 </div>
 
                 <div className="cc-glass rounded-[2rem] border-white/20 dark:border-white/5 overflow-hidden">
@@ -193,21 +244,28 @@ export default function LeadInstructorDashboard() {
                             <thead className="bg-slate-50/50 dark:bg-slate-900/50 text-slate-500 dark:text-slate-400 text-xs uppercase tracking-wider font-semibold border-b border-slate-100 dark:border-slate-800">
                                 <tr>
                                     <th className="px-8 py-6">Name</th>
-                                    <th className="px-8 py-6">Email</th>
+                                    <th className="px-8 py-6">Cohort</th>
                                     <th className="px-8 py-6">Age Band</th>
                                     <th className="px-8 py-6">Status</th>
                                     <th className="px-8 py-6">Enrolled Date</th>
                                 </tr>
                             </thead>
                             <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
-                                {students.length > 0 ? (
-                                    students.map((student) => (
+                                {filteredStudents.length > 0 ? (
+                                    filteredStudents.map((student) => (
                                         <tr key={student.id} className="hover:bg-slate-50/50 dark:hover:bg-slate-800/50 transition-colors">
                                             <td className="px-8 py-6">
                                                 <div className="font-semibold text-slate-900 dark:text-white">{student.display_name}</div>
+                                                <div className="text-xs text-slate-500">{student.email}</div>
                                             </td>
-                                            <td className="px-8 py-6 text-slate-500 dark:text-slate-400">
-                                                {student.email}
+                                            <td className="px-8 py-6">
+                                                <span className={`inline-flex px-2.5 py-1 rounded-lg text-xs font-medium border
+                                                    ${getCohort(student.enrollment_date) === 'Cohort 2'
+                                                        ? 'bg-purple-50 border-purple-200 text-purple-700 dark:bg-purple-500/10 dark:border-purple-500/20 dark:text-purple-400'
+                                                        : 'bg-amber-50 border-amber-200 text-amber-700 dark:bg-amber-500/10 dark:border-amber-500/20 dark:text-amber-400'
+                                                    }`}>
+                                                    {getCohort(student.enrollment_date)}
+                                                </span>
                                             </td>
                                             <td className="px-8 py-6">
                                                 <span className={`inline-flex px-2.5 py-1 rounded-lg text-xs font-medium
@@ -232,7 +290,7 @@ export default function LeadInstructorDashboard() {
                                 ) : (
                                     <tr>
                                         <td colSpan={5} className="px-8 py-12 text-center text-slate-500 dark:text-slate-400">
-                                            No students found.
+                                            No students found matching your filters.
                                         </td>
                                     </tr>
                                 )}
