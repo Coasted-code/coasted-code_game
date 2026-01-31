@@ -13,6 +13,16 @@ import {
     Briefcase
 } from 'lucide-react'
 
+// Define Student Interface
+interface Student {
+    id: string;
+    display_name: string;
+    email: string;
+    age_band: string;
+    enrollment_date: string;
+    status: string;
+}
+
 export default function LeadInstructorDashboard() {
     const router = useRouter()
     const [stats, setStats] = useState({
@@ -24,31 +34,41 @@ export default function LeadInstructorDashboard() {
             '14-17': 0
         }
     })
+    const [students, setStudents] = useState<Student[]>([])
     const [loading, setLoading] = useState(true)
 
     useEffect(() => {
-        const fetchMetrics = async () => {
+        const fetchMetricsAndStudents = async () => {
             const token = localStorage.getItem('instructorToken')
             if (!token) return
 
             try {
-                const res = await fetch('/api/lead/metrics', {
+                // Fetch Metrics
+                const metricsRes = await fetch('/api/lead/metrics', {
                     headers: { 'Authorization': `Bearer ${token}` }
                 })
-                if (res.ok) {
-                    const data = await res.json()
+                if (metricsRes.ok) {
+                    const data = await metricsRes.json()
                     setStats(data)
-                } else {
-                    console.error('Failed to fetch metrics')
                 }
+
+                // Fetch Students
+                const studentsRes = await fetch('/api/lead/students', {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                })
+                if (studentsRes.ok) {
+                    const data = await studentsRes.json()
+                    setStudents(data)
+                }
+
             } catch (error) {
-                console.error('Error fetching metrics:', error)
+                console.error('Error fetching data:', error)
             } finally {
                 setLoading(false)
             }
         }
 
-        fetchMetrics()
+        fetchMetricsAndStudents()
     }, [])
 
     if (loading) {
@@ -157,6 +177,71 @@ export default function LeadInstructorDashboard() {
                     </span>
                 </button>
             </div>
+
+            {/* Student Directory */}
+            <div className="space-y-6">
+                <div className="flex items-center justify-between">
+                    <h2 className="text-2xl font-bold text-slate-900 dark:text-white tracking-tight">Enrolled Students</h2>
+                    <span className="px-3 py-1 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 rounded-full text-xs font-medium">
+                        {students.length} Total
+                    </span>
+                </div>
+
+                <div className="cc-glass rounded-[2rem] border-white/20 dark:border-white/5 overflow-hidden">
+                    <div className="overflow-x-auto">
+                        <table className="w-full text-left">
+                            <thead className="bg-slate-50/50 dark:bg-slate-900/50 text-slate-500 dark:text-slate-400 text-xs uppercase tracking-wider font-semibold border-b border-slate-100 dark:border-slate-800">
+                                <tr>
+                                    <th className="px-8 py-6">Name</th>
+                                    <th className="px-8 py-6">Email</th>
+                                    <th className="px-8 py-6">Age Band</th>
+                                    <th className="px-8 py-6">Status</th>
+                                    <th className="px-8 py-6">Enrolled Date</th>
+                                </tr>
+                            </thead>
+                            <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                                {students.length > 0 ? (
+                                    students.map((student) => (
+                                        <tr key={student.id} className="hover:bg-slate-50/50 dark:hover:bg-slate-800/50 transition-colors">
+                                            <td className="px-8 py-6">
+                                                <div className="font-semibold text-slate-900 dark:text-white">{student.display_name}</div>
+                                            </td>
+                                            <td className="px-8 py-6 text-slate-500 dark:text-slate-400">
+                                                {student.email}
+                                            </td>
+                                            <td className="px-8 py-6">
+                                                <span className={`inline-flex px-2.5 py-1 rounded-lg text-xs font-medium
+                                                    ${student.age_band === '6-9' ? 'bg-blue-100 text-blue-700 dark:bg-blue-500/20 dark:text-blue-400' :
+                                                        student.age_band === '10-13' ? 'bg-purple-100 text-purple-700 dark:bg-purple-500/20 dark:text-purple-400' :
+                                                            'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-400'}`}>
+                                                    {student.age_band}
+                                                </span>
+                                            </td>
+                                            <td className="px-8 py-6">
+                                                <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium capitalize
+                                                    ${student.status === 'active' ? 'bg-green-100 text-green-700 dark:bg-green-500/20 dark:text-green-400' : 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-400'}`}>
+                                                    <span className={`w-1.5 h-1.5 rounded-full ${student.status === 'active' ? 'bg-green-500' : 'bg-slate-500'}`}></span>
+                                                    {student.status}
+                                                </span>
+                                            </td>
+                                            <td className="px-8 py-6 text-slate-500 dark:text-slate-400">
+                                                {new Date(student.enrollment_date).toLocaleDateString()}
+                                            </td>
+                                        </tr>
+                                    ))
+                                ) : (
+                                    <tr>
+                                        <td colSpan={5} className="px-8 py-12 text-center text-slate-500 dark:text-slate-400">
+                                            No students found.
+                                        </td>
+                                    </tr>
+                                )}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
         </div>
     )
 }
+
