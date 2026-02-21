@@ -87,34 +87,50 @@ export default function PlayGamePage() {
 
     const submitAnswer = async (optionId: number) => {
         if (hasAnswered) return
-        setHasAnswered(true)
 
         try {
-            // Find current question ID (Needs quiz details - typically we'd fetch quiz Qs on join)
-            // For MVP: We assume options are generic colors 1-4 and backend validates
-            const { data: questions } = await supabase.from('quiz_questions').select('id').eq('quiz_id', session.quiz_id).order('order').range(currentQIndex, currentQIndex).single()
+            // Find current question ID
+            const { data: questions, error: qError } = await supabase
+                .from('quiz_questions')
+                .select('id')
+                .eq('quiz_id', session.quiz_id)
+                .order('order')
+                .range(currentQIndex, currentQIndex)
+                .single()
 
-            if (questions) {
-                const res = await fetch('/api/quiz/session', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        action: 'submit_answer',
-                        sessionId: session.id,
-                        playerId: player.id,
-                        questionId: questions.id,
-                        answerValue: optionId,
-                        timeLeft: 30 // Simplify for MVP
-                    })
+            if (qError || !questions) {
+                console.error('Failed to fetch question:', qError)
+                alert('Connection error. Please try again or wait for the next question.')
+                return
+            }
+
+            setHasAnswered(true)
+
+            const res = await fetch('/api/quiz/session', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    action: 'submit_answer',
+                    sessionId: session.id,
+                    playerId: player.id,
+                    questionId: questions.id,
+                    answerValue: optionId,
+                    timeLeft: 30 // Simplify for MVP
                 })
-                const result = await res.json()
-                if (result.success) {
-                    setGameState('result')
-                    setLastResult({ isCorrect: result.isCorrect, points: result.points })
-                }
+            })
+            const result = await res.json()
+            if (result.success) {
+                setGameState('result')
+                setLastResult({ isCorrect: result.isCorrect, points: result.points })
+                // Update player local points
+                setPlayer((prev: any) => ({ ...prev, score: prev.score + result.points }))
+            } else {
+                alert(result.error || 'Failed to submit answer')
+                setHasAnswered(false)
             }
         } catch (e) {
             console.error(e)
+            setHasAnswered(false)
         }
     }
 
@@ -177,7 +193,7 @@ export default function PlayGamePage() {
                     <>
                         <Check className="w-24 h-24 mb-4 bg-white/20 rounded-full p-4" />
                         <h1 className="text-4xl font-black">Correct!</h1>
-                        <p className="text-2xl mt-2">+{lastResult.points}</p>
+                        <p className="text-2xl mt-2">+{lastResult.points} points</p>
                     </>
                 ) : (
                     <>
@@ -186,7 +202,10 @@ export default function PlayGamePage() {
                         <p className="text-xl mt-2 opacity-80">Don't give up!</p>
                     </>
                 )}
-                <p className="mt-12 text-sm opacity-70">Waiting for next question...</p>
+                <div className="mt-12 px-6 py-2 bg-black/20 rounded-full font-bold">
+                    Total: {player?.score || 0}
+                </div>
+                <p className="mt-8 text-sm opacity-70">Waiting for next question...</p>
             </div>
         )
     }
@@ -195,8 +214,10 @@ export default function PlayGamePage() {
         return (
             <div className="h-screen bg-slate-900 font-plus-jakarta flex flex-col items-center justify-center text-white p-8 text-center">
                 <h1 className="text-4xl font-black mb-4">Game Over</h1>
-                <p className="opacity-70">Check the podium!</p>
-                <button onClick={() => router.push('/student/games')} className="mt-8 px-6 py-3 bg-white text-slate-900 font-bold rounded-xl">Leave</button>
+                <p className="text-xl mb-2 opacity-80">Your Final Score:</p>
+                <div className="text-6xl font-black text-blue-400 mb-8">{player?.score || 0}</div>
+                <p className="opacity-70">Check the podium on the host screen!</p>
+                <button onClick={() => router.push('/student/games')} className="mt-8 px-6 py-3 bg-white text-slate-900 font-bold rounded-xl active:scale-95 transition">Leave Room</button>
             </div>
         )
     }

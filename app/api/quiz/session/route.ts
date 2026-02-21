@@ -147,7 +147,7 @@ export async function POST(request: NextRequest) {
             }
 
             // Record Answer
-            const { error } = await supabaseAdmin
+            const { error: ansError } = await supabaseAdmin
                 .from('session_answers')
                 .insert({
                     session_id: sessionId,
@@ -157,6 +157,11 @@ export async function POST(request: NextRequest) {
                     is_correct: isCorrect,
                     points_awarded: pointsAwarded
                 })
+
+            if (ansError) {
+                console.error('Failed to record answer:', ansError)
+                throw new Error('Failed to record answer')
+            }
 
             // Update Player Score
             if (isCorrect) {

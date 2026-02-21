@@ -19,6 +19,7 @@ export default function HostGamePage() {
     const [currentQIndex, setCurrentQIndex] = useState(-1)
     const [timer, setTimer] = useState(0)
     const [answersCount, setAnswersCount] = useState(0)
+    const [leaderboard, setLeaderboard] = useState<any[]>([])
 
     // Audio refs
     const musicRef = useRef<HTMLAudioElement | null>(null)
@@ -126,6 +127,7 @@ export default function HostGamePage() {
         } else if (gameState === 'question' && timer === 0) {
             // Time up!
             setGameState('results')
+            fetchLeaderboard()
         }
     }, [timer, gameState])
 
@@ -174,6 +176,7 @@ export default function HostGamePage() {
         } else {
             setGameState('finished')
             updateState('finished', currentQIndex)
+            fetchLeaderboard()
         }
     }
 
@@ -279,40 +282,122 @@ export default function HostGamePage() {
         )
     }
 
+    const fetchLeaderboard = async () => {
+        if (!session) return
+        const { data } = await supabase
+            .from('session_players')
+            .select('*')
+            .eq('session_id', session.id)
+            .order('score', { ascending: false })
+            .limit(10)
+        if (data) setLeaderboard(data)
+    }
+
     // RESULTS (Intermediate)
     if (gameState === 'results') {
         return (
-            <div className="h-screen bg-slate-900 font-plus-jakarta flex flex-col items-center justify-center p-8">
-                <h2 className="text-4xl text-white font-bold mb-12">Correct Answer</h2>
+            <div className="h-screen bg-slate-900 font-plus-jakarta flex flex-col p-8">
+                <div className="flex-1 flex flex-col items-center justify-center">
+                    <h2 className="text-4xl text-white font-bold mb-8">Correct Answer</h2>
 
-                <div className="flex gap-6 mb-12">
-                    {currentQ.options.filter((o: any) => o.isCorrect).map((opt: any, idx: number) => (
-                        <div key={idx} className="bg-green-500 px-8 py-6 rounded-2xl text-2xl font-bold text-white flex items-center gap-4 shadow-lg shadow-green-500/20">
-                            <Award className="w-8 h-8" /> {opt.text}
+                    <div className="flex gap-6 mb-12">
+                        {currentQ.options.filter((o: any) => o.isCorrect).map((opt: any, idx: number) => (
+                            <div key={idx} className="bg-green-500 px-8 py-6 rounded-2xl text-2xl font-bold text-white flex items-center gap-4 shadow-lg shadow-green-500/20">
+                                <Award className="w-8 h-8" /> {opt.text}
+                            </div>
+                        ))}
+                    </div>
+
+                    {/* Mini Leaderboard */}
+                    <div className="w-full max-w-2xl bg-white/5 rounded-3xl p-8 border border-white/10">
+                        <h3 className="text-2xl font-bold text-white mb-6 flex items-center gap-3">
+                            <Trophy className="text-yellow-400" /> Leaderboard
+                        </h3>
+                        <div className="space-y-4">
+                            {leaderboard.length > 0 ? leaderboard.slice(0, 5).map((p, idx) => (
+                                <div key={p.id} className="flex items-center justify-between p-4 bg-white/5 rounded-xl animate-in fade-in slide-in-from-right-4" style={{ animationDelay: `${idx * 100}ms` }}>
+                                    <div className="flex items-center gap-4">
+                                        <span className="w-8 h-8 rounded-full bg-slate-800 text-white flex items-center justify-center font-bold text-sm">
+                                            {idx + 1}
+                                        </span>
+                                        <span className="text-xl font-bold text-white">{p.nickname}</span>
+                                    </div>
+                                    <span className="text-xl font-black text-blue-400">{p.score}</span>
+                                </div>
+                            )) : (
+                                <p className="text-slate-500 text-center">Waiting for scores...</p>
+                            )}
                         </div>
-                    ))}
+                    </div>
                 </div>
 
-                <button
-                    onClick={nextQuestion}
-                    className="px-8 py-4 bg-white text-slate-900 text-xl font-bold rounded-2xl hover:scale-105 transition flex items-center gap-3"
-                >
-                    Next Question <ArrowRight />
-                </button>
+                <div className="h-24 flex items-center justify-end">
+                    <button
+                        onClick={nextQuestion}
+                        className="px-8 py-4 bg-white text-slate-900 text-xl font-bold rounded-2xl hover:scale-105 transition flex items-center gap-3 shadow-xl"
+                    >
+                        Next Question <ArrowRight />
+                    </button>
+                </div>
             </div>
         )
     }
 
     // FINAL PODIUM
     if (gameState === 'finished') {
+        const top3 = leaderboard.slice(0, 3)
+        const others = leaderboard.slice(3)
+
         return (
-            <div className="h-screen bg-slate-900 font-plus-jakarta flex flex-col items-center justify-center">
+            <div className="h-screen bg-slate-900 font-plus-jakarta flex flex-col items-center justify-center p-8 overflow-y-auto">
                 <Trophy className="w-32 h-32 text-yellow-400 mb-6 animate-bounce" />
-                <h1 className="text-6xl font-black text-white mb-4">You're a Winner!</h1>
-                <p className="text-slate-400 text-xl mb-12">Game Over</p>
+                <h1 className="text-6xl font-black text-white mb-12">Game Over!</h1>
+
+                <div className="grid grid-cols-3 gap-8 items-end mb-12 w-full max-w-4xl">
+                    {/* 2nd Place */}
+                    {top3[1] && (
+                        <div className="flex flex-col items-center animate-in slide-in-from-bottom-20 duration-1000 delay-300">
+                            <div className="w-20 h-20 rounded-full bg-slate-400 mb-4 flex items-center justify-center font-bold text-2xl text-white">2</div>
+                            <div className="text-xl font-bold text-white mb-2">{top3[1].nickname}</div>
+                            <div className="h-32 w-full bg-slate-700 rounded-t-2xl flex items-center justify-center font-black text-3xl text-white/50">{top3[1].score}</div>
+                        </div>
+                    )}
+
+                    {/* 1st Place */}
+                    {top3[0] && (
+                        <div className="flex flex-col items-center animate-in slide-in-from-bottom-20 duration-1000">
+                            <Trophy className="w-12 h-12 text-yellow-400 mb-2" />
+                            <div className="w-24 h-24 rounded-full bg-yellow-500 mb-4 flex items-center justify-center font-bold text-3xl text-white ring-8 ring-yellow-500/20">1</div>
+                            <div className="text-2xl font-bold text-white mb-2">{top3[0].nickname}</div>
+                            <div className="h-48 w-full bg-blue-600 rounded-t-2xl flex items-center justify-center font-black text-4xl text-white">{top3[0].score}</div>
+                        </div>
+                    )}
+
+                    {/* 3rd Place */}
+                    {top3[2] && (
+                        <div className="flex flex-col items-center animate-in slide-in-from-bottom-20 duration-1000 delay-500">
+                            <div className="w-16 h-16 rounded-full bg-amber-700 mb-4 flex items-center justify-center font-bold text-xl text-white">3</div>
+                            <div className="text-lg font-bold text-white mb-2">{top3[2].nickname}</div>
+                            <div className="h-24 w-full bg-slate-800 rounded-t-2xl flex items-center justify-center font-black text-2xl text-white/50">{top3[2].score}</div>
+                        </div>
+                    )}
+                </div>
+
+                <div className="w-full max-w-2xl space-y-2 mb-12">
+                    {others.map((p, idx) => (
+                        <div key={p.id} className="flex items-center justify-between p-4 bg-white/5 border border-white/5 rounded-xl">
+                            <div className="flex items-center gap-4 text-white">
+                                <span className="text-slate-500 font-bold">{idx + 4}th</span>
+                                <span className="font-bold">{p.nickname}</span>
+                            </div>
+                            <span className="text-blue-400 font-bold">{p.score}</span>
+                        </div>
+                    ))}
+                </div>
+
                 <button
                     onClick={() => router.push('/instructor/quizzes')}
-                    className="px-8 py-4 bg-blue-600 text-white font-bold rounded-2xl"
+                    className="px-12 py-4 bg-blue-600 hover:bg-blue-500 text-white text-xl font-bold rounded-2xl transition shadow-xl shadow-blue-600/20 active:scale-95"
                 >
                     Back to Dashboard
                 </button>
