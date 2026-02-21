@@ -180,23 +180,30 @@ export default function HostGamePage() {
         }
     }
 
+    const fetchLeaderboard = async () => {
+        if (!session) return
+        const { data } = await supabase
+            .from('session_players')
+            .select('*')
+            .eq('session_id', session.id)
+            .order('score', { ascending: false })
+            .limit(10)
+        if (data) setLeaderboard(data)
+    }
+
     if (loading) return <div className="h-screen flex items-center justify-center bg-slate-900 text-white">Loading Game Room...</div>
 
     // LOBBY
     if (gameState === 'lobby') {
         return (
             <div className="h-screen bg-slate-900 font-plus-jakarta flex flex-col items-center justify-center p-8 relative overflow-hidden">
-                {/* Background Animation */}
                 <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
-
                 <div className="relative z-10 text-center space-y-8 w-full max-w-4xl">
                     <h1 className="text-4xl font-bold text-white mb-2">Join at <span className="text-blue-400">coasted.code/play</span></h1>
-
                     <div className="bg-white p-8 rounded-3xl inline-block shadow-2xl transform scale-110">
                         <p className="text-slate-500 font-bold uppercase tracking-widest text-sm mb-2">Game PIN</p>
                         <p className="text-8xl font-black text-slate-900 tracking-tighter">{session.pin}</p>
                     </div>
-
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-12">
                         {players.map(p => (
                             <div key={p.id} className="bg-slate-800 p-4 rounded-xl animate-in fade-in zoom-in border border-slate-700 flex items-center gap-3">
@@ -207,7 +214,6 @@ export default function HostGamePage() {
                             </div>
                         ))}
                     </div>
-
                     <div className="fixed bottom-0 left-0 right-0 p-6 bg-slate-900/80 backdrop-blur-md border-t border-slate-800 flex items-center justify-between">
                         <div className="flex items-center gap-4 text-white">
                             <Users />
@@ -227,13 +233,12 @@ export default function HostGamePage() {
         )
     }
 
-    const currentQ = quiz.quiz_questions[currentQIndex]
+    const currentQ = quiz?.quiz_questions && currentQIndex >= 0 ? quiz.quiz_questions[currentQIndex] : null
 
     // GAMEPLAY
-    if (gameState === 'question') {
+    if (gameState === 'question' && currentQ) {
         return (
             <div className="h-screen bg-slate-100 dark:bg-[#0B0F1A] font-plus-jakarta flex flex-col">
-                {/* Header */}
                 <div className="h-20 bg-white dark:bg-[#151b2b] px-8 flex items-center justify-between shadow-sm z-20">
                     <div className="flex items-center gap-4">
                         <span className="px-4 py-2 bg-blue-100 dark:bg-blue-900/20 text-blue-700 dark:text-blue-400 font-bold rounded-lg">
@@ -244,28 +249,20 @@ export default function HostGamePage() {
                         <div className="text-xl font-bold text-slate-900 dark:text-white">{answersCount} Answers</div>
                     </div>
                 </div>
-
-                {/* Main Content */}
                 <div className="flex-1 flex flex-col items-center justify-center p-8 relative">
-                    {/* Timer Bar */}
                     <div className="absolute top-0 left-0 h-2 bg-blue-600 transition-all duration-1000 ease-linear" style={{ width: `${(timer / currentQ.time_limit) * 100}%` }}></div>
-
                     <h2 className="text-4xl md:text-5xl font-bold text-center text-slate-900 dark:text-white mb-12 max-w-5xl leading-tight">
                         {currentQ.question_text}
                     </h2>
-
                     {currentQ.media_url && (
                         <img src={currentQ.media_url} className="h-64 rounded-2xl mb-8 shadow-lg object-cover" />
                     )}
-
                     <div className="flex gap-12 items-center">
                         <div className="w-32 h-32 rounded-full border-8 border-slate-200 dark:border-white/10 flex items-center justify-center text-4xl font-bold text-slate-700 dark:text-slate-300">
                             {timer}
                         </div>
                     </div>
                 </div>
-
-                {/* Footer Options (Visual only for host) */}
                 <div className="h-48 grid grid-cols-2 gap-4 p-4">
                     {currentQ.options.map((opt: any, idx: number) => (
                         <div key={idx} className={`rounded-xl flex items-center p-8 text-2xl font-bold text-white
@@ -282,24 +279,12 @@ export default function HostGamePage() {
         )
     }
 
-    const fetchLeaderboard = async () => {
-        if (!session) return
-        const { data } = await supabase
-            .from('session_players')
-            .select('*')
-            .eq('session_id', session.id)
-            .order('score', { ascending: false })
-            .limit(10)
-        if (data) setLeaderboard(data)
-    }
-
     // RESULTS (Intermediate)
-    if (gameState === 'results') {
+    if (gameState === 'results' && currentQ) {
         return (
             <div className="h-screen bg-slate-900 font-plus-jakarta flex flex-col p-8">
                 <div className="flex-1 flex flex-col items-center justify-center">
                     <h2 className="text-4xl text-white font-bold mb-8">Correct Answer</h2>
-
                     <div className="flex gap-6 mb-12">
                         {currentQ.options.filter((o: any) => o.isCorrect).map((opt: any, idx: number) => (
                             <div key={idx} className="bg-green-500 px-8 py-6 rounded-2xl text-2xl font-bold text-white flex items-center gap-4 shadow-lg shadow-green-500/20">
@@ -307,8 +292,6 @@ export default function HostGamePage() {
                             </div>
                         ))}
                     </div>
-
-                    {/* Mini Leaderboard */}
                     <div className="w-full max-w-2xl bg-white/5 rounded-3xl p-8 border border-white/10">
                         <h3 className="text-2xl font-bold text-white mb-6 flex items-center gap-3">
                             <Trophy className="text-yellow-400" /> Leaderboard
@@ -330,7 +313,6 @@ export default function HostGamePage() {
                         </div>
                     </div>
                 </div>
-
                 <div className="h-24 flex items-center justify-end">
                     <button
                         onClick={nextQuestion}
@@ -352,9 +334,7 @@ export default function HostGamePage() {
             <div className="h-screen bg-slate-900 font-plus-jakarta flex flex-col items-center justify-center p-8 overflow-y-auto">
                 <Trophy className="w-32 h-32 text-yellow-400 mb-6 animate-bounce" />
                 <h1 className="text-6xl font-black text-white mb-12">Game Over!</h1>
-
                 <div className="grid grid-cols-3 gap-8 items-end mb-12 w-full max-w-4xl">
-                    {/* 2nd Place */}
                     {top3[1] && (
                         <div className="flex flex-col items-center animate-in slide-in-from-bottom-20 duration-1000 delay-300">
                             <div className="w-20 h-20 rounded-full bg-slate-400 mb-4 flex items-center justify-center font-bold text-2xl text-white">2</div>
@@ -362,8 +342,6 @@ export default function HostGamePage() {
                             <div className="h-32 w-full bg-slate-700 rounded-t-2xl flex items-center justify-center font-black text-3xl text-white/50">{top3[1].score}</div>
                         </div>
                     )}
-
-                    {/* 1st Place */}
                     {top3[0] && (
                         <div className="flex flex-col items-center animate-in slide-in-from-bottom-20 duration-1000">
                             <Trophy className="w-12 h-12 text-yellow-400 mb-2" />
@@ -372,8 +350,6 @@ export default function HostGamePage() {
                             <div className="h-48 w-full bg-blue-600 rounded-t-2xl flex items-center justify-center font-black text-4xl text-white">{top3[0].score}</div>
                         </div>
                     )}
-
-                    {/* 3rd Place */}
                     {top3[2] && (
                         <div className="flex flex-col items-center animate-in slide-in-from-bottom-20 duration-1000 delay-500">
                             <div className="w-16 h-16 rounded-full bg-amber-700 mb-4 flex items-center justify-center font-bold text-xl text-white">3</div>
@@ -382,7 +358,6 @@ export default function HostGamePage() {
                         </div>
                     )}
                 </div>
-
                 <div className="w-full max-w-2xl space-y-2 mb-12">
                     {others.map((p, idx) => (
                         <div key={p.id} className="flex items-center justify-between p-4 bg-white/5 border border-white/5 rounded-xl">
@@ -394,7 +369,6 @@ export default function HostGamePage() {
                         </div>
                     ))}
                 </div>
-
                 <button
                     onClick={() => router.push('/instructor/quizzes')}
                     className="px-12 py-4 bg-blue-600 hover:bg-blue-500 text-white text-xl font-bold rounded-2xl transition shadow-xl shadow-blue-600/20 active:scale-95"
