@@ -39,7 +39,6 @@ export async function POST(request: NextRequest) {
                     pin,
                     status: 'waiting',
                     current_question_index: -1,
-                    joined_players: 0,
                     started_at: new Date().toISOString()
                 })
                 .select()
