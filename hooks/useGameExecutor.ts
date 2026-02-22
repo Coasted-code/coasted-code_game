@@ -52,11 +52,10 @@ export function useGameExecutor() {
                 case 'left': nextX--; nextDir = 'left'; break
                 case 'right': nextX++; nextDir = 'right'; break
                 case 'collect':
-                    if (grid[currentY][currentX] === 3) {
-                        // For now, we update the store. In a real game, 
-                        // we might want to change the grid cell to 0 too.
+                    if (grid[currentY][currentX] === 3 && !useGameStore.getState().collectedStars.includes(`${currentX}-${currentY}`)) {
                         useGameStore.setState((state) => ({
-                            starsCollected: state.starsCollected + 1
+                            starsCollected: state.starsCollected + 1,
+                            collectedStars: [...state.collectedStars, `${currentX}-${currentY}`]
                         }))
                     }
                     break

@@ -30,5 +30,35 @@ export const WORLD_1_LEVELS: LevelData[] = [
         startPos: { x: 0, y: 0 },
         availableBlocks: ['up', 'down', 'left', 'right', 'collect'],
         maxBlocks: 5
+    },
+    {
+        id: 'w1-l3',
+        world: 1,
+        level: 3,
+        grid: [
+            [0, 1, 0, 0],
+            [0, 1, 3, 0],
+            [0, 0, 0, 0],
+            [1, 1, 1, 2]
+        ],
+        grid_size: 4,
+        startPos: { x: 0, y: 0 },
+        availableBlocks: ['up', 'down', 'left', 'right', 'collect'],
+        maxBlocks: 8
+    },
+    {
+        id: 'w1-l4',
+        world: 1,
+        level: 4,
+        grid: [
+            [0, 0, 0, 0],
+            [1, 1, 1, 0],
+            [3, 0, 1, 0],
+            [0, 0, 1, 2]
+        ],
+        grid_size: 4,
+        startPos: { x: 0, y: 0 },
+        availableBlocks: ['up', 'down', 'left', 'right', 'collect', 'jump'],
+        maxBlocks: 10
     }
 ]

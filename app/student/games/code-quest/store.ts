@@ -18,6 +18,7 @@ interface GameState {
     playerPos: { x: number, y: number }
     playerDir: 'up' | 'down' | 'left' | 'right'
     starsCollected: number
+    collectedStars: string[] // Format: "x-y"
 
     // Sequence state
     sequence: CommandType[]
@@ -41,6 +42,7 @@ export const useGameStore = create<GameState>((set, get) => ({
     playerPos: { x: 0, y: 0 },
     playerDir: 'right',
     starsCollected: 0,
+    collectedStars: [],
     sequence: [],
     isExecuting: false,
     currentStep: -1,
@@ -66,6 +68,7 @@ export const useGameStore = create<GameState>((set, get) => ({
                 playerPos: level.startPos,
                 playerDir: 'right',
                 starsCollected: 0,
+                collectedStars: [],
                 isExecuting: false,
                 currentStep: -1,
                 gameState: 'idle'

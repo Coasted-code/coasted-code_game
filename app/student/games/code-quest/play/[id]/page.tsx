@@ -10,6 +10,8 @@ import { useGameExecutor } from '../../../../../../hooks/useGameExecutor'
 import GridDisplay from '../../../../../../components/code-quest/GridDisplay'
 import BlockTray from '../../../../../../components/code-quest/BlockTray'
 import SequencePanel from '../../../../../../components/code-quest/SequencePanel'
+import SuccessModal from '../../../../../../components/code-quest/SuccessModal'
+import FailModal from '../../../../../../components/code-quest/FailModal'
 
 export default function CodeQuestPlay() {
     const { id } = useParams()
@@ -133,6 +135,10 @@ export default function CodeQuestPlay() {
                     </div>
                 )}
             </AnimatePresence>
+
+            {/* Success Celebration */}
+            <SuccessModal />
+            <FailModal />
         </div>
     )
 }

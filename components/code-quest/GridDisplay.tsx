@@ -49,7 +49,7 @@ export default function GridDisplay() {
                         )}
 
                         {/* Star Collectible */}
-                        {cell === 3 && (
+                        {cell === 3 && !useGameStore.getState().collectedStars.includes(`${x}-${y}`) && (
                             <motion.div
                                 animate={{ rotate: 360, scale: [1, 1.2, 1] }}
                                 transition={{ duration: 4, repeat: Infinity }}
@@ -71,7 +71,13 @@ export default function GridDisplay() {
                                 className="relative z-20 text-white"
                                 initial={false}
                                 animate={{
-                                    rotate: playerDir === 'up' ? -90 : playerDir === 'down' ? 90 : playerDir === 'left' ? 180 : 0
+                                    rotate: playerDir === 'up' ? -90 : playerDir === 'down' ? 90 : playerDir === 'left' ? 180 : 0,
+                                    scale: useGameStore.getState().gameState === 'success' ? [1, 1.2, 1] : 1,
+                                    y: useGameStore.getState().gameState === 'success' ? [0, -20, 0] : 0
+                                }}
+                                transition={{
+                                    scale: { duration: 0.5, repeat: useGameStore.getState().gameState === 'success' ? Infinity : 0 },
+                                    y: { duration: 0.5, repeat: useGameStore.getState().gameState === 'success' ? Infinity : 0 }
                                 }}
                             >
                                 <div className="w-16 h-16 bg-gradient-to-br from-purple-500 to-blue-600 rounded-2xl flex items-center justify-center shadow-xl border-2 border-white/20">
