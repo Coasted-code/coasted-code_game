@@ -78,11 +78,16 @@ export function useGameExecutor() {
         // Final check
         await new Promise(resolve => setTimeout(resolve, 600))
 
-        if (grid[currentY][currentX] === 2 && !failed) {
-            useGameStore.setState({ gameState: 'success', isExecuting: false })
-        } else {
-            useGameStore.setState({ gameState: 'fail', isExecuting: false })
-            // Auto reset after a delay or let user reset
+        if (grid[currentY][currentX] === 2) {
+            if (useGameStore.getState().starsCollected >= (currentLevel.starsRequired || 0)) {
+                useGameStore.setState({ gameState: 'success', isExecuting: false })
+            } else {
+                // Not enough stars! Show fail or a message
+                useGameStore.setState({ gameState: 'fail', isExecuting: false })
+            }
+            return
         }
+        useGameStore.setState({ gameState: 'fail', isExecuting: false })
+        // Auto reset after a delay or let user reset
     }
 }

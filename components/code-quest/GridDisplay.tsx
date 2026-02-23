@@ -1,7 +1,7 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { Bot, Star, Flag } from 'lucide-react'
+import { Bot, Star, Flag, Sparkles, Rocket } from 'lucide-react'
 import { useGameStore } from '../../app/student/games/code-quest/store'
 
 export default function GridDisplay() {
@@ -80,8 +80,17 @@ export default function GridDisplay() {
                                     y: { duration: 0.5, repeat: useGameStore.getState().gameState === 'success' ? Infinity : 0 }
                                 }}
                             >
-                                <div className="w-16 h-16 bg-gradient-to-br from-purple-500 to-blue-600 rounded-2xl flex items-center justify-center shadow-xl border-2 border-white/20">
+                                <div
+                                    className="w-16 h-16 rounded-2xl flex items-center justify-center shadow-xl border-2 border-white/20 relative"
+                                    style={{ backgroundColor: useGameStore.getState().avatarMetadata.color }}
+                                >
                                     <Bot size={32} />
+                                    {useGameStore.getState().avatarMetadata.accessory === 'sparkle' && (
+                                        <Sparkles size={16} className="absolute -top-1 -right-1 text-yellow-400" fill="currentColor" />
+                                    )}
+                                    {useGameStore.getState().avatarMetadata.accessory === 'rocket' && (
+                                        <Rocket size={20} className="absolute -bottom-2 -right-2 text-white/40 rotate-45" />
+                                    )}
                                 </div>
                             </motion.div>
                         )}

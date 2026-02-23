@@ -12,11 +12,24 @@ import BlockTray from '../../../../../../components/code-quest/BlockTray'
 import SequencePanel from '../../../../../../components/code-quest/SequencePanel'
 import SuccessModal from '../../../../../../components/code-quest/SuccessModal'
 import FailModal from '../../../../../../components/code-quest/FailModal'
+import PauseModal from '../../../../../../components/code-quest/PauseModal'
+import HintModal from '../../../../../../components/code-quest/HintModal'
 
 export default function CodeQuestPlay() {
     const { id } = useParams()
     const router = useRouter()
-    const { resetLevel, currentLevel, isExecuting, starsCollected, gameState } = useGameStore()
+    const {
+        resetLevel,
+        currentLevel,
+        isExecuting,
+        starsCollected,
+        gameState,
+        sequence,
+        showHintModal,
+        showPauseModal,
+        setShowHintModal,
+        setShowPauseModal
+    } = useGameStore()
     const [showExitModal, setShowExitModal] = useState(false)
 
     // Run the game executor
@@ -51,12 +64,18 @@ export default function CodeQuestPlay() {
                 <div className="flex gap-4">
                     <div className="bg-yellow-400/10 px-4 py-2 rounded-xl flex items-center gap-2 border border-yellow-400/20">
                         <Star className="text-yellow-400 fill-yellow-400" size={20} />
-                        <span className="font-black text-yellow-500">{starsCollected}/3</span>
+                        <span className="font-black text-yellow-500">{starsCollected}/{currentLevel.starsRequired || 0}</span>
                     </div>
-                    <button className="p-3 bg-white/5 rounded-xl hover:bg-white/10 transition text-purple-400">
+                    <button
+                        onClick={() => setShowHintModal(true)}
+                        className="p-3 bg-white/5 rounded-xl hover:bg-white/10 transition text-purple-400"
+                    >
                         <Lightbulb size={24} />
                     </button>
-                    <button className="p-3 bg-white/5 rounded-xl hover:bg-white/10 transition">
+                    <button
+                        onClick={() => setShowPauseModal(true)}
+                        className="p-3 bg-white/5 rounded-xl hover:bg-white/10 transition"
+                    >
                         <Pause size={24} />
                     </button>
                 </div>
@@ -89,7 +108,7 @@ export default function CodeQuestPlay() {
 
                     <div className="mt-auto pt-8 border-t border-white/5 flex items-center justify-between text-white/30 font-bold text-sm uppercase tracking-widest">
                         <span>Level Efficiency: 100%</span>
-                        <span>Blocks: {useGameStore.getState().sequence.length}/{currentLevel.maxBlocks}</span>
+                        <span>Blocks: {sequence.length}/{currentLevel.maxBlocks}</span>
                     </div>
                 </div>
             </div>
@@ -136,9 +155,11 @@ export default function CodeQuestPlay() {
                 )}
             </AnimatePresence>
 
-            {/* Success Celebration */}
+            {/* Modals */}
             <SuccessModal />
             <FailModal />
+            <PauseModal />
+            <HintModal />
         </div>
     )
 }

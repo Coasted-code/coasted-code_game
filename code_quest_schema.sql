@@ -4,8 +4,8 @@
 CREATE TABLE IF NOT EXISTS cq_players (
   id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
   instructor_id UUID REFERENCES instructors(id) ON DELETE CASCADE,
-  nickname TEXT NOT NULL,
-  age INTEGER,
+  nickname TEXT,
+  avatar_metadata JSONB DEFAULT '{"color": "#8B5CF6", "accessory": "none"}'::jsonb,
   avatar_config JSONB DEFAULT '{}', -- Stores current cosmetic setup
   total_stars INTEGER DEFAULT 0,
   current_world INTEGER DEFAULT 1,

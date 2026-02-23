@@ -2,8 +2,9 @@
 
 import { motion } from 'framer-motion'
 import { useRouter } from 'next/navigation'
-import { Bot, Trophy, Star, Settings, Play, ArrowLeft, Lock } from 'lucide-react'
+import { Bot, Trophy, Star, Settings, Play, ArrowLeft, Lock, Rocket, Sparkles } from 'lucide-react'
 import { useGameStore } from '../store'
+import { WORLD_1_LEVELS } from '../../../../../lib/code-quest/levels'
 
 export default function CodeQuestDashboard() {
     const router = useRouter()
@@ -20,6 +21,8 @@ export default function CodeQuestDashboard() {
         { id: 3, name: 'Cyber City', status: 'locked', color: 'from-purple-500 to-pink-500', levels: 6 },
         { id: 4, name: 'The Code Core', status: 'locked', color: 'from-red-500 to-orange-500', levels: 6 },
     ]
+
+    const { playerNickname, avatarMetadata } = useGameStore()
 
     return (
         <div className="min-h-screen bg-[#0B0F2E] text-white font-plus-jakarta flex flex-col">
@@ -48,64 +51,67 @@ export default function CodeQuestDashboard() {
             <div className="flex-1 px-8 pb-8 max-w-7xl mx-auto w-full grid lg:grid-cols-[1fr_350px] gap-12">
                 <div className="space-y-12">
                     <div>
-                        <h1 className="text-5xl font-black mb-4">Hey Coder! 👋</h1>
+                        <h1 className="text-5xl font-black mb-4 uppercase italic tracking-tighter">HEY {playerNickname}! 👋</h1>
                         <p className="text-purple-300 text-xl font-bold">Ready for your next mission?</p>
                     </div>
 
-                    <div className="grid md:grid-cols-2 gap-6">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                         {worlds.map((world) => (
-                            <motion.button
+                            <motion.div
                                 key={world.id}
-                                whileHover={world.status !== 'locked' ? { scale: 1.02 } : {}}
-                                whileTap={world.status !== 'locked' ? { scale: 0.98 } : {}}
-                                onClick={() => world.id === 1 && router.push('/student/games/code-quest/play/w1-l1')}
-                                className={`relative p-8 rounded-[3rem] text-left overflow-hidden group ${world.status === 'locked' ? 'opacity-50 grayscale' : 'shadow-2xl shadow-purple-500/10'
+                                whileHover={world.status === 'current' ? { scale: 1.02 } : {}}
+                                onClick={() => world.status === 'current' && router.push(`/student/games/code-quest/play/${WORLD_1_LEVELS[0].id}`)}
+                                className={`p-8 rounded-[3rem] border-2 transition-all cursor-pointer relative overflow-hidden group ${world.status === 'current'
+                                    ? `bg-gradient-to-br ${world.color} border-white/20 shadow-xl shadow-blue-500/20`
+                                    : 'bg-white/5 border-white/5 opacity-50 cursor-not-allowed'
                                     }`}
                             >
-                                <div className={`absolute inset-0 bg-gradient-to-br ${world.color} opacity-20`} />
-
                                 <div className="relative z-10">
-                                    <div className="flex items-center justify-between mb-8">
-                                        <span className="text-sm font-black uppercase tracking-widest text-white/50">World 0{world.id}</span>
-                                        {world.status === 'locked' && <Lock size={20} />}
-                                    </div>
-                                    <h3 className="text-3xl font-black mb-2">{world.name}</h3>
-                                    <div className="flex items-center gap-2">
-                                        <div className="flex-1 h-2 bg-white/10 rounded-full">
-                                            <div className="h-full bg-white/40 rounded-full w-1/3" />
+                                    <div className="flex justify-between items-start mb-8">
+                                        <div className="px-4 py-1.5 bg-white/20 rounded-full text-xs font-black uppercase tracking-widest backdrop-blur-md">
+                                            {world.status === 'current' ? 'Active World' : 'Locked'}
                                         </div>
-                                        <span className="text-xs font-bold text-white/50">1/{world.levels}</span>
+                                        {world.status === 'locked' && <Lock className="text-white/40" />}
                                     </div>
+                                    <h3 className="text-3xl font-black mb-2 uppercase italic">{world.name}</h3>
+                                    <p className="text-white/80 font-bold uppercase tracking-widest text-xs">{world.levels} Levels Available</p>
                                 </div>
-
-                                {world.status === 'current' && (
-                                    <div className="absolute bottom-6 right-6">
-                                        <div className="w-12 h-12 bg-white rounded-2xl flex items-center justify-center text-slate-900 shadow-xl">
-                                            <Play fill="currentColor" size={20} />
-                                        </div>
-                                    </div>
-                                )}
-                            </motion.button>
+                                <div className="absolute -right-4 -bottom-4 opacity-10 group-hover:scale-110 transition-transform duration-500">
+                                    <Rocket size={160} className="rotate-12" />
+                                </div>
+                            </motion.div>
                         ))}
                     </div>
                 </div>
 
-                {/* Side Panel: CODI */}
-                <div className="space-y-8">
-                    <div className="bg-white/5 rounded-[3rem] p-8 border border-white/10 flex flex-col items-center text-center">
-                        <div className="mb-8 relative">
-                            <div className="w-48 h-48 bg-gradient-to-br from-purple-500 to-blue-600 rounded-[3rem] flex items-center justify-center shadow-2xl">
-                                <Bot size={96} />
+                {/* Right Panel: Avatar Card */}
+                <div className="space-y-6">
+                    <div className="bg-white/5 rounded-[3.5rem] p-10 border border-white/10 flex flex-col items-center text-center">
+                        <motion.div
+                            animate={{ y: [0, -10, 0] }}
+                            transition={{ duration: 4, repeat: Infinity }}
+                            className="relative mb-8"
+                        >
+                            <div
+                                className="w-48 h-48 rounded-[3rem] flex items-center justify-center shadow-2xl relative"
+                                style={{ backgroundColor: avatarMetadata.color }}
+                            >
+                                <Bot size={100} className="text-white" />
+                                {avatarMetadata.accessory === 'sparkle' && (
+                                    <Sparkles className="absolute -top-2 -right-2 text-yellow-400" size={40} fill="currentColor" />
+                                )}
+                                {avatarMetadata.accessory === 'rocket' && (
+                                    <Rocket size={48} className="absolute -bottom-2 -right-2 text-white/40 rotate-45" />
+                                )}
                             </div>
-                            <div className="absolute -bottom-4 -right-4 w-12 h-12 bg-yellow-400 rounded-2xl flex items-center justify-center text-slate-900 shadow-xl border-4 border-[#0B0F2E]">
-                                <Star size={20} fill="currentColor" />
-                            </div>
-                        </div>
-                        <h2 className="text-2xl font-black mb-2">CODI</h2>
-                        <p className="text-purple-300 font-bold mb-8">Level 5 Explorer</p>
-
-                        <button className="w-full py-4 bg-white/10 rounded-2xl font-bold hover:bg-white/20 transition">
-                            Customize CODI
+                        </motion.div>
+                        <h2 className="text-2xl font-black mb-2 uppercase">{playerNickname}</h2>
+                        <p className="text-purple-300 font-bold mb-8 uppercase tracking-widest text-xs">AI Protocol Beta v1.2</p>
+                        <button
+                            onClick={() => router.push('/student/games/code-quest/customize')}
+                            className="w-full py-4 bg-white/10 hover:bg-white/20 text-white rounded-2xl font-black transition-all border border-white/5"
+                        >
+                            CUSTOMIZE AI
                         </button>
                     </div>
 

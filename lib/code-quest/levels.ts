@@ -12,6 +12,7 @@ export const WORLD_1_LEVELS: LevelData[] = [
             [2, 0, 0, 0] // 2 is finish
         ],
         grid_size: 4,
+        starsRequired: 0,
         startPos: { x: 0, y: 0 },
         availableBlocks: ['up', 'down', 'left', 'right'],
         maxBlocks: 3
@@ -27,6 +28,7 @@ export const WORLD_1_LEVELS: LevelData[] = [
             [0, 0, 0, 2]
         ],
         grid_size: 4,
+        starsRequired: 1,
         startPos: { x: 0, y: 0 },
         availableBlocks: ['up', 'down', 'left', 'right', 'collect'],
         maxBlocks: 5
@@ -42,6 +44,7 @@ export const WORLD_1_LEVELS: LevelData[] = [
             [1, 1, 1, 2]
         ],
         grid_size: 4,
+        starsRequired: 1,
         startPos: { x: 0, y: 0 },
         availableBlocks: ['up', 'down', 'left', 'right', 'collect'],
         maxBlocks: 8
@@ -57,6 +60,7 @@ export const WORLD_1_LEVELS: LevelData[] = [
             [0, 0, 1, 2]
         ],
         grid_size: 4,
+        starsRequired: 1,
         startPos: { x: 0, y: 0 },
         availableBlocks: ['up', 'down', 'left', 'right', 'collect', 'jump'],
         maxBlocks: 10

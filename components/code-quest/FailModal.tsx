@@ -43,6 +43,7 @@ export default function FailModal() {
 
                     <div className="grid grid-cols-2 gap-4">
                         <button
+                            onClick={() => useGameStore.setState({ showHintModal: true })}
                             className="py-4 bg-purple-500/20 text-purple-300 rounded-2xl font-bold flex items-center justify-center gap-2 hover:bg-purple-500/30 transition border border-purple-500/20"
                         >
                             <Lightbulb size={18} /> HINT

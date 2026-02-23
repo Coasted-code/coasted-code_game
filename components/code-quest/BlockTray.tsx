@@ -1,8 +1,10 @@
 'use client'
 
 import { motion } from 'framer-motion'
+import { useState } from 'react'
 import { ArrowUp, ArrowDown, ArrowLeft, ArrowRight, MousePointer2, Magnet, RotateCw, HelpCircle } from 'lucide-react'
 import { CommandType, useGameStore } from '../../app/student/games/code-quest/store'
+import InstructionsModal from './InstructionsModal'
 
 const COMMAND_ICONS: Record<CommandType, any> = {
     up: { icon: ArrowUp, color: 'bg-blue-500', label: 'MOVE UP' },
@@ -37,14 +39,25 @@ export function CommandBlock({ type, onClick, isSmall = false }: { type: Command
 
 export default function BlockTray() {
     const { currentLevel, addToSequence, isExecuting } = useGameStore()
+    const [showInstructions, setShowInstructions] = useState(false)
 
     if (!currentLevel) return null
 
     return (
         <div className="bg-white/5 p-6 rounded-[2rem] border border-white/10">
-            <h3 className="text-sm font-black text-purple-300 uppercase tracking-widest mb-4 flex items-center gap-2">
-                <HelpCircle size={16} /> Available Blocks
-            </h3>
+            <div className="flex justify-between items-center mb-4">
+                <h3 className="text-sm font-black text-purple-300 uppercase tracking-widest flex items-center gap-2">
+                    <HelpCircle size={16} /> Available Blocks
+                </h3>
+                <button
+                    onClick={() => setShowInstructions(true)}
+                    className="text-[10px] font-black uppercase text-white/30 hover:text-white transition"
+                >
+                    HOW TO PLAY?
+                </button>
+            </div>
+
+            <InstructionsModal isOpen={showInstructions} onClose={() => setShowInstructions(false)} />
             <div className="flex flex-wrap gap-3">
                 {currentLevel.availableBlocks.map((type) => (
                     <CommandBlock
