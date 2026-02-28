@@ -58,6 +58,7 @@ export default function CourseDetailsPage() {
     learning_objectives: [''],
     video_links: ['']
   })
+  const [mounted, setMounted] = useState(false)
 
   useEffect(() => {
     setMounted(true)
