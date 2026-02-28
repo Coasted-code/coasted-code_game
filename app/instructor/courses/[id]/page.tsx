@@ -637,7 +637,7 @@ export default function CourseDetailsPage() {
               folder={`courses/${courseId}`}
               onUpload={async (url) => {
                 const title = prompt('Enter a title for this resource:', 'New Resource') || 'New Resource'
-                const type = url.toLowerCase().endsWith('.pdf') ? 'pdf' : url.toLowerCase().match(/\.(mp4|mov|avi|wmv)$/) ? 'video' : 'link'
+                const type = url.toLowerCase().endsWith('.pdf') ? 'pdf' : url.toLowerCase().match(/\.(mp4|mov|avi|wmv|webm|mkv|3gp|flv)$/i) ? 'video' : 'link'
 
                 try {
                   const token = localStorage.getItem('instructorToken')

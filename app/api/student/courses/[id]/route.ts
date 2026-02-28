@@ -28,14 +28,21 @@ export async function GET(
       .eq('is_published', true) // Only show published courses
       .single()
 
-    if (courseError) {
-      console.error('Error fetching course:', courseError)
-      return NextResponse.json({ error: 'Course not found' }, { status: 404 })
+    // Fetch resources (Videos, PDFs, etc.) for students
+    const { data: resources, error: resourcesError } = await supabaseAdmin
+      .from('course_resources')
+      .select('*')
+      .eq('course_id', courseId)
+      .order('created_at', { ascending: false })
+
+    if (resourcesError) {
+      console.warn('Error fetching course resources:', resourcesError)
     }
 
-    // Format the response to include instructor info
+    // Format the response to include instructor info and resources
     const formattedCourse = {
       ...course,
+      resources: resources || [],
       instructor: course.instructors ? {
         name: course.instructors.name,
         bio: course.instructors.bio,

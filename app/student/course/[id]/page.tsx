@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react'
 import { useParams } from 'next/navigation'
 import { Play, BookOpen, Clock, Star } from 'lucide-react'
+import VideoPlayer from '@/lib/video-player'
 
 export default function StudentCoursePage() {
   const params = useParams()
@@ -18,7 +19,7 @@ export default function StudentCoursePage() {
   const fetchCourse = async (courseId: string) => {
     try {
       const response = await fetch(`/api/student/courses/${courseId}`)
-      
+
       if (response.ok) {
         const data = await response.json()
         setCourse(data.course)
@@ -95,7 +96,7 @@ export default function StudentCoursePage() {
               />
             </div>
           )}
-          
+
           {/* Course Info */}
           <div className="flex-1">
             <div className="flex items-start justify-between mb-4">
@@ -156,35 +157,68 @@ export default function StudentCoursePage() {
         </div>
       </div>
 
-      {/* Video Content Section */}
-      {course.video_links && course.video_links.length > 0 && (
-        <div className="bg-white rounded-lg shadow p-6">
-          <h2 className="text-2xl font-semibold text-gray-900 mb-4 flex items-center">
-            <Play className="w-6 h-6 mr-2 text-blue-600" />
-            Video Lessons
-          </h2>
-          <p className="text-gray-600 mb-6">Watch these videos to learn the course content</p>
-          
+      {/* Featured Video Hub - Dynamically show first video resource or legacy video_links */}
+      {(course.resources?.some((r: any) => r.resource_type === 'video') || (course.video_links && course.video_links.length > 0)) && (
+        <div className="bg-white rounded-[2.5rem] shadow-sm border border-slate-100 overflow-hidden group">
+          <div className="p-8 border-b border-slate-50 flex items-center justify-between bg-slate-50/30">
+            <div className="flex items-center gap-4">
+              <div className="w-12 h-12 bg-blue-600 rounded-2xl flex items-center justify-center text-white shadow-lg shadow-blue-500/20">
+                <Play strokeWidth={2.5} className="w-6 h-6 ml-1" />
+              </div>
+              <div>
+                <h3 className="text-xl font-bold text-slate-900 tracking-tight uppercase">Course Player</h3>
+                <p className="text-[10px] text-slate-400 font-bold uppercase tracking-[0.2em] mt-1">Video Instruction</p>
+              </div>
+            </div>
+          </div>
+          <div className="aspect-video relative bg-slate-950 overflow-hidden">
+            <VideoPlayer
+              url={
+                course.resources?.find((r: any) => r.resource_type === 'video')?.url ||
+                (course.video_links && course.video_links[0]) ||
+                ''
+              }
+              title={course.title}
+              className="w-full h-full"
+            />
+          </div>
+        </div>
+      )}
+
+      {/* Dynamic Resources Section (Replaces legacy static lists) */}
+      {course.resources && course.resources.length > 0 && (
+        <div className="bg-white rounded-[2.5rem] p-10 shadow-sm border border-slate-100">
+          <div className="flex items-center gap-6 mb-10">
+            <div className="w-12 h-12 bg-slate-100 rounded-xl flex items-center justify-center border border-slate-200 shadow-inner text-slate-400">
+              <BookOpen strokeWidth={2} className="w-6 h-6" />
+            </div>
+            <div>
+              <h3 className="text-xl font-bold text-slate-900 tracking-tight uppercase">Course Materials</h3>
+              <p className="text-[10px] text-slate-400 font-bold uppercase tracking-[0.2em] mt-1">Dynamic Resources</p>
+            </div>
+          </div>
+
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {course.video_links.map((link: string, index: number) => (
-              <div key={index} className="border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow">
-                <div className="flex items-center justify-between mb-2">
-                  <h3 className="font-medium text-gray-900">Lesson {index + 1}</h3>
-                  <span className="text-xs text-gray-500 bg-gray-100 px-2 py-1 rounded">
-                    {getVideoPlatform(link)}
-                  </span>
-                </div>
-                <div className="text-sm text-blue-600 mb-3 break-all">
-                  {link}
+            {course.resources.map((res: any) => (
+              <div key={res.id} className="p-6 bg-slate-50 rounded-2xl border border-slate-200/60 flex items-center justify-between group hover:border-blue-500/40 transition-all">
+                <div className="flex items-center gap-4 overflow-hidden">
+                  <div className="w-10 h-10 rounded-lg bg-white flex items-center justify-center text-slate-400 border border-slate-100 shrink-0 shadow-sm">
+                    {res.resource_type === 'video' ? <Play className="w-5 h-5 text-blue-500" /> : <BookOpen className="w-5 h-5 text-emerald-500" />}
+                  </div>
+                  <div className="overflow-hidden">
+                    <h4 className="font-bold text-slate-900 truncate text-sm" title={res.title}>{res.title}</h4>
+                    <p className="text-[9px] text-slate-400 font-bold uppercase tracking-wider mt-1">
+                      {res.resource_type} • {new Date(res.created_at).toLocaleDateString()}
+                    </p>
+                  </div>
                 </div>
                 <a
-                  href={link}
+                  href={res.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center px-3 py-2 bg-blue-600 text-white text-sm rounded-lg hover:bg-blue-700 transition-colors"
+                  className="px-4 py-2 bg-white text-slate-900 rounded-lg font-bold text-[9px] uppercase tracking-widest border border-slate-200 hover:bg-slate-900 hover:text-white transition-all shadow-sm"
                 >
-                  <Play className="w-4 h-4 mr-1" />
-                  Watch Video
+                  View Material
                 </a>
               </div>
             ))}
@@ -192,67 +226,20 @@ export default function StudentCoursePage() {
         </div>
       )}
 
-      {/* Learning Objectives */}
+      {/* Objectives Grid */}
       {course.learning_objectives && course.learning_objectives.length > 0 && (
-        <div className="bg-white rounded-lg shadow p-6">
-          <h2 className="text-2xl font-semibold text-gray-900 mb-4">What You'll Learn</h2>
-          <ul className="space-y-2">
+        <div className="bg-white rounded-[2.5rem] p-10 shadow-sm border border-slate-100">
+          <h2 className="text-xl font-bold text-slate-900 mb-8 uppercase tracking-tight">Objectives</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {course.learning_objectives.map((objective: string, index: number) => (
-              <li key={index} className="flex items-start">
-                <div className="w-2 h-2 bg-blue-600 rounded-full mt-2 mr-3 flex-shrink-0"></div>
-                <span className="text-gray-700">{objective}</span>
-              </li>
+              <div key={index} className="flex gap-4 p-5 bg-slate-50 rounded-2xl border border-slate-200/60 group hover:border-emerald-500/40 transition-all">
+                <div className="w-2 h-2 bg-emerald-500 rounded-full mt-2 shrink-0"></div>
+                <span className="text-slate-700 font-bold text-xs uppercase tracking-wide leading-relaxed">{objective}</span>
+              </div>
             ))}
-          </ul>
-        </div>
-      )}
-
-      {/* Prerequisites */}
-      {course.prerequisites && course.prerequisites.length > 0 && (
-        <div className="bg-white rounded-lg shadow p-6">
-          <h2 className="text-2xl font-semibold text-gray-900 mb-4">Prerequisites</h2>
-          <p className="text-gray-600 mb-4">Before taking this course, you should have:</p>
-          <ul className="space-y-2">
-            {course.prerequisites.map((prerequisite: string, index: number) => (
-              <li key={index} className="flex items-start">
-                <div className="w-2 h-2 bg-orange-500 rounded-full mt-2 mr-3 flex-shrink-0"></div>
-                <span className="text-gray-700">{prerequisite}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
-
-      {/* Instructor Information */}
-      {course.instructor && (
-        <div className="bg-white rounded-lg shadow p-6">
-          <h2 className="text-2xl font-semibold text-gray-900 mb-4">About Your Instructor</h2>
-          <div className="flex items-start space-x-4">
-            <div className="w-16 h-16 bg-gray-200 rounded-full flex items-center justify-center">
-              <span className="text-2xl text-gray-500">👨‍🏫</span>
-            </div>
-            <div className="flex-1">
-              <h3 className="text-lg font-semibold text-gray-900 mb-2">{course.instructor.name}</h3>
-              <p className="text-gray-600">{course.instructor.bio}</p>
-            </div>
           </div>
         </div>
       )}
-
-      {/* Course Actions */}
-      <div className="bg-white rounded-lg shadow p-6">
-        <div className="flex flex-col sm:flex-row gap-4">
-          <button className="flex-1 px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors font-medium">
-            Enroll in Course
-          </button>
-          <button className="flex-1 px-6 py-3 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors font-medium">
-            Add to Wishlist
-          </button>
-        </div>
-        <p className="text-sm text-gray-500 mt-4 text-center">
-          Join {course.max_students} other students in this course
-        </p>
-      </div>
     </div>
   )
 }
