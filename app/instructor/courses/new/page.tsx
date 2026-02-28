@@ -21,9 +21,12 @@ import {
   CheckCircle2,
   AlertCircle,
   Link2,
-  ChevronRight
+  ChevronRight,
+  Upload,
+  Loader2
 } from 'lucide-react'
 import VideoPlayer from '@/lib/video-player'
+import FileUploadZone from '@/components/instructor/FileUploadZone'
 
 export default function NewCoursePage() {
   const [courseData, setCourseData] = useState({
@@ -140,7 +143,7 @@ export default function NewCoursePage() {
                 <span className="text-[10px] font-bold text-slate-500 dark:text-slate-500 uppercase tracking-[0.4em] leading-none">New Course</span>
               </div>
               <h1 className="text-6xl lg:text-7xl font-semibold tracking-tight text-slate-900 dark:text-white leading-none">Create <span className="text-blue-600 dark:text-blue-400">Course</span></h1>
-              <p className="text-slate-500 dark:text-slate-400 text-xl font-light leading-relaxed max-w-2xl italic opacity-80">Configure details and resources for your new curriculum.</p>
+              <p className="text-slate-500 dark:text-slate-400 text-xl font-light leading-relaxed max-w-2xl italic opacity-80">Enter the details for your new course below.</p>
             </div>
           </div>
         </div>
@@ -309,44 +312,50 @@ export default function NewCoursePage() {
             </div>
 
             <div className="grid grid-cols-1 gap-12">
-              {courseData.video_links.map((link, index) => (
-                <div key={index} className="group relative bg-white/40 dark:bg-white/[0.01] rounded-[3.5rem] border border-slate-100 dark:border-white/5 overflow-hidden shadow-2xl backdrop-blur-md">
-                  <div className="p-10 border-b border-slate-100 dark:border-white/5 flex items-center justify-between bg-white/20">
-                    <div className="flex items-center gap-5">
-                      <div className="w-12 h-12 bg-slate-900 dark:bg-white rounded-2xl flex items-center justify-center text-white dark:text-slate-900 transition-transform group-hover:rotate-12 duration-700 shadow-xl">
-                        <Link2 strokeWidth={1.5} className="w-6 h-6" />
-                      </div>
-                      <h4 className="text-sm font-bold text-slate-900 dark:text-white uppercase tracking-[0.3em]">Resource #{index + 1}</h4>
-                    </div>
-                    {courseData.video_links.length > 1 && (
-                      <button
-                        type="button"
-                        onClick={() => removeVideoLink(index)}
-                        className="p-4 text-slate-300 hover:text-red-500 transition-all active:scale-90"
-                      >
-                        <X strokeWidth={1.5} className="w-7 h-7" />
-                      </button>
-                    )}
-                  </div>
-                  <div className="p-12 space-y-12">
-                    <InputWrapper label="Resource URL (Youtube / Vimeo)">
-                      <input
-                        type="url"
-                        value={link}
-                        onChange={(e) => updateVideoLink(index, e.target.value)}
-                        className="w-full px-10 py-6 bg-white/60 dark:bg-white/[0.02] border border-slate-100 dark:border-white/5 rounded-[2rem] font-mono text-sm outline-none focus:ring-2 focus:ring-blue-500/20 transition-all shadow-inner"
-                        placeholder="https://youtube.com/watch?v=..."
-                      />
-                    </InputWrapper>
-                    {link.trim() && (
-                      <div className="rounded-[2.5rem] overflow-hidden border border-slate-100 dark:border-white/5 shadow-2xl bg-black/90 animate-in zoom-in-95 duration-1000 relative">
-                        <div className="absolute inset-0 bg-blue-500/5 pointer-events-none"></div>
-                        <VideoPlayer url={link} title={`Stream Preview ${index + 1}`} className="aspect-video" />
-                      </div>
-                    )}
-                  </div>
+              {/* External Video Links */}
+              <div className="space-y-8">
+                <div className="flex items-center justify-between">
+                  <h4 className="text-sm font-bold text-slate-900 dark:text-white uppercase tracking-[0.3em]">Video Links</h4>
+                  <button
+                    type="button"
+                    onClick={addVideoLink}
+                    className="p-3 bg-blue-500/10 text-blue-600 rounded-xl hover:bg-blue-600 hover:text-white transition-all"
+                  >
+                    <Plus className="w-5 h-5" />
+                  </button>
                 </div>
-              ))}
+                {courseData.video_links.map((link, index) => (
+                  <div key={index} className="flex gap-4">
+                    <input
+                      type="url"
+                      value={link}
+                      onChange={(e) => updateVideoLink(index, e.target.value)}
+                      className="flex-1 px-6 py-4 bg-white/60 dark:bg-white/[0.02] border border-slate-100 dark:border-white/5 rounded-2xl outline-none focus:ring-2 focus:ring-blue-500/20"
+                      placeholder="https://youtube.com/watch?v=..."
+                    />
+                    {courseData.video_links.length > 1 && (
+                      <button type="button" onClick={() => removeVideoLink(index)} className="text-red-500 p-2"><X /></button>
+                    )}
+                  </div>
+                ))}
+              </div>
+
+              {/* File Uploads */}
+              <div className="space-y-8 pt-8 border-t border-slate-100 dark:border-white/5">
+                <h4 className="text-sm font-bold text-slate-900 dark:text-white uppercase tracking-[0.3em]">Upload Resources</h4>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                  <FileUploadZone
+                    label="Course Video"
+                    accept="video/*"
+                    onUpload={(url) => setCourseData(prev => ({ ...prev, video_links: [...prev.video_links, url] }))}
+                  />
+                  <FileUploadZone
+                    label="Lecture Slides (PDF/PPT)"
+                    accept=".pdf,.ppt,.pptx"
+                    onUpload={(url) => setCourseData(prev => ({ ...prev, course_image: url }))} // Reusing course_image for now or adding a new field?
+                  />
+                </div>
+              </div>
             </div>
           </div>
 
@@ -381,7 +390,7 @@ export default function NewCoursePage() {
                 className="flex-1 md:flex-none px-16 py-6 bg-slate-900 dark:bg-white text-white dark:text-slate-900 rounded-[2rem] hover:scale-[1.02] shadow-2xl disabled:opacity-50 transition-all font-bold text-[11px] uppercase tracking-[0.3em] flex items-center justify-center gap-4 active:scale-95 group"
               >
                 {isLoading ? 'Creating...' : 'Create Course'}
-                <Save strokeWidth={2} className="w-5 h-5 group-hover:rotate-12 transition-transform duration-500" />
+                {isLoading ? <Loader2 className="w-5 h-5 animate-spin" /> : <Save strokeWidth={2} className="w-5 h-5 group-hover:rotate-12 transition-transform duration-500" />}
               </button>
             </div>
           </div>

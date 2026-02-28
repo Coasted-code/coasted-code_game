@@ -6,10 +6,11 @@ import {
     FileText,
     Upload,
     CheckCircle,
-    AlertCircle,
     ArrowLeft,
-    Calendar
+    Calendar,
+    Loader2
 } from 'lucide-react'
+import FileUploadZone from '@/components/instructor/FileUploadZone'
 
 export default function SubmitReportPage() {
     const router = useRouter()
@@ -39,12 +40,8 @@ export default function SubmitReportPage() {
 
             const { id: instructorId } = JSON.parse(instructorData)
 
-            // Upload PDF first if exists (mocking s3/storage upload for now)
-            let pdfUrl = null
-            if (pdfFile) {
-                // In real app: upload to Supabase storage here
-                pdfUrl = `https://storage.example.com/${pdfFile.name}`
-            }
+            // pdfUrl will be set via FileUploadZone callback
+            const pdfUrl = (reportData as any).pdfUrl || null
 
             const response = await fetch('/api/instructor/reports', {
                 method: 'POST',
@@ -132,8 +129,8 @@ export default function SubmitReportPage() {
                                             type="button"
                                             onClick={() => setReportData({ ...reportData, studentEngagementRating: rating })}
                                             className={`w-12 h-12 rounded-xl font-bold text-lg transition-all ${reportData.studentEngagementRating === rating
-                                                    ? 'bg-blue-600 text-white shadow-lg shadow-blue-600/30 scale-110'
-                                                    : 'bg-slate-100 dark:bg-white/10 text-slate-400 hover:bg-slate-200 dark:hover:bg-white/20'
+                                                ? 'bg-blue-600 text-white shadow-lg shadow-blue-600/30 scale-110'
+                                                : 'bg-slate-100 dark:bg-white/10 text-slate-400 hover:bg-slate-200 dark:hover:bg-white/20'
                                                 }`}
                                         >
                                             {rating}
@@ -177,25 +174,12 @@ export default function SubmitReportPage() {
                         </div>
 
                         <div className="pt-6 border-t border-slate-100 dark:border-white/5">
-                            <label className="text-xs font-bold text-slate-500 uppercase tracking-widest mb-4 block">Attachment (Optional)</label>
-                            <div className="border-2 border-dashed border-slate-200 dark:border-white/10 rounded-3xl p-8 text-center hover:bg-slate-50 dark:hover:bg-white/[0.02] transition-colors cursor-pointer relative">
-                                <input
-                                    type="file"
-                                    accept="application/pdf"
-                                    onChange={e => setPdfFile(e.target.files?.[0] || null)}
-                                    className="absolute inset-0 opacity-0 cursor-pointer"
-                                />
-                                <div className="flex flex-col items-center gap-3">
-                                    <div className="w-12 h-12 bg-slate-100 dark:bg-white/5 rounded-full flex items-center justify-center text-slate-400">
-                                        <Upload className="w-5 h-5" />
-                                    </div>
-                                    {pdfFile ? (
-                                        <span className="font-bold text-blue-600">{pdfFile.name}</span>
-                                    ) : (
-                                        <span className="font-medium text-slate-500">Drop PDF report or click to browse</span>
-                                    )}
-                                </div>
-                            </div>
+                            <FileUploadZone
+                                label="Attachment (Optional PDF)"
+                                accept="application/pdf"
+                                folder="reports"
+                                onUpload={(url) => setReportData(prev => ({ ...prev, pdfUrl: url }))}
+                            />
                         </div>
 
                     </div>

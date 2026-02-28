@@ -138,7 +138,7 @@ export default function InstructorLayout({
               <span className="font-bold text-lg text-slate-900 dark:text-white leading-none">
                 Instructor
               </span>
-              <span className="text-[10px] font-bold text-blue-500 uppercase tracking-widest mt-1">Portal</span>
+              <span className="text-[10px] font-bold text-blue-500 uppercase tracking-widest mt-1">Dashboard</span>
             </div>
           </div>
         </div>

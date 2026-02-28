@@ -153,7 +153,7 @@ export default function InstructorDashboard() {
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-blue-500"></span>
               </span>
-              <span className="text-xs font-bold text-blue-600 dark:text-blue-400 uppercase tracking-widest">Instructor Portal Active</span>
+              <span className="text-xs font-bold text-blue-600 dark:text-blue-400 uppercase tracking-widest">Instructor Dashboard Active</span>
             </div>
             <div>
               <h1 className="text-5xl lg:text-7xl font-bold text-slate-900 dark:text-white tracking-tight leading-[1.1]">
@@ -163,7 +163,7 @@ export default function InstructorDashboard() {
                 </span>
               </h1>
               <p className="text-lg lg:text-xl text-slate-500 dark:text-slate-400 mt-6 font-light max-w-2xl leading-relaxed">
-                Your dashboard is ready. You have <span className="font-semibold text-slate-900 dark:text-white">{stats.upcomingClasses} classes</span> scheduled for today.
+                Your dashboard is ready. You have <span className="font-semibold text-slate-900 dark:text-white">{stats.upcomingClasses} classes</span> scheduled.
               </p>
             </div>
           </div>
@@ -425,7 +425,7 @@ export default function InstructorDashboard() {
                 </div>
                 <h3 className="text-2xl font-bold text-white mb-3">Messages</h3>
                 <p className="text-blue-100 text-sm mb-8 leading-relaxed font-medium">
-                  Direct communication channels with students and guardians.
+                  Chat with students and parents.
                 </p>
                 <button
                   onClick={() => router.push('/instructor/messages')}

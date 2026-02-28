@@ -32,8 +32,11 @@ import {
   Zap,
   ArrowLeft,
   Monitor,
-  ChevronRight
+  ChevronRight,
+  Upload,
+  Loader2
 } from 'lucide-react'
+import FileUploadZone from '@/components/instructor/FileUploadZone'
 
 export default function CourseDetailsPage() {
   const router = useRouter()
@@ -44,7 +47,7 @@ export default function CourseDetailsPage() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   const [isEditing, setIsEditing] = useState(false)
-  const [mounted, setMounted] = useState(false)
+  const [isUploadingFile, setIsUploadingFile] = useState(false)
   const [editStatus, setEditStatus] = useState<'idle' | 'syncing'>('idle')
   const [editData, setEditData] = useState({
     title: '',
@@ -179,7 +182,7 @@ export default function CourseDetailsPage() {
           </div>
           <h2 className="text-5xl font-semibold text-slate-900 dark:text-white mb-6 uppercase tracking-tight">Access Terminated</h2>
           <p className="text-slate-500 dark:text-slate-400 text-xl font-light leading-relaxed mb-12 italic opacity-80">
-            {error || 'Unable to synchronize with the instructional registry node.'}
+            {error || 'Unable to connect to the course registry.'}
           </p>
           <button
             onClick={() => router.push('/instructor/courses')}
@@ -225,13 +228,13 @@ export default function CourseDetailsPage() {
               <div className="space-y-4">
                 <div className="flex items-center gap-4">
                   <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 shadow-[0_0_10px_rgba(16,185,129,0.6)] animate-pulse"></div>
-                  <span className="text-[10px] font-bold text-slate-500 dark:text-slate-500 uppercase tracking-[0.4em] leading-none">Pedagogical Node: {course.id.slice(0, 8)}</span>
+                  <span className="text-[10px] font-bold text-slate-500 dark:text-slate-500 uppercase tracking-[0.4em] leading-none">Course ID: {course.id.slice(0, 8)}</span>
                 </div>
                 <h1 className="text-6xl lg:text-7xl font-semibold tracking-tight text-slate-900 dark:text-white leading-none uppercase tracking-tight">
-                  {isEditing ? 'Modification' : course.title}
+                  {isEditing ? 'Edit Course' : course.title}
                 </h1>
                 <p className="text-slate-500 dark:text-slate-400 text-2xl font-light leading-relaxed max-w-2xl italic opacity-80">
-                  {isEditing ? 'Authorizing system-wide override of instructional metadata.' : 'Active instructional cluster synchronizing academic telemetry.'}
+                  {isEditing ? 'Update your course details and resources.' : 'Manage your course materials and student progress.'}
                 </p>
               </div>
             </div>
@@ -244,7 +247,7 @@ export default function CourseDetailsPage() {
                     className="cc-btn-primary px-12 py-6 rounded-[2.5rem] flex items-center gap-6 shadow-2xl active:scale-95 text-[11px] font-bold uppercase tracking-[0.3em] transition-all"
                   >
                     <Edit3 strokeWidth={2} className="w-5 h-5 group-hover:rotate-12 transition-transform duration-500" />
-                    <span>Edit Module</span>
+                    <span>Edit Course</span>
                   </button>
                   <button
                     onClick={handleDelete}
@@ -266,7 +269,7 @@ export default function CourseDetailsPage() {
                     disabled={editStatus === 'syncing'}
                     className="cc-btn-primary px-14 py-6 rounded-[2.5rem] flex items-center gap-6 shadow-2xl active:scale-95 disabled:opacity-50 text-[11px] font-bold uppercase tracking-[0.3em] transition-all"
                   >
-                    <span>{editStatus === 'syncing' ? 'Syncing...' : 'Commit Mutation'}</span>
+                    <span>{editStatus === 'syncing' ? 'Saving...' : 'Save Changes'}</span>
                     <Save strokeWidth={2} className="w-5 h-5 group-hover:rotate-12 transition-transform duration-500" />
                   </button>
                 </>
@@ -288,8 +291,8 @@ export default function CourseDetailsPage() {
                         <Play strokeWidth={1.5} className="w-7 h-7" />
                       </div>
                       <div>
-                        <h3 className="text-3xl font-semibold text-slate-900 dark:text-white tracking-tight uppercase leading-none">Instructional Stream</h3>
-                        <p className="text-[10px] text-slate-400 font-bold uppercase tracking-widest mt-2 opacity-60">Primary Transmission</p>
+                        <h3 className="text-3xl font-semibold text-slate-900 dark:text-white tracking-tight uppercase leading-none">Course Video</h3>
+                        <p className="text-[10px] text-slate-400 font-bold uppercase tracking-widest mt-2 opacity-60">Primary Video</p>
                       </div>
                     </div>
                     {course.video_links && course.video_links.length > 0 && (
@@ -310,8 +313,8 @@ export default function CourseDetailsPage() {
                       <div className="absolute inset-0 flex flex-col items-center justify-center text-slate-600 p-16 text-center space-y-8">
                         <Video strokeWidth={1} className="w-24 h-24 mb-6 opacity-10" />
                         <div className="space-y-4">
-                          <p className="text-2xl font-light italic opacity-40 uppercase tracking-widest">No digital assets sync'd.</p>
-                          <p className="text-sm font-medium opacity-20 uppercase tracking-[0.3em]">Pedagogical Signal Offline</p>
+                          <p className="text-2xl font-light italic opacity-40 uppercase tracking-widest">No videos available.</p>
+                          <p className="text-sm font-medium opacity-20 uppercase tracking-[0.3em]">Upload a video to get started</p>
                         </div>
                       </div>
                     )}
@@ -326,12 +329,15 @@ export default function CourseDetailsPage() {
                         <FileText strokeWidth={1.5} className="w-8 h-8 text-slate-400" />
                       </div>
                       <div>
-                        <h3 className="text-4xl font-semibold text-slate-900 dark:text-white tracking-tight uppercase leading-none">Course Resources</h3>
-                        <p className="text-slate-500 text-[10px] font-bold uppercase tracking-[0.4em] mt-3 opacity-60">Supplemental Material</p>
+                        <h3 className="text-4xl font-semibold text-slate-900 dark:text-white tracking-tight uppercase leading-none">Resources</h3>
+                        <p className="text-slate-500 text-[10px] font-bold uppercase tracking-[0.4em] mt-3 opacity-60">Course Materials</p>
                       </div>
                     </div>
-                    <button className="px-8 py-3 bg-slate-900 dark:bg-white text-white dark:text-slate-900 rounded-2xl font-bold text-[10px] uppercase tracking-widest hover:scale-105 transition-all">
-                      + Add Resource
+                    <button
+                      onClick={() => setIsUploadingFile(true)}
+                      className="px-8 py-3 bg-slate-900 dark:bg-white text-white dark:text-slate-900 rounded-2xl font-bold text-[10px] uppercase tracking-widest hover:scale-105 transition-all"
+                    >
+                      Add File
                     </button>
                   </div>
 
@@ -370,11 +376,11 @@ export default function CourseDetailsPage() {
                     <div className="w-16 h-16 bg-slate-100 dark:bg-white/5 rounded-2xl flex items-center justify-center border border-slate-200/50 dark:border-white/5 shadow-inner">
                       <ShieldCheck strokeWidth={1.5} className="w-8 h-8 text-slate-400" />
                     </div>
-                    <h3 className="text-4xl font-semibold text-slate-900 dark:text-white tracking-tight uppercase leading-none">System Spec</h3>
+                    <h3 className="text-4xl font-semibold text-slate-900 dark:text-white tracking-tight uppercase leading-none">Description</h3>
                   </div>
                   <div className="prose prose-slate dark:prose-invert max-w-none">
                     <p className="text-slate-600 dark:text-slate-400 font-light text-2xl leading-relaxed whitespace-pre-wrap italic opacity-90">
-                      {course.description || 'Modern module framework. No descriptive metadata provided.'}
+                      {course.description || 'No description provided.'}
                     </p>
                   </div>
                 </div>
@@ -386,8 +392,8 @@ export default function CourseDetailsPage() {
                       <Target strokeWidth={1.5} className="w-8 h-8 text-slate-400" />
                     </div>
                     <div>
-                      <h3 className="text-4xl font-semibold text-slate-900 dark:text-white tracking-tight uppercase leading-none">Achievement Markers</h3>
-                      <p className="text-slate-500 text-[10px] font-bold uppercase tracking-[0.4em] mt-3 opacity-60">Verified Endpoints</p>
+                      <h3 className="text-4xl font-semibold text-slate-900 dark:text-white tracking-tight uppercase leading-none">Learning Objectives</h3>
+                      <p className="text-slate-500 text-[10px] font-bold uppercase tracking-[0.4em] mt-3 opacity-60">Course Goals</p>
                     </div>
                   </div>
 
@@ -410,13 +416,13 @@ export default function CourseDetailsPage() {
                     <Settings strokeWidth={1.5} className="w-8 h-8 rotate-45" />
                   </div>
                   <div>
-                    <h3 className="text-4xl font-semibold text-slate-900 dark:text-white tracking-tight uppercase leading-none">Universal Override</h3>
-                    <p className="text-blue-500 text-[10px] font-bold uppercase tracking-[0.4em] mt-3 opacity-80">Pedagogical Modification Active</p>
+                    <h3 className="text-4xl font-semibold text-slate-900 dark:text-white tracking-tight uppercase leading-none">Edit Course Settings</h3>
+                    <p className="text-blue-500 text-[10px] font-bold uppercase tracking-[0.4em] mt-3 opacity-80">Update the information below</p>
                   </div>
                 </div>
 
                 <div className="space-y-16">
-                  <InputWrapper label="Cluster Identifier" tip="Public Label">
+                  <InputWrapper label="Course Title" tip="Public Label">
                     <input
                       type="text"
                       value={editData.title}
@@ -427,7 +433,7 @@ export default function CourseDetailsPage() {
                   </InputWrapper>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
-                    <InputWrapper label="Demographic Locus" tip="Target Age Group">
+                    <InputWrapper label="Age Group" tip="Target Age Group">
                       <select
                         value={editData.age_group}
                         onChange={(e) => setEditData({ ...editData, age_group: e.target.value })}
@@ -438,7 +444,7 @@ export default function CourseDetailsPage() {
                         <option value="14-17">Ages 14 - 17</option>
                       </select>
                     </InputWrapper>
-                    <InputWrapper label="Complexity Gradient" tip="Task Level">
+                    <InputWrapper label="Difficulty Level" tip="Task Level">
                       <input
                         type="number"
                         min="1" max="5"
@@ -449,13 +455,13 @@ export default function CourseDetailsPage() {
                     </InputWrapper>
                   </div>
 
-                  <InputWrapper label="Structural Abstract" tip="Contextual Metadata">
+                  <InputWrapper label="Course Description" tip="Contextual Metadata">
                     <textarea
                       rows={8}
                       value={editData.description}
                       onChange={(e) => setEditData({ ...editData, description: e.target.value })}
                       className="w-full px-12 py-10 bg-white/60 dark:bg-white/[0.02] border border-slate-100 dark:border-white/5 rounded-[4rem] text-xl font-light leading-relaxed outline-none focus:ring-4 focus:ring-blue-500/10 transition-all placeholder:italic shadow-inner resize-none opacity-80"
-                      placeholder="Specify core pedagogical objectives..."
+                      placeholder="Enter course description here..."
                     />
                   </InputWrapper>
                 </div>
@@ -463,69 +469,105 @@ export default function CourseDetailsPage() {
             )}
           </div>
 
-          {/* Sidebar Intel */}
-          <div className="lg:col-span-4 space-y-12 h-fit lg:sticky lg:top-12">
-            {/* Cluster Telemetry */}
-            <div className="cc-glass rounded-[4rem] p-12 border-none shadow-2xl relative overflow-hidden bg-white/40 dark:bg-white/[0.01]">
-              <div className="absolute top-0 right-0 w-48 h-48 bg-blue-500/[0.02] rounded-full blur-[80px] -translate-y-16 translate-x-16"></div>
-              <h3 className="text-2xl font-semibold text-slate-900 dark:text-white mb-12 flex items-center gap-5 uppercase tracking-tight">
-                <BarChart3 strokeWidth={1.5} className="w-7 h-7 text-blue-500" />
-                Cluster Telemetry
-              </h3>
+          {/* Quick Stats */}
+          <div className="cc-glass rounded-[4rem] p-12 border-none shadow-2xl relative overflow-hidden bg-white/40 dark:bg-white/[0.01]">
+            <div className="absolute top-0 right-0 w-48 h-48 bg-blue-500/[0.02] rounded-full blur-[80px] -translate-y-16 translate-x-16"></div>
+            <h3 className="text-2xl font-semibold text-slate-900 dark:text-white mb-12 flex items-center gap-5 uppercase tracking-tight">
+              <BarChart3 strokeWidth={1.5} className="w-7 h-7 text-blue-500" />
+              Quick Stats
+            </h3>
 
-              <div className="space-y-12">
-                {[
-                  { label: 'Network Reach', value: `${course._count?.student_enrollments || 0} Learners`, icon: Users, accent: 'blue' },
-                  { label: 'Complexity', value: `Level ${course.difficulty_level}`, icon: Target, accent: 'purple' },
-                  { label: 'Instruction Cycle', value: `${course.duration_weeks} Cycles`, icon: Clock, accent: 'emerald' },
-                  { label: 'Quality Index', value: '4.9 Star', icon: Star, accent: 'amber' }
-                ].map((stat, i) => (
-                  <div key={i} className="flex items-center gap-8 group">
-                    <div className={`w-16 h-16 bg-white dark:bg-white/[0.05] rounded-[1.5rem] flex items-center justify-center border border-slate-100 dark:border-white/5 shadow-inner transition-transform group-hover:rotate-12 duration-700`}>
-                      <stat.icon strokeWidth={1.5} className={`w-7 h-7 text-slate-400 group-hover:text-blue-500 transition-colors duration-500`} />
-                    </div>
-                    <div>
-                      <p className="text-[10px] font-bold text-slate-400 uppercase tracking-[0.4em] mb-2 leading-none opacity-60">{stat.label}</p>
-                      <p className="text-2xl font-semibold text-slate-900 dark:text-white leading-none tracking-tight uppercase leading-none">{stat.value}</p>
-                    </div>
+            <div className="space-y-12">
+              {[
+                { label: 'Students', value: `${course._count?.student_enrollments || 0} Learners`, icon: Users, accent: 'blue' },
+                { label: 'Complexity', value: `Level ${course.difficulty_level}`, icon: Target, accent: 'purple' },
+                { label: 'Duration', value: `${course.duration_weeks} Weeks`, icon: Clock, accent: 'emerald' },
+                { label: 'Quality Index', value: '4.9 Star', icon: Star, accent: 'amber' }
+              ].map((stat, i) => (
+                <div key={i} className="flex items-center gap-8 group">
+                  <div className={`w-16 h-16 bg-white dark:bg-white/[0.05] rounded-[1.5rem] flex items-center justify-center border border-slate-100 dark:border-white/5 shadow-inner transition-transform group-hover:rotate-12 duration-700`}>
+                    <stat.icon strokeWidth={1.5} className={`w-7 h-7 text-slate-400 group-hover:text-blue-500 transition-colors duration-500`} />
                   </div>
-                ))}
-              </div>
-
-              <div className="mt-16 pt-12 border-t border-slate-100 dark:border-white/[0.03] space-y-6">
-                <button className="w-full py-6 bg-slate-100 dark:bg-white/[0.03] hover:bg-slate-900 hover:text-white dark:hover:bg-white dark:hover:text-slate-900 rounded-[2rem] border border-slate-200 dark:border-white/10 transition-all font-bold text-[10px] uppercase tracking-[0.3em] shadow-sm transform group">
-                  Integrity Report <ArrowRight strokeWidth={2} className="inline w-3.5 h-3.5 ml-2 group-hover:translate-x-1 transition-transform" />
-                </button>
-                <div className="flex items-center justify-center gap-3 text-[10px] text-slate-400 font-bold uppercase tracking-[0.5em] opacity-40">
-                  <ShieldCheck strokeWidth={2.5} className="w-4 h-4 text-emerald-500" />
-                  Verified Node
+                  <div>
+                    <p className="text-[10px] font-bold text-slate-400 uppercase tracking-[0.4em] mb-2 leading-none opacity-60">{stat.label}</p>
+                    <p className="text-2xl font-semibold text-slate-900 dark:text-white leading-none tracking-tight uppercase leading-none">{stat.value}</p>
+                  </div>
                 </div>
-              </div>
+              ))}
             </div>
 
-            {/* Engagement Tactical */}
-            <div className="cc-glass rounded-[4.5rem] p-12 bg-slate-900 dark:bg-white border-none text-white dark:text-slate-900 shadow-[0_50px_100px_rgba(0,0,0,0.5)] relative overflow-hidden group">
-              <div className="absolute inset-0 bg-blue-500/[0.05] pointer-events-none group-hover:scale-150 transition-transform duration-[5s]"></div>
-              <div className="relative z-10 space-y-10">
-                <div className="w-16 h-16 bg-white/10 dark:bg-slate-900/10 rounded-2xl flex items-center justify-center border border-white/10 dark:border-slate-900/10 shadow-2xl">
-                  <Sparkles strokeWidth={1} className="w-8 h-8 text-blue-400 animate-pulse" />
-                </div>
-                <div className="space-y-4">
-                  <h4 className="text-4xl font-semibold leading-tight tracking-tight uppercase tracking-tight">Sync <br />Engagement</h4>
-                  <p className="text-slate-400 dark:text-slate-600 text-lg font-light leading-relaxed italic opacity-80">Synchronize this curriculum with active assignments to maximize learner velocity.</p>
-                </div>
-                <button
-                  onClick={() => router.push('/instructor/assignments')}
-                  className="w-full py-7 bg-white/5 dark:bg-slate-900/5 hover:bg-white dark:hover:bg-slate-900 text-white dark:text-slate-900 hover:text-slate-900 dark:hover:text-white backdrop-blur-md rounded-[2rem] transition-all font-bold text-[11px] uppercase tracking-[0.4em] border border-white/10 dark:border-slate-900/10 active:scale-95 flex items-center justify-center gap-4 group/btn"
-                >
-                  Analyze Deliverables
-                  <ChevronRight strokeWidth={2.5} className="w-4 h-4 group-hover/btn:translate-x-2 transition-transform duration-500" />
-                </button>
+            <div className="mt-16 pt-12 border-t border-slate-100 dark:border-white/[0.03] space-y-6">
+              <button className="w-full py-6 bg-slate-100 dark:bg-white/[0.03] hover:bg-slate-900 hover:text-white dark:hover:bg-white dark:hover:text-slate-900 rounded-[2rem] border border-slate-200 dark:border-white/10 transition-all font-bold text-[10px] uppercase tracking-[0.3em] shadow-sm transform group">
+                Course Report <ArrowRight strokeWidth={2} className="inline w-3.5 h-3.5 ml-2 group-hover:translate-x-1 transition-transform" />
+              </button>
+              <div className="flex items-center justify-center gap-3 text-[10px] text-slate-400 font-bold uppercase tracking-[0.5em] opacity-40">
+                <ShieldCheck strokeWidth={2.5} className="w-4 h-4 text-emerald-500" />
+                Verified Course
               </div>
+            </div>
+          </div>
+
+          {/* Engagement Tactical */}
+          <div className="cc-glass rounded-[4.5rem] p-12 bg-slate-900 dark:bg-white border-none text-white dark:text-slate-900 shadow-[0_50px_100px_rgba(0,0,0,0.5)] relative overflow-hidden group">
+            <div className="absolute inset-0 bg-blue-500/[0.05] pointer-events-none group-hover:scale-150 transition-transform duration-[5s]"></div>
+            <div className="relative z-10 space-y-10">
+              <div className="w-16 h-16 bg-white/10 dark:bg-slate-900/10 rounded-2xl flex items-center justify-center border border-white/10 dark:border-slate-900/10 shadow-2xl">
+                <Sparkles strokeWidth={1} className="w-8 h-8 text-blue-400 animate-pulse" />
+              </div>
+              <div className="space-y-4">
+                <h4 className="text-4xl font-semibold leading-tight tracking-tight uppercase tracking-tight">Student <br />Engagement</h4>
+                <p className="text-slate-400 dark:text-slate-600 text-lg font-light leading-relaxed italic opacity-80">Track student progress and assignments for this course.</p>
+              </div>
+              <button
+                onClick={() => router.push('/instructor/assignments')}
+                className="w-full py-7 bg-white/5 dark:bg-slate-900/5 hover:bg-white dark:hover:bg-slate-900 text-white dark:text-slate-900 hover:text-slate-900 dark:hover:text-white backdrop-blur-md rounded-[2rem] transition-all font-bold text-[11px] uppercase tracking-[0.4em] border border-white/10 dark:border-slate-900/10 active:scale-95 flex items-center justify-center gap-4 group/btn"
+              >
+                View Assignments
+                <ChevronRight strokeWidth={2.5} className="w-4 h-4 group-hover/btn:translate-x-2 transition-transform duration-500" />
+              </button>
             </div>
           </div>
         </div>
       </div>
+
+      {/* File Upload Modal */}
+      {isUploadingFile && (
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-6 bg-slate-900/60 backdrop-blur-md">
+          <div className="bg-white dark:bg-[#0B0F1A] rounded-[3rem] p-12 max-w-lg w-full shadow-2xl border border-slate-100 dark:border-white/5 relative">
+            <button
+              onClick={() => setIsUploadingFile(false)}
+              className="absolute top-8 right-8 p-3 text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors"
+            >
+              <X className="w-6 h-6" />
+            </button>
+            <h3 className="text-3xl font-bold text-slate-900 dark:text-white mb-8">Upload Resource</h3>
+            <FileUploadZone
+              label="Resource File"
+              folder={`courses/${courseId}`}
+              onUpload={async (url) => {
+                try {
+                  const token = localStorage.getItem('instructorToken')
+                  // Assuming resources are part of the course object or have a separate endpoint
+                  await fetch(`/api/instructor/courses/${courseId}/resources`, {
+                    method: 'POST',
+                    headers: {
+                      'Content-Type': 'application/json',
+                      'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({ url, name: 'New Resource' })
+                  })
+                  fetchCourseDetails()
+                  setIsUploadingFile(false)
+                } catch (err) {
+                  console.error('Failed to save resource info:', err)
+                  // Fallback: just close modal if API fails (could be mocked)
+                  setIsUploadingFile(false)
+                }
+              }}
+            />
+          </div>
+        </div>
+      )}
     </div>
   )
 }

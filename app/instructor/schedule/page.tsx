@@ -22,12 +22,13 @@ import {
   Target,
   ArrowRight,
   Monitor,
-  Trash2,
   ArrowLeft,
   CalendarDays,
-  FileText
+  FileText,
+  Upload
 } from 'lucide-react'
 import { useRouter } from 'next/navigation'
+import FileUploadZone from '@/components/instructor/FileUploadZone'
 
 export default function SchedulePage() {
   const router = useRouter()
@@ -57,7 +58,7 @@ export default function SchedulePage() {
   // Report State
   const [showReportModal, setShowReportModal] = useState(false)
   const [reportingEventId, setReportingEventId] = useState<string | null>(null)
-  const [pdfFile, setPdfFile] = useState<File | null>(null)
+  const [pdfUrl, setPdfUrl] = useState<string | null>(null)
   const [reportData, setReportData] = useState({
     attendanceCount: 0,
     topicsCovered: '',
@@ -162,7 +163,7 @@ export default function SchedulePage() {
       recommendations: '',
       nextSteps: ''
     })
-    setPdfFile(null)
+    setPdfUrl(null)
     setShowReportModal(true)
   }
 
@@ -187,7 +188,7 @@ export default function SchedulePage() {
           classId: reportingEventId,
           instructorId,
           ...reportData,
-          pdfUrl: pdfFile ? `https://fake-url.com/${pdfFile.name}` : null // Placeholder until storage logic
+          pdfUrl: pdfUrl
         })
       })
 
@@ -636,19 +637,11 @@ export default function SchedulePage() {
 
               <div className="space-y-3">
                 <label className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest">Upload PDF Report</label>
-                <div className="relative">
-                  <input
-                    type="file"
-                    accept=".pdf"
-                    onChange={(e) => setPdfFile(e.target.files?.[0] || null)}
-                    className="w-full px-6 py-4 bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-2xl font-medium file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100 dark:file:bg-white/10 dark:file:text-white"
-                  />
-                  {pdfFile && (
-                    <div className="absolute top-1/2 right-4 -translate-y-1/2 text-emerald-500 flex items-center gap-1 text-xs font-bold">
-                      <ShieldCheck className="w-4 h-4" /> Ready
-                    </div>
-                  )}
-                </div>
+                <FileUploadZone
+                  label="Class Report PDF"
+                  folder={`reports/${reportingEventId}`}
+                  onUpload={(url) => setPdfUrl(url)}
+                />
               </div>
             </form>
 
