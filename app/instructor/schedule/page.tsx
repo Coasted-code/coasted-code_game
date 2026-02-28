@@ -25,7 +25,9 @@ import {
   ArrowLeft,
   CalendarDays,
   FileText,
-  Upload
+  Upload,
+  Trash2,
+  CheckCircle
 } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 import FileUploadZone from '@/components/instructor/FileUploadZone'
