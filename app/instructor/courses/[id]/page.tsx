@@ -247,103 +247,133 @@ export default function CourseDetailsPage() {
   )
 
   return (
-    <div className="min-h-screen p-8 lg:p-12 pb-40 space-y-20 relative overflow-hidden transition-colors duration-700 font-plus-jakarta">
-      {/* Background Decor */}
+    <div className="min-h-screen bg-slate-50 dark:bg-[#0B0F1A] pb-40 relative overflow-hidden transition-colors duration-700 font-plus-jakarta">
+      {/* Background Decor - More Subtle */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-[5%] right-[5%] w-[800px] h-[800px] bg-blue-500/[0.02] rounded-full blur-[140px]"></div>
-        <div className="absolute bottom-[5%] left-[5%] w-[600px] h-[600px] bg-purple-500/[0.02] rounded-full blur-[140px]"></div>
+        <div className="absolute top-[-10%] right-[-10%] w-[1000px] h-[1000px] bg-blue-500/[0.03] rounded-full blur-[150px]"></div>
+        <div className="absolute bottom-[20%] left-[-5%] w-[800px] h-[800px] bg-indigo-500/[0.02] rounded-full blur-[150px]"></div>
       </div>
 
-      <div className="relative z-10 max-w-7xl mx-auto space-y-20">
-        {/* Header Section */}
-        <div className="cc-glass rounded-[4rem] p-12 lg:p-20 border-none shadow-2xl relative overflow-hidden group bg-white/40 dark:bg-white/[0.01]">
-          <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-blue-500/[0.02] dark:bg-blue-400/[0.01] rounded-full blur-[120px] -translate-y-1/2 translate-x-1/2"></div>
-          <div className="flex flex-col md:flex-row items-center justify-between gap-16 relative z-10">
-            <div className="flex items-center gap-12">
-              <button
-                onClick={() => router.push('/instructor/courses')}
-                className="p-5 bg-white/60 dark:bg-white/[0.03] hover:bg-slate-900 hover:text-white dark:hover:bg-white dark:hover:text-slate-900 rounded-[2rem] transition-all text-slate-400 border border-slate-100 dark:border-white/5 shadow-sm active:scale-90"
-              >
-                <ArrowLeft strokeWidth={1.5} className="w-7 h-7" />
-              </button>
-              <div className="space-y-4">
-                <div className="flex items-center gap-4">
-                  <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 shadow-[0_0_10px_rgba(16,185,129,0.6)] animate-pulse"></div>
-                  <span className="text-[10px] font-bold text-slate-500 dark:text-slate-500 uppercase tracking-[0.4em] leading-none">Course ID: {course.id.slice(0, 8)}</span>
-                </div>
-                <h1 className="text-6xl lg:text-7xl font-semibold tracking-tight text-slate-900 dark:text-white leading-none uppercase tracking-tight">
-                  {isEditing ? 'Edit Course' : course.title}
-                </h1>
-                <p className="text-slate-500 dark:text-slate-400 text-2xl font-light leading-relaxed max-w-2xl italic opacity-80">
-                  {isEditing ? 'Update your course details and resources.' : 'Manage your course materials and student progress.'}
-                </p>
+      <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-12 pt-12 space-y-12">
+        {/* Navigation Breadcrumb-like Header */}
+        <div className="flex items-center justify-between">
+          <button
+            onClick={() => router.push('/instructor/courses')}
+            className="group flex items-center gap-3 text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all font-bold text-[10px] uppercase tracking-[0.3em]"
+          >
+            <div className="p-3 bg-white dark:bg-white/5 rounded-xl border border-slate-200 dark:border-white/10 group-hover:scale-95 transition-transform shadow-sm">
+              <ArrowLeft strokeWidth={2.5} className="w-4 h-4" />
+            </div>
+            Back to Registry
+          </button>
+
+          <div className="flex items-center gap-4">
+            {!isEditing ? (
+              <>
+                <button
+                  onClick={() => setIsEditing(true)}
+                  className="flex items-center gap-3 px-8 py-3.5 bg-white dark:bg-white/5 text-slate-900 dark:text-white rounded-2xl font-bold text-[10px] uppercase tracking-widest border border-slate-200 dark:border-white/10 hover:bg-slate-50 dark:hover:bg-white/10 transition-all shadow-sm active:scale-95"
+                >
+                  <Edit3 strokeWidth={2} className="w-4 h-4" />
+                  Edit Course
+                </button>
+                <button
+                  onClick={handleDelete}
+                  className="p-3.5 bg-red-50 dark:bg-red-500/10 text-red-500 hover:bg-red-500 hover:text-white border border-red-500/10 rounded-2xl transition-all shadow-sm active:scale-90"
+                  title="Delete Course"
+                >
+                  <Trash2 strokeWidth={2} className="w-4 h-4" />
+                </button>
+              </>
+            ) : (
+              <div className="flex items-center gap-4">
+                <button
+                  onClick={() => setIsEditing(false)}
+                  className="px-6 py-3 text-slate-400 hover:text-slate-900 dark:hover:text-white font-bold text-[10px] uppercase tracking-widest"
+                >
+                  Discard
+                </button>
+                <button
+                  onClick={handleSave}
+                  disabled={editStatus === 'syncing'}
+                  className="flex items-center gap-3 px-10 py-3.5 bg-slate-900 dark:bg-white text-white dark:text-slate-900 rounded-2xl font-bold text-[10px] uppercase tracking-widest shadow-xl active:scale-95 disabled:opacity-50 transition-all"
+                >
+                  {editStatus === 'syncing' ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save strokeWidth={2} className="w-4 h-4" />}
+                  Save Changes
+                </button>
               </div>
+            )}
+          </div>
+        </div>
+
+        {/* Hero Course Header */}
+        <div className="relative rounded-[3rem] overflow-hidden bg-slate-900 dark:bg-white/[0.02] border border-white/5 shadow-2xl">
+          <div className="absolute inset-0 opacity-40">
+            <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-blue-600/20 rounded-full blur-[120px] -translate-y-1/2 translate-x-1/2"></div>
+            <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-indigo-600/10 rounded-full blur-[120px] translate-y-1/2 -translate-x-1/2"></div>
+          </div>
+
+          <div className="relative z-10 p-12 lg:p-16 flex flex-col md:flex-row items-end justify-between gap-12">
+            <div className="space-y-6 max-w-3xl">
+              <div className="flex items-center gap-3">
+                <span className="px-4 py-1.5 bg-blue-500/20 text-blue-400 text-[10px] font-bold rounded-xl uppercase tracking-widest border border-blue-500/20">
+                  {course.category}
+                </span>
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500/40"></span>
+                <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">ID: {course.id.slice(0, 8)}</span>
+              </div>
+              <h1 className="text-5xl lg:text-6xl font-bold text-white tracking-tight leading-tight">
+                {isEditing ? 'Curriculum Settings' : course.title}
+              </h1>
+              <p className="text-slate-400 text-xl font-light leading-relaxed max-w-2xl">
+                {isEditing ? 'Modernise your course materials and student engagement outcomes.' : course.description?.split('\n')[0] || 'Refining the next generation of digital learners.'}
+              </p>
             </div>
 
-            <div className="flex items-center gap-6">
-              {!isEditing ? (
-                <>
-                  <button
-                    onClick={() => setIsEditing(true)}
-                    className="cc-btn-primary px-12 py-6 rounded-[2.5rem] flex items-center gap-6 shadow-2xl active:scale-95 text-[11px] font-bold uppercase tracking-[0.3em] transition-all"
-                  >
-                    <Edit3 strokeWidth={2} className="w-5 h-5 group-hover:rotate-12 transition-transform duration-500" />
-                    <span>Edit Course</span>
-                  </button>
-                  <button
-                    onClick={handleDelete}
-                    className="p-6 bg-red-500/10 hover:bg-red-500 text-red-500 hover:text-white border border-red-500/10 rounded-[2rem] transition-all shadow-xl active:scale-90"
-                  >
-                    <Trash2 strokeWidth={1.5} className="w-7 h-7" />
-                  </button>
-                </>
-              ) : (
-                <>
-                  <button
-                    onClick={() => setIsEditing(false)}
-                    className="px-10 py-6 text-slate-400 hover:text-slate-900 dark:hover:text-white font-bold text-[11px] uppercase tracking-[0.3em] transition-all active:scale-95"
-                  >
-                    Discard
-                  </button>
-                  <button
-                    onClick={handleSave}
-                    disabled={editStatus === 'syncing'}
-                    className="cc-btn-primary px-14 py-6 rounded-[2.5rem] flex items-center gap-6 shadow-2xl active:scale-95 disabled:opacity-50 text-[11px] font-bold uppercase tracking-[0.3em] transition-all"
-                  >
-                    <span>{editStatus === 'syncing' ? 'Saving...' : 'Save Changes'}</span>
-                    <Save strokeWidth={2} className="w-5 h-5 group-hover:rotate-12 transition-transform duration-500" />
-                  </button>
-                </>
-              )}
+            <div className="flex flex-wrap items-center gap-8 pb-2">
+              <div className="text-center">
+                <p className="text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-2">Duration</p>
+                <p className="text-2xl font-bold text-white">{course.duration_weeks}w</p>
+              </div>
+              <div className="w-px h-10 bg-white/10"></div>
+              <div className="text-center">
+                <p className="text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-2">Level</p>
+                <p className="text-2xl font-bold text-white">L{course.difficulty_level}</p>
+              </div>
+              <div className="w-px h-10 bg-white/10"></div>
+              <div className="text-center">
+                <p className="text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-2">Learners</p>
+                <p className="text-2xl font-bold text-white">{course._count?.student_enrollments || 0}</p>
+              </div>
             </div>
           </div>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-16">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
           {/* Main Workspace */}
-          <div className="lg:col-span-8 space-y-16">
+          <div className="lg:col-span-8 space-y-12">
             {!isEditing ? (
               <>
                 {/* Media Hub */}
-                <div className="cc-glass rounded-[4.5rem] border-none shadow-2xl overflow-hidden group bg-white/40 dark:bg-white/[0.01]">
-                  <div className="p-12 border-b border-slate-100 dark:border-white/[0.03] flex items-center justify-between backdrop-blur-md">
-                    <div className="flex items-center gap-6">
-                      <div className="w-14 h-14 bg-blue-600 rounded-[1.75rem] flex items-center justify-center text-white shadow-2xl transition-transform group-hover:rotate-12 duration-700">
-                        <Play strokeWidth={1.5} className="w-7 h-7" />
+                <div className="bg-white dark:bg-white/[0.02] rounded-[2.5rem] border border-slate-200 dark:border-white/5 shadow-sm overflow-hidden group">
+                  <div className="p-8 border-b border-slate-100 dark:border-white/5 flex items-center justify-between">
+                    <div className="flex items-center gap-5">
+                      <div className="w-12 h-12 bg-blue-600 rounded-xl flex items-center justify-center text-white shadow-lg shadow-blue-500/20">
+                        <Play strokeWidth={2} className="w-6 h-6 ml-1" />
                       </div>
                       <div>
-                        <h3 className="text-3xl font-semibold text-slate-900 dark:text-white tracking-tight uppercase leading-none">Course Video</h3>
-                        <p className="text-[10px] text-slate-400 font-bold uppercase tracking-widest mt-2 opacity-60">Primary Video</p>
+                        <h3 className="text-xl font-bold text-slate-900 dark:text-white tracking-tight uppercase">Media Hub</h3>
+                        <p className="text-[10px] text-slate-400 font-bold uppercase tracking-[0.2em] mt-1">Core Instruction</p>
                       </div>
                     </div>
                     {course.video_links && course.video_links.length > 0 && (
-                      <div className="flex items-center gap-3 px-4 py-1.5 bg-blue-500/5 rounded-full border border-blue-500/10">
-                        <Monitor strokeWidth={2} className="w-3.5 h-3.5 text-blue-500" />
-                        <span className="text-[9px] font-bold text-blue-600 uppercase tracking-widest leading-none">High Fidelity</span>
+                      <div className="flex items-center gap-2 px-3 py-1 bg-emerald-500/5 rounded-lg border border-emerald-500/10">
+                        <Monitor strokeWidth={2.5} className="w-3 h-3 text-emerald-500" />
+                        <span className="text-[9px] font-bold text-emerald-600 uppercase tracking-widest leading-none">Ready</span>
                       </div>
                     )}
                   </div>
-                  <div className="aspect-video relative bg-slate-950/20 backdrop-blur-3xl overflow-hidden group/player">
+                  <div className="aspect-video relative bg-slate-950/40 overflow-hidden group/player">
                     {course.video_links && course.video_links.length > 0 ? (
                       <>
                         <VideoPlayer
@@ -352,12 +382,12 @@ export default function CourseDetailsPage() {
                           className="w-full h-full"
                         />
                         {course.video_links.length > 1 && (
-                          <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex items-center gap-3 p-3 bg-black/40 backdrop-blur-xl rounded-2xl border border-white/10 opacity-0 group-hover/player:opacity-100 transition-all duration-500 translate-y-4 group-hover/player:translate-y-0 shadow-2xl z-20">
+                          <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex items-center gap-2.5 p-2.5 bg-black/60 backdrop-blur-xl rounded-2xl border border-white/10 opacity-0 group-hover/player:opacity-100 transition-all duration-300 translate-y-2 group-hover/player:translate-y-0 shadow-2xl z-20">
                             {course.video_links.map((_, idx) => (
                               <button
                                 key={idx}
                                 onClick={() => setSelectedVideoIndex(idx)}
-                                className={`w-3.5 h-3.5 rounded-full transition-all border-2 ${selectedVideoIndex === idx
+                                className={`w-3 h-3 rounded-full transition-all border ${selectedVideoIndex === idx
                                   ? 'bg-blue-500 border-white scale-110'
                                   : 'bg-white/20 border-transparent hover:bg-white/40'}`}
                                 title={`Module ${idx + 1}`}
@@ -367,72 +397,68 @@ export default function CourseDetailsPage() {
                         )}
                       </>
                     ) : (
-                      <div className="absolute inset-0 flex flex-col items-center justify-center text-slate-600 p-16 text-center space-y-8">
-                        <Video strokeWidth={1} className="w-24 h-24 mb-6 opacity-10" />
-                        <div className="space-y-4">
-                          <p className="text-2xl font-light italic opacity-40 uppercase tracking-widest">No videos available.</p>
-                          <p className="text-sm font-medium opacity-20 uppercase tracking-[0.3em]">Upload a video to get started</p>
+                      <div className="absolute inset-0 flex flex-col items-center justify-center bg-slate-100 dark:bg-white/[0.01]">
+                        <div className="w-20 h-20 bg-slate-200/50 dark:bg-white/5 rounded-3xl flex items-center justify-center mb-6">
+                          <Video strokeWidth={1} className="w-10 h-10 text-slate-300" />
                         </div>
+                        <p className="text-xl font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest">No Content</p>
+                        <p className="text-[10px] text-slate-400 uppercase tracking-[0.3em] mt-2 font-bold opacity-60">Upload a video to begin</p>
                       </div>
                     )}
                   </div>
                 </div>
 
-                {/* Course Resources Section - NEW */}
-                <div className="cc-glass rounded-[4.5rem] p-12 lg:p-20 border-none shadow-2xl bg-white/40 dark:bg-white/[0.01]">
-                  <div className="flex items-center justify-between mb-16">
-                    <div className="flex items-center gap-8">
-                      <div className="w-16 h-16 bg-slate-100 dark:bg-white/5 rounded-2xl flex items-center justify-center border border-slate-200/50 dark:border-white/5 shadow-inner">
-                        <FileText strokeWidth={1.5} className="w-8 h-8 text-slate-400" />
+                {/* Course Resources Section */}
+                <div className="bg-white dark:bg-white/[0.02] rounded-[2.5rem] p-10 border border-slate-200 dark:border-white/5 shadow-sm">
+                  <div className="flex items-center justify-between mb-10">
+                    <div className="flex items-center gap-6">
+                      <div className="w-12 h-12 bg-slate-100 dark:bg-white/5 rounded-xl flex items-center justify-center border border-slate-200 dark:border-white/5 shadow-inner text-slate-400">
+                        <FileText strokeWidth={2} className="w-6 h-6" />
                       </div>
                       <div>
-                        <h3 className="text-4xl font-semibold text-slate-900 dark:text-white tracking-tight uppercase leading-none">Resources</h3>
-                        <p className="text-slate-500 text-[10px] font-bold uppercase tracking-[0.4em] mt-3 opacity-60">Course Materials</p>
+                        <h3 className="text-xl font-bold text-slate-900 dark:text-white tracking-tight uppercase">Resources</h3>
+                        <p className="text-[10px] text-slate-400 font-bold uppercase tracking-[0.2em] mt-1">Course Materials</p>
                       </div>
                     </div>
                     <button
                       onClick={() => setIsUploadingFile(true)}
-                      className="px-8 py-3 bg-slate-900 dark:bg-white text-white dark:text-slate-900 rounded-2xl font-bold text-[10px] uppercase tracking-widest hover:scale-105 transition-all"
+                      className="px-6 py-2.5 bg-slate-900 dark:bg-white text-white dark:text-slate-900 rounded-xl font-bold text-[10px] uppercase tracking-widest hover:scale-105 active:scale-95 transition-all shadow-lg shadow-black/10 dark:shadow-white/5"
                     >
-                      Add File
+                      Add Material
                     </button>
                   </div>
 
-                  {/* Placeholder for resources list if we had API fetching fully integrated here. 
-                      Since this is a client page component, we would ideally fetch the resources 
-                      via useEffect using the new API we created. For now, we show the UI structure. */}
-
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     {fetchingResources ? (
                       [1, 2].map(i => (
-                        <div key={i} className="h-24 bg-slate-50/50 dark:bg-white/[0.01] rounded-[2rem] animate-pulse border border-slate-100 dark:border-white/5"></div>
+                        <div key={i} className="h-24 bg-slate-50/50 dark:bg-white/[0.01] rounded-2xl animate-pulse border border-slate-100 dark:border-white/5"></div>
                       ))
                     ) : resources.length > 0 ? (
                       resources.map((res) => (
-                        <div key={res.id} className="p-8 bg-white/60 dark:bg-white/[0.02] rounded-[3rem] border border-slate-100 dark:border-white/5 flex items-center justify-between group hover:border-blue-500/20 transition-all shadow-sm">
-                          <div className="flex items-center gap-6 overflow-hidden">
-                            <div className="w-12 h-12 rounded-2xl bg-blue-500/10 flex items-center justify-center text-blue-500 shrink-0">
-                              {res.resource_type === 'video' ? <Video className="w-6 h-6" /> : <FileText className="w-6 h-6" />}
+                        <div key={res.id} className="p-6 bg-slate-50 dark:bg-white/[0.02] rounded-2xl border border-slate-200/60 dark:border-white/5 flex items-center justify-between group hover:border-blue-500/40 transition-all">
+                          <div className="flex items-center gap-4 overflow-hidden">
+                            <div className="w-10 h-10 rounded-lg bg-white dark:bg-white/5 flex items-center justify-center text-slate-400 border border-slate-100 dark:border-white/10 shrink-0 shadow-sm">
+                              {res.resource_type === 'video' ? <Video className="w-5 h-5" /> : <FileText className="w-5 h-5" />}
                             </div>
                             <div className="overflow-hidden">
-                              <h4 className="font-bold text-slate-900 dark:text-white truncate" title={res.title}>{res.title}</h4>
-                              <p className="text-[10px] text-slate-500 uppercase tracking-wider mt-1 font-bold">
+                              <h4 className="font-bold text-slate-900 dark:text-white truncate text-sm" title={res.title}>{res.title}</h4>
+                              <p className="text-[9px] text-slate-400 font-bold uppercase tracking-wider mt-1">
                                 {res.resource_type} • {new Date(res.created_at).toLocaleDateString()}
                               </p>
                             </div>
                           </div>
-                          <div className="flex items-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                          <div className="flex items-center gap-1.5 opacity-0 group-hover:opacity-100 transition-opacity">
                             <a
                               href={res.url}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="p-3 bg-slate-100 dark:bg-white/5 hover:bg-slate-900 hover:text-white dark:hover:bg-white dark:hover:text-slate-900 rounded-xl transition-all"
+                              className="p-2.5 bg-white dark:bg-white/10 text-slate-400 hover:text-slate-900 dark:hover:text-white rounded-lg transition-all border border-slate-100 dark:border-white/10 shadow-sm"
                             >
                               <Eye className="w-4 h-4" />
                             </a>
                             <button
                               onClick={() => handleDeleteResource(res.id)}
-                              className="p-3 bg-red-50 dark:bg-red-500/10 text-red-500 hover:bg-red-500 hover:text-white rounded-xl transition-all"
+                              className="p-2.5 bg-white dark:bg-white/10 text-slate-400 hover:text-red-500 rounded-lg transition-all border border-slate-100 dark:border-white/10 shadow-sm"
                             >
                               <Trash2 className="w-4 h-4" />
                             </button>
@@ -440,108 +466,91 @@ export default function CourseDetailsPage() {
                         </div>
                       ))
                     ) : (
-                      <div className="col-span-full py-12 text-center bg-slate-50/50 dark:bg-white/[0.01] rounded-[3rem] border border-dashed border-slate-200 dark:border-white/10">
-                        <p className="text-slate-400 font-medium italic">No additional resources uploaded yet.</p>
+                      <div className="col-span-full py-12 text-center bg-slate-50 dark:bg-white/[0.01] rounded-2xl border border-dashed border-slate-200 dark:border-white/10">
+                        <p className="text-slate-400 text-sm font-medium italic">No materials uploaded.</p>
                       </div>
                     )}
                   </div>
                 </div>
 
-                {/* Description & Abstract */}
-                <div className="cc-glass rounded-[4.5rem] p-12 lg:p-20 border-none shadow-2xl relative overflow-hidden bg-white/40 dark:bg-white/[0.01]">
-                  <div className="absolute top-0 right-0 p-16 lg:p-24 opacity-[0.02] pointer-events-none group-hover:scale-110 transition-transform duration-[3s]">
-                    <FileText strokeWidth={0.5} className="w-80 h-80" />
-                  </div>
-                  <div className="flex items-center gap-8 mb-16">
-                    <div className="w-16 h-16 bg-slate-100 dark:bg-white/5 rounded-2xl flex items-center justify-center border border-slate-200/50 dark:border-white/5 shadow-inner">
-                      <ShieldCheck strokeWidth={1.5} className="w-8 h-8 text-slate-400" />
-                    </div>
-                    <h3 className="text-4xl font-semibold text-slate-900 dark:text-white tracking-tight uppercase leading-none">Description</h3>
-                  </div>
-                  <div className="prose prose-slate dark:prose-invert max-w-none">
-                    <p className="text-slate-600 dark:text-slate-400 font-light text-2xl leading-relaxed whitespace-pre-wrap italic opacity-90">
-                      {course.description || 'No description provided.'}
-                    </p>
-                  </div>
-                </div>
-
-                {/* Outcomes Array */}
-                <div className="cc-glass rounded-[4.5rem] p-12 lg:p-20 border-none shadow-2xl bg-white/40 dark:bg-white/[0.01]">
-                  <div className="flex items-center gap-8 mb-16">
-                    <div className="w-16 h-16 bg-slate-100 dark:bg-white/5 rounded-2xl flex items-center justify-center border border-slate-200/50 dark:border-white/5 shadow-inner">
-                      <Target strokeWidth={1.5} className="w-8 h-8 text-slate-400" />
+                {/* Description & Learning Path */}
+                <div className="bg-white dark:bg-white/[0.02] rounded-[2.5rem] p-10 border border-slate-200 dark:border-white/5 shadow-sm space-y-10">
+                  <div className="flex items-center gap-6">
+                    <div className="w-12 h-12 bg-slate-100 dark:bg-white/5 rounded-xl flex items-center justify-center border border-slate-200 dark:border-white/5 shadow-inner text-slate-400">
+                      <Target strokeWidth={2} className="w-6 h-6" />
                     </div>
                     <div>
-                      <h3 className="text-4xl font-semibold text-slate-900 dark:text-white tracking-tight uppercase leading-none">Learning Objectives</h3>
-                      <p className="text-slate-500 text-[10px] font-bold uppercase tracking-[0.4em] mt-3 opacity-60">Course Goals</p>
+                      <h3 className="text-xl font-bold text-slate-900 dark:text-white tracking-tight uppercase">Course Vision</h3>
+                      <p className="text-[10px] text-slate-400 font-bold uppercase tracking-[0.2em] mt-1">Objectives & Outcomes</p>
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                    {course.learning_objectives?.map((objective: string, index: number) => (
-                      <div key={index} className="flex flex-col gap-8 p-10 bg-white/60 dark:bg-white/[0.02] rounded-[3rem] border border-slate-100 dark:border-white/5 group hover:border-emerald-500/20 transition-all duration-700 shadow-inner hover:scale-[1.02]">
-                        <div className="w-14 h-14 bg-emerald-500/10 rounded-2xl flex items-center justify-center border border-emerald-500/10 group-hover:scale-110 group-hover:rotate-6 transition-all duration-700">
-                          <CheckCircle2 strokeWidth={2} className="w-6 h-6 text-emerald-500" />
+                  <div className="space-y-6">
+                    <p className="text-slate-600 dark:text-slate-400 leading-relaxed text-lg italic opacity-80">
+                      {course.description || 'Define your course vision to guide students.'}
+                    </p>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-6">
+                      {course.learning_objectives?.map((objective: string, index: number) => (
+                        <div key={index} className="flex gap-4 p-5 bg-slate-50 dark:bg-white/[0.01] rounded-2xl border border-slate-200/60 dark:border-white/5 group hover:border-emerald-500/40 transition-all shadow-sm">
+                          <CheckCircle2 strokeWidth={2.5} className="w-5 h-5 text-emerald-500 shrink-0 mt-0.5" />
+                          <span className="text-slate-700 dark:text-slate-300 font-bold text-xs uppercase tracking-wide leading-relaxed">{objective}</span>
                         </div>
-                        <span className="text-slate-700 dark:text-slate-300 font-medium text-lg leading-relaxed">{objective}</span>
-                      </div>
-                    ))}
+                      ))}
+                    </div>
                   </div>
                 </div>
               </>
             ) : (
-              <div className="cc-glass rounded-[4.5rem] p-12 lg:p-20 border-none shadow-2xl space-y-20 bg-white/40 dark:bg-white/[0.01] animate-in slide-in-from-bottom-8 duration-700">
-                <div className="flex items-center gap-8">
-                  <div className="w-16 h-16 bg-blue-600 rounded-[1.75rem] flex items-center justify-center text-white shadow-[0_20px_50px_rgba(37,99,235,0.4)] animate-pulse">
-                    <Settings strokeWidth={1.5} className="w-8 h-8 rotate-45" />
+              <div className="bg-white dark:bg-white/[0.02] rounded-[2.5rem] p-10 lg:p-12 border border-blue-500/20 dark:border-white/10 shadow-2xl space-y-12 animate-in slide-in-from-bottom-8 duration-700">
+                <div className="flex items-center gap-6">
+                  <div className="w-12 h-12 bg-blue-600 rounded-xl flex items-center justify-center text-white shadow-xl shadow-blue-500/20">
+                    <Settings strokeWidth={2} className="w-6 h-6" />
                   </div>
                   <div>
-                    <h3 className="text-4xl font-semibold text-slate-900 dark:text-white tracking-tight uppercase leading-none">Edit Course Settings</h3>
-                    <p className="text-blue-500 text-[10px] font-bold uppercase tracking-[0.4em] mt-3 opacity-80">Update the information below</p>
+                    <h3 className="text-xl font-bold text-slate-900 dark:text-white tracking-tight uppercase">Course Settings</h3>
+                    <p className="text-[10px] text-blue-500 font-bold uppercase tracking-[0.2em] mt-1">Update Curriculum</p>
                   </div>
                 </div>
 
-                <div className="space-y-16">
-                  <InputWrapper label="Course Title" tip="Public Label">
+                <div className="space-y-10">
+                  <InputWrapper label="Course Title" tip="Professional Identifier">
                     <input
                       type="text"
                       value={editData.title}
                       onChange={(e) => setEditData({ ...editData, title: e.target.value })}
-                      className="w-full px-12 py-8 bg-white/60 dark:bg-white/[0.02] border border-slate-100 dark:border-white/5 rounded-[2.5rem] text-3xl font-semibold outline-none focus:ring-4 focus:ring-blue-500/10 transition-all shadow-inner"
-                      placeholder="e.g. Masterclass Final..."
+                      className="w-full px-8 py-5 bg-slate-50 dark:bg-white/[0.02] border border-slate-200 dark:border-white/5 rounded-2xl text-xl font-bold outline-none focus:ring-2 focus:ring-blue-500/20 transition-all shadow-inner"
                     />
                   </InputWrapper>
 
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
-                    <InputWrapper label="Age Group" tip="Target Age Group">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <InputWrapper label="Age Group" tip="Target Audience">
                       <select
                         value={editData.age_group}
                         onChange={(e) => setEditData({ ...editData, age_group: e.target.value })}
-                        className="w-full px-12 py-7 bg-white/60 dark:bg-white/[0.02] border border-slate-100 dark:border-white/5 rounded-[2rem] text-xl font-semibold outline-none focus:ring-4 focus:ring-blue-500/10 transition-all appearance-none cursor-pointer"
+                        className="w-full px-8 py-4 bg-slate-50 dark:bg-white/[0.02] border border-slate-200 dark:border-white/5 rounded-2xl text-base font-bold outline-none focus:ring-2 focus:ring-blue-500/20 transition-all appearance-none cursor-pointer"
                       >
                         <option value="6-9">Ages 6 - 9</option>
                         <option value="10-13">Ages 10 - 13</option>
                         <option value="14-17">Ages 14 - 17</option>
                       </select>
                     </InputWrapper>
-                    <InputWrapper label="Difficulty Level" tip="Task Level">
+                    <InputWrapper label="Complexity" tip="Difficulty Rating">
                       <input
                         type="number"
                         min="1" max="5"
                         value={editData.difficulty_level}
                         onChange={(e) => setEditData({ ...editData, difficulty_level: parseInt(e.target.value) })}
-                        className="w-full px-12 py-7 bg-white/60 dark:bg-white/[0.02] border border-slate-100 dark:border-white/5 rounded-[2rem] text-xl font-semibold outline-none focus:ring-4 focus:ring-blue-500/10 transition-all shadow-inner"
+                        className="w-full px-8 py-4 bg-slate-50 dark:bg-white/[0.02] border border-slate-200 dark:border-white/5 rounded-2xl text-base font-bold outline-none focus:ring-2 focus:ring-blue-500/20 transition-all"
                       />
                     </InputWrapper>
                   </div>
 
-                  <InputWrapper label="Course Description" tip="Contextual Metadata">
+                  <InputWrapper label="Description" tip="Course Abstract">
                     <textarea
-                      rows={8}
+                      rows={6}
                       value={editData.description}
                       onChange={(e) => setEditData({ ...editData, description: e.target.value })}
-                      className="w-full px-12 py-10 bg-white/60 dark:bg-white/[0.02] border border-slate-100 dark:border-white/5 rounded-[4rem] text-xl font-light leading-relaxed outline-none focus:ring-4 focus:ring-blue-500/10 transition-all placeholder:italic shadow-inner resize-none opacity-80"
-                      placeholder="Enter course description here..."
+                      className="w-full px-8 py-6 bg-slate-50 dark:bg-white/[0.02] border border-slate-200 dark:border-white/5 rounded-2xl text-base font-medium leading-relaxed outline-none focus:ring-2 focus:ring-blue-500/20 transition-all resize-none shadow-inner"
                     />
                   </InputWrapper>
                 </div>
@@ -549,62 +558,64 @@ export default function CourseDetailsPage() {
             )}
           </div>
 
-          {/* Quick Stats */}
-          <div className="cc-glass rounded-[4rem] p-12 border-none shadow-2xl relative overflow-hidden bg-white/40 dark:bg-white/[0.01]">
-            <div className="absolute top-0 right-0 w-48 h-48 bg-blue-500/[0.02] rounded-full blur-[80px] -translate-y-16 translate-x-16"></div>
-            <h3 className="text-2xl font-semibold text-slate-900 dark:text-white mb-12 flex items-center gap-5 uppercase tracking-tight">
-              <BarChart3 strokeWidth={1.5} className="w-7 h-7 text-blue-500" />
-              Quick Stats
-            </h3>
+          {/* Sidebar Area */}
+          <div className="lg:col-span-4 space-y-12">
+            {/* Quick Insights */}
+            <div className="bg-white dark:bg-white/[0.02] rounded-[2.5rem] p-10 border border-slate-200 dark:border-white/5 shadow-sm">
+              <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-10 flex items-center gap-4 uppercase tracking-tight">
+                <BarChart3 strokeWidth={2.5} className="w-5 h-5 text-blue-500" />
+                Performance
+              </h3>
 
-            <div className="space-y-12">
-              {[
-                { label: 'Students', value: `${course._count?.student_enrollments || 0} Learners`, icon: Users, accent: 'blue' },
-                { label: 'Complexity', value: `Level ${course.difficulty_level}`, icon: Target, accent: 'purple' },
-                { label: 'Duration', value: `${course.duration_weeks} Weeks`, icon: Clock, accent: 'emerald' },
-                { label: 'Quality Index', value: '4.9 Star', icon: Star, accent: 'amber' }
-              ].map((stat, i) => (
-                <div key={i} className="flex items-center gap-8 group">
-                  <div className={`w-16 h-16 bg-white dark:bg-white/[0.05] rounded-[1.5rem] flex items-center justify-center border border-slate-100 dark:border-white/5 shadow-inner transition-transform group-hover:rotate-12 duration-700`}>
-                    <stat.icon strokeWidth={1.5} className={`w-7 h-7 text-slate-400 group-hover:text-blue-500 transition-colors duration-500`} />
+              <div className="grid grid-cols-1 gap-8">
+                {[
+                  { label: 'Active Learners', value: `${course._count?.student_enrollments || 0}`, icon: Users, color: 'text-blue-500' },
+                  { label: 'Difficulty Index', value: `Level ${course.difficulty_level}`, icon: Target, color: 'text-purple-500' },
+                  { label: 'Course Duration', value: `${course.duration_weeks} Weeks`, icon: Clock, color: 'text-emerald-500' },
+                  { label: 'Avg. Rating', value: '4.9 / 5.0', icon: Star, color: 'text-amber-500' }
+                ].map((stat, i) => (
+                  <div key={i} className="flex items-center gap-6 group">
+                    <div className="w-12 h-12 bg-slate-50 dark:bg-white/5 rounded-xl flex items-center justify-center border border-slate-200/60 dark:border-white/10 group-hover:scale-105 transition-transform">
+                      <stat.icon strokeWidth={2} className={`w-5 h-5 ${stat.color} opacity-70`} />
+                    </div>
+                    <div>
+                      <p className="text-[9px] font-bold text-slate-400 uppercase tracking-[0.2em] mb-1 leading-none">{stat.label}</p>
+                      <p className="text-lg font-bold text-slate-900 dark:text-white leading-none tracking-tight">{stat.value}</p>
+                    </div>
                   </div>
-                  <div>
-                    <p className="text-[10px] font-bold text-slate-400 uppercase tracking-[0.4em] mb-2 leading-none opacity-60">{stat.label}</p>
-                    <p className="text-2xl font-semibold text-slate-900 dark:text-white leading-none tracking-tight uppercase leading-none">{stat.value}</p>
-                  </div>
+                ))}
+              </div>
+
+              <div className="mt-12 pt-10 border-t border-slate-100 dark:border-white/5 space-y-4">
+                <button className="w-full py-4 bg-slate-900 dark:bg-white text-white dark:text-slate-900 rounded-xl font-bold text-[10px] uppercase tracking-widest hover:scale-[1.02] active:scale-95 transition-all shadow-lg shadow-black/10">
+                  Generate Report
+                </button>
+                <div className="flex items-center justify-center gap-2 text-[9px] text-slate-400 font-bold uppercase tracking-widest opacity-60">
+                  <ShieldCheck strokeWidth={2.5} className="w-3.5 h-3.5 text-emerald-500" />
+                  Verified Curriculum
                 </div>
-              ))}
-            </div>
-
-            <div className="mt-16 pt-12 border-t border-slate-100 dark:border-white/[0.03] space-y-6">
-              <button className="w-full py-6 bg-slate-100 dark:bg-white/[0.03] hover:bg-slate-900 hover:text-white dark:hover:bg-white dark:hover:text-slate-900 rounded-[2rem] border border-slate-200 dark:border-white/10 transition-all font-bold text-[10px] uppercase tracking-[0.3em] shadow-sm transform group">
-                Course Report <ArrowRight strokeWidth={2} className="inline w-3.5 h-3.5 ml-2 group-hover:translate-x-1 transition-transform" />
-              </button>
-              <div className="flex items-center justify-center gap-3 text-[10px] text-slate-400 font-bold uppercase tracking-[0.5em] opacity-40">
-                <ShieldCheck strokeWidth={2.5} className="w-4 h-4 text-emerald-500" />
-                Verified Course
               </div>
             </div>
-          </div>
 
-          {/* Engagement Tactical */}
-          <div className="cc-glass rounded-[4.5rem] p-12 bg-slate-900 dark:bg-white border-none text-white dark:text-slate-900 shadow-[0_50px_100px_rgba(0,0,0,0.5)] relative overflow-hidden group">
-            <div className="absolute inset-0 bg-blue-500/[0.05] pointer-events-none group-hover:scale-150 transition-transform duration-[5s]"></div>
-            <div className="relative z-10 space-y-10">
-              <div className="w-16 h-16 bg-white/10 dark:bg-slate-900/10 rounded-2xl flex items-center justify-center border border-white/10 dark:border-slate-900/10 shadow-2xl">
-                <Sparkles strokeWidth={1} className="w-8 h-8 text-blue-400 animate-pulse" />
+            {/* Engagement Tactical */}
+            <div className="bg-slate-900 dark:bg-white rounded-[2.5rem] p-10 text-white dark:text-slate-900 shadow-2xl relative overflow-hidden group">
+              <div className="absolute inset-0 bg-gradient-to-br from-blue-600/20 to-transparent pointer-events-none"></div>
+              <div className="relative z-10 space-y-8">
+                <div className="w-12 h-12 bg-white/10 dark:bg-slate-900/10 rounded-xl flex items-center justify-center border border-white/10 dark:border-slate-900/10 mb-4">
+                  <Sparkles strokeWidth={1.5} className="w-6 h-6 text-blue-400" />
+                </div>
+                <div className="space-y-3">
+                  <h4 className="text-2xl font-bold leading-tight tracking-tight uppercase">Student <br />Engagement</h4>
+                  <p className="text-slate-400 dark:text-slate-500 text-sm font-medium leading-relaxed opacity-90">Review progress and manage course assessments.</p>
+                </div>
+                <button
+                  onClick={() => router.push('/instructor/assignments')}
+                  className="w-full py-4 bg-white/10 dark:bg-slate-900/10 hover:bg-white dark:hover:bg-slate-900 text-white dark:text-slate-900 hover:text-slate-900 dark:hover:text-white rounded-xl transition-all font-bold text-[10px] uppercase tracking-widest border border-white/10 dark:border-slate-900/10 flex items-center justify-center gap-3 group/btn"
+                >
+                  Manage Assignments
+                  <ChevronRight strokeWidth={2.5} className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform" />
+                </button>
               </div>
-              <div className="space-y-4">
-                <h4 className="text-4xl font-semibold leading-tight tracking-tight uppercase tracking-tight">Student <br />Engagement</h4>
-                <p className="text-slate-400 dark:text-slate-600 text-lg font-light leading-relaxed italic opacity-80">Track student progress and assignments for this course.</p>
-              </div>
-              <button
-                onClick={() => router.push('/instructor/assignments')}
-                className="w-full py-7 bg-white/5 dark:bg-slate-900/5 hover:bg-white dark:hover:bg-slate-900 text-white dark:text-slate-900 hover:text-slate-900 dark:hover:text-white backdrop-blur-md rounded-[2rem] transition-all font-bold text-[11px] uppercase tracking-[0.4em] border border-white/10 dark:border-slate-900/10 active:scale-95 flex items-center justify-center gap-4 group/btn"
-              >
-                View Assignments
-                <ChevronRight strokeWidth={2.5} className="w-4 h-4 group-hover/btn:translate-x-2 transition-transform duration-500" />
-              </button>
             </div>
           </div>
         </div>
