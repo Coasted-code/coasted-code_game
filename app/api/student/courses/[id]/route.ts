@@ -35,14 +35,26 @@ export async function GET(
       .eq('course_id', courseId)
       .order('created_at', { ascending: false })
 
-    if (resourcesError) {
-      console.warn('Error fetching course resources:', resourcesError)
+    // Fetch curriculum (Modules & Content)
+    const { data: modules, error: modulesError } = await supabaseAdmin
+      .from('course_modules')
+      .select(`
+        *,
+        course_content(*)
+      `)
+      .eq('course_id', courseId)
+      .eq('is_published', true)
+      .order('order_index')
+
+    if (modulesError) {
+      console.warn('Error fetching course curriculum:', modulesError)
     }
 
-    // Format the response to include instructor info and resources
+    // Format the response to include instructor info, resources, and modules
     const formattedCourse = {
       ...course,
       resources: resources || [],
+      modules: modules || [],
       instructor: course.instructors ? {
         name: course.instructors.name,
         bio: course.instructors.bio,

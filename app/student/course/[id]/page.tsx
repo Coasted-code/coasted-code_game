@@ -2,8 +2,9 @@
 
 import { useState, useEffect } from 'react'
 import { useParams } from 'next/navigation'
-import { Play, BookOpen, Clock, Star } from 'lucide-react'
+import { Play, BookOpen, Clock, Star, ChevronDown, CheckCircle, Layout, ChevronRight } from 'lucide-react'
 import VideoPlayer from '@/lib/video-player'
+import Link from 'next/link'
 
 export default function StudentCoursePage() {
   const params = useParams()
@@ -98,55 +99,32 @@ export default function StudentCoursePage() {
           )}
 
           {/* Course Info */}
-          <div className="flex-1">
-            <div className="flex items-start justify-between mb-4">
-              <div>
-                <h1 className="text-3xl font-bold text-gray-900 mb-2">{course.title}</h1>
-                <p className="text-gray-600 mb-4">{course.description}</p>
-              </div>
-              <div className="text-right">
-                {course.price > 0 && (
-                  <div className="text-2xl font-bold text-green-600 mb-2">
-                    ₵{course.price}
-                  </div>
-                )}
-                <div className="flex items-center space-x-2">
-                  <span className="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm">
-                    Ages {course.age_group}
-                  </span>
-                  <div className="flex items-center text-yellow-500">
-                    <Star className="w-4 h-4 mr-1" />
-                    {course.difficulty_level === 1 ? 'Beginner' : course.difficulty_level === 2 ? 'Intermediate' : 'Advanced'}
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm text-gray-500">
-              <div className="flex items-center">
-                <BookOpen className="w-4 h-4 mr-1" />
+          <div className="flex-1 space-y-4">
+            <div className="flex items-center gap-2">
+              <span className="px-2 py-1 bg-blue-100 text-blue-700 text-xs font-semibold rounded uppercase tracking-wider">
                 {course.category}
+              </span>
+              <span className="text-sm text-gray-500">• {course.age_group}</span>
+            </div>
+            <h1 className="text-3xl font-bold text-gray-900">{course.title}</h1>
+            <p className="text-gray-600 leading-relaxed">{course.description}</p>
+
+            <div className="flex flex-wrap items-center gap-6 pt-2">
+              <div className="flex items-center gap-2">
+                <Clock className="w-4 h-4 text-gray-400" />
+                <span className="text-sm font-medium text-gray-700">{course.duration_weeks} Weeks</span>
               </div>
-              <div className="flex items-center">
-                <Play className="w-4 h-4 mr-1" />
-                {course.video_links?.length || 0} videos
-              </div>
-              <div className="flex items-center">
-                <Clock className="w-4 h-4 mr-1" />
-                {course.duration_weeks} weeks
-              </div>
-              <div className="flex items-center">
-                <span className="w-4 h-4 mr-1">👥</span>
-                Max {course.max_students} students
+              <div className="flex items-center gap-2">
+                <Star className="w-4 h-4 text-amber-400 fill-current" />
+                <span className="text-sm font-medium text-gray-700">Level {course.difficulty_level}</span>
               </div>
             </div>
 
-            {/* Tags */}
             {course.tags && course.tags.length > 0 && (
-              <div className="mt-4">
+              <div className="pt-2">
                 <div className="flex flex-wrap gap-2">
                   {course.tags.map((tag: string, index: number) => (
-                    <span key={index} className="bg-gray-100 text-gray-700 px-2 py-1 rounded text-xs">
+                    <span key={index} className="text-xs text-gray-500">
                       #{tag}
                     </span>
                   ))}
@@ -158,29 +136,102 @@ export default function StudentCoursePage() {
       </div>
 
       {/* Featured Video Hub - Dynamically show first video resource or legacy video_links */}
-      {(course.resources?.some((r: any) => r.resource_type === 'video') || (course.video_links && course.video_links.length > 0)) && (
-        <div className="bg-white rounded-[2.5rem] shadow-sm border border-slate-100 overflow-hidden group">
-          <div className="p-8 border-b border-slate-50 flex items-center justify-between bg-slate-50/30">
-            <div className="flex items-center gap-4">
-              <div className="w-12 h-12 bg-blue-600 rounded-2xl flex items-center justify-center text-white shadow-lg shadow-blue-500/20">
-                <Play strokeWidth={2.5} className="w-6 h-6 ml-1" />
-              </div>
-              <div>
-                <h3 className="text-xl font-bold text-slate-900 tracking-tight uppercase">Course Player</h3>
-                <p className="text-[10px] text-slate-400 font-bold uppercase tracking-[0.2em] mt-1">Video Instruction</p>
+      <div id="main-video-hub">
+        {(course.resources?.some((r: any) => r.resource_type === 'video') || (course.video_links && course.video_links.length > 0)) && (
+          <div className="bg-white rounded-[2.5rem] shadow-sm border border-slate-100 overflow-hidden group">
+            <div className="p-8 border-b border-slate-50 flex items-center justify-between bg-slate-50/30">
+              <div className="flex items-center gap-4">
+                <div className="w-12 h-12 bg-blue-600 rounded-2xl flex items-center justify-center text-white shadow-lg shadow-blue-500/20">
+                  <Play strokeWidth={2.5} className="w-6 h-6 ml-1" />
+                </div>
+                <div>
+                  <h3 className="text-xl font-bold text-slate-900 tracking-tight uppercase">Course Player</h3>
+                  <p className="text-[10px] text-slate-400 font-bold uppercase tracking-[0.2em] mt-1">Video Instruction</p>
+                </div>
               </div>
             </div>
+            <div className="aspect-video relative bg-slate-950 overflow-hidden">
+              <VideoPlayer
+                url={
+                  course.resources?.find((r: any) => r.resource_type === 'video')?.url ||
+                  (course.video_links && course.video_links[0]) ||
+                  ''
+                }
+                title={course.title}
+                className="w-full h-full"
+              />
+            </div>
           </div>
-          <div className="aspect-video relative bg-slate-950 overflow-hidden">
-            <VideoPlayer
-              url={
-                course.resources?.find((r: any) => r.resource_type === 'video')?.url ||
-                (course.video_links && course.video_links[0]) ||
-                ''
-              }
-              title={course.title}
-              className="w-full h-full"
-            />
+        )}
+      </div>
+
+      {/* Structured Curriculum Section */}
+      {course.modules && course.modules.length > 0 && (
+        <div className="bg-white rounded-[2.5rem] p-10 shadow-sm border border-slate-100">
+          <div className="flex items-center gap-6 mb-10">
+            <div className="w-12 h-12 bg-indigo-600 rounded-2xl flex items-center justify-center text-white shadow-lg shadow-indigo-500/20">
+              <Layout strokeWidth={2.5} className="w-6 h-6" />
+            </div>
+            <div>
+              <h3 className="text-xl font-bold text-slate-900 tracking-tight uppercase">Course Curriculum</h3>
+              <p className="text-[10px] text-slate-400 font-bold uppercase tracking-[0.2em] mt-1">Structured Learning Path</p>
+            </div>
+          </div>
+
+          <div className="space-y-6">
+            {course.modules.map((mod: any, idx: number) => (
+              <div key={mod.id} className="group overflow-hidden bg-slate-50 rounded-3xl border border-slate-200/60 transition-all hover:border-indigo-500/30">
+                <div className="p-6 md:p-8 flex items-center justify-between bg-white/50">
+                  <div className="flex items-center gap-6">
+                    <div className="w-10 h-10 bg-slate-100 rounded-xl flex items-center justify-center font-bold text-slate-400">
+                      {idx + 1}
+                    </div>
+                    <div>
+                      <h4 className="font-bold text-slate-900 text-lg tracking-tight uppercase">{mod.title}</h4>
+                      <p className="text-[9px] text-slate-400 font-bold uppercase tracking-widest mt-1">
+                        {mod.course_content?.length || 0} Lessons • Module {idx + 1}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                {mod.course_content && mod.course_content.length > 0 && (
+                  <div className="p-6 space-y-3">
+                    {mod.course_content.map((lesson: any) => (
+                      <div key={lesson.id} className="flex items-center justify-between p-4 bg-white rounded-2xl border border-slate-100 group-hover:border-indigo-500/10 transition-all">
+                        <div className="flex items-center gap-4">
+                          <div className="w-8 h-8 rounded-lg bg-indigo-50 flex items-center justify-center">
+                            <Play className="w-4 h-4 text-indigo-600" />
+                          </div>
+                          <div>
+                            <p className="font-bold text-slate-700 text-sm uppercase tracking-tight">{lesson.title}</p>
+                            {lesson.duration_minutes && (
+                              <p className="text-[8px] text-slate-400 font-bold uppercase tracking-widest mt-1">
+                                {lesson.duration_minutes} Minutes
+                              </p>
+                            )}
+                          </div>
+                        </div>
+                        {lesson.content_url ? (
+                          <button
+                            onClick={() => {
+                              window.scrollTo({ top: 0, behavior: 'smooth' });
+                            }}
+                            className="p-2 text-indigo-600 hover:bg-indigo-50 rounded-lg transition-colors"
+                          >
+                            <Play className="w-4 h-4 fill-current" />
+                          </button>
+                        ) : (
+                          <div className="p-2 text-slate-300">
+                            <CheckCircle className="w-4 h-4" />
+                          </div>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            ))}
           </div>
         </div>
       )}
@@ -242,18 +293,4 @@ export default function StudentCoursePage() {
       )}
     </div>
   )
-}
-
-function getVideoPlatform(url: string): string {
-  if (url.includes('youtube.com') || url.includes('youtu.be')) {
-    return 'YouTube'
-  } else if (url.includes('vimeo.com')) {
-    return 'Vimeo'
-  } else if (url.includes('drive.google.com')) {
-    return 'Google Drive'
-  } else if (url.includes('dropbox.com')) {
-    return 'Dropbox'
-  } else {
-    return 'Video'
-  }
 }

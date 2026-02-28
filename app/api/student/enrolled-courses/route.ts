@@ -26,7 +26,11 @@ export async function GET(request: NextRequest) {
     }
 
     // Get the enrolled course details
-    const { data: course, error: courseError } = await supabaseAdmin
+    let course = null
+    let courseError = null
+
+    // Try finding by ID first
+    const { data: idCourse, error: idError } = await supabaseAdmin
       .from('courses')
       .select(`
         *,
@@ -38,12 +42,40 @@ export async function GET(request: NextRequest) {
         )
       `)
       .eq('id', enrollment.course_enrolled)
-      .single()
+      .maybeSingle()
 
-    if (courseError) {
+    if (idCourse) {
+      course = idCourse
+    } else {
+      // Fallback: Try finding by title
+      console.log('Course ID match failed, trying title match for:', enrollment.course_enrolled)
+      const { data: titleCourse, error: titleError } = await supabaseAdmin
+        .from('courses')
+        .select(`
+          *,
+          instructors(
+            id,
+            name,
+            bio,
+            specialization
+          )
+        `)
+        .eq('title', enrollment.course_enrolled)
+        .maybeSingle()
+
+      if (titleCourse) {
+        course = titleCourse
+      } else {
+        courseError = titleError || new Error('Course not found by ID or Title')
+      }
+    }
+
+    if (courseError || !course) {
       console.error('Failed to fetch course:', courseError)
       return NextResponse.json({ error: 'Course not found' }, { status: 404 })
     }
+
+    const courseId = course.id
 
     // Get published modules for the enrolled course
     const { data: modules, error: modulesError } = await supabaseAdmin

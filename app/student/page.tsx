@@ -19,13 +19,19 @@ import {
   Calendar,
   Users,
   Star,
-  Video
+  Video,
+  ArrowRight,
+  ChevronRight
 } from 'lucide-react'
+import Link from 'next/link'
 
 export default function StudentOverview() {
   const { user } = useAuth()
   const [studentName, setStudentName] = useState<string>('Student')
   const [scheduledPrograms, setScheduledPrograms] = useState<any[]>([])
+  const [enrolledCourse, setEnrolledCourse] = useState<any>(null)
+  const [modules, setModules] = useState<any[]>([])
+  const [loading, setLoading] = useState(true)
   const [studentAgeGroup, setStudentAgeGroup] = useState<string>('')
   const [meetLink, setMeetLink] = useState<string | null>(null)
   const [scheduledMeets, setScheduledMeets] = useState<any[]>([])
@@ -140,6 +146,40 @@ export default function StudentOverview() {
 
     fetchScheduledPrograms();
   }, [user?.email])
+
+  // Fetch enrolled courses
+  useEffect(() => {
+    const fetchEnrolledCourses = async () => {
+      if (!user?.email) return;
+
+      try {
+        setLoading(true);
+        const response = await fetch(`/api/student/enrolled-courses?email=${encodeURIComponent(user.email)}`);
+        const data = await response.json();
+
+        if (data.success) {
+          setEnrolledCourse(data.data.course);
+          setModules(data.data.modules || []);
+
+          // Update stats based on fetched data
+          const totalModules = data.data.modules?.length || 0;
+          const completedModules = data.data.modules?.filter((m: any) => m.is_completed).length || 0;
+
+          setStats(prev => ({
+            ...prev,
+            totalModules: totalModules || prev.totalModules,
+            completedModules: completedModules
+          }));
+        }
+      } catch (err) {
+        console.error('Error fetching enrolled courses:', err);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchEnrolledCourses();
+  }, [user?.email]);
 
   const [recentActivity, setRecentActivity] = useState([])
 
@@ -319,6 +359,101 @@ export default function StudentOverview() {
                 </p>
               )}
             </div>
+          </div>
+        )}
+      </div>
+
+      {/* My Courses Section */}
+      <div className="bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-700 p-6">
+        <div className="flex items-center justify-between mb-6">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-lg bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center">
+              <BookOpen className="w-5 h-5 text-blue-600 dark:text-blue-400" />
+            </div>
+            <h2 className="text-xl font-bold text-slate-900 dark:text-white">My Enrolled Course</h2>
+          </div>
+          {enrolledCourse && (
+            <Link
+              href={`/student/course/${enrolledCourse.id}`}
+              className="text-sm font-medium text-blue-600 hover:underline flex items-center gap-1"
+            >
+              View Course Details <ChevronRight className="w-4 h-4" />
+            </Link>
+          )}
+        </div>
+
+        {loading ? (
+          <div className="flex items-center justify-center py-12">
+            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div>
+          </div>
+        ) : enrolledCourse ? (
+          <div className="group relative bg-slate-50 dark:bg-slate-900/50 rounded-2xl p-6 border border-slate-200 dark:border-slate-700 transition-all hover:shadow-lg overflow-hidden">
+            <div className="absolute top-0 right-0 w-32 h-32 bg-blue-500/5 rounded-full blur-2xl -translate-y-12 translate-x-12"></div>
+
+            <div className="flex flex-col md:flex-row gap-6 relative z-10">
+              <div className="w-full md:w-48 h-32 rounded-xl overflow-hidden bg-slate-200 dark:bg-slate-800 flex-shrink-0">
+                {enrolledCourse.course_image ? (
+                  <img src={enrolledCourse.course_image} alt={enrolledCourse.title} className="w-full h-full object-cover" />
+                ) : (
+                  <div className="w-full h-full flex items-center justify-center">
+                    <BookOpen className="w-12 h-12 text-slate-400" />
+                  </div>
+                )}
+              </div>
+              <div className="flex-1 space-y-4">
+                <div>
+                  <div className="flex items-center gap-2 mb-1">
+                    <span className="px-2 py-0.5 bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400 text-[10px] font-bold rounded uppercase tracking-wider">
+                      {enrolledCourse.category || 'Course'}
+                    </span>
+                    <span className="text-xs text-slate-500 dark:text-slate-400">• {modules.length} Modules</span>
+                  </div>
+                  <h3 className="text-2xl font-bold text-slate-900 dark:text-white group-hover:text-blue-600 transition-colors">
+                    {enrolledCourse.title}
+                  </h3>
+                  <p className="text-slate-600 dark:text-slate-400 text-sm line-clamp-2 mt-2">
+                    {enrolledCourse.description}
+                  </p>
+                </div>
+
+                <div className="flex items-center gap-6">
+                  <div className="flex-1 space-y-2">
+                    <div className="flex items-center justify-between text-xs font-medium">
+                      <span className="text-slate-500">Course Progress</span>
+                      <span className="text-blue-600 font-bold">{Math.round((stats.completedModules / (stats.totalModules || 1)) * 100)}%</span>
+                    </div>
+                    <div className="w-full bg-slate-200 dark:bg-slate-700 rounded-full h-2">
+                      <div
+                        className="bg-blue-600 h-2 rounded-full transition-all duration-500"
+                        style={{ width: `${(stats.completedModules / (stats.totalModules || 1)) * 100}%` }}
+                      ></div>
+                    </div>
+                  </div>
+                  <Link
+                    href={`/student/course/${enrolledCourse.id}`}
+                    className="inline-flex items-center justify-center bg-blue-600 hover:bg-blue-700 text-white font-semibold px-6 py-2.5 rounded-xl transition-all shadow-md hover:shadow-lg text-sm"
+                  >
+                    Continue Learning
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </div>
+        ) : (
+          <div className="text-center py-12 bg-slate-50 dark:bg-slate-900/50 rounded-2xl border-2 border-dashed border-slate-200 dark:border-slate-700">
+            <div className="w-16 h-16 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center mb-4 mx-auto">
+              <BookOpen className="w-8 h-8 text-slate-400" />
+            </div>
+            <h3 className="text-lg font-semibold text-slate-900 dark:text-white mb-2">No Courses Enrolled</h3>
+            <p className="text-slate-600 dark:text-slate-400 text-sm mb-6 max-w-sm mx-auto">
+              You haven't enrolled in any courses yet. Explore our curriculum to get started!
+            </p>
+            <Link
+              href="/student/modules"
+              className="inline-flex items-center gap-2 text-blue-600 font-bold hover:underline"
+            >
+              Browse Modules <ArrowRight className="w-4 h-4" />
+            </Link>
           </div>
         )}
       </div>

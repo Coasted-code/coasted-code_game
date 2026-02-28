@@ -50,6 +50,8 @@ export default function CourseDetailsPage() {
   const [isUploadingFile, setIsUploadingFile] = useState(false)
   const [resources, setResources] = useState<any[]>([])
   const [fetchingResources, setFetchingResources] = useState(false)
+  const [curriculum, setCurriculum] = useState<any[]>([])
+  const [fetchingCurriculum, setFetchingCurriculum] = useState(false)
   const [editStatus, setEditStatus] = useState<'idle' | 'syncing'>('idle')
   const [editData, setEditData] = useState({
     title: '',
@@ -69,8 +71,27 @@ export default function CourseDetailsPage() {
     if (courseId) {
       fetchCourseDetails()
       fetchResources()
+      fetchCurriculum()
     }
   }, [courseId])
+
+  const fetchCurriculum = async () => {
+    setFetchingCurriculum(true)
+    try {
+      const token = localStorage.getItem('instructorToken')
+      const response = await fetch(`/api/instructor/courses/${courseId}/curriculum`, {
+        headers: { 'Authorization': `Bearer ${token}` }
+      })
+      if (response.ok) {
+        const data = await response.json()
+        setCurriculum(data.modules || [])
+      }
+    } catch (error) {
+      console.error('Error fetching curriculum:', error)
+    } finally {
+      setFetchingCurriculum(false)
+    }
+  }
 
   const fetchResources = async () => {
     setFetchingResources(true)
@@ -196,6 +217,87 @@ export default function CourseDetailsPage() {
       }
     } catch (error) {
       console.error('Error deleting resource:', error)
+    }
+  }
+
+  const handleAddModule = async () => {
+    const title = prompt('Enter Module Title:')
+    if (!title) return
+    try {
+      const token = localStorage.getItem('instructorToken')
+      const response = await fetch(`/api/instructor/courses/${courseId}/curriculum`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${token}`
+        },
+        body: JSON.stringify({ title, description: '', order_index: curriculum.length })
+      })
+      if (response.ok) fetchCurriculum()
+    } catch (error) {
+      console.error('Error adding module:', error)
+    }
+  }
+
+  const handleDeleteModule = async (moduleId: string) => {
+    if (!confirm('Delete this module and all its content?')) return
+    try {
+      const token = localStorage.getItem('instructorToken')
+      await fetch(`/api/instructor/courses/${courseId}/curriculum`, {
+        method: 'PATCH',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${token}`
+        },
+        body: JSON.stringify({ action: 'delete_module', moduleId })
+      })
+      fetchCurriculum()
+    } catch (error) {
+      console.error('Error deleting module:', error)
+    }
+  }
+
+  const handleAddLesson = async (moduleId: string) => {
+    const title = prompt('Enter Lesson Title:')
+    const url = prompt('Enter Content URL (YouTube/Vimeo/S3):')
+    if (!title) return
+    try {
+      const token = localStorage.getItem('instructorToken')
+      await fetch(`/api/instructor/courses/${courseId}/curriculum`, {
+        method: 'PATCH',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${token}`
+        },
+        body: JSON.stringify({
+          action: 'add_content',
+          moduleId,
+          title,
+          content_url: url || '',
+          content_type: 'video'
+        })
+      })
+      fetchCurriculum()
+    } catch (error) {
+      console.error('Error adding lesson:', error)
+    }
+  }
+
+  const handleDeleteLesson = async (contentId: string) => {
+    if (!confirm('Delete this lesson?')) return
+    try {
+      const token = localStorage.getItem('instructorToken')
+      await fetch(`/api/instructor/courses/${courseId}/curriculum`, {
+        method: 'PATCH',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${token}`
+        },
+        body: JSON.stringify({ action: 'delete_content', contentId })
+      })
+      fetchCurriculum()
+    } catch (error) {
+      console.error('Error deleting lesson:', error)
     }
   }
 
@@ -406,6 +508,99 @@ export default function CourseDetailsPage() {
                       </div>
                     )}
                   </div>
+                </div>
+
+                {/* Course Curriculum Section */}
+                <div className="bg-white dark:bg-white/[0.02] rounded-[2.5rem] p-10 border border-slate-200 dark:border-white/5 shadow-sm space-y-10">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-6">
+                      <div className="w-12 h-12 bg-indigo-600 rounded-xl flex items-center justify-center text-white shadow-lg shadow-indigo-500/20">
+                        <Layout strokeWidth={2} className="w-6 h-6" />
+                      </div>
+                      <div>
+                        <h3 className="text-xl font-bold text-slate-900 dark:text-white tracking-tight uppercase">Course Curriculum</h3>
+                        <p className="text-[10px] text-slate-400 font-bold uppercase tracking-[0.2em] mt-1">Modules & Lessons</p>
+                      </div>
+                    </div>
+                    <button
+                      onClick={handleAddModule}
+                      className="px-6 py-2.5 bg-indigo-600 text-white rounded-xl font-bold text-[10px] uppercase tracking-widest hover:bg-indigo-700 transition-all shadow-lg shadow-indigo-500/10"
+                    >
+                      Add Module
+                    </button>
+                  </div>
+
+                  {fetchingCurriculum ? (
+                    <div className="flex items-center justify-center py-12">
+                      <Loader2 className="w-8 h-8 animate-spin text-indigo-500" />
+                    </div>
+                  ) : curriculum.length > 0 ? (
+                    <div className="space-y-6">
+                      {curriculum.map((mod, idx) => (
+                        <div key={mod.id} className="group overflow-hidden bg-slate-50 dark:bg-white/[0.01] rounded-3xl border border-slate-200 dark:border-white/5 transition-all hover:border-indigo-500/30 shadow-sm">
+                          <div className="p-6 md:p-8 flex items-center justify-between bg-white/50 dark:bg-white/5">
+                            <div className="flex items-center gap-6">
+                              <div className="w-10 h-10 bg-slate-100 dark:bg-white/10 rounded-xl flex items-center justify-center font-bold text-slate-400">
+                                {idx + 1}
+                              </div>
+                              <div>
+                                <h4 className="font-bold text-slate-900 dark:text-white text-lg tracking-tight uppercase">{mod.title}</h4>
+                                <p className="text-[9px] text-slate-400 font-bold uppercase tracking-widest mt-1">{mod.course_content?.length || 0} Lessons • Module {idx + 1}</p>
+                              </div>
+                            </div>
+                            <div className="flex items-center gap-3">
+                              <button
+                                onClick={() => handleAddLesson(mod.id)}
+                                className="p-2.5 bg-white dark:bg-white/5 text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 rounded-xl border border-slate-200 dark:border-white/10 transition-all active:scale-90"
+                                title="Add Lesson"
+                              >
+                                <Plus strokeWidth={2.5} className="w-4 h-4" />
+                              </button>
+                              <button
+                                onClick={() => handleDeleteModule(mod.id)}
+                                className="p-2.5 bg-white dark:bg-white/5 text-slate-400 hover:text-red-500 rounded-xl border border-slate-200 dark:border-white/10 transition-all active:scale-90"
+                                title="Delete Module"
+                              >
+                                <Trash2 strokeWidth={2} className="w-4 h-4" />
+                              </button>
+                            </div>
+                          </div>
+
+                          {mod.course_content && mod.course_content.length > 0 && (
+                            <div className="p-6 space-y-3">
+                              {mod.course_content.map((lesson: any, lIdx: number) => (
+                                <div key={lesson.id} className="flex items-center justify-between p-4 bg-white dark:bg-white/5 rounded-2xl border border-slate-100 dark:border-white/5 hover:border-indigo-500/20 transition-all">
+                                  <div className="flex items-center gap-4">
+                                    <div className="w-2 h-2 rounded-full bg-indigo-500/40"></div>
+                                    <div>
+                                      <p className="font-bold text-slate-700 dark:text-slate-300 text-sm uppercase tracking-tight">{lesson.title}</p>
+                                      {lesson.content_url && (
+                                        <p className="text-[8px] text-slate-400 font-bold uppercase tracking-widest mt-1 truncate max-w-[200px]">{lesson.content_url}</p>
+                                      )}
+                                    </div>
+                                  </div>
+                                  <button
+                                    onClick={() => handleDeleteLesson(lesson.id)}
+                                    className="p-1.5 text-slate-300 hover:text-red-500 transition-colors"
+                                  >
+                                    <X strokeWidth={2.5} className="w-3.5 h-3.5" />
+                                  </button>
+                                </div>
+                              ))}
+                            </div>
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                  ) : (
+                    <div className="py-20 text-center bg-slate-50/50 dark:bg-white/5 rounded-[2.5rem] border-2 border-dashed border-slate-200 dark:border-white/5">
+                      <div className="w-16 h-16 bg-white dark:bg-white/5 rounded-2xl flex items-center justify-center mx-auto mb-6 text-slate-300">
+                        <Layout strokeWidth={1} className="w-8 h-8" />
+                      </div>
+                      <h4 className="text-xl font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest">No Curriculum</h4>
+                      <p className="text-[10px] text-slate-400 uppercase tracking-[0.3em] mt-2 font-bold opacity-60">Add modules to structure your course</p>
+                    </div>
+                  )}
                 </div>
 
                 {/* Course Resources Section */}
