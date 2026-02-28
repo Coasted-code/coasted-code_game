@@ -69,22 +69,21 @@ export async function GET(request: NextRequest) {
       .eq('is_published', true) // Only show published courses
 
     if (studentAgeGroup) {
-      query = query.eq('age_group', studentAgeGroup)
+      // Normalize age group for better matching (remove spaces)
+      const normalizedAgeGroup = studentAgeGroup.replace(/\s+/g, '');
+      console.log(`Filtering courses for student age group: "${studentAgeGroup}" (normalized: "${normalizedAgeGroup}")`);
+
+      // Use case-insensitive matching that handles potential spaces
+      // This matches "6-9" against "6-9" or "6 - 9" or "Age 6-9"
+      query = query.or(`age_group.ilike.%${studentAgeGroup}%,age_group.ilike.%${normalizedAgeGroup}%`)
     }
 
     const { data: courses, error } = await query.order('created_at', { ascending: false })
 
-    console.log(`Found ${courses?.length || 0} published courses in database`, {
+    console.log(`Found ${courses?.length || 0} published courses in database matching criteria`, {
       studentAgeGroup,
       studentEmail,
-      coursesCount: courses?.length || 0,
-      courses: courses?.map((c: any) => ({
-        id: c.id,
-        title: c.title,
-        age_group: c.age_group,
-        is_published: c.is_published,
-        instructor_id: c.instructor_id
-      }))
+      coursesCount: courses?.length || 0
     })
 
     if (error) {

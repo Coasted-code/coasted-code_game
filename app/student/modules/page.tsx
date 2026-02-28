@@ -2,11 +2,11 @@
 
 import { useState, useEffect } from 'react';
 import { useAuth } from '@/lib/supabase/auth';
-import { 
-  BookOpen, 
-  Play, 
-  Clock, 
-  Users, 
+import {
+  BookOpen,
+  Play,
+  Clock,
+  Users,
   Star,
   CheckCircle,
   Lock,
@@ -14,7 +14,9 @@ import {
   Filter,
   Brain,
   Cpu,
-  Lightbulb
+  Lightbulb,
+  ChevronRight,
+  ArrowRight
 } from 'lucide-react';
 import Link from 'next/link';
 
@@ -40,13 +42,15 @@ export default function ModulesPage() {
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [selectedLevel, setSelectedLevel] = useState('all');
   const [instructorModules, setInstructorModules] = useState<any[]>([]);
+  const [courses, setCourses] = useState<any[]>([]);
+  const [enrolledCourse, setEnrolledCourse] = useState<any>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [studentAgeGroup, setStudentAgeGroup] = useState<string>('');
 
-  // Fetch instructor-created modules and student age group
+  // Fetch student data, age group, and courses
   useEffect(() => {
-    const fetchStudentData = async () => {
+    const fetchInitialData = async () => {
       if (!user?.email) {
         setLoading(false);
         return;
@@ -54,37 +58,46 @@ export default function ModulesPage() {
 
       try {
         setLoading(true);
-        
-        // Fetch modules filtered by student's age group
-        const response = await fetch(`/api/student/modules?student_email=${encodeURIComponent(user.email)}`);
-        const data = await response.json();
-        
-        if (data.success) {
-          setInstructorModules(data.modules || []);
-          // Extract age group from the first module if available
-          if (data.modules && data.modules.length > 0) {
-            setStudentAgeGroup(data.modules[0].age_group || '');
+
+        // 1. Fetch student age group and meet link (centralized age group source)
+        const ageGroupRes = await fetch(`/api/student/meet-link?student_email=${encodeURIComponent(user.email)}`);
+        const ageGroupData = await ageGroupRes.json();
+        const detectedAgeGroup = ageGroupData.success ? ageGroupData.ageGroup : null;
+
+        if (detectedAgeGroup) {
+          setStudentAgeGroup(detectedAgeGroup);
+
+          // 2. Fetch courses matching that age group
+          const coursesRes = await fetch(`/api/student/courses?age_group=${encodeURIComponent(detectedAgeGroup)}`);
+          const coursesData = await coursesRes.json();
+          if (coursesData.success) {
+            setCourses(coursesData.courses || []);
           }
-          setError(''); // Clear any previous errors
-          // If no modules found, that's okay - just show empty state
-          if (!data.modules || data.modules.length === 0) {
-            console.log('No modules found for student - this is normal if modules haven\'t been created yet');
+
+          // 3. Fetch modules (optional fallback or for deeper navigation)
+          const modulesRes = await fetch(`/api/student/modules?student_email=${encodeURIComponent(user.email)}`);
+          const modulesData = await modulesRes.json();
+          if (modulesData.success) {
+            setInstructorModules(modulesData.modules || []);
           }
-        } else {
-          // Even if there's an error, set empty array and clear error to avoid breaking UI
-          setInstructorModules([]);
-          setError(''); // Don't show error, just empty state
-          console.log('Modules API returned error but continuing:', data.error);
         }
+
+        // 4. Fetch currently enrolled course for "Continue" button
+        const enrolledRes = await fetch(`/api/student/enrolled-courses?email=${encodeURIComponent(user.email)}`);
+        const enrolledData = await enrolledRes.json();
+        if (enrolledData.success) {
+          setEnrolledCourse(enrolledData.data.course);
+        }
+
       } catch (err: any) {
         console.error('Error fetching student data:', err);
-        setError(err.message || 'Failed to fetch student data');
+        setError('Failed to load courses. Please try again later.');
       } finally {
         setLoading(false);
       }
     };
 
-    fetchStudentData();
+    fetchInitialData();
   }, [user?.email]);
 
   // Modules will be populated from database when student enrolls
@@ -113,7 +126,7 @@ export default function ModulesPage() {
 
   const filteredModules = allModules.filter(module => {
     const matchesSearch = module.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                         module.description.toLowerCase().includes(searchTerm.toLowerCase());
+      module.description.toLowerCase().includes(searchTerm.toLowerCase());
     const matchesCategory = selectedCategory === 'all' || module.category === selectedCategory;
     const matchesLevel = selectedLevel === 'all' || module.level === selectedLevel;
     return matchesSearch && matchesCategory && matchesLevel;
@@ -151,179 +164,175 @@ export default function ModulesPage() {
   }
 
   return (
-    <div className="space-y-6">
-        {/* Header */}
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-          <div>
-             <h1 className="text-3xl font-bold text-gray-900 dark:text-white">Learning Modules</h1>
-             <p className="text-gray-600 dark:text-gray-400 mt-2">
-               Explore and enroll in courses to start your learning journey
-             </p>
-             {studentAgeGroup && (
-               <div className="mt-2 flex items-center gap-2">
-                 <span className="text-sm text-blue-600 dark:text-blue-400 font-medium">
-                   Age Group: {studentAgeGroup}
-                 </span>
-                 <span className="text-xs text-gray-500 dark:text-gray-400">
-                   (Showing modules for your age group)
-                 </span>
-               </div>
-             )}
-             {instructorModules.length > 0 && (
-               <p className="text-sm text-green-600 dark:text-green-400 mt-1">
-                 {instructorModules.length} instructor-created modules available for your age group
-               </p>
-             )}
+    <div className="space-y-8">
+      {/* Header */}
+      <div className="bg-gradient-to-br from-indigo-600 via-blue-600 to-cyan-500 rounded-3xl p-8 text-white shadow-xl relative overflow-hidden">
+        <div className="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full blur-3xl -translate-y-12 translate-x-12"></div>
+        <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div className="max-w-2xl">
+            <h1 className="text-4xl font-black tracking-tight mb-3">My Learning Journey</h1>
+            <p className="text-blue-50 text-lg opacity-90">
+              Pick up where you left off or start something new. Your future in code starts here.
+            </p>
+            {studentAgeGroup && (
+              <div className="mt-6 flex items-center gap-2 bg-white/20 backdrop-blur-md px-4 py-2 rounded-full w-fit border border-white/20">
+                <Star className="w-4 h-4 text-yellow-300 fill-yellow-300" />
+                <span className="text-sm font-bold uppercase tracking-wider">
+                  Recommended for Age Group: {studentAgeGroup}
+                </span>
+              </div>
+            )}
           </div>
-        </div>
-
-        {/* Error Message */}
-        {error && (
-          <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg p-4">
-            <p className="text-red-700 dark:text-red-300">{error}</p>
-          </div>
-        )}
-
-        {/* Search and Filters */}
-        <div className="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-gray-200 dark:border-slate-700 p-6">
-          <div className="flex flex-col lg:flex-row gap-4">
-            <div className="flex-1 relative">
-              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400 dark:text-gray-500" />
-              <input
-                type="text"
-                placeholder="Search modules..."
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-                className="w-full pl-10 pr-4 py-2 border border-gray-300 dark:border-slate-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white dark:bg-slate-700 text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-300"
-              />
-            </div>
-            <div className="flex gap-2">
-              <select
-                value={selectedCategory}
-                onChange={(e) => setSelectedCategory(e.target.value)}
-                className="px-4 py-2 border border-gray-300 dark:border-slate-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white dark:bg-slate-700 text-gray-900 dark:text-white"
-              >
-                {categories.map(category => (
-                  <option key={category} value={category}>
-                    {category === 'all' ? 'All Categories' : category}
-                  </option>
-                ))}
-              </select>
-              <select
-                value={selectedLevel}
-                onChange={(e) => setSelectedLevel(e.target.value)}
-                className="px-4 py-2 border border-gray-300 dark:border-slate-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white dark:bg-slate-700 text-gray-900 dark:text-white"
-              >
-                {levels.map(level => (
-                  <option key={level} value={level}>
-                    {level === 'all' ? 'All Levels' : level}
-                  </option>
-                ))}
-              </select>
+          <div className="hidden lg:block">
+            <div className="w-32 h-32 bg-white/10 backdrop-blur-2xl rounded-2xl flex items-center justify-center border border-white/20">
+              <BookOpen className="w-16 h-16 text-white opacity-40" />
             </div>
           </div>
         </div>
+      </div>
 
-        {/* Modules Grid */}
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {filteredModules.map((module) => (
-            <div key={module.id} className="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-gray-200 dark:border-slate-700 overflow-hidden hover:shadow-md transition-shadow">
-              <div className="p-6">
-                <div className="flex items-start justify-between mb-4">
-                  <div className="flex items-center gap-2">
-                    {getCategoryIcon(module.category)}
-                    <span className="text-sm font-medium text-gray-600 dark:text-gray-400">
-                      {module.category}
+      {/* Primary Enrolled Course */}
+      {enrolledCourse && (
+        <div className="bg-white dark:bg-slate-800 rounded-3xl shadow-sm border border-slate-200 dark:border-slate-700 p-8">
+          <h2 className="text-2xl font-black text-slate-900 dark:text-white mb-8 flex items-center gap-3">
+            <div className="w-2 h-8 bg-blue-600 rounded-full"></div>
+            Continue Learning
+          </h2>
+
+          <div className="group relative bg-slate-50 dark:bg-slate-900/50 rounded-3xl p-8 border border-slate-200 dark:border-slate-700 transition-all hover:shadow-2xl hover:-translate-y-1 overflow-hidden">
+            <div className="flex flex-col lg:flex-row gap-8 relative z-10">
+              <div className="w-full lg:w-72 h-44 rounded-2xl overflow-hidden bg-slate-200 dark:bg-slate-800 flex-shrink-0 shadow-inner">
+                {enrolledCourse.course_image ? (
+                  <img src={enrolledCourse.course_image} alt={enrolledCourse.title} className="w-full h-full object-cover transition-transform group-hover:scale-110 duration-500" />
+                ) : (
+                  <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-slate-100 to-slate-200 dark:from-slate-800 dark:to-slate-900">
+                    <BookOpen className="w-16 h-16 text-slate-400 opacity-50" />
+                  </div>
+                )}
+              </div>
+              <div className="flex-1 flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center gap-3 mb-3">
+                    <span className="px-3 py-1 bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-400 text-[10px] font-black rounded-full uppercase tracking-widest border border-blue-200 dark:border-blue-800">
+                      {enrolledCourse.category || 'Programming'}
                     </span>
+                    <span className="text-xs font-bold text-slate-400">• {instructorModules.length} Modules</span>
                   </div>
-                  <span className={`px-2 py-1 text-xs font-medium rounded-full ${getLevelColor(module.level)}`}>
-                    {module.level}
-                  </span>
+                  <h3 className="text-3xl font-black text-slate-900 dark:text-white group-hover:text-blue-600 transition-colors mb-3">
+                    {enrolledCourse.title}
+                  </h3>
+                  <p className="text-slate-600 dark:text-slate-400 text-base leading-relaxed line-clamp-2">
+                    {enrolledCourse.description}
+                  </p>
                 </div>
 
-                <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">
-                  {module.title}
-                </h3>
-                <p className="text-gray-600 dark:text-gray-400 text-sm mb-4">
-                  {module.description}
-                </p>
-
-                <div className="space-y-3 mb-6">
-                  <div className="flex items-center justify-between text-sm">
-                    <div className="flex items-center gap-1 text-gray-600 dark:text-gray-400">
-                      <Users className="h-4 w-4" />
-                      <span>{module.instructor}</span>
-                    </div>
-                    <div className="flex items-center gap-1 text-gray-600 dark:text-gray-400">
-                      <Clock className="h-4 w-4" />
-                      <span>{module.totalDuration}</span>
-                    </div>
-                  </div>
-                  <div className="flex items-center justify-between text-sm">
-                    <div className="flex items-center gap-1 text-gray-600 dark:text-gray-400">
-                      <BookOpen className="h-4 w-4" />
-                      <span>{module.totalTopics} topics</span>
-                    </div>
-                    <div className="flex items-center gap-1 text-yellow-600 dark:text-yellow-400">
-                      <Star className="h-4 w-4 fill-current" />
-                      <span>{module.rating}</span>
-                    </div>
-                  </div>
-                  
-                  {module.isEnrolled && (
-                    <div className="space-y-2">
-                      <div className="flex items-center justify-between text-sm">
-                        <span className="text-gray-600 dark:text-gray-400">Progress</span>
-                        <span className="text-gray-900 dark:text-white font-medium">{module.progress}%</span>
-                      </div>
-                      <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
-                        <div 
-                          className="bg-blue-500 h-2 rounded-full transition-all duration-300" 
-                          style={{ width: `${module.progress}%` }}
-                        ></div>
-                      </div>
-                      <div className="text-xs text-gray-500 dark:text-gray-400">
-                        {module.completedTopics} of {module.totalTopics} topics completed
-                      </div>
-                    </div>
-                  )}
-                </div>
-
-                <div className="flex gap-2">
-                  {module.isEnrolled ? (
-                    <Link
-                      href={`/student/portal/${module.id}`}
-                      className="flex-1 flex items-center justify-center gap-2 bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors text-sm font-medium"
-                    >
-                      <Play className="h-4 w-4" />
-                      Continue Learning
-                    </Link>
-                  ) : (
-                    <Link
-                      href={`/enroll?course=${module.id}`}
-                      className="flex-1 flex items-center justify-center gap-2 bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition-colors text-sm font-medium"
-                    >
-                      <BookOpen className="h-4 w-4" />
-                      Enroll Now
-                    </Link>
-                  )}
+                <div className="mt-8 flex flex-col sm:flex-row items-center gap-6">
+                  <Link
+                    href={`/student/course/${enrolledCourse.id}`}
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-blue-600 hover:bg-blue-700 text-white font-black px-10 py-4 rounded-2xl transition-all shadow-lg hover:shadow-blue-500/25 group/btn"
+                  >
+                    Resuming Lesson <ChevronRight className="w-5 h-5 group-hover/btn:translate-x-1 transition-transform" />
+                  </Link>
                 </div>
               </div>
             </div>
-          ))}
+          </div>
+        </div>
+      )}
+
+      {/* Courses Feed */}
+      <div className="space-y-6">
+        <div className="flex items-center justify-between px-2">
+          <h2 className="text-2xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+            <div className="w-2 h-8 bg-cyan-500 rounded-full"></div>
+            Explore Courses
+          </h2>
+          <div className="flex items-center gap-4">
+            {/* Filters can go here if needed later */}
+          </div>
         </div>
 
-        {/* Empty State */}
-        {filteredModules.length === 0 && (
-          <div className="text-center py-12">
-            <BookOpen className="h-16 w-16 text-gray-400 dark:text-gray-500 mx-auto mb-4" />
-            <h3 className="text-lg font-medium text-gray-900 dark:text-white mb-2">No modules found</h3>
-            <p className="text-gray-600 dark:text-gray-400">
-              Try adjusting your search or filter criteria
+        {error ? (
+          <div className="bg-red-50 dark:bg-red-900/20 border-2 border-dashed border-red-200 dark:border-red-800 rounded-3xl p-12 text-center">
+            <p className="text-red-700 dark:text-red-300 font-bold">{error}</p>
+            <button
+              onClick={() => window.location.reload()}
+              className="mt-4 px-6 py-2 bg-red-600 text-white rounded-xl font-bold hover:bg-red-700"
+            >
+              Try Again
+            </button>
+          </div>
+        ) : courses.length > 0 ? (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {courses
+              .filter(course => !enrolledCourse || course.id !== enrolledCourse.id)
+              .map((course) => (
+                <div key={course.id} className="group flex flex-col h-full bg-white dark:bg-slate-800 rounded-3xl shadow-sm border border-slate-200 dark:border-slate-700 overflow-hidden hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
+                  <div className="h-48 relative overflow-hidden bg-slate-100 dark:bg-slate-900 shadow-inner">
+                    {course.courseImage ? (
+                      <img src={course.courseImage} alt={course.title} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
+                    ) : (
+                      <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-indigo-50 to-blue-50 dark:from-slate-800 dark:to-slate-900">
+                        <BookOpen className="w-12 h-12 text-slate-300" />
+                      </div>
+                    )}
+                    <div className="absolute top-4 left-4">
+                      <span className="px-3 py-1 bg-white/90 dark:bg-slate-900/90 backdrop-blur text-xs font-black rounded-full uppercase tracking-widest border border-slate-200 dark:border-slate-700">
+                        {course.category}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="p-6 flex-1 flex flex-col justify-between">
+                    <div>
+                      <h3 className="text-xl font-black text-slate-900 dark:text-white mb-3 line-clamp-1 group-hover:text-blue-600 transition-colors">
+                        {course.title}
+                      </h3>
+                      <p className="text-slate-500 dark:text-slate-400 text-sm line-clamp-2 leading-relaxed mb-6">
+                        {course.description}
+                      </p>
+                    </div>
+
+                    <div className="space-y-6">
+                      <div className="flex items-center justify-between pt-6 border-t border-slate-50 dark:border-slate-700/50">
+                        <div className="flex items-center gap-4">
+                          <div className="flex flex-col">
+                            <span className="text-[10px] text-slate-400 font-black uppercase tracking-widest">Duration</span>
+                            <span className="text-sm font-bold text-slate-700 dark:text-slate-300">{course.durationWeeks} Weeks</span>
+                          </div>
+                        </div>
+                        <div className="text-right">
+                          <div className="flex flex-col">
+                            <span className="text-[10px] text-slate-400 font-black uppercase tracking-widest">Age Group</span>
+                            <span className="text-sm font-bold text-blue-600 dark:text-blue-400">{course.ageGroup}</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <Link
+                        href={`/student/course/${course.id}`}
+                        className="w-full inline-flex items-center justify-center gap-2 bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-black px-6 py-4 rounded-2xl transition-all hover:scale-[1.02] shadow-lg active:scale-95"
+                      >
+                        Start Course <ArrowRight className="w-4 h-4" />
+                      </Link>
+                    </div>
+                  </div>
+                </div>
+              ))}
+          </div>
+        ) : (
+          <div className="bg-slate-50 dark:bg-slate-900/50 border-2 border-dashed border-slate-200 dark:border-slate-700 rounded-3xl p-16 text-center">
+            <div className="w-24 h-24 rounded-full bg-white dark:bg-slate-800 flex items-center justify-center mb-8 mx-auto shadow-sm">
+              <BookOpen className="w-12 h-12 text-slate-300" />
+            </div>
+            <h3 className="text-2xl font-black text-slate-900 dark:text-white mb-3">No Courses Available</h3>
+            <p className="text-slate-500 dark:text-slate-400 text-lg max-w-md mx-auto leading-relaxed">
+              We'll notify you as soon as new courses are available for your age group!
             </p>
           </div>
         )}
       </div>
+    </div>
   );
 }
 
