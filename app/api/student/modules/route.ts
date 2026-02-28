@@ -24,13 +24,12 @@ export async function GET(request: NextRequest) {
 
       if (enrollment && !enrollmentError) {
         studentAgeGroup = enrollment.age_band
-      } else {
         // Fallback to users table
         const { data: userData, error: userError } = await supabaseAdmin
           .from('users')
           .select('age_band')
           .eq('email', studentEmail)
-          .single()
+          .maybeSingle()
 
         if (userData && !userError) {
           studentAgeGroup = userData.age_band
@@ -69,7 +68,9 @@ export async function GET(request: NextRequest) {
 
     // Filter by student's age group if available
     if (studentAgeGroup) {
-      query = query.eq('age_group', studentAgeGroup)
+      // Normalize to match ENUM format (e.g. "6-9")
+      const normalized = studentAgeGroup.replace(/\s+/g, '')
+      query = query.eq('age_group', normalized)
     }
 
     const { data: modules, error } = await query

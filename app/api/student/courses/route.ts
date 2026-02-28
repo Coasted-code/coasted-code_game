@@ -69,13 +69,14 @@ export async function GET(request: NextRequest) {
       .eq('is_published', true) // Only show published courses
 
     if (studentAgeGroup) {
-      // Normalize age group for better matching (remove spaces)
-      const normalizedAgeGroup = studentAgeGroup.replace(/\s+/g, '');
-      console.log(`Filtering courses for student age group: "${studentAgeGroup}" (normalized: "${normalizedAgeGroup}")`);
+      // Normalize age group to match database ENUM format (e.g., "6-9")
+      const normalized = studentAgeGroup.replace(/\s+/g, '');
 
-      // Use case-insensitive matching that handles potential spaces
-      // This matches "6-9" against "6-9" or "6 - 9" or "Age 6-9"
-      query = query.or(`age_group.ilike.%${studentAgeGroup}%,age_group.ilike.%${normalizedAgeGroup}%`)
+      console.log(`Filtering courses for student age group: "${studentAgeGroup}" (using enum value: "${normalized}")`);
+
+      // Use .eq() because age_group is an ENUM type and doesn't support .ilike()
+      // We only use the normalized version to avoid "invalid input value for enum" errors
+      query = query.eq('age_group', normalized);
     }
 
     const { data: courses, error } = await query.order('created_at', { ascending: false })

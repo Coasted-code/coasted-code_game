@@ -61,7 +61,12 @@ export default function CourseDetailsPage() {
     category: '',
     learning_objectives: [''],
     video_links: [''],
-    duration_weeks: 8
+    duration_weeks: 4,
+    max_students: 20,
+    course_image: '',
+    prerequisites: [''],
+    tags: [''],
+    is_published: true
   })
   const [selectedVideoIndex, setSelectedVideoIndex] = useState(0)
   const [mounted, setMounted] = useState(false)
@@ -134,7 +139,12 @@ export default function CourseDetailsPage() {
           category: data.course.category || 'coding',
           learning_objectives: data.course.learning_objectives || [''],
           video_links: data.course.video_links || [''],
-          duration_weeks: data.course.duration_weeks || 8
+          duration_weeks: data.course.duration_weeks || 4,
+          max_students: data.course.max_students || 20,
+          course_image: data.course.course_image || '',
+          prerequisites: data.course.prerequisites || [''],
+          tags: data.course.tags || [''],
+          is_published: data.course.is_published ?? true
         })
       } else {
         setError('Failed to fetch course details')
@@ -504,7 +514,16 @@ export default function CourseDetailsPage() {
                           <Video strokeWidth={1} className="w-10 h-10 text-slate-300" />
                         </div>
                         <p className="text-xl font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest">No Content</p>
-                        <p className="text-[10px] text-slate-400 uppercase tracking-[0.3em] mt-2 font-bold opacity-60">Upload a video to begin</p>
+                        <p className="text-[10px] text-slate-400 uppercase tracking-[0.3em] mt-2 font-bold opacity-60 mb-8">Upload a video to begin</p>
+                        <button
+                          onClick={() => {
+                            setIsEditing(true);
+                          }}
+                          className="px-8 py-4 bg-blue-600 hover:bg-blue-700 text-white rounded-2xl font-black text-[10px] uppercase tracking-widest transition-all shadow-xl shadow-blue-500/20 flex items-center gap-3"
+                        >
+                          <Upload className="w-4 h-4" />
+                          Add Core Instruction
+                        </button>
                       </div>
                     )}
                   </div>
@@ -742,12 +761,63 @@ export default function CourseDetailsPage() {
 
                   <InputWrapper label="Description" tip="Course Abstract">
                     <textarea
-                      rows={6}
+                      rows={4}
                       value={editData.description}
                       onChange={(e) => setEditData({ ...editData, description: e.target.value })}
                       className="w-full px-8 py-6 bg-slate-50 dark:bg-white/[0.02] border border-slate-200 dark:border-white/5 rounded-2xl text-base font-medium leading-relaxed outline-none focus:ring-2 focus:ring-blue-500/20 transition-all resize-none shadow-inner"
                     />
                   </InputWrapper>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-8 pt-8 border-t border-slate-100 dark:border-white/5">
+                    <div className="space-y-6">
+                      <h4 className="text-xs font-bold text-slate-900 dark:text-white uppercase tracking-widest">Media Assets</h4>
+                      <FileUploadZone
+                        label="Course Thumbnail"
+                        onUpload={(url) => setEditData({ ...editData, course_image: url })}
+                        folder={`courses/${courseId}/thumbs`}
+                      />
+                      <FileUploadZone
+                        label="Main Video Instruction"
+                        accept="video/*"
+                        onUpload={(url) => setEditData({ ...editData, video_links: [url, ...editData.video_links.filter(l => l && !l.startsWith('http'))] })}
+                        folder={`courses/${courseId}/videos`}
+                      />
+                    </div>
+
+                    <div className="space-y-10">
+                      <InputWrapper label="Duration (Weeks)">
+                        <input
+                          type="number"
+                          value={editData.duration_weeks}
+                          onChange={(e) => setEditData({ ...editData, duration_weeks: parseInt(e.target.value) })}
+                          className="w-full px-8 py-4 bg-slate-50 dark:bg-white/[0.02] border border-slate-200 dark:border-white/5 rounded-2xl text-base font-bold outline-none focus:ring-2 focus:ring-blue-500/20"
+                        />
+                      </InputWrapper>
+
+                      <InputWrapper label="Max Learners">
+                        <input
+                          type="number"
+                          value={editData.max_students}
+                          onChange={(e) => setEditData({ ...editData, max_students: parseInt(e.target.value) })}
+                          className="w-full px-8 py-4 bg-slate-50 dark:bg-white/[0.02] border border-slate-200 dark:border-white/5 rounded-2xl text-base font-bold outline-none focus:ring-2 focus:ring-blue-500/20"
+                        />
+                      </InputWrapper>
+
+                      <div className="flex items-center justify-between p-6 bg-slate-50 dark:bg-white/[0.02] rounded-2xl border border-slate-200 dark:border-white/5">
+                        <div className="space-y-1">
+                          <p className="text-sm font-bold text-slate-900 dark:text-white uppercase tracking-tight">Visibility</p>
+                          <p className="text-[10px] text-slate-400 font-bold uppercase tracking-widest">Course Publication Status</p>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => setEditData({ ...editData, is_published: !editData.is_published })}
+                          className={`px-6 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all ${editData.is_published ? 'bg-emerald-500 text-white shadow-lg shadow-emerald-500/20' : 'bg-slate-200 dark:bg-white/10 text-slate-500'}`}
+                        >
+                          {editData.is_published ? 'Published' : 'Draft'}
+                        </button>
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </div>
             )}

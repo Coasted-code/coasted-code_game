@@ -66,8 +66,14 @@ export async function PUT(
         age_group: updateData.age_group,
         difficulty_level: updateData.difficulty_level,
         category: updateData.category,
-        learning_objectives: updateData.learning_objectives?.filter((obj: string) => obj.trim()) || [],
-        video_links: updateData.video_links?.filter((link: string) => link.trim()) || [],
+        course_image: updateData.course_image,
+        duration_weeks: updateData.duration_weeks,
+        max_students: updateData.max_students,
+        is_published: updateData.is_published,
+        learning_objectives: updateData.learning_objectives?.filter((obj: string) => obj && obj.trim()) || [],
+        video_links: updateData.video_links?.filter((link: string) => link && link.trim()) || [],
+        prerequisites: updateData.prerequisites?.filter((pre: string) => pre && pre.trim()) || [],
+        tags: updateData.tags?.filter((tag: string) => tag && tag.trim()) || [],
         updated_at: new Date().toISOString()
       })
       .eq('id', courseId)
