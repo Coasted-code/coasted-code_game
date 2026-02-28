@@ -38,11 +38,10 @@ export async function GET(request: NextRequest) {
       }
     }
 
-    // ALWAYS fetch all published courses first, regardless of age group
-    // This ensures students can see all available courses
-    console.log('Fetching all published courses...', { studentAgeGroup, studentEmail })
-    
-    const { data: courses, error } = await supabaseAdmin
+    // Fetch courses, filtering by age group if available
+    console.log('Fetching published courses...', { studentAgeGroup, studentEmail })
+
+    let query = supabaseAdmin
       .from('courses')
       .select(`
         id,
@@ -68,16 +67,21 @@ export async function GET(request: NextRequest) {
         )
       `)
       .eq('is_published', true) // Only show published courses
-      .order('created_at', { ascending: false })
+
+    if (studentAgeGroup) {
+      query = query.eq('age_group', studentAgeGroup)
+    }
+
+    const { data: courses, error } = await query.order('created_at', { ascending: false })
 
     console.log(`Found ${courses?.length || 0} published courses in database`, {
       studentAgeGroup,
       studentEmail,
       coursesCount: courses?.length || 0,
-      courses: courses?.map((c: any) => ({ 
-        id: c.id, 
-        title: c.title, 
-        age_group: c.age_group, 
+      courses: courses?.map((c: any) => ({
+        id: c.id,
+        title: c.title,
+        age_group: c.age_group,
         is_published: c.is_published,
         instructor_id: c.instructor_id
       }))
@@ -94,10 +98,10 @@ export async function GET(request: NextRequest) {
       let instructor = null;
       if (course.instructors) {
         // Supabase returns related data as an array
-        const instructorsArray = Array.isArray(course.instructors) 
-          ? course.instructors 
+        const instructorsArray = Array.isArray(course.instructors)
+          ? course.instructors
           : [course.instructors];
-        
+
         if (instructorsArray.length > 0 && instructorsArray[0]) {
           const instructorData = instructorsArray[0];
           instructor = {
@@ -134,13 +138,13 @@ export async function GET(request: NextRequest) {
         studentAgeGroup,
         formattedCount: formattedCourses.length
       })
-      
+
       // Double-check by querying directly
       const { data: directCheck, error: directError } = await supabaseAdmin
         .from('courses')
         .select('id, title, is_published, age_group, instructor_id')
         .eq('is_published', true)
-      
+
       console.log('Direct database check:', {
         directCheckCount: directCheck?.length || 0,
         directCheckCourses: directCheck,

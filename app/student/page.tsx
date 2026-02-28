@@ -35,6 +35,7 @@ export default function StudentOverview() {
   const [studentAgeGroup, setStudentAgeGroup] = useState<string>('')
   const [meetLink, setMeetLink] = useState<string | null>(null)
   const [scheduledMeets, setScheduledMeets] = useState<any[]>([])
+  const [ageGroupCourses, setAgeGroupCourses] = useState<any[]>([])
   const [stats, setStats] = useState({
     completedModules: 0,
     totalModules: 0,
@@ -180,6 +181,27 @@ export default function StudentOverview() {
 
     fetchEnrolledCourses();
   }, [user?.email]);
+
+  // Fetch courses by age group automatically
+  useEffect(() => {
+    const fetchAgeGroupCourses = async () => {
+      if (!studentAgeGroup) return;
+
+      try {
+        const response = await fetch(`/api/student/courses?age_group=${encodeURIComponent(studentAgeGroup)}`);
+        const data = await response.json();
+
+        if (data.success) {
+          setAgeGroupCourses(data.courses || []);
+          console.log('Age group courses fetched:', data.courses.length);
+        }
+      } catch (err) {
+        console.error('Error fetching age group courses:', err);
+      }
+    };
+
+    fetchAgeGroupCourses();
+  }, [studentAgeGroup]);
 
   const [recentActivity, setRecentActivity] = useState([])
 
@@ -439,21 +461,102 @@ export default function StudentOverview() {
               </div>
             </div>
           </div>
+        ) : ageGroupCourses.length > 0 ? (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {ageGroupCourses.map((course) => (
+              <div key={course.id} className="group relative bg-slate-50 dark:bg-slate-900/50 rounded-2xl p-6 border border-slate-200 dark:border-slate-700 transition-all hover:shadow-lg overflow-hidden flex flex-col justify-between">
+                <div className="flex gap-4">
+                  <div className="w-20 h-20 rounded-xl overflow-hidden bg-slate-200 dark:bg-slate-800 shrink-0">
+                    {course.courseImage ? (
+                      <img src={course.courseImage} alt={course.title} className="w-full h-full object-cover" />
+                    ) : (
+                      <div className="w-full h-full flex items-center justify-center">
+                        <BookOpen className="w-8 h-8 text-slate-400" />
+                      </div>
+                    )}
+                  </div>
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-2 mb-1">
+                      <span className="px-2 py-0.5 bg-indigo-100 text-indigo-700 dark:bg-indigo-900/30 dark:text-indigo-400 text-[8px] font-bold rounded uppercase tracking-wider">
+                        {course.category || 'Course'}
+                      </span>
+                    </div>
+                    <h3 className="font-bold text-slate-900 dark:text-white truncate group-hover:text-blue-600 transition-colors">
+                      {course.title}
+                    </h3>
+                    <p className="text-slate-500 dark:text-slate-400 text-xs line-clamp-2 mt-1">
+                      {course.description}
+                    </p>
+                  </div>
+                </div>
+                <div className="mt-6 flex items-center justify-between pt-4 border-t border-slate-100 dark:border-slate-700">
+                  <div className="text-[10px] text-slate-400 font-bold uppercase tracking-widest">
+                    {course.durationWeeks} Weeks • Level {course.difficultyLevel}
+                  </div>
+                  <Link
+                    href={`/student/course/${course.id}`}
+                    className="px-4 py-2 bg-slate-900 dark:bg-white text-white dark:text-slate-900 rounded-lg font-bold text-[10px] uppercase tracking-widest hover:scale-105 transition-all shadow-md"
+                  >
+                    Start Course
+                  </Link>
+                </div>
+              </div>
+            ))}
+          </div>
         ) : (
           <div className="text-center py-12 bg-slate-50 dark:bg-slate-900/50 rounded-2xl border-2 border-dashed border-slate-200 dark:border-slate-700">
             <div className="w-16 h-16 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center mb-4 mx-auto">
               <BookOpen className="w-8 h-8 text-slate-400" />
             </div>
-            <h3 className="text-lg font-semibold text-slate-900 dark:text-white mb-2">No Courses Enrolled</h3>
+            <h3 className="text-lg font-semibold text-slate-900 dark:text-white mb-2">No Courses Available</h3>
             <p className="text-slate-600 dark:text-slate-400 text-sm mb-6 max-w-sm mx-auto">
-              You haven't enrolled in any courses yet. Explore our curriculum to get started!
+              We'll notify you as soon as new courses are available for your age group!
             </p>
             <Link
               href="/student/modules"
               className="inline-flex items-center gap-2 text-blue-600 font-bold hover:underline"
             >
-              Browse Modules <ArrowRight className="w-4 h-4" />
+              Browse All Modules <ArrowRight className="w-4 h-4" />
             </Link>
+          </div>
+        )}
+
+        {/* Show other courses in age group if they aren't the primary enrolled one and we have multiple */}
+        {!loading && enrolledCourse && ageGroupCourses.length > 1 && (
+          <div className="mt-8 pt-8 border-t border-slate-100 dark:border-slate-700">
+            <h3 className="text-sm font-bold text-slate-400 uppercase tracking-[0.2em] mb-4">Other Courses for Your Age Group</h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {ageGroupCourses
+                .filter(course => !enrolledCourse || course.id !== enrolledCourse.id)
+                .map((course) => (
+                  <Link
+                    key={course.id}
+                    href={`/student/course/${course.id}`}
+                    className="p-4 bg-slate-50 dark:bg-slate-900/30 rounded-xl border border-slate-200 dark:border-slate-700 flex items-center gap-4 hover:border-blue-500/50 transition-all group"
+                  >
+                    <div className="w-16 h-16 rounded-lg overflow-hidden bg-slate-200 dark:bg-slate-800 shrink-0">
+                      {course.courseImage ? (
+                        <img src={course.courseImage} alt={course.title} className="w-full h-full object-cover" />
+                      ) : (
+                        <div className="w-full h-full flex items-center justify-center">
+                          <BookOpen className="w-6 h-6 text-slate-400" />
+                        </div>
+                      )}
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <h4 className="font-bold text-slate-900 dark:text-white truncate group-hover:text-blue-600 transition-colors">
+                        {course.title}
+                      </h4>
+                      <div className="flex items-center gap-2 mt-1">
+                        <span className="text-[10px] text-slate-500 dark:text-slate-400">{course.durationWeeks} Weeks</span>
+                        <span className="w-1 h-1 rounded-full bg-slate-300"></span>
+                        <span className="text-[10px] text-slate-500 dark:text-slate-400 capitalize">{course.category}</span>
+                      </div>
+                    </div>
+                    <ChevronRight className="w-5 h-5 text-slate-300 group-hover:text-blue-500 transition-colors" />
+                  </Link>
+                ))}
+            </div>
           </div>
         )}
       </div>
