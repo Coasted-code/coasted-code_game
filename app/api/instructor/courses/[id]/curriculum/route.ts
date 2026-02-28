@@ -7,10 +7,10 @@ export const runtime = 'nodejs'
 // GET - Fetch curriculum (modules and content) for a course
 export async function GET(
     request: NextRequest,
-    { params }: { params: { id: string } }
+    { params }: { params: Promise<{ id: string }> }
 ) {
     try {
-        const courseId = params.id
+        const { id: courseId } = await params
         const encodedToken = await verifyInstructorToken(request)
         if (!encodedToken) {
             return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
@@ -40,10 +40,10 @@ export async function GET(
 // POST - Create a new module
 export async function POST(
     request: NextRequest,
-    { params }: { params: { id: string } }
+    { params }: { params: Promise<{ id: string }> }
 ) {
     try {
-        const courseId = params.id
+        const { id: courseId } = await params
         const encodedToken = await verifyInstructorToken(request)
 
         if (!encodedToken) {
@@ -81,9 +81,10 @@ export async function POST(
 // PUT - Update a module
 export async function PUT(
     request: NextRequest,
-    { params }: { params: { id: string } }
+    { params }: { params: Promise<{ id: string }> }
 ) {
     try {
+        const { id: courseId } = await params
         const encodedToken = await verifyInstructorToken(request)
         if (!encodedToken) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
 
@@ -107,9 +108,10 @@ export async function PUT(
 // PATCH - Add/Delete/Update content in a module
 export async function PATCH(
     request: NextRequest,
-    { params }: { params: { id: string } }
+    { params }: { params: Promise<{ id: string }> }
 ) {
     try {
+        const { id: courseId } = await params
         const encodedToken = await verifyInstructorToken(request)
         if (!encodedToken) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
 
