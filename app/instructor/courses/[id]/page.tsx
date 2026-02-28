@@ -48,6 +48,8 @@ export default function CourseDetailsPage() {
   const [error, setError] = useState('')
   const [isEditing, setIsEditing] = useState(false)
   const [isUploadingFile, setIsUploadingFile] = useState(false)
+  const [resources, setResources] = useState<any[]>([])
+  const [fetchingResources, setFetchingResources] = useState(false)
   const [editStatus, setEditStatus] = useState<'idle' | 'syncing'>('idle')
   const [editData, setEditData] = useState({
     title: '',
@@ -56,16 +58,37 @@ export default function CourseDetailsPage() {
     difficulty_level: 1,
     category: '',
     learning_objectives: [''],
-    video_links: ['']
+    video_links: [''],
+    duration_weeks: 8
   })
+  const [selectedVideoIndex, setSelectedVideoIndex] = useState(0)
   const [mounted, setMounted] = useState(false)
 
   useEffect(() => {
     setMounted(true)
     if (courseId) {
       fetchCourseDetails()
+      fetchResources()
     }
   }, [courseId])
+
+  const fetchResources = async () => {
+    setFetchingResources(true)
+    try {
+      const token = localStorage.getItem('instructorToken')
+      const response = await fetch(`/api/instructor/courses/${courseId}/resources`, {
+        headers: { 'Authorization': `Bearer ${token}` }
+      })
+      if (response.ok) {
+        const data = await response.json()
+        setResources(data.resources || [])
+      }
+    } catch (error) {
+      console.error('Error fetching resources:', error)
+    } finally {
+      setFetchingResources(false)
+    }
+  }
 
   const fetchCourseDetails = async () => {
     try {
@@ -89,7 +112,8 @@ export default function CourseDetailsPage() {
           difficulty_level: data.course.difficulty_level || 1,
           category: data.course.category || 'coding',
           learning_objectives: data.course.learning_objectives || [''],
-          video_links: data.course.video_links || ['']
+          video_links: data.course.video_links || [''],
+          duration_weeks: data.course.duration_weeks || 8
         })
       } else {
         setError('Failed to fetch course details')
@@ -156,6 +180,22 @@ export default function CourseDetailsPage() {
     } catch (error) {
       console.error('Error deleting course:', error)
       alert('Failed to delete course')
+    }
+  }
+
+  const handleDeleteResource = async (resourceId: string) => {
+    if (!confirm('Remove this resource?')) return
+    try {
+      const token = localStorage.getItem('instructorToken')
+      const response = await fetch(`/api/instructor/courses/${courseId}/resources/${resourceId}`, {
+        method: 'DELETE',
+        headers: { 'Authorization': `Bearer ${token}` }
+      })
+      if (response.ok) {
+        fetchResources()
+      }
+    } catch (error) {
+      console.error('Error deleting resource:', error)
     }
   }
 
@@ -303,13 +343,29 @@ export default function CourseDetailsPage() {
                       </div>
                     )}
                   </div>
-                  <div className="aspect-video relative bg-slate-950/20 backdrop-blur-3xl overflow-hidden">
+                  <div className="aspect-video relative bg-slate-950/20 backdrop-blur-3xl overflow-hidden group/player">
                     {course.video_links && course.video_links.length > 0 ? (
-                      <VideoPlayer
-                        url={course.video_links[0]}
-                        title={course.title}
-                        className="w-full h-full"
-                      />
+                      <>
+                        <VideoPlayer
+                          url={course.video_links[selectedVideoIndex] || course.video_links[0]}
+                          title={course.title}
+                          className="w-full h-full"
+                        />
+                        {course.video_links.length > 1 && (
+                          <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex items-center gap-3 p-3 bg-black/40 backdrop-blur-xl rounded-2xl border border-white/10 opacity-0 group-hover/player:opacity-100 transition-all duration-500 translate-y-4 group-hover/player:translate-y-0 shadow-2xl z-20">
+                            {course.video_links.map((_, idx) => (
+                              <button
+                                key={idx}
+                                onClick={() => setSelectedVideoIndex(idx)}
+                                className={`w-3.5 h-3.5 rounded-full transition-all border-2 ${selectedVideoIndex === idx
+                                  ? 'bg-blue-500 border-white scale-110'
+                                  : 'bg-white/20 border-transparent hover:bg-white/40'}`}
+                                title={`Module ${idx + 1}`}
+                              />
+                            ))}
+                          </div>
+                        )}
+                      </>
                     ) : (
                       <div className="absolute inset-0 flex flex-col items-center justify-center text-slate-600 p-16 text-center space-y-8">
                         <Video strokeWidth={1} className="w-24 h-24 mb-6 opacity-10" />
@@ -347,24 +403,47 @@ export default function CourseDetailsPage() {
                       via useEffect using the new API we created. For now, we show the UI structure. */}
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div className="p-8 bg-white/60 dark:bg-white/[0.02] rounded-[3rem] border border-slate-100 dark:border-white/5 flex items-center gap-6 group hover:border-blue-500/20 transition-all cursor-pointer">
-                      <div className="w-12 h-12 rounded-2xl bg-blue-500/10 flex items-center justify-center text-blue-500">
-                        <FileText className="w-6 h-6" />
+                    {fetchingResources ? (
+                      [1, 2].map(i => (
+                        <div key={i} className="h-24 bg-slate-50/50 dark:bg-white/[0.01] rounded-[2rem] animate-pulse border border-slate-100 dark:border-white/5"></div>
+                      ))
+                    ) : resources.length > 0 ? (
+                      resources.map((res) => (
+                        <div key={res.id} className="p-8 bg-white/60 dark:bg-white/[0.02] rounded-[3rem] border border-slate-100 dark:border-white/5 flex items-center justify-between group hover:border-blue-500/20 transition-all shadow-sm">
+                          <div className="flex items-center gap-6 overflow-hidden">
+                            <div className="w-12 h-12 rounded-2xl bg-blue-500/10 flex items-center justify-center text-blue-500 shrink-0">
+                              {res.resource_type === 'video' ? <Video className="w-6 h-6" /> : <FileText className="w-6 h-6" />}
+                            </div>
+                            <div className="overflow-hidden">
+                              <h4 className="font-bold text-slate-900 dark:text-white truncate" title={res.title}>{res.title}</h4>
+                              <p className="text-[10px] text-slate-500 uppercase tracking-wider mt-1 font-bold">
+                                {res.resource_type} • {new Date(res.created_at).toLocaleDateString()}
+                              </p>
+                            </div>
+                          </div>
+                          <div className="flex items-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                            <a
+                              href={res.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="p-3 bg-slate-100 dark:bg-white/5 hover:bg-slate-900 hover:text-white dark:hover:bg-white dark:hover:text-slate-900 rounded-xl transition-all"
+                            >
+                              <Eye className="w-4 h-4" />
+                            </a>
+                            <button
+                              onClick={() => handleDeleteResource(res.id)}
+                              className="p-3 bg-red-50 dark:bg-red-500/10 text-red-500 hover:bg-red-500 hover:text-white rounded-xl transition-all"
+                            >
+                              <Trash2 className="w-4 h-4" />
+                            </button>
+                          </div>
+                        </div>
+                      ))
+                    ) : (
+                      <div className="col-span-full py-12 text-center bg-slate-50/50 dark:bg-white/[0.01] rounded-[3rem] border border-dashed border-slate-200 dark:border-white/10">
+                        <p className="text-slate-400 font-medium italic">No additional resources uploaded yet.</p>
                       </div>
-                      <div>
-                        <h4 className="font-bold text-slate-900 dark:text-white group-hover:text-blue-500 transition-colors">Course Syllabus</h4>
-                        <p className="text-xs text-slate-500 uppercase tracking-wider mt-1">PDF • 2.4 MB</p>
-                      </div>
-                    </div>
-                    <div className="p-8 bg-white/60 dark:bg-white/[0.02] rounded-[3rem] border border-slate-100 dark:border-white/5 flex items-center gap-6 group hover:border-purple-500/20 transition-all cursor-pointer">
-                      <div className="w-12 h-12 rounded-2xl bg-purple-500/10 flex items-center justify-center text-purple-500">
-                        <Monitor className="w-6 h-6" />
-                      </div>
-                      <div>
-                        <h4 className="font-bold text-slate-900 dark:text-white group-hover:text-purple-500 transition-colors">Lecture Slides</h4>
-                        <p className="text-xs text-slate-500 uppercase tracking-wider mt-1">External Link</p>
-                      </div>
-                    </div>
+                    )}
                   </div>
                 </div>
 
@@ -546,22 +625,27 @@ export default function CourseDetailsPage() {
               label="Resource File"
               folder={`courses/${courseId}`}
               onUpload={async (url) => {
+                const title = prompt('Enter a title for this resource:', 'New Resource') || 'New Resource'
+                const type = url.toLowerCase().endsWith('.pdf') ? 'pdf' : url.toLowerCase().match(/\.(mp4|mov|avi|wmv)$/) ? 'video' : 'link'
+
                 try {
                   const token = localStorage.getItem('instructorToken')
-                  // Assuming resources are part of the course object or have a separate endpoint
                   await fetch(`/api/instructor/courses/${courseId}/resources`, {
                     method: 'POST',
                     headers: {
                       'Content-Type': 'application/json',
                       'Authorization': `Bearer ${token}`
                     },
-                    body: JSON.stringify({ url, name: 'New Resource' })
+                    body: JSON.stringify({
+                      url,
+                      title,
+                      resourceType: type
+                    })
                   })
-                  fetchCourseDetails()
+                  fetchResources()
                   setIsUploadingFile(false)
                 } catch (err) {
                   console.error('Failed to save resource info:', err)
-                  // Fallback: just close modal if API fails (could be mocked)
                   setIsUploadingFile(false)
                 }
               }}
