@@ -60,9 +60,8 @@ export async function GET(request: NextRequest) {
       .eq('status', 'PUBLISHED')
 
     if (standardizedAgeGroup) {
-      // Postgres array contains operator: @>
-      // Using .contains() in Supabase JS client
-      query = query.contains('age_groups', [standardizedAgeGroup]);
+      // Check if it's in the new age_groups array OR matches the legacy age_group string
+      query = query.or(`age_groups.cs.{${standardizedAgeGroup}},age_group.eq.${standardizedAgeGroup}`)
     }
 
     const { data: courses, error } = await query.order('created_at', { ascending: false })
