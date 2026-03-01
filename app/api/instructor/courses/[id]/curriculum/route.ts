@@ -4,23 +4,23 @@ import { verifyInstructorToken } from '@/lib/instructor-auth'
 
 export const runtime = 'nodejs'
 
-// GET - Fetch curriculum (modules and content) for a course
+// GET - Fetch curriculum (modules and lessons) for a course
 export async function GET(
     request: NextRequest,
     { params }: { params: Promise<{ id: string }> }
 ) {
     try {
         const { id: courseId } = await params
-        const encodedToken = await verifyInstructorToken(request)
-        if (!encodedToken) {
+        const instructor = await verifyInstructorToken(request)
+        if (!instructor) {
             return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
         }
 
         const { data: modules, error } = await supabaseAdmin
-            .from('course_modules')
+            .from('modules')
             .select(`
         *,
-        course_content(*)
+        lessons(*)
       `)
             .eq('course_id', courseId)
             .order('order_index')
@@ -44,9 +44,9 @@ export async function POST(
 ) {
     try {
         const { id: courseId } = await params
-        const encodedToken = await verifyInstructorToken(request)
+        const instructor = await verifyInstructorToken(request)
 
-        if (!encodedToken) {
+        if (!instructor) {
             return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
         }
 
@@ -54,12 +54,11 @@ export async function POST(
         const { title, description, age_group, order_index } = body
 
         const { data: module, error } = await supabaseAdmin
-            .from('course_modules')
+            .from('modules')
             .insert({
                 course_id: courseId,
                 title,
                 description,
-                age_group: age_group || '6-9',
                 order_index: order_index || 0,
                 is_published: true
             })
@@ -85,14 +84,14 @@ export async function PUT(
 ) {
     try {
         const { id: courseId } = await params
-        const encodedToken = await verifyInstructorToken(request)
-        if (!encodedToken) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+        const instructor = await verifyInstructorToken(request)
+        if (!instructor) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
 
         const body = await request.json()
         const { id, title, description, order_index, is_published } = body
 
         const { data: module, error } = await supabaseAdmin
-            .from('course_modules')
+            .from('modules')
             .update({ title, description, order_index, is_published })
             .eq('id', id)
             .select()
@@ -112,37 +111,39 @@ export async function PATCH(
 ) {
     try {
         const { id: courseId } = await params
-        const encodedToken = await verifyInstructorToken(request)
-        if (!encodedToken) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+        const instructor = await verifyInstructorToken(request)
+        if (!instructor) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
 
         const body = await request.json()
         const { action, moduleId, contentId, ...data } = body
 
         if (action === 'add_content') {
-            const { data: content, error } = await supabaseAdmin
-                .from('course_content')
+            const { data: lesson, error } = await supabaseAdmin
+                .from('lessons')
                 .insert({
                     module_id: moduleId,
                     title: data.title,
-                    description: data.description,
-                    content_type: data.content_type || 'video',
-                    content_url: data.content_url,
+                    description: data.description || '',
+                    video_url: data.content_url || '',
                     order_index: data.order_index || 0,
                     is_published: true
                 })
                 .select()
                 .single()
 
-            if (error) return NextResponse.json({ error: error.message }, { status: 500 })
-            return NextResponse.json({ success: true, content })
+            if (error) {
+                console.error('Failed to add lesson:', error)
+                return NextResponse.json({ error: error.message }, { status: 500 })
+            }
+            return NextResponse.json({ success: true, content: lesson })
         }
 
         if (action === 'delete_module') {
-            // First delete content
-            await supabaseAdmin.from('course_content').delete().eq('module_id', moduleId)
+            // Cascade delete is handled by DB for lessons, but let's be safe
+            await supabaseAdmin.from('lessons').delete().eq('module_id', moduleId)
 
             const { error } = await supabaseAdmin
-                .from('course_modules')
+                .from('modules')
                 .delete()
                 .eq('id', moduleId)
 
@@ -152,7 +153,7 @@ export async function PATCH(
 
         if (action === 'delete_content') {
             const { error } = await supabaseAdmin
-                .from('course_content')
+                .from('lessons')
                 .delete()
                 .eq('id', contentId)
 
@@ -162,6 +163,7 @@ export async function PATCH(
 
         return NextResponse.json({ error: 'Invalid action' }, { status: 400 })
     } catch (error) {
+        console.error('Curriculum PATCH error:', error)
         return NextResponse.json({ error: 'Internal server error' }, { status: 500 })
     }
 }

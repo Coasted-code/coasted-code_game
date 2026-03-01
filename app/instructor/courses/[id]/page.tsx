@@ -250,6 +250,35 @@ export default function CourseDetailsPage() {
     }
   }
 
+  const handleAddModule = async () => {
+    const title = prompt('Enter Module Title:')
+    if (!title) return
+    try {
+      const token = localStorage.getItem('instructorToken')
+      const response = await fetch(`/api/instructor/courses/${courseId}/curriculum`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${token}`
+        },
+        body: JSON.stringify({
+          title,
+          order_index: (course.modules?.length || 0) + 1
+        })
+      })
+
+      if (response.ok) {
+        fetchCourseDetails()
+      } else {
+        const err = await response.json()
+        alert(err.error || 'Failed to add module')
+      }
+    } catch (error) {
+      console.error('Error adding module:', error)
+      alert('An error occurred while adding the module')
+    }
+  }
+
   const handleDeleteModule = async (moduleId: string) => {
     if (!confirm('Delete this module and all its content?')) return
     try {
