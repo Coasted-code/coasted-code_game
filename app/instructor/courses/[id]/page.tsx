@@ -58,7 +58,11 @@ export default function CourseDetailsPage() {
     title: '',
     description: '',
     age_group: '',
+    age_groups: [] as string[],
+    learning_outcomes: [''],
     difficulty_level: 1,
+    difficulty_level_v2: 'BEGINNER',
+    estimated_duration: '',
     category: '',
     learning_objectives: [''],
     video_links: [''],
@@ -67,7 +71,8 @@ export default function CourseDetailsPage() {
     course_image: '',
     prerequisites: [''],
     tags: [''],
-    is_published: true
+    is_published: true,
+    modules: [] as any[]
   })
   const [selectedVideoIndex, setSelectedVideoIndex] = useState(0)
   const [mounted, setMounted] = useState(false)
@@ -147,10 +152,12 @@ export default function CourseDetailsPage() {
           description: courseWithSlides.description || '',
           age_group: courseWithSlides.age_group || '6-9',
           age_groups: courseWithSlides.age_groups || [],
+          learning_outcomes: courseWithSlides.learning_outcomes || [''],
           difficulty_level: courseWithSlides.difficulty_level || 1,
+          difficulty_level_v2: courseWithSlides.difficulty_level_v2 || 'BEGINNER',
+          estimated_duration: courseWithSlides.estimated_duration || '',
           category: courseWithSlides.category || 'coding',
           learning_objectives: courseWithSlides.learning_objectives || [''],
-          learning_outcomes: courseWithSlides.learning_outcomes || [''],
           video_links: courseWithSlides.video_links || [''],
           duration_weeks: courseWithSlides.duration_weeks || 4,
           max_students: courseWithSlides.max_students || 20,
