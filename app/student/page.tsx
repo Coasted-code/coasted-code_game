@@ -21,7 +21,8 @@ import {
   Star,
   Video,
   ArrowRight,
-  ChevronRight
+  ChevronRight,
+  Zap
 } from 'lucide-react'
 import Link from 'next/link'
 
@@ -146,6 +147,32 @@ export default function StudentOverview() {
 
     fetchScheduledPrograms();
   }, [user?.email])
+
+  const [availableCourses, setAvailableCourses] = useState<any[]>([])
+  const [fetchingAvailable, setFetchingAvailable] = useState(false)
+
+  // Fetch available courses for the student's age group
+  useEffect(() => {
+    const fetchAvailableCourses = async () => {
+      if (!user?.email || !studentAgeGroup) return;
+
+      try {
+        setFetchingAvailable(true);
+        const response = await fetch(`/api/student/courses?student_email=${encodeURIComponent(user.email)}&age_group=${encodeURIComponent(studentAgeGroup)}`);
+        const data = await response.json();
+
+        if (data.success) {
+          setAvailableCourses(data.courses || []);
+        }
+      } catch (err) {
+        console.error('Error fetching available courses:', err);
+      } finally {
+        setFetchingAvailable(false);
+      }
+    };
+
+    fetchAvailableCourses();
+  }, [user?.email, studentAgeGroup]);
 
   // Fetch enrolled courses
   useEffect(() => {
@@ -360,6 +387,98 @@ export default function StudentOverview() {
                 </p>
               )}
             </div>
+          </div>
+        )}
+      </div>
+
+      {/* Recommended Courses for your Age Group */}
+      <div className="mb-10">
+        <div className="flex items-center justify-between mb-6">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-xl bg-amber-500/10 flex items-center justify-center">
+              <Zap className="w-5 h-5 text-amber-500 fill-amber-500/20" />
+            </div>
+            <div>
+              <h2 className="text-xl font-bold text-slate-900 dark:text-white">Recommended for You</h2>
+              <p className="text-xs text-slate-500 dark:text-slate-400">Courses tailored for {studentAgeGroup || 'your level'}</p>
+            </div>
+          </div>
+          <Link href="/student/courses" className="px-4 py-2 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-lg text-xs font-bold uppercase tracking-widest hover:bg-slate-200 dark:hover:bg-slate-700 transition-all flex items-center gap-2">
+            Explore All <ChevronRight className="w-3.5 h-3.5" />
+          </Link>
+        </div>
+
+        {fetchingAvailable ? (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {[1, 2, 3].map(i => (
+              <div key={i} className="h-64 bg-slate-100 dark:bg-slate-800 animate-pulse rounded-2xl border border-slate-200 dark:border-slate-700"></div>
+            ))}
+          </div>
+        ) : availableCourses.length > 0 ? (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {availableCourses.slice(0, 3).map((course) => (
+              <Link
+                key={course.id}
+                href={`/student/courses/${course.id}`}
+                className="group bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-sm border border-slate-200 dark:border-slate-700 hover:shadow-xl transition-all hover:scale-[1.02] flex flex-col"
+              >
+                <div className="h-44 relative bg-slate-100 dark:bg-slate-900 overflow-hidden">
+                  {course.course_image ? (
+                    <img
+                      src={course.course_image}
+                      alt={course.title}
+                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                    />
+                  ) : (
+                    <div className="w-full h-full flex items-center justify-center text-slate-300 bg-gradient-to-br from-slate-50 to-slate-100 dark:from-slate-800 dark:to-slate-900">
+                      <Gamepad2 className="w-16 h-16 stroke-[1]" />
+                    </div>
+                  )}
+                  <div className="absolute top-4 left-4 flex flex-wrap gap-2">
+                    <span className="px-3 py-1 bg-blue-600/90 text-white text-[10px] font-black rounded-full uppercase tracking-wider backdrop-blur-md shadow-lg shadow-blue-600/20">
+                      {course.category || 'Coding'}
+                    </span>
+                  </div>
+                  <div className="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-black/60 to-transparent"></div>
+                  <div className="absolute bottom-3 left-4 text-white">
+                    <div className="flex items-center gap-1.5">
+                      <Clock className="w-3 h-3 text-blue-400" />
+                      <span className="text-[10px] font-bold uppercase tracking-widest">{course.estimated_duration || course.duration_weeks + ' weeks'}</span>
+                    </div>
+                  </div>
+                </div>
+                <div className="p-6 flex-1 flex flex-col">
+                  <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-2 leading-tight group-hover:text-blue-600 transition-colors">
+                    {course.title}
+                  </h3>
+                  <p className="text-sm text-slate-500 dark:text-slate-400 line-clamp-2 mb-4 flex-1 font-medium">
+                    {course.description}
+                  </p>
+                  <div className="flex items-center justify-between pt-5 border-t border-slate-100 dark:border-slate-700/50">
+                    <div className="flex items-center gap-2">
+                      <div className="w-7 h-7 rounded-full bg-blue-50 dark:bg-blue-900/30 flex items-center justify-center">
+                        <Users className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />
+                      </div>
+                      <span className="text-[10px] font-black text-slate-500 dark:text-slate-400 uppercase tracking-widest">
+                        {course.age_groups?.[0]?.replace('AGE_', '').replace('_', '-') || 'All Ages'}
+                      </span>
+                    </div>
+                    <div className="flex items-center gap-1 text-amber-500">
+                      <Star className="w-4 h-4 fill-current" />
+                      <span className="text-[10px] font-black uppercase tracking-widest text-slate-400">Featured</span>
+                    </div>
+                  </div>
+                </div>
+              </Link>
+            ))}
+          </div>
+        ) : (
+          <div className="bg-slate-50 dark:bg-slate-900/20 rounded-2xl p-12 border border-dashed border-slate-200 dark:border-slate-700 text-center">
+            <div className="w-16 h-16 bg-white dark:bg-slate-800 rounded-2xl shadow-sm flex items-center justify-center mx-auto mb-6 text-slate-300">
+              <Gamepad2 className="w-8 h-8" />
+            </div>
+            <h3 className="text-lg font-bold text-slate-700 dark:text-slate-300">New adventures coming soon!</h3>
+            <p className="text-sm text-slate-400 mt-1 max-w-xs mx-auto font-medium">We're tailoring new courses for {studentAgeGroup || 'your profile'}. Stay tuned!</p>
           </div>
         )}
       </div>

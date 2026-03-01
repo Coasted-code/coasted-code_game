@@ -20,7 +20,7 @@
 
 ### Key Features
 - 🎓 **Multi-Modal Learning**: Live classes, in-person labs, and self-paced content
-- 🔐 **Secure Authentication**: Firebase-based authentication with role-based access
+- 🔐 **Secure Authentication**: Supabase-based authentication with role-based access
 - 💳 **Payment Integration**: Paystack payment gateway for course enrollment
 - 👨‍👩‍👧‍👦 **Parental Controls**: Screen time management, focus mode, and PIN protection
 - 📊 **Progress Tracking**: Real-time progress monitoring and analytics
@@ -38,15 +38,15 @@
 - **UI Components**: Custom components with Lucide React icons
 - **Animations**: Framer Motion
 - **State Management**: React Context API
-- **Authentication**: Firebase Auth
+- **Authentication**: Supabase Auth
 
 ### Backend Stack
 - **Runtime**: Node.js (Next.js API Routes)
-- **Database**: Firebase Firestore
-- **Authentication**: Firebase Admin SDK
+- **Database**: Supabase Database (PostgreSQL)
+- **Authentication**: Supabase Auth (GoTrue)
 - **Email Service**: Resend & SendGrid
 - **Payment Gateway**: Paystack
-- **File Storage**: Firebase Storage
+- **File Storage**: Supabase Storage
 
 ### Development Tools
 - **Bundle Analysis**: @next/bundle-analyzer
@@ -63,7 +63,7 @@
 #### 1. **Students** (Primary Users)
 - **Age Range**: 6-17 years
 - **Access**: Student portal, courses, assignments, games
-- **Authentication**: Email/password via Firebase Auth
+- **Authentication**: Email/password via Supabase Auth
 - **Features**: 
   - Course enrollment and progress tracking
   - Interactive learning modules
@@ -111,7 +111,7 @@ graph TD
 ```
 
 ### Security Features
-- **Firebase Authentication**: Industry-standard security
+- **Supabase Authentication**: Industry-standard security
 - **Role-based Access Control**: Different permissions per user type
 - **Session Management**: Automatic token refresh and expiration
 - **Rate Limiting**: API protection against abuse
@@ -595,18 +595,10 @@ interface GuidanceData {
 
 #### Required Variables
 ```env
-# Firebase Configuration
-NEXT_PUBLIC_FIREBASE_API_KEY=your_api_key
-NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=your_project.firebaseapp.com
-NEXT_PUBLIC_FIREBASE_PROJECT_ID=your_project_id
-NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET=your_project.appspot.com
-NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID=your_sender_id
-NEXT_PUBLIC_FIREBASE_APP_ID=your_app_id
-
-# Firebase Admin
-FIREBASE_PROJECT_ID=your_project_id
-FIREBASE_PRIVATE_KEY=your_private_key
-FIREBASE_CLIENT_EMAIL=your_client_email
+# Supabase Configuration
+NEXT_PUBLIC_SUPABASE_URL=your_project_url
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your_anon_key
+SUPABASE_SERVICE_ROLE_KEY=your_service_role_key
 
 # Payment Gateway
 PAYSTACK_SECRET_KEY=sk_test_your_secret_key
@@ -676,9 +668,9 @@ module.exports = {
           name: 'vendors',
           chunks: 'all'
         },
-        firebase: {
-          test: /[\\/]node_modules[\\/]firebase[\\/]/,
-          name: 'firebase',
+        supabase: {
+          test: /[\\/]node_modules[\\/]@supabase[\\/]/,
+          name: 'supabase',
           chunks: 'all'
         }
       }
@@ -697,7 +689,7 @@ module.exports = {
 #### Prerequisites
 - Node.js 18+ 
 - npm or yarn
-- Firebase project
+- Supabase project
 - Paystack account
 - Email service account (Resend/SendGrid)
 
@@ -763,7 +755,7 @@ coasted-code/
 ├── contexts/              # React contexts
 ├── hooks/                 # Custom hooks
 ├── lib/                   # Utility libraries
-│   ├── firebase/          # Firebase configuration
+│   ├── lib/supabase/      # Supabase configuration
 │   ├── services/          # Business logic services
 │   └── ...
 ├── public/                # Static assets
@@ -867,20 +859,20 @@ Brief description of changes
 ## Support & Maintenance
 
 ### Monitoring
-- **Error Tracking**: Firebase Crashlytics
-- **Performance Monitoring**: Firebase Performance
-- **Analytics**: Firebase Analytics
+- **Error Tracking**: Sentry (planned)
+- **Performance Monitoring**: Next.js Speed Insights
+- **Analytics**: Google Analytics / Supabase Edge Functions (logging)
 - **Uptime Monitoring**: External service integration
 
 ### Backup Strategy
 - **Database**: Firestore automatic backups
 - **Code**: Git repository with multiple remotes
-- **Assets**: Firebase Storage with versioning
+- **Assets**: Supabase Storage with bucket-level policies
 - **Configuration**: Environment variable backup
 
 ### Security Updates
 - **Dependencies**: Regular security audits
-- **Firebase**: Automatic security updates
+- **Supabase**: Managed database and auth security
 - **SSL/TLS**: Certificate management
 - **Access Control**: Regular permission reviews
 

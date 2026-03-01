@@ -25,32 +25,37 @@ export async function GET(
         )
       `)
       .eq('id', courseId)
-      .eq('is_published', true) // Only show published courses
+      .eq('status', 'PUBLISHED')
       .single()
 
-    // Fetch resources (Videos, PDFs, etc.) for students
-    const { data: resources, error: resourcesError } = await supabaseAdmin
-      .from('course_resources')
-      .select('*')
-      .eq('course_id', courseId)
-      .order('created_at', { ascending: false })
+    if (courseError) {
+      console.error('Course not found or not published:', courseError)
+      return NextResponse.json({ error: 'Course not found' }, { status: 404 })
+    }
 
-    // Fetch curriculum (Modules & Content)
+    // Fetch curriculum (Modules & Lessons)
+    // Using simple query for now, joining lessons in JS if needed or using Supabase join
     const { data: modules, error: modulesError } = await supabaseAdmin
-      .from('course_modules')
+      .from('modules')
       .select(`
         *,
-        course_content(*)
+        lessons(*)
       `)
       .eq('course_id', courseId)
-      .eq('is_published', true)
       .order('order_index')
 
     if (modulesError) {
       console.warn('Error fetching course curriculum:', modulesError)
     }
 
-    // Format the response to include instructor info, resources, and modules
+    // Fetch resources
+    const { data: resources } = await supabaseAdmin
+      .from('course_resources')
+      .select('*')
+      .eq('course_id', courseId)
+      .order('created_at', { ascending: false })
+
+    // Format the response
     const formattedCourse = {
       ...course,
       resources: resources || [],

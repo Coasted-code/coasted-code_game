@@ -9,10 +9,10 @@ export default function DevBypassPage() {
 
   const enableBypass = async () => {
     setLoading(true)
-    
+
     // Set a development bypass cookie
     document.cookie = 'dev-bypass=true; path=/; max-age=3600'
-    
+
     // Redirect to guidance page
     router.push('/guardian/guidance')
   }
@@ -24,11 +24,11 @@ export default function DevBypassPage() {
           Development Bypass
         </h1>
         <p className="text-center mb-6 text-gray-600 dark:text-gray-400">
-          This page allows you to test the guidance system without Firebase authentication.
+          This page allows you to test the guidance system without Supabase authentication.
           <br /><br />
           <strong>⚠️ Only use this in development!</strong>
         </p>
-        
+
         <button
           onClick={enableBypass}
           disabled={loading}
@@ -36,7 +36,7 @@ export default function DevBypassPage() {
         >
           {loading ? 'Enabling...' : 'Enable Development Bypass'}
         </button>
-        
+
         <p className="mt-4 text-center text-sm text-gray-500">
           <a href="/guardian/auth" className="text-blue-600 hover:underline">
             Or go to normal authentication

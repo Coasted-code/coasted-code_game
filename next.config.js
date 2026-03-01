@@ -24,13 +24,13 @@ const nextConfig = {
     deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048, 3840],
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
   },
-  
+
   // Performance optimizations
   experimental: {
     optimizeCss: true,
     optimizePackageImports: ['lucide-react', 'framer-motion', '@supabase/supabase-js'],
   },
-  
+
   turbopack: {
     rules: {
       '*.svg': {
@@ -39,10 +39,10 @@ const nextConfig = {
       },
     },
   },
-  
+
   // Compression
   compress: true,
-  
+
   // Headers for caching and SEO
   async headers() {
     return [
@@ -96,7 +96,7 @@ const nextConfig = {
       },
     ]
   },
-  
+
   // Webpack optimizations
   webpack: (config, { dev, isServer }) => {
     // Optimize bundle size
@@ -111,12 +111,6 @@ const nextConfig = {
             name: 'vendors',
             chunks: 'all',
             priority: 10,
-          },
-          firebase: {
-            test: /[\\/]node_modules[\\/](firebase|@firebase)[\\/]/,
-            name: 'firebase',
-            chunks: 'all',
-            priority: 20,
           },
           framer: {
             test: /[\\/]node_modules[\\/]framer-motion[\\/]/,
@@ -139,7 +133,7 @@ const nextConfig = {
         },
       }
     }
-    
+
     return config
   },
 }

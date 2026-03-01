@@ -10,6 +10,7 @@ export default function StudentCoursePage() {
   const params = useParams()
   const [course, setCourse] = useState<any>(null)
   const [loading, setLoading] = useState(true)
+  const [activeVideoUrl, setActiveVideoUrl] = useState<string | null>(null)
 
   useEffect(() => {
     if (params.id) {
@@ -24,7 +25,17 @@ export default function StudentCoursePage() {
       if (response.ok) {
         const data = await response.json()
         setCourse(data.course)
+
+        // Set initial video from first lesson or course resources
+        if (data.course.modules?.[0]?.lessons?.[0]?.video_url) {
+          setActiveVideoUrl(data.course.modules[0].lessons[0].video_url)
+        } else if (data.course.resources?.find((r: any) => r.resource_type === 'video')) {
+          setActiveVideoUrl(data.course.resources.find((r: any) => r.resource_type === 'video').url)
+        } else if (data.course.video_links?.[0]) {
+          setActiveVideoUrl(data.course.video_links[0])
+        }
       } else {
+        // ... fallback logic
         // Fallback to mock data if API fails
         const mockCourse = {
           id: courseId,
@@ -152,11 +163,7 @@ export default function StudentCoursePage() {
             </div>
             <div className="aspect-video relative bg-slate-950 overflow-hidden">
               <VideoPlayer
-                url={
-                  course.resources?.find((r: any) => r.resource_type === 'video')?.url ||
-                  (course.video_links && course.video_links[0]) ||
-                  ''
-                }
+                url={activeVideoUrl || ''}
                 title={course.title}
                 className="w-full h-full"
               />
@@ -189,15 +196,15 @@ export default function StudentCoursePage() {
                     <div>
                       <h4 className="font-bold text-slate-900 text-lg tracking-tight uppercase">{mod.title}</h4>
                       <p className="text-[9px] text-slate-400 font-bold uppercase tracking-widest mt-1">
-                        {mod.course_content?.length || 0} Lessons • Module {idx + 1}
+                        {mod.lessons?.length || 0} Lessons • Module {idx + 1}
                       </p>
                     </div>
                   </div>
                 </div>
 
-                {mod.course_content && mod.course_content.length > 0 && (
+                {mod.lessons && mod.lessons.length > 0 && (
                   <div className="p-6 space-y-3">
-                    {mod.course_content.map((lesson: any) => (
+                    {mod.lessons.map((lesson: any) => (
                       <div key={lesson.id} className="flex items-center justify-between p-4 bg-white rounded-2xl border border-slate-100 group-hover:border-indigo-500/10 transition-all">
                         <div className="flex items-center gap-4">
                           <div className="w-8 h-8 rounded-lg bg-indigo-50 flex items-center justify-center">
@@ -212,13 +219,15 @@ export default function StudentCoursePage() {
                             )}
                           </div>
                         </div>
-                        {lesson.content_url ? (
+                        {lesson.video_url ? (
                           <button
                             onClick={() => {
+                              setActiveVideoUrl(lesson.video_url);
                               window.scrollTo({ top: 0, behavior: 'smooth' });
                             }}
-                            className="p-2 text-indigo-600 hover:bg-indigo-50 rounded-lg transition-colors"
+                            className="p-2 text-indigo-600 hover:bg-indigo-50 rounded-lg transition-colors flex items-center gap-2"
                           >
+                            <span className="text-[10px] font-bold uppercase tracking-wider">Play</span>
                             <Play className="w-4 h-4 fill-current" />
                           </button>
                         ) : (

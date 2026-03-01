@@ -5,7 +5,7 @@
 export default function StudentForm({ onCreated }: { onCreated: () => void }) {
   return (
     <div className="text-center py-8">
-      <p className="text-muted-foreground">Firebase integration coming soon...</p>
+      <p className="text-muted-foreground">Supabase integration coming soon...</p>
     </div>
   )
 }

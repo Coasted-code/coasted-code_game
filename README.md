@@ -23,30 +23,28 @@ A comprehensive learning platform for students with interactive courses, progres
 
 ## Forgot Password Implementation
 
-The forgot password functionality has been fully implemented using **Firebase Authentication** with the following components:
-
-### Firebase Auth Integration
-- **Client-side password reset** using Firebase Auth SDK
+### Supabase Auth Integration
+- **Client-side password reset** using Supabase Auth
 - **Secure email-based reset links** with automatic expiration
-- **Built-in security features** from Firebase Auth
-- **No custom token management** required
+- **Built-in security features** from Supabase
+- **Relational data integrity** with PostgreSQL
 
 ### Pages
 - `/student/forgot-password` - Request password reset form
-- `/student/reset-password` - Set new password with Firebase Auth
+- `/student/reset-password` - Set new password with Supabase Auth
 
 ### Security Features
-- **Firebase Auth security** with automatic token management
-- **Email verification** through Firebase Auth
-- **Automatic link expiration** (1 hour by default)
+- **Supabase Auth security** with automatic session management
+- **Email verification** through Supabase Auth
+- **Automatic link expiration**
 - **Rate limiting** and abuse protection
-- **Password strength validation** (minimum 6 characters)
+- **Password strength validation**
 
 ### Authentication Flow
-- **Student login** using Firebase Auth
-- **Password reset** via Firebase Auth email
-- **Automatic session management** with Firebase Auth
-- **Secure logout** with Firebase Auth
+- **Student login** using Supabase Auth
+- **Password reset** via Supabase Auth email
+- **Automatic session management** with Supabase Auth
+- **Secure logout** with Supabase Auth
 
 ## Environment Variables
 
@@ -59,10 +57,10 @@ SENDGRID_API_KEY=your_sendgrid_api_key
 RESEND_API_KEY=your_resend_api_key
 FROM_EMAIL=noreply@yourdomain.com
 
-# Firebase Configuration
-FIREBASE_PROJECT_ID=your_project_id
-FIREBASE_PRIVATE_KEY=your_private_key
-FIREBASE_CLIENT_EMAIL=your_client_email
+# Supabase Configuration
+NEXT_PUBLIC_SUPABASE_URL=your_project_url
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your_anon_key
+SUPABASE_SERVICE_ROLE_KEY=your_service_role_key
 ```
 
 ## Development
@@ -78,41 +76,38 @@ npm run dev
 1. Navigate to `/login`
 2. Click "Forgot password?"
 3. Enter your email address
-4. Check your email for the Firebase Auth reset link
+4. Check your email for the Supabase Auth reset link
 5. Click the reset link to set a new password
 
-### Firebase Auth Setup
-The forgot password functionality uses Firebase Auth, which handles email sending automatically:
+### Supabase Auth Setup
+The forgot password functionality uses Supabase Auth:
 
-1. **Firebase Console**: Ensure your Firebase project has Authentication enabled
-2. **Email Templates**: Configure password reset email templates in Firebase Console
-3. **Domain Verification**: Add your domain to authorized domains in Firebase Console
-4. **Environment Variables**: Ensure Firebase config is properly set up
+1. **Supabase Dashboard**: Ensure your project has Authentication enabled
+2. **Email Templates**: Configure password reset email templates in Supabase Dashboard
+3. **Domain Verification**: Add your domain to Authorized Redirect URLs in Supabase
+4. **Environment Variables**: Ensure Supabase config is properly set up
 
 ## Security Considerations
-
-- **Firebase Auth security** with industry-standard encryption
-- **Automatic token management** and expiration
+- **Supabase Auth security** with industry-standard encryption
+- **Automatic session management** and expiration
 - **Rate limiting** and abuse protection built-in
-- **Email verification** through Firebase Auth
+- **Email verification** through Supabase Auth
 - **Password strength validation** and security rules
-- **Secure session management** with Firebase Auth
+- **Secure session management** with Supabase Auth
 
 ## File Structure
 
 ```
 app/
 ├── student/
-│   ├── forgot-password/page.tsx    # Reset request form (Firebase Auth)
-│   ├── reset-password/page.tsx     # New password form (Firebase Auth)
-│   └── login/page.tsx              # Login form (Firebase Auth)
+│   ├── forgot-password/page.tsx    # Reset request form (Supabase Auth)
+│   ├── reset-password/page.tsx     # New password form (Supabase Auth)
+│   └── login/page.tsx              # Login form (Supabase Auth)
 └── ...
-contexts/
-├── StudentAuthContext.tsx          # Firebase Auth integration
 lib/
-├── firebase/
-│   ├── client.tsx                  # Firebase client configuration
-│   └── admin.ts                    # Firebase admin configuration
+├── supabase/
+│   ├── client.ts                   # Supabase client configuration
+│   └── server.ts                   # Supabase server configuration
 ```
 
 ## Contributing

@@ -7,9 +7,9 @@ Development: http://localhost:3000/api
 ```
 
 ## Authentication
-Most API endpoints require authentication. Include the Firebase ID token in the Authorization header:
+Most API endpoints require authentication. Include the Supabase access token in the Authorization header:
 ```
-Authorization: Bearer <firebase_id_token>
+Authorization: Bearer <supabase_access_token>
 ```
 
 ---
@@ -34,7 +34,7 @@ Check if a user exists in the system before authentication.
   "success": true,
   "exists": true,
   "user": {
-    "uid": "user123",
+    "id": "user123",
     "email": "student@example.com",
     "displayName": "John Doe",
     "role": "student"
@@ -76,7 +76,7 @@ Authenticate a user with email and password.
     "role": "student",
     "ageBand": "10-13"
   },
-  "token": "firebase_id_token"
+  "token": "supabase_access_token"
 }
 ```
 
@@ -227,7 +227,7 @@ Retrieve the authenticated user's profile information.
 
 **Headers:**
 ```
-Authorization: Bearer <firebase_id_token>
+Authorization: Bearer <supabase_access_token>
 ```
 
 **Response:**
@@ -299,7 +299,7 @@ Authorization: Bearer <firebase_id_token>
 {
   "success": true,
   "user": {
-    "uid": "user123",
+    "id": "user123",
     "email": "student@example.com",
     "displayName": "John Smith",
     "updatedAt": "2024-12-01T11:00:00Z"
@@ -719,7 +719,7 @@ Check API health status.
   "timestamp": "2024-12-01T10:30:00Z",
   "version": "1.0.0",
   "services": {
-    "firebase": "connected",
+    "supabase": "connected",
     "paystack": "connected",
     "email": "connected"
   }
@@ -737,9 +737,9 @@ Check environment configuration (development only).
 ```json
 {
   "environment": "development",
-  "firebase": {
+  "supabase": {
     "configured": true,
-    "projectId": "coasted-code-dev"
+    "url": "https://xyz.supabase.co"
   },
   "paystack": {
     "configured": true,

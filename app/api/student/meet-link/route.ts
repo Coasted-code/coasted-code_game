@@ -19,24 +19,24 @@ export async function GET(request: NextRequest) {
     // First try enrollments table
     const { data: enrollment, error: enrollmentError } = await supabaseAdmin
       .from('enrollments')
-      .select('age_band, child_name')
+      .select('age_group_v2, age_band, child_name')
       .or(`email.eq.${studentEmail},parent_email.eq.${studentEmail}`)
       .order('updated_at', { ascending: false })
       .limit(1)
       .maybeSingle()
 
     if (enrollment && !enrollmentError) {
-      studentAgeGroup = enrollment.age_band
+      studentAgeGroup = enrollment.age_group_v2 || enrollment.age_band
     } else {
       // Fallback to users table
       const { data: userData, error: userError } = await supabaseAdmin
         .from('users')
-        .select('age_band, display_name')
+        .select('age_group_v2, age_band, display_name')
         .eq('email', studentEmail)
         .maybeSingle()
 
       if (userData && !userError) {
-        studentAgeGroup = userData.age_band
+        studentAgeGroup = userData.age_group_v2 || userData.age_band
       }
     }
 

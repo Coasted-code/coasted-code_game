@@ -37,6 +37,7 @@ import {
   Loader2
 } from 'lucide-react'
 import FileUploadZone from '@/components/instructor/FileUploadZone'
+import CourseWizard from '@/components/instructor/CourseWizard'
 
 export default function CourseDetailsPage() {
   const router = useRouter()
@@ -130,21 +131,34 @@ export default function CourseDetailsPage() {
 
       if (response.ok) {
         const data = await response.json()
-        setCourse(data.course)
+        const courseWithSlides = {
+          ...data.course,
+          modules: data.course.modules?.map((m: any) => ({
+            ...m,
+            lessons: m.lessons?.map((l: any) => ({
+              ...l,
+              slide_url: l.lesson_assets?.find((a: any) => a.asset_type === 'SLIDES')?.url || ''
+            }))
+          }))
+        }
+        setCourse(courseWithSlides)
         setEditData({
-          title: data.course.title || '',
-          description: data.course.description || '',
-          age_group: data.course.age_group || '6-9',
-          difficulty_level: data.course.difficulty_level || 1,
-          category: data.course.category || 'coding',
-          learning_objectives: data.course.learning_objectives || [''],
-          video_links: data.course.video_links || [''],
-          duration_weeks: data.course.duration_weeks || 4,
-          max_students: data.course.max_students || 20,
-          course_image: data.course.course_image || '',
-          prerequisites: data.course.prerequisites || [''],
-          tags: data.course.tags || [''],
-          is_published: data.course.is_published ?? true
+          title: courseWithSlides.title || '',
+          description: courseWithSlides.description || '',
+          age_group: courseWithSlides.age_group || '6-9',
+          age_groups: courseWithSlides.age_groups || [],
+          difficulty_level: courseWithSlides.difficulty_level || 1,
+          category: courseWithSlides.category || 'coding',
+          learning_objectives: courseWithSlides.learning_objectives || [''],
+          learning_outcomes: courseWithSlides.learning_outcomes || [''],
+          video_links: courseWithSlides.video_links || [''],
+          duration_weeks: courseWithSlides.duration_weeks || 4,
+          max_students: courseWithSlides.max_students || 20,
+          course_image: courseWithSlides.course_image || '',
+          prerequisites: courseWithSlides.prerequisites || [''],
+          tags: courseWithSlides.tags || [''],
+          is_published: courseWithSlides.is_published ?? true,
+          modules: courseWithSlides.modules || []
         })
       } else {
         setError('Failed to fetch course details')
@@ -157,7 +171,7 @@ export default function CourseDetailsPage() {
     }
   }
 
-  const handleSave = async () => {
+  const handleSave = async (data: any) => {
     setEditStatus('syncing')
     try {
       const token = localStorage.getItem('instructorToken')
@@ -169,12 +183,11 @@ export default function CourseDetailsPage() {
           'Content-Type': 'application/json',
           'Authorization': `Bearer ${token}`
         },
-        body: JSON.stringify(editData)
+        body: JSON.stringify(data)
       })
 
       if (response.ok) {
-        const data = await response.json()
-        setCourse(data.course)
+        fetchCourseDetails() // Refresh all data including curriculum
         setIsEditing(false)
       } else {
         alert('Failed to update course')
@@ -230,25 +243,6 @@ export default function CourseDetailsPage() {
     }
   }
 
-  const handleAddModule = async () => {
-    const title = prompt('Enter Module Title:')
-    if (!title) return
-    try {
-      const token = localStorage.getItem('instructorToken')
-      const response = await fetch(`/api/instructor/courses/${courseId}/curriculum`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${token}`
-        },
-        body: JSON.stringify({ title, description: '', order_index: curriculum.length })
-      })
-      if (response.ok) fetchCurriculum()
-    } catch (error) {
-      console.error('Error adding module:', error)
-    }
-  }
-
   const handleDeleteModule = async (moduleId: string) => {
     if (!confirm('Delete this module and all its content?')) return
     try {
@@ -261,7 +255,7 @@ export default function CourseDetailsPage() {
         },
         body: JSON.stringify({ action: 'delete_module', moduleId })
       })
-      fetchCurriculum()
+      fetchCourseDetails()
     } catch (error) {
       console.error('Error deleting module:', error)
     }
@@ -287,7 +281,7 @@ export default function CourseDetailsPage() {
           content_type: 'video'
         })
       })
-      fetchCurriculum()
+      fetchCourseDetails()
     } catch (error) {
       console.error('Error adding lesson:', error)
     }
@@ -305,7 +299,7 @@ export default function CourseDetailsPage() {
         },
         body: JSON.stringify({ action: 'delete_content', contentId })
       })
-      fetchCurriculum()
+      fetchCourseDetails()
     } catch (error) {
       console.error('Error deleting lesson:', error)
     }
@@ -314,6 +308,7 @@ export default function CourseDetailsPage() {
   if (!mounted) return null
 
   if (loading) {
+    // ... existing loading UI
     return (
       <div className="p-10 lg:p-16 space-y-16 animate-in fade-in duration-1000">
         <div className="h-96 bg-slate-50/50 dark:bg-white/[0.01] rounded-[3.5rem] animate-pulse border border-slate-100 dark:border-white/5 shadow-inner"></div>
@@ -357,6 +352,18 @@ export default function CourseDetailsPage() {
       {children}
     </div>
   )
+
+  if (isEditing) {
+    return (
+      <div className="min-h-screen bg-slate-50 dark:bg-[#0B0F1A] p-8 lg:p-12">
+        <CourseWizard
+          initialData={editData}
+          onSave={handleSave}
+          onCancel={() => setIsEditing(false)}
+        />
+      </div>
+    )
+  }
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-[#0B0F1A] pb-40 relative overflow-hidden transition-colors duration-700 font-plus-jakarta">
@@ -553,9 +560,9 @@ export default function CourseDetailsPage() {
                     <div className="flex items-center justify-center py-12">
                       <Loader2 className="w-8 h-8 animate-spin text-indigo-500" />
                     </div>
-                  ) : curriculum.length > 0 ? (
+                  ) : course.modules && course.modules.length > 0 ? (
                     <div className="space-y-6">
-                      {curriculum.map((mod, idx) => (
+                      {course.modules.map((mod: any, idx: number) => (
                         <div key={mod.id} className="group overflow-hidden bg-slate-50 dark:bg-white/[0.01] rounded-3xl border border-slate-200 dark:border-white/5 transition-all hover:border-indigo-500/30 shadow-sm">
                           <div className="p-6 md:p-8 flex items-center justify-between bg-white/50 dark:bg-white/5">
                             <div className="flex items-center gap-6">
@@ -564,7 +571,7 @@ export default function CourseDetailsPage() {
                               </div>
                               <div>
                                 <h4 className="font-bold text-slate-900 dark:text-white text-lg tracking-tight uppercase">{mod.title}</h4>
-                                <p className="text-[9px] text-slate-400 font-bold uppercase tracking-widest mt-1">{mod.course_content?.length || 0} Lessons • Module {idx + 1}</p>
+                                <p className="text-[9px] text-slate-400 font-bold uppercase tracking-widest mt-1">{mod.lessons?.length || 0} Lessons • Module {idx + 1}</p>
                               </div>
                             </div>
                             <div className="flex items-center gap-3">
@@ -585,16 +592,16 @@ export default function CourseDetailsPage() {
                             </div>
                           </div>
 
-                          {mod.course_content && mod.course_content.length > 0 && (
+                          {mod.lessons && mod.lessons.length > 0 && (
                             <div className="p-6 space-y-3">
-                              {mod.course_content.map((lesson: any, lIdx: number) => (
+                              {mod.lessons.map((lesson: any) => (
                                 <div key={lesson.id} className="flex items-center justify-between p-4 bg-white dark:bg-white/5 rounded-2xl border border-slate-100 dark:border-white/5 hover:border-indigo-500/20 transition-all">
                                   <div className="flex items-center gap-4">
                                     <div className="w-2 h-2 rounded-full bg-indigo-500/40"></div>
                                     <div>
                                       <p className="font-bold text-slate-700 dark:text-slate-300 text-sm uppercase tracking-tight">{lesson.title}</p>
-                                      {lesson.content_url && (
-                                        <p className="text-[8px] text-slate-400 font-bold uppercase tracking-widest mt-1 truncate max-w-[200px]">{lesson.content_url}</p>
+                                      {lesson.video_url && (
+                                        <p className="text-[8px] text-slate-400 font-bold uppercase tracking-widest mt-1 truncate max-w-[200px]">{lesson.video_url}</p>
                                       )}
                                     </div>
                                   </div>
@@ -782,6 +789,26 @@ export default function CourseDetailsPage() {
                         onUpload={(url) => setEditData({ ...editData, video_links: [url, ...editData.video_links.filter(l => l && !l.startsWith('http'))] })}
                         folder={`courses/${courseId}/videos`}
                       />
+
+                      <div className="space-y-4 pt-4">
+                        <label className="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-[0.4em] px-2">External Video Link (YouTube/Vimeo)</label>
+                        <div className="relative group">
+                          <input
+                            type="url"
+                            value={editData.video_links.find(l => l && (l.startsWith('http') && !l.includes('supabase'))) || ''}
+                            onChange={(e) => {
+                              const newLink = e.target.value;
+                              const otherLinks = editData.video_links.filter(l => !l || !l.startsWith('http') || l.includes('supabase'));
+                              setEditData({ ...editData, video_links: newLink ? [newLink, ...otherLinks] : otherLinks });
+                            }}
+                            placeholder="https://www.youtube.com/watch?v=..."
+                            className="w-full px-8 py-4 bg-slate-50 dark:bg-white/[0.02] border border-slate-200 dark:border-white/5 rounded-2xl text-sm font-medium outline-none focus:ring-2 focus:ring-blue-500/20 transition-all shadow-inner"
+                          />
+                          <div className="absolute right-6 top-1/2 -translate-y-1/2 text-slate-300">
+                            <Play className="w-4 h-4" />
+                          </div>
+                        </div>
+                      </div>
                     </div>
 
                     <div className="space-y-10">

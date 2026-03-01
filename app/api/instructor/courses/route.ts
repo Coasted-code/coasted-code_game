@@ -48,22 +48,29 @@ export async function POST(request: NextRequest) {
     const {
       title,
       description,
-      age_group,
+      age_group, // Backward compatibility or single choice
+      age_groups, // New multi-select array
       difficulty_level,
       category,
       learning_objectives,
+      learning_outcomes,
       video_links,
       prerequisites,
       duration_weeks,
       max_students,
       is_published,
+      status, // New course status
       course_image,
       tags
     } = courseData
 
+    // Normalize age groups to array
+    const normalizedAgeGroups = age_groups || (age_group ? [age_group] : [])
+    const courseStatus = status || (is_published ? 'PUBLISHED' : 'DRAFT')
+
     const publishedStatus = is_published !== undefined ? is_published : true
-    console.log('Creating course:', { 
-      title, 
+    console.log('Creating course:', {
+      title,
       instructorId: instructor.instructorId,
       age_group,
       is_published: publishedStatus,
@@ -75,15 +82,17 @@ export async function POST(request: NextRequest) {
       title,
       description,
       instructor_id: instructor.instructorId,
-      age_group,
-      difficulty_level,
+      age_groups: normalizedAgeGroups,
+      status: courseStatus,
+      difficulty_level: difficulty_level || 1,
       category,
-      learning_objectives,
+      learning_objectives: learning_objectives || [],
+      learning_outcomes: learning_outcomes || learning_objectives || [],
       video_links: video_links || [],
       prerequisites: prerequisites || [],
       duration_weeks: duration_weeks || 4,
       max_students: max_students || 20,
-      is_published: publishedStatus, // Default to published
+      is_published: is_published !== undefined ? is_published : true,
       course_image: course_image || '',
       tags: tags || [],
       level: difficulty_level === 1 ? 'beginner' : difficulty_level === 2 ? 'intermediate' : 'advanced'
@@ -104,6 +113,48 @@ export async function POST(request: NextRequest) {
     if (error) {
       console.error('Failed to create course:', error)
       return NextResponse.json({ error: 'Failed to create course', details: error.message }, { status: 500 })
+    }
+
+    // Process Curriculum if present
+    if (course && courseData.modules && Array.isArray(courseData.modules)) {
+      for (let i = 0; i < courseData.modules.length; i++) {
+        const mod = courseData.modules[i]
+        const { data: newMod, error: modError } = await supabaseAdmin
+          .from('modules')
+          .insert({
+            course_id: course.id,
+            title: mod.title,
+            description: mod.description || '',
+            order_index: i
+          })
+          .select('id')
+          .single()
+
+        if (!modError && newMod && mod.lessons && Array.isArray(mod.lessons)) {
+          for (let j = 0; j < mod.lessons.length; j++) {
+            const lesson = mod.lessons[j]
+            const { data: newL } = await supabaseAdmin
+              .from('lessons')
+              .insert({
+                module_id: newMod.id,
+                title: lesson.title,
+                description: lesson.description || '',
+                video_url: lesson.video_url || '',
+                order_index: j
+              })
+              .select('id')
+              .single()
+
+            if (newL && lesson.slide_url) {
+              await supabaseAdmin.from('lesson_assets').insert({
+                lesson_id: newL.id,
+                asset_type: 'SLIDES',
+                url: lesson.slide_url
+              })
+            }
+          }
+        }
+      }
     }
 
     // Verify the course was created with correct is_published status

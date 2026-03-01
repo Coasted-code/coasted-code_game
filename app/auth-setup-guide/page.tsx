@@ -8,38 +8,38 @@ export default function AuthSetupGuidePage() {
   const steps = [
     {
       id: 1,
-      title: 'Enable Firebase Authentication',
-      description: 'Enable Email/Password authentication in Firebase Console',
-      action: 'Go to Firebase Console > Authentication > Sign-in method',
-      url: 'https://console.firebase.google.com/project/coasted-code-e4ae6/authentication/providers',
+      title: 'Enable Supabase Authentication',
+      description: 'Enable Email/Password authentication in Supabase Dashboard',
+      action: 'Go to Supabase Dashboard > Authentication > Providers',
+      url: 'https://supabase.com/dashboard/project/_/auth/providers',
       details: [
-        'Click on "Email/Password" provider',
-        'Toggle the "Enable" switch to ON',
-        'Click "Save" to enable email/password authentication'
+        'Find the "Email" provider',
+        'Toggle "Enable Email signup" to ON',
+        'Toggle "Confirm email" if you want users to verify their email',
+        'Click "Save"'
       ]
     },
     {
       id: 2,
-      title: 'Add Authorized Domains',
-      description: 'Add your domain to the authorized domains list',
-      action: 'Go to Firebase Console > Authentication > Settings > Authorized domains',
-      url: 'https://console.firebase.google.com/project/coasted-code-e4ae6/authentication/settings',
+      title: 'Configure Redirect URLs',
+      description: 'Add your domain to the redirect URLs list',
+      action: 'Go to Supabase Dashboard > Authentication > URL Configuration',
+      url: 'https://supabase.com/dashboard/project/_/auth/url-configuration',
       details: [
-        'Add "coasted-code-test.vercel.app" to the list',
-        'Add "localhost" for local development',
-        'Add "127.0.0.1" for local development'
+        'Add "https://coasted-code-test.vercel.app" to Redirect URLs',
+        'Ensure "http://localhost:3000" is also included'
       ]
     },
     {
       id: 3,
-      title: 'Verify Project Configuration',
-      description: 'Check that your Firebase project settings are correct',
-      action: 'Go to Firebase Console > Project Settings > General',
-      url: 'https://console.firebase.google.com/project/coasted-code-e4ae6/settings/general',
+      title: 'Verify Project API Keys',
+      description: 'Check that your Supabase API settings are correct',
+      action: 'Go to Supabase Dashboard > Project Settings > API',
+      url: 'https://supabase.com/dashboard/project/_/settings/api',
       details: [
-        'Verify Project ID: "coasted-code-e4ae6"',
-        'Check that the project is properly configured',
-        'Ensure billing is set up if needed'
+        'Verify Project URL',
+        'Get the "anon" public key for NEXT_PUBLIC_SUPABASE_ANON_KEY',
+        'Get the "service_role" secret key for SUPABASE_SERVICE_ROLE_KEY'
       ]
     },
     {
@@ -49,11 +49,11 @@ export default function AuthSetupGuidePage() {
       action: 'Go to Vercel Dashboard > Your Project > Settings > Environment Variables',
       url: 'https://vercel.com/dashboard',
       details: [
-        'PAYSTACK_SECRET_KEY (should be set)',
-        'NEXT_PUBLIC_SITE_URL (should be set)',
-        'FIREBASE_PROJECT_ID (optional)',
-        'FIREBASE_CLIENT_EMAIL (optional)',
-        'FIREBASE_PRIVATE_KEY (optional)'
+        'NEXT_PUBLIC_SUPABASE_URL (Required)',
+        'NEXT_PUBLIC_SUPABASE_ANON_KEY (Required)',
+        'SUPABASE_SERVICE_ROLE_KEY (Required)',
+        'PAYSTACK_SECRET_KEY (Required)',
+        'NEXT_PUBLIC_SITE_URL (Required)'
       ]
     },
     {
@@ -63,10 +63,10 @@ export default function AuthSetupGuidePage() {
       action: 'Visit the authentication test page',
       url: '/test-auth',
       details: [
-        'Click "Test Client Config" to verify Firebase config',
+        'Check database connection status',
         'Try signing up with a new email',
         'Try signing in with existing credentials',
-        'Test forgot password functionality'
+        'Verify session persistence'
       ]
     }
   ];
@@ -76,16 +76,16 @@ export default function AuthSetupGuidePage() {
       <div className="max-w-4xl mx-auto">
         <div className="text-center mb-8">
           <h1 className="text-3xl font-bold text-gray-900 mb-4">
-            Firebase Authentication Setup Guide
+            Supabase Authentication Setup Guide
           </h1>
           <p className="text-lg text-gray-600">
-            Follow these steps to fix authentication issues in your Coasted Code application
+            Follow these steps to configure Supabase for your Coasted Code application
           </p>
         </div>
 
         <div className="bg-white rounded-lg shadow-lg p-6">
           <div className="flex flex-col lg:flex-row gap-8">
-            {/* Steps Navigation */}
+            {/* ... navigation ... */}
             <div className="lg:w-1/3">
               <h2 className="text-xl font-semibold mb-4">Setup Steps</h2>
               <div className="space-y-2">
@@ -93,16 +93,14 @@ export default function AuthSetupGuidePage() {
                   <button
                     key={step.id}
                     onClick={() => setActiveStep(step.id)}
-                    className={`w-full text-left p-3 rounded-lg transition-colors ${
-                      activeStep === step.id
+                    className={`w-full text-left p-3 rounded-lg transition-colors ${activeStep === step.id
                         ? 'bg-indigo-100 text-indigo-700 border-2 border-indigo-300'
                         : 'bg-gray-50 text-gray-700 hover:bg-gray-100'
-                    }`}
+                      }`}
                   >
                     <div className="flex items-center">
-                      <div className={`w-8 h-8 rounded-full flex items-center justify-center mr-3 ${
-                        activeStep === step.id ? 'bg-indigo-600 text-white' : 'bg-gray-300 text-gray-600'
-                      }`}>
+                      <div className={`w-8 h-8 rounded-full flex items-center justify-center mr-3 ${activeStep === step.id ? 'bg-indigo-600 text-white' : 'bg-gray-300 text-gray-600'
+                        }`}>
                         {step.id}
                       </div>
                       <div>
@@ -163,11 +161,11 @@ export default function AuthSetupGuidePage() {
           <h3 className="text-lg font-semibold text-yellow-800 mb-3">Troubleshooting Tips</h3>
           <ul className="space-y-2 text-yellow-700">
             <li>• If login fails, check browser console for error messages</li>
-            <li>• Ensure Firebase Authentication is enabled in Firebase Console</li>
-            <li>• Verify your domain is in the authorized domains list</li>
+            <li>• Ensure email providers are enabled in Supabase Dashboard</li>
+            <li>• Verify your redirect URLs match your environment</li>
             <li>• Check that environment variables are properly set in Vercel</li>
-            <li>• Try clearing browser cache and cookies</li>
-            <li>• Use the test page at /test-auth to debug authentication issues</li>
+            <li>• Ensure Row Level Security (RLS) policies are correctly configured</li>
+            <li>• Use the test page at /test-auth to debug connection issues</li>
           </ul>
         </div>
 
