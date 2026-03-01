@@ -8,9 +8,10 @@ interface FileUploadZoneProps {
     accept?: string
     onUpload: (url: string) => void
     folder?: string
+    compact?: boolean
 }
 
-export default function FileUploadZone({ label, accept, onUpload, folder = 'general' }: FileUploadZoneProps) {
+export default function FileUploadZone({ label, accept, onUpload, folder = 'general', compact }: FileUploadZoneProps) {
     const [isUploading, setIsUploading] = useState(false)
     const [success, setSuccess] = useState(false)
     const [error, setError] = useState('')
@@ -54,13 +55,15 @@ export default function FileUploadZone({ label, accept, onUpload, folder = 'gene
     }
 
     return (
-        <div className="space-y-4">
-            <label className="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-[0.4em] leading-none px-2">
-                {label}
-            </label>
-            <div className={`relative border-2 border-dashed rounded-[2rem] p-8 transition-all flex flex-col items-center justify-center gap-4 ${success ? 'border-emerald-500/50 bg-emerald-500/5' :
-                    error ? 'border-red-500/50 bg-red-500/5' :
-                        'border-slate-200 dark:border-white/10 hover:border-blue-500/50 hover:bg-blue-500/5'
+        <div className={compact ? "flex-1" : "space-y-4"}>
+            {!compact && (
+                <label className="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-[0.4em] leading-none px-2">
+                    {label}
+                </label>
+            )}
+            <div className={`relative border-2 border-dashed rounded-[2rem] transition-all flex flex-col items-center justify-center gap-4 ${compact ? 'p-3 flex-row gap-3 min-h-[48px]' : 'p-8'} ${success ? 'border-emerald-500/50 bg-emerald-500/5' :
+                error ? 'border-red-500/50 bg-red-500/5' :
+                    'border-slate-200 dark:border-white/10 hover:border-blue-500/50 hover:bg-blue-500/5'
                 }`}>
                 <input
                     type="file"
@@ -71,23 +74,27 @@ export default function FileUploadZone({ label, accept, onUpload, folder = 'gene
                 />
 
                 {isUploading ? (
-                    <Loader2 className="w-10 h-10 text-blue-500 animate-spin" />
+                    <Loader2 className={`${compact ? 'w-4 h-4' : 'w-10 h-10'} text-blue-500 animate-spin`} />
                 ) : success ? (
-                    <CheckCircle className="w-10 h-10 text-emerald-500" />
+                    <CheckCircle className={`${compact ? 'w-4 h-4' : 'w-10 h-10'} text-emerald-500`} />
                 ) : error ? (
-                    <AlertCircle className="w-10 h-10 text-red-500" />
+                    <AlertCircle className={`${compact ? 'w-4 h-4' : 'w-10 h-10'} text-red-500`} />
                 ) : (
-                    <Upload className="w-10 h-10 text-slate-400" />
+                    <Upload className={`${compact ? 'w-4 h-4' : 'w-10 h-10'} text-slate-400`} />
                 )}
 
-                <div className="text-center">
-                    <p className="font-bold text-sm text-slate-900 dark:text-white">
-                        {isUploading ? 'Uploading...' : success ? 'Upload Complete' : error ? 'Upload Failed' : 'Click or drag to upload'}
+                <div className={compact ? "flex items-center gap-2 overflow-hidden" : "text-center"}>
+                    <p className={`font-bold text-slate-900 dark:text-white ${compact ? 'text-[10px] uppercase tracking-wider' : 'text-sm'}`}>
+                        {compact ? (isUploading ? '...' : success ? 'Uploaded' : error ? 'Error' : label) : (
+                            isUploading ? 'Uploading...' : success ? 'Upload Complete' : error ? 'Upload Failed' : 'Click or drag to upload'
+                        )}
                     </p>
-                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 truncate max-w-[200px]">
-                        {fileName || 'No file selected'}
-                    </p>
-                    {error && <p className="text-[10px] text-red-500 mt-2 font-bold uppercase tracking-widest">{error}</p>}
+                    {!compact && (
+                        <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 truncate max-w-[200px]">
+                            {fileName || 'No file selected'}
+                        </p>
+                    )}
+                    {error && !compact && <p className="text-[10px] text-red-500 mt-2 font-bold uppercase tracking-widest">{error}</p>}
                 </div>
             </div>
         </div>
