@@ -32,6 +32,7 @@ export default function CourseDirectoryPage() {
   const [searchQuery, setSearchQuery] = useState('')
   const [showCreateModal, setShowCreateModal] = useState(false)
   const [submitting, setSubmitting] = useState(false)
+  const [previewAgeGroup, setPreviewAgeGroup] = useState('ALL')
   const [newCourse, setNewCourse] = useState({
     title: '',
     category: 'Computer Science',
@@ -119,10 +120,18 @@ export default function CourseDirectoryPage() {
     )
   }
 
-  const filteredCourses = courses.filter((c: any) =>
-    c.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-    c.category.toLowerCase().includes(searchQuery.toLowerCase())
-  )
+  const filteredCourses = courses.filter((c: any) => {
+    const matchesSearch = c.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      c.category.toLowerCase().includes(searchQuery.toLowerCase())
+
+    if (previewAgeGroup === 'ALL') return matchesSearch
+
+    // Preview logic: must be published and match the selected age group
+    const isPublished = c.status === 'PUBLISHED' || c.is_published === true
+    const matchesAgeGroup = c.age_groups?.includes(previewAgeGroup) || c.age_group === previewAgeGroup
+
+    return matchesSearch && isPublished && matchesAgeGroup
+  })
 
   return (
     <div className="min-h-screen p-8 lg:p-12 pb-32 space-y-20 relative overflow-hidden transition-colors duration-700 font-plus-jakarta">
@@ -165,6 +174,21 @@ export default function CourseDirectoryPage() {
                   className="w-full pl-20 pr-10 py-6 bg-white/60 dark:bg-white/[0.02] border border-slate-100 dark:border-white/5 rounded-[2.5rem] outline-none transition-all placeholder:opacity-20 text-lg font-medium shadow-inner"
                 />
               </div>
+
+              <div className="relative group/filter w-full sm:w-[200px]">
+                <Filter strokeWidth={1.5} className="absolute left-6 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+                <select
+                  value={previewAgeGroup}
+                  onChange={(e) => setPreviewAgeGroup(e.target.value)}
+                  className="w-full pl-12 pr-10 py-6 bg-white/60 dark:bg-white/[0.02] border border-slate-100 dark:border-white/5 rounded-[2.5rem] outline-none transition-all text-sm font-bold uppercase tracking-wider shadow-inner appearance-none cursor-pointer text-slate-700 dark:text-slate-300"
+                >
+                  <option value="ALL">All Age Groups</option>
+                  <option value="AGE_6_9">Preview 6-9</option>
+                  <option value="AGE_10_13">Preview 10-13</option>
+                  <option value="AGE_14_17">Preview 14-17</option>
+                </select>
+              </div>
+
               <button
                 onClick={() => setShowCreateModal(true)}
                 className="cc-btn-primary px-12 py-6 rounded-[2.5rem] flex items-center gap-6 shadow-2xl active:scale-95 text-[11px] font-bold uppercase tracking-[0.3em] transition-all group w-full sm:w-auto"

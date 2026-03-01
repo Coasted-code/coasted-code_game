@@ -228,7 +228,7 @@ export default function ModulesPage() {
 
                 <div className="mt-8 flex flex-col sm:flex-row items-center gap-6">
                   <Link
-                    href={`/student/course/${enrolledCourse.id}`}
+                    href={`/student/courses/${enrolledCourse.id}`}
                     className="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-blue-600 hover:bg-blue-700 text-white font-black px-10 py-4 rounded-2xl transition-all shadow-lg hover:shadow-blue-500/25 group/btn"
                   >
                     Resuming Lesson <ChevronRight className="w-5 h-5 group-hover/btn:translate-x-1 transition-transform" />
@@ -310,7 +310,7 @@ export default function ModulesPage() {
                       </div>
 
                       <Link
-                        href={`/student/course/${course.id}`}
+                        href={`/student/courses/${course.id}`}
                         className="w-full inline-flex items-center justify-center gap-2 bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-black px-6 py-4 rounded-2xl transition-all hover:scale-[1.02] shadow-lg active:scale-95"
                       >
                         Start Course <ArrowRight className="w-4 h-4" />
