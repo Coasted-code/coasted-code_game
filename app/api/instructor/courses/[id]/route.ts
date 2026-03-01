@@ -96,7 +96,7 @@ export async function PUT(
         duration_weeks: updateData.duration_weeks,
         estimated_duration: `${updateData.duration_weeks} Weeks`,
         max_students: updateData.max_students,
-        is_published: updateData.is_published,
+        is_published: updateData.status === 'PUBLISHED',
         learning_objectives: updateData.learning_objectives?.filter((obj: string) => obj && obj.trim()) || [],
         learning_outcomes: updateData.learning_outcomes?.filter((obj: string) => obj && obj.trim()) || updateData.learning_objectives?.filter((obj: string) => obj && obj.trim()) || [],
         video_links: updateData.video_links?.filter((link: string) => link && link.trim()) || [],

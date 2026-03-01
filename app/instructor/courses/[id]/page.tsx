@@ -72,6 +72,7 @@ export default function CourseDetailsPage() {
     prerequisites: [''],
     tags: [''],
     is_published: true,
+    status: 'PUBLISHED',
     modules: [] as any[]
   })
   const [selectedVideoIndex, setSelectedVideoIndex] = useState(0)
@@ -165,6 +166,7 @@ export default function CourseDetailsPage() {
           prerequisites: courseWithSlides.prerequisites || [''],
           tags: courseWithSlides.tags || [''],
           is_published: courseWithSlides.is_published ?? true,
+          status: courseWithSlides.status || (courseWithSlides.is_published ? 'PUBLISHED' : 'DRAFT'),
           modules: courseWithSlides.modules || []
         })
       } else {
