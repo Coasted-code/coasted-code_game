@@ -404,6 +404,22 @@ export default function ProjectsPage() {
                           </a>
                         )}
                       </div>
+
+                      {(sub.attachments?.length || 0) > 0 && (
+                        <div className="mt-4">
+                          <p className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Attachments:</p>
+                          <div className="flex flex-wrap gap-2">
+                            {sub.attachments?.map((file, idx) => (
+                              <div key={idx} className="flex items-center gap-2 px-3 py-1.5 bg-white dark:bg-white/10 border border-slate-200 dark:border-white/10 rounded-lg">
+                                <a href={file} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:opacity-70 transition-opacity">
+                                  <FileText className="w-3.5 h-3.5 text-blue-500" />
+                                  <span className="text-xs text-slate-700 dark:text-slate-300 truncate max-w-[150px]">{file.split('/').pop() || 'Attachment'}</span>
+                                </a>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      )}
                     </div>
 
                     {gradingSubmission === sub.id ? (

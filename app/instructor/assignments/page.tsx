@@ -380,8 +380,10 @@ export default function AssignmentsPage() {
                           <div className="flex flex-wrap gap-2">
                             {sub.attachments?.map((file, idx) => (
                               <div key={idx} className="flex items-center gap-2 px-3 py-1.5 bg-white dark:bg-white/10 border border-slate-200 dark:border-white/10 rounded-lg">
-                                <FileText className="w-3.5 h-3.5 text-blue-500" />
-                                <span className="text-xs text-slate-700 dark:text-slate-300 truncate max-w-[150px]">{file}</span>
+                                <a href={file} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:opacity-70 transition-opacity">
+                                  <FileText className="w-3.5 h-3.5 text-blue-500" />
+                                  <span className="text-xs text-slate-700 dark:text-slate-300 truncate max-w-[150px]">{file.split('/').pop() || 'Attachment'}</span>
+                                </a>
                               </div>
                             ))}
                           </div>

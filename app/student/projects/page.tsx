@@ -46,7 +46,7 @@ export default function ProjectsPage() {
       setLoading(true);
       const response = await fetch(`/api/student/projects?student_email=${encodeURIComponent(user?.email || '')}`);
       const data = await response.json();
-      
+
       if (data.success) {
         setProjects(data.projects || []);
       } else {
@@ -63,7 +63,7 @@ export default function ProjectsPage() {
 
   const filteredProjects = projects.filter(project => {
     const matchesSearch = project.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                         project.description?.toLowerCase().includes(searchTerm.toLowerCase());
+      project.description?.toLowerCase().includes(searchTerm.toLowerCase());
     const matchesStatus = selectedStatus === 'all' || project.status === selectedStatus;
     return matchesSearch && matchesStatus;
   });
@@ -131,7 +131,29 @@ export default function ProjectsPage() {
     setSubmissionError('');
 
     try {
-      const fileUrls = submissionFiles.map(file => file.name);
+      // Upload files to Supabase Storage
+      const fileUrls: string[] = [];
+      const supabase = (await import('@/lib/supabase')).supabase;
+
+      for (const file of submissionFiles) {
+        const fileExt = file.name.split('.').pop();
+        const fileName = `${Math.random().toString(36).substring(2)}_${Date.now()}.${fileExt}`;
+        const filePath = `${user.email}/projects/${projectId}/${fileName}`;
+
+        const { error: uploadError, data } = await supabase.storage
+          .from('student-submissions')
+          .upload(filePath, file);
+
+        if (uploadError) {
+          throw new Error(`Failed to upload ${file.name}: ${uploadError.message}`);
+        }
+
+        const { data: { publicUrl } } = supabase.storage
+          .from('student-submissions')
+          .getPublicUrl(filePath);
+
+        fileUrls.push(publicUrl);
+      }
 
       const response = await fetch('/api/student/projects/submit', {
         method: 'POST',
@@ -224,7 +246,7 @@ export default function ProjectsPage() {
             <Code className="mx-auto h-12 w-12 text-gray-400 dark:text-gray-500" />
             <h3 className="mt-2 text-sm font-medium text-gray-900 dark:text-white">No projects</h3>
             <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
-              {projects.length === 0 
+              {projects.length === 0
                 ? "You don't have any projects yet. Check back when your instructor assigns projects."
                 : "No projects match your current filters."
               }
@@ -305,7 +327,7 @@ export default function ProjectsPage() {
 
                 <div className="flex flex-col gap-2">
                   {project.status === 'pending' && (
-                    <button 
+                    <button
                       onClick={() => setShowSubmitModal(project.id)}
                       className="px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors text-sm font-medium flex items-center justify-center gap-2"
                     >

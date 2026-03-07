@@ -135,8 +135,29 @@ export default function AssignmentsPage() {
     setSubmissionError('');
 
     try {
-      // Convert files to URLs (for now, we'll store file names - in production, upload to storage)
-      const fileUrls = submissionFiles.map(file => file.name);
+      // Upload files to Supabase Storage
+      const fileUrls: string[] = [];
+      const supabase = (await import('@/lib/supabase')).supabase;
+
+      for (const file of submissionFiles) {
+        const fileExt = file.name.split('.').pop();
+        const fileName = `${Math.random().toString(36).substring(2)}_${Date.now()}.${fileExt}`;
+        const filePath = `${user.email}/assignments/${assignmentId}/${fileName}`;
+
+        const { error: uploadError, data } = await supabase.storage
+          .from('student-submissions')
+          .upload(filePath, file);
+
+        if (uploadError) {
+          throw new Error(`Failed to upload ${file.name}: ${uploadError.message}`);
+        }
+
+        const { data: { publicUrl } } = supabase.storage
+          .from('student-submissions')
+          .getPublicUrl(filePath);
+
+        fileUrls.push(publicUrl);
+      }
 
       const response = await fetch('/api/student/assignments/submit', {
         method: 'POST',
