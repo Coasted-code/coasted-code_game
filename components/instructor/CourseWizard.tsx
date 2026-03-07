@@ -435,7 +435,7 @@ export default function CourseWizard({ initialData, onSave, onCancel }: WizardPr
                             </div>
 
                             <div className="grid grid-cols-1 md:grid-cols-12 gap-12">
-                                <div className="md:col-span- product-card p-10 bg-slate-50/50 dark:bg-white/[0.01] rounded-[3.5rem] border border-slate-100 dark:border-white/5 h-full">
+                                <div className="md:col-span-7 product-card p-10 bg-slate-50/50 dark:bg-white/[0.01] rounded-[3.5rem] border border-slate-100 dark:border-white/5 h-full">
                                     <div className="aspect-video rounded-3xl overflow-hidden bg-slate-900 mb-8 shadow-2xl">
                                         {courseData.course_image ? (
                                             <img src={courseData.course_image} className="w-full h-full object-cover" alt="Preview" />
