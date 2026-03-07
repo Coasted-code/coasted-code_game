@@ -338,10 +338,10 @@ export default function ProjectsPage() {
                     <div className="flex items-start justify-between mb-4">
                       <div className="flex items-center gap-3">
                         <div className="w-10 h-10 rounded-full bg-slate-900 dark:bg-white text-white dark:text-slate-900 flex items-center justify-center font-bold text-sm">
-                          {sub.student_name.charAt(0)}
+                          {sub.student_name?.charAt(0) || '?'}
                         </div>
                         <div>
-                          <h4 className="font-bold text-slate-900 dark:text-white text-sm">{sub.student_name}</h4>
+                          <h4 className="font-bold text-slate-900 dark:text-white text-sm">{sub.student_name || 'Unknown Student'}</h4>
                           <p className="text-xs text-slate-500">{sub.student_email}</p>
                         </div>
                       </div>

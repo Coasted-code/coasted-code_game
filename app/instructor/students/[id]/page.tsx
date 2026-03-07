@@ -76,10 +76,10 @@ export default function StudentProfilePage() {
 
                     <div className="relative z-10 flex flex-col md:flex-row items-center gap-10">
                         <div className="w-32 h-32 bg-slate-100 dark:bg-white/10 rounded-full flex items-center justify-center text-4xl font-bold text-slate-400">
-                            {student.name.charAt(0)}
+                            {student?.name?.charAt(0) || '?'}
                         </div>
                         <div className="text-center md:text-left space-y-4">
-                            <h1 className="text-5xl font-bold text-slate-900 dark:text-white tracking-tight">{student.name}</h1>
+                            <h1 className="text-5xl font-bold text-slate-900 dark:text-white tracking-tight">{student?.name || 'Unknown Student'}</h1>
                             <div className="flex flex-wrap items-center justify-center md:justify-start gap-4">
                                 <span className="px-4 py-1.5 rounded-full bg-blue-500/10 text-blue-600 font-bold text-xs uppercase tracking-widest border border-blue-500/20">
                                     {student.cohort}

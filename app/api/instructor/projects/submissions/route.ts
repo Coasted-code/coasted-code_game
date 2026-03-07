@@ -60,16 +60,36 @@ export async function GET(request: NextRequest) {
       return NextResponse.json({ error: 'Failed to fetch submissions' }, { status: 500 })
     }
 
+    // Fetch student details
+    const studentEmails = submissions?.map(s => s.student_email) || []
+    let studentMap = new Map()
+
+    if (studentEmails.length > 0) {
+      const { data: students } = await supabaseAdmin
+        .from('users')
+        .select('email, display_name')
+        .in('email', studentEmails)
+
+      students?.forEach(student => {
+        studentMap.set(student.email, student.display_name)
+      })
+    }
+
     // Format submissions with project details
     const formattedSubmissions = submissions?.map((submission: any) => {
-      const project = Array.isArray(submission.projects) 
-        ? submission.projects[0] 
+      const project = Array.isArray(submission.projects)
+        ? submission.projects[0]
         : submission.projects
+
+      const studentName = studentMap.get(submission.student_email) || 'Unknown Student'
 
       return {
         id: submission.id,
         project_id: submission.project_id,
+        student_name: studentName,
         student_email: submission.student_email,
+        repo_url: submission.submission_data?.repo_url || submission.submission_data?.text || '#',
+        live_url: submission.submission_data?.live_url || null,
         submission_data: submission.submission_data,
         attachments: submission.attachments || [],
         submitted_at: submission.submitted_at,
@@ -133,8 +153,8 @@ export async function PUT(request: NextRequest) {
       return NextResponse.json({ error: 'Submission not found' }, { status: 404 })
     }
 
-    const project = Array.isArray(submission.projects) 
-      ? submission.projects[0] 
+    const project = Array.isArray(submission.projects)
+      ? submission.projects[0]
       : submission.projects
 
     if (project.created_by !== instructor.instructorId) {

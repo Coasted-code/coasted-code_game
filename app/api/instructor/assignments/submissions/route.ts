@@ -67,11 +67,11 @@ export async function GET(request: NextRequest) {
     if (studentEmails.length > 0) {
       const { data: students } = await supabaseAdmin
         .from('users')
-        .select('email, name')
+        .select('email, display_name')
         .in('email', studentEmails)
 
       students?.forEach(student => {
-        studentMap.set(student.email, student.name)
+        studentMap.set(student.email, student.display_name)
       })
     }
 
@@ -81,10 +81,12 @@ export async function GET(request: NextRequest) {
         ? submission.assignments[0]
         : submission.assignments
 
+      const studentName = studentMap.get(submission.student_email) || 'Unknown Student'
+
       return {
         id: submission.id,
         assignment_id: submission.assignment_id,
-        student_name: studentMap.get(submission.student_email) || 'Unknown Student',
+        student_name: studentName,
         student_email: submission.student_email,
         submission_data: submission.submission_data,
         attachments: submission.attachments || [],
