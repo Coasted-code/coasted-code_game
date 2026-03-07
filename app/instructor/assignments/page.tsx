@@ -125,15 +125,15 @@ export default function AssignmentsPage() {
       const token = localStorage.getItem('instructorToken')
       if (!token) return
 
-      const response = await fetch('/api/instructor/assignments/submissions', {
-        method: 'PUT',
+      const response = await fetch('/api/instructor/assignments/grade', {
+        method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           'Authorization': `Bearer ${token}`
         },
         body: JSON.stringify({
           submission_id: submissionId,
-          score: parseInt(gradeScore),
+          grade: gradeScore,
           feedback: gradeFeedback
         })
       })

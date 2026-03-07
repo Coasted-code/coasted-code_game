@@ -22,7 +22,8 @@ import {
   Link as LinkIcon,
   ShieldCheck,
   ArrowUpRight,
-  Edit3
+  Edit3,
+  FileText
 } from 'lucide-react'
 
 // Mock Data Types
