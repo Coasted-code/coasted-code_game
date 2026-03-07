@@ -88,7 +88,7 @@ export async function GET(request: NextRequest) {
         project_id: submission.project_id,
         student_name: studentName,
         student_email: submission.student_email,
-        repo_url: submission.submission_data?.repo_url || submission.submission_data?.text || '#',
+        repo_url: submission.submission_data?.repo_url || '#',
         live_url: submission.submission_data?.live_url || null,
         submission_data: submission.submission_data,
         attachments: submission.attachments || [],

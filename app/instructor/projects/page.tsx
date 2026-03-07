@@ -46,6 +46,12 @@ interface ProjectSubmission {
   submitted_at: string
   grade: number | null
   feedback: string | null
+  submission_data?: {
+    text?: string
+    repo_url?: string
+    live_url?: string
+  }
+  attachments?: string[]
 }
 
 export default function ProjectsPage() {
@@ -358,33 +364,46 @@ export default function ProjectsPage() {
                       )}
                     </div>
 
-                    <div className="flex gap-2 mb-4">
-                      <a
-                        href={sub.repo_url}
-                        target="_blank"
-                        className="flex-1 p-3 bg-slate-50 dark:bg-white/5 rounded-xl flex items-center gap-3 hover:bg-slate-100 dark:hover:bg-white/10 transition-colors border border-slate-100 dark:border-white/5"
-                      >
-                        <Github className="w-5 h-5 text-slate-700 dark:text-slate-300" />
-                        <div className="overflow-hidden">
-                          <p className="text-[10px] font-bold text-slate-400 uppercase">Repository</p>
-                          <p className="text-xs font-semibold text-slate-700 dark:text-slate-300 truncate">{sub.repo_url}</p>
+                    <div className="bg-slate-50 dark:bg-white/5 rounded-xl p-3 mb-4 group-hover:bg-blue-50 dark:group-hover:bg-blue-900/20 transition-colors">
+                      {sub.submission_data?.text && !sub.repo_url?.startsWith('http') && (
+                        <div className="mb-3">
+                          <p className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Submission Text:</p>
+                          <p className="text-sm text-slate-700 dark:text-slate-300 whitespace-pre-wrap max-h-40 overflow-y-auto">
+                            {sub.submission_data.text}
+                          </p>
                         </div>
-                        <ArrowUpRight className="w-4 h-4 ml-auto text-slate-400" />
-                      </a>
-                      {sub.live_url && (
-                        <a
-                          href={sub.live_url}
-                          target="_blank"
-                          className="flex-1 p-3 bg-slate-50 dark:bg-white/5 rounded-xl flex items-center gap-3 hover:bg-slate-100 dark:hover:bg-white/10 transition-colors border border-slate-100 dark:border-white/5"
-                        >
-                          <LinkIcon className="w-5 h-5 text-slate-700 dark:text-slate-300" />
-                          <div className="overflow-hidden">
-                            <p className="text-[10px] font-bold text-slate-400 uppercase">Live Demo</p>
-                            <p className="text-xs font-semibold text-slate-700 dark:text-slate-300 truncate">{sub.live_url}</p>
-                          </div>
-                          <ArrowUpRight className="w-4 h-4 ml-auto text-slate-400" />
-                        </a>
                       )}
+
+                      <div className="flex gap-2 mt-2">
+                        {sub.repo_url && sub.repo_url !== '#' && sub.repo_url.startsWith('http') && (
+                          <a
+                            href={sub.repo_url}
+                            target="_blank"
+                            className="flex-1 p-3 bg-white dark:bg-white/5 rounded-xl flex items-center gap-3 hover:bg-slate-100 dark:hover:bg-white/10 transition-colors border border-slate-200 dark:border-white/10 shadow-sm"
+                          >
+                            <Github className="w-5 h-5 text-slate-700 dark:text-slate-300" />
+                            <div className="overflow-hidden">
+                              <p className="text-[10px] font-bold text-slate-400 uppercase">Repository</p>
+                              <p className="text-xs font-semibold text-slate-700 dark:text-slate-300 truncate">{sub.repo_url}</p>
+                            </div>
+                            <ArrowUpRight className="w-4 h-4 ml-auto text-slate-400" />
+                          </a>
+                        )}
+                        {sub.live_url && (
+                          <a
+                            href={sub.live_url}
+                            target="_blank"
+                            className="flex-1 p-3 bg-white dark:bg-white/5 rounded-xl flex items-center gap-3 hover:bg-slate-100 dark:hover:bg-white/10 transition-colors border border-slate-200 dark:border-white/10 shadow-sm"
+                          >
+                            <LinkIcon className="w-5 h-5 text-slate-700 dark:text-slate-300" />
+                            <div className="overflow-hidden">
+                              <p className="text-[10px] font-bold text-slate-400 uppercase">Live Demo</p>
+                              <p className="text-xs font-semibold text-slate-700 dark:text-slate-300 truncate">{sub.live_url}</p>
+                            </div>
+                            <ArrowUpRight className="w-4 h-4 ml-auto text-slate-400" />
+                          </a>
+                        )}
+                      </div>
                     </div>
 
                     {gradingSubmission === sub.id ? (
