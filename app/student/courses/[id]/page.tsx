@@ -219,22 +219,38 @@ export default function StudentCoursePage() {
                             )}
                           </div>
                         </div>
-                        {lesson.video_url ? (
-                          <button
-                            onClick={() => {
-                              setActiveVideoUrl(lesson.video_url);
-                              window.scrollTo({ top: 0, behavior: 'smooth' });
-                            }}
-                            className="p-2 text-indigo-600 hover:bg-indigo-50 rounded-lg transition-colors flex items-center gap-2"
-                          >
-                            <span className="text-[10px] font-bold uppercase tracking-wider">Play</span>
-                            <Play className="w-4 h-4 fill-current" />
-                          </button>
-                        ) : (
-                          <div className="p-2 text-slate-300">
-                            <CheckCircle className="w-4 h-4" />
-                          </div>
-                        )}
+                        <div className="flex items-center gap-2">
+                          {(() => {
+                            const asset = course.resources?.find((r: any) => r.title === `${lesson.title} - Asset`);
+                            return asset ? (
+                              <a
+                                href={asset.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="p-2 text-emerald-600 hover:bg-emerald-50 rounded-lg transition-colors flex items-center gap-2"
+                              >
+                                <span className="text-[10px] font-bold uppercase tracking-wider">Asset</span>
+                                <BookOpen className="w-4 h-4" />
+                              </a>
+                            ) : null;
+                          })()}
+                          {lesson.video_url ? (
+                            <button
+                              onClick={() => {
+                                setActiveVideoUrl(lesson.video_url);
+                                window.scrollTo({ top: 0, behavior: 'smooth' });
+                              }}
+                              className="p-2 text-indigo-600 hover:bg-indigo-50 rounded-lg transition-colors flex items-center gap-2"
+                            >
+                              <span className="text-[10px] font-bold uppercase tracking-wider">Play</span>
+                              <Play className="w-4 h-4 fill-current" />
+                            </button>
+                          ) : (
+                            <div className="p-2 text-slate-300">
+                              <CheckCircle className="w-4 h-4" />
+                            </div>
+                          )}
+                        </div>
                       </div>
                     ))}
                   </div>

@@ -146,10 +146,12 @@ export async function POST(request: NextRequest) {
               .single()
 
             if (newL && lesson.slide_url) {
-              await supabaseAdmin.from('lesson_assets').insert({
-                lesson_id: newL.id,
-                asset_type: 'SLIDES',
-                url: lesson.slide_url
+              await supabaseAdmin.from('course_resources').insert({
+                course_id: course.id,
+                title: `${lesson.title} - Asset`,
+                url: lesson.slide_url,
+                resource_type: 'document',
+                description: `Attached document for lesson: ${lesson.title}`
               })
             }
           }

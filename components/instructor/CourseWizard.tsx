@@ -35,11 +35,9 @@ export default function CourseWizard({ initialData, onSave, onCancel }: WizardPr
     })
 
     const steps = [
-        { id: 1, name: 'Essentials', icon: Rocket },
-        { id: 2, name: 'Targeting', icon: Target },
-        { id: 3, name: 'Outcomes', icon: BookOpen },
-        { id: 4, name: 'Curriculum', icon: Layout },
-        { id: 5, name: 'Review', icon: CheckCircle2 }
+        { id: 1, name: 'Details', icon: BookOpen },
+        { id: 2, name: 'Curriculum', icon: Layout },
+        { id: 3, name: 'Review', icon: CheckCircle2 }
     ]
 
     const nextStep = () => setStep(s => Math.min(s + 1, steps.length))
@@ -169,83 +167,77 @@ export default function CourseWizard({ initialData, onSave, onCancel }: WizardPr
                             initial={{ opacity: 0, x: 20 }}
                             animate={{ opacity: 1, x: 0 }}
                             exit={{ opacity: 0, x: -20 }}
-                            className="cc-glass rounded-[4rem] p-12 lg:p-16 border-none shadow-2xl bg-white/40 dark:bg-white/[0.01] space-y-12"
+                            className="cc-glass rounded-[4rem] p-12 lg:p-16 border-none shadow-2xl bg-white/40 dark:bg-white/[0.01] space-y-16 max-h-[70vh] overflow-y-auto custom-scrollbar pr-4"
                         >
-                            <div className="space-y-4">
-                                <h2 className="text-4xl font-bold tracking-tight text-slate-900 dark:text-white">Core <span className="text-blue-600">Essentials</span></h2>
-                                <p className="text-slate-500 font-light italic opacity-80">Define the identity and purpose of your course.</p>
-                            </div>
-
-                            <div className="space-y-10">
+                            {/* Course Details */}
+                            <div className="space-y-12">
                                 <div className="space-y-4">
-                                    <label className="text-[10px] font-bold text-slate-400 uppercase tracking-[0.4em] px-2">Course Title</label>
-                                    <input
-                                        type="text"
-                                        value={courseData.title}
-                                        onChange={(e) => setCourseData({ ...courseData, title: e.target.value })}
-                                        placeholder="e.g., Creative Coding with Python"
-                                        className="w-full px-10 py-6 bg-white/60 dark:bg-white/[0.02] border border-slate-100 dark:border-white/5 rounded-[2rem] text-xl font-semibold outline-none focus:ring-2 focus:ring-blue-500/20 transition-all shadow-inner"
-                                    />
+                                    <h2 className="text-4xl font-bold tracking-tight text-slate-900 dark:text-white">Course <span className="text-blue-600">Details</span></h2>
+                                    <p className="text-slate-500 font-light italic opacity-80">Define the identity, audience, and goals of your course.</p>
                                 </div>
 
-                                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                                <div className="space-y-10">
                                     <div className="space-y-4">
-                                        <label className="text-[10px] font-bold text-slate-400 uppercase tracking-[0.4em] px-2">Category</label>
-                                        <select
-                                            value={courseData.category}
-                                            onChange={(e) => setCourseData({ ...courseData, category: e.target.value as CourseCategory })}
-                                            className="w-full px-10 py-6 bg-white/60 dark:bg-white/[0.02] border border-slate-100 dark:border-white/5 rounded-[2rem] text-base font-semibold outline-none focus:ring-2 focus:ring-blue-500/20 transition-all appearance-none cursor-pointer shadow-inner"
-                                        >
-                                            <option value={CourseCategory.CODING}>Coding & Dev</option>
-                                            <option value={CourseCategory.AI}>Artificial Intelligence</option>
-                                            <option value={CourseCategory.ROBOTICS}>Robotics</option>
-                                            <option value={CourseCategory.GENERAL}>General Tech</option>
-                                        </select>
+                                        <label className="text-[10px] font-bold text-slate-400 uppercase tracking-[0.4em] px-2">Course Title</label>
+                                        <input
+                                            type="text"
+                                            value={courseData.title}
+                                            onChange={(e) => setCourseData({ ...courseData, title: e.target.value })}
+                                            placeholder="e.g., Creative Coding with Python"
+                                            className="w-full px-10 py-6 bg-white/60 dark:bg-white/[0.02] border border-slate-100 dark:border-white/5 rounded-[2rem] text-xl font-semibold outline-none focus:ring-2 focus:ring-blue-500/20 transition-all shadow-inner"
+                                        />
                                     </div>
-                                    <div className="space-y-4">
-                                        <label className="text-[10px] font-bold text-slate-400 uppercase tracking-[0.4em] px-2">Status</label>
-                                        <div className="flex items-center gap-4 bg-white/60 dark:bg-white/[0.02] border border-slate-100 dark:border-white/5 rounded-[2.5rem] p-2 h-[76px]">
-                                            {[CourseStatus.DRAFT, CourseStatus.PUBLISHED].map(s => (
-                                                <button
-                                                    key={s}
-                                                    onClick={() => setCourseData({ ...courseData, status: s })}
-                                                    className={`flex-1 h-full rounded-[2rem] text-[10px] font-bold uppercase tracking-widest transition-all ${courseData.status === s ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900' : 'text-slate-400 hover:text-slate-900 dark:hover:text-white'}`}
-                                                >
-                                                    {s}
-                                                </button>
-                                            ))}
+
+                                    <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                                        <div className="space-y-4">
+                                            <label className="text-[10px] font-bold text-slate-400 uppercase tracking-[0.4em] px-2">Category</label>
+                                            <select
+                                                value={courseData.category}
+                                                onChange={(e) => setCourseData({ ...courseData, category: e.target.value as CourseCategory })}
+                                                className="w-full px-10 py-6 bg-white/60 dark:bg-white/[0.02] border border-slate-100 dark:border-white/5 rounded-[2rem] text-base font-semibold outline-none focus:ring-2 focus:ring-blue-500/20 transition-all appearance-none cursor-pointer shadow-inner"
+                                            >
+                                                <option value={CourseCategory.CODING}>Coding & Dev</option>
+                                                <option value={CourseCategory.AI}>Artificial Intelligence</option>
+                                                <option value={CourseCategory.ROBOTICS}>Robotics</option>
+                                                <option value={CourseCategory.GENERAL}>General Tech</option>
+                                            </select>
+                                        </div>
+                                        <div className="space-y-4">
+                                            <label className="text-[10px] font-bold text-slate-400 uppercase tracking-[0.4em] px-2">Status</label>
+                                            <div className="flex items-center gap-4 bg-white/60 dark:bg-white/[0.02] border border-slate-100 dark:border-white/5 rounded-[2.5rem] p-2 h-[76px]">
+                                                {[CourseStatus.DRAFT, CourseStatus.PUBLISHED].map(s => (
+                                                    <button
+                                                        key={s}
+                                                        onClick={() => setCourseData({ ...courseData, status: s })}
+                                                        className={`flex-1 h-full rounded-[2rem] text-[10px] font-bold uppercase tracking-widest transition-all ${courseData.status === s ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900' : 'text-slate-400 hover:text-slate-900 dark:hover:text-white'}`}
+                                                    >
+                                                        {s}
+                                                    </button>
+                                                ))}
+                                            </div>
                                         </div>
                                     </div>
-                                </div>
 
-                                <div className="space-y-4">
-                                    <label className="text-[10px] font-bold text-slate-400 uppercase tracking-[0.4em] px-2">Description</label>
-                                    <textarea
-                                        rows={6}
-                                        value={courseData.description}
-                                        onChange={(e) => setCourseData({ ...courseData, description: e.target.value })}
-                                        placeholder="Provide a compelling overview..."
-                                        className="w-full px-10 py-8 bg-white/60 dark:bg-white/[0.02] border border-slate-100 dark:border-white/5 rounded-[3rem] text-base font-light leading-relaxed outline-none focus:ring-2 focus:ring-blue-500/20 transition-all shadow-inner resize-none"
-                                    />
+                                    <div className="space-y-4">
+                                        <label className="text-[10px] font-bold text-slate-400 uppercase tracking-[0.4em] px-2">Description</label>
+                                        <textarea
+                                            rows={4}
+                                            value={courseData.description}
+                                            onChange={(e) => setCourseData({ ...courseData, description: e.target.value })}
+                                            placeholder="Provide a compelling overview..."
+                                            className="w-full px-10 py-8 bg-white/60 dark:bg-white/[0.02] border border-slate-100 dark:border-white/5 rounded-[3rem] text-base font-light leading-relaxed outline-none focus:ring-2 focus:ring-blue-500/20 transition-all shadow-inner resize-none"
+                                        />
+                                    </div>
                                 </div>
                             </div>
-                        </motion.div>
-                    )}
 
-                    {step === 2 && (
-                        <motion.div
-                            key="step2"
-                            initial={{ opacity: 0, x: 20 }}
-                            animate={{ opacity: 1, x: 0 }}
-                            exit={{ opacity: 0, x: -20 }}
-                            className="cc-glass rounded-[4rem] p-12 lg:p-16 border-none shadow-2xl bg-white/40 dark:bg-white/[0.01] space-y-12"
-                        >
-                            <div className="space-y-4">
-                                <h2 className="text-4xl font-bold tracking-tight text-slate-900 dark:text-white">Targeting & <span className="text-blue-600">Complexity</span></h2>
-                                <p className="text-slate-500 font-light italic opacity-80">Who is this for and how difficult is it?</p>
-                            </div>
+                            <hr className="border-slate-100 dark:border-white/5" />
 
+                            {/* Targeting & Complexity */}
                             <div className="space-y-12">
+                                <div className="space-y-4">
+                                    <h3 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">Targeting & <span className="text-blue-600">Complexity</span></h3>
+                                </div>
                                 <div className="space-y-6">
                                     <label className="text-[10px] font-bold text-slate-400 uppercase tracking-[0.4em] px-2">Age Groups (Multi-select)</label>
                                     <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -253,18 +245,16 @@ export default function CourseWizard({ initialData, onSave, onCancel }: WizardPr
                                             <button
                                                 key={group}
                                                 onClick={() => handleToggleAgeGroup(group)}
-                                                className={`p-8 rounded-[2.5rem] border-2 transition-all flex flex-col items-center gap-4 text-center ${courseData.age_groups?.includes(group) ? 'bg-blue-600 border-blue-600 text-white shadow-xl shadow-blue-500/20' : 'bg-white dark:bg-white/[0.02] border-slate-100 dark:border-white/5 text-slate-400 hover:border-blue-500/40'}`}
+                                                className={`p-6 rounded-[2.5rem] border-2 transition-all flex items-center justify-center gap-4 text-center ${courseData.age_groups?.includes(group) ? 'bg-blue-600 border-blue-600 text-white shadow-xl shadow-blue-500/20' : 'bg-white dark:bg-white/[0.02] border-slate-100 dark:border-white/5 text-slate-400 hover:border-blue-500/40'}`}
                                             >
-                                                <div className={`w-12 h-12 rounded-xl flex items-center justify-center ${courseData.age_groups?.includes(group) ? 'bg-white/20' : 'bg-slate-100 dark:bg-white/5'}`}>
-                                                    <Sparkles className="w-6 h-6" />
-                                                </div>
+                                                <Sparkles className={`w-5 h-5 ${courseData.age_groups?.includes(group) ? 'text-white' : 'text-slate-300'}`} />
                                                 <span className="text-xs font-bold leading-tight">{AgeGroupLabels[group]}</span>
                                             </button>
                                         ))}
                                     </div>
                                 </div>
 
-                                <div className="grid grid-cols-1 md:grid-cols-2 gap-12 pt-8 border-t border-slate-100 dark:border-white/5">
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
                                     <div className="space-y-8">
                                         <label className="text-[10px] font-bold text-slate-400 uppercase tracking-[0.4em] px-2">Difficulty Level: L{courseData.difficulty_level}</label>
                                         <div className="flex items-center gap-6 px-4">
@@ -291,60 +281,55 @@ export default function CourseWizard({ initialData, onSave, onCancel }: WizardPr
                                     </div>
                                 </div>
                             </div>
-                        </motion.div>
-                    )}
 
-                    {step === 3 && (
-                        <motion.div
-                            key="step3"
-                            initial={{ opacity: 0, x: 20 }}
-                            animate={{ opacity: 1, x: 0 }}
-                            exit={{ opacity: 0, x: -20 }}
-                            className="cc-glass rounded-[4rem] p-12 lg:p-16 border-none shadow-2xl bg-white/40 dark:bg-white/[0.01] space-y-12"
-                        >
-                            <div className="flex items-center justify-between">
-                                <div className="space-y-4">
-                                    <h2 className="text-4xl font-bold tracking-tight text-slate-900 dark:text-white">Learning <span className="text-blue-600">Outcomes</span></h2>
-                                    <p className="text-slate-500 font-light italic opacity-80">What will students achieve by the end?</p>
-                                </div>
-                                <button
-                                    onClick={addOutcome}
-                                    className="p-5 bg-blue-600 text-white rounded-2xl shadow-xl shadow-blue-500/20 active:scale-95 transition-all"
-                                >
-                                    <Plus strokeWidth={2.5} className="w-6 h-6" />
-                                </button>
-                            </div>
+                            <hr className="border-slate-100 dark:border-white/5" />
 
-                            <div className="space-y-6 max-h-[400px] overflow-y-auto pr-4 custom-scrollbar">
-                                {courseData.learning_outcomes.map((outcome: string, idx: number) => (
-                                    <div key={idx} className="flex items-center gap-4 group">
-                                        <div className="w-10 h-10 bg-slate-900 dark:bg-white text-white dark:text-slate-900 rounded-xl flex items-center justify-center font-bold text-xs shrink-0">
-                                            {idx + 1}
-                                        </div>
-                                        <input
-                                            type="text"
-                                            value={outcome}
-                                            onChange={(e) => handleOutcomeChange(idx, e.target.value)}
-                                            placeholder="e.g., Master conditional logic"
-                                            className="flex-1 px-8 py-5 bg-white/60 dark:bg-white/[0.02] border border-slate-100 dark:border-white/5 rounded-[1.5rem] text-sm font-semibold outline-none focus:ring-2 focus:ring-blue-500/20 transition-all shadow-inner"
-                                        />
-                                        {courseData.learning_outcomes.length > 1 && (
-                                            <button
-                                                onClick={() => removeOutcome(idx)}
-                                                className="p-3 text-slate-300 hover:text-red-500 transition-colors"
-                                            >
-                                                <X className="w-6 h-6" />
-                                            </button>
-                                        )}
+                            {/* Learning Outcomes */}
+                            <div className="space-y-8">
+                                <div className="flex items-center justify-between">
+                                    <div className="space-y-2">
+                                        <h3 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">Learning <span className="text-blue-600">Outcomes</span></h3>
+                                        <p className="text-slate-500 text-sm font-light italic opacity-80">What will students achieve by the end?</p>
                                     </div>
-                                ))}
+                                    <button
+                                        onClick={addOutcome}
+                                        className="p-4 bg-blue-600 text-white rounded-2xl shadow-xl shadow-blue-500/20 active:scale-95 transition-all"
+                                    >
+                                        <Plus strokeWidth={2.5} className="w-5 h-5" />
+                                    </button>
+                                </div>
+
+                                <div className="space-y-4">
+                                    {courseData.learning_outcomes.map((outcome: string, idx: number) => (
+                                        <div key={idx} className="flex items-center gap-4 group">
+                                            <div className="w-10 h-10 bg-slate-900 dark:bg-white text-white dark:text-slate-900 rounded-xl flex items-center justify-center font-bold text-xs shrink-0">
+                                                {idx + 1}
+                                            </div>
+                                            <input
+                                                type="text"
+                                                value={outcome}
+                                                onChange={(e) => handleOutcomeChange(idx, e.target.value)}
+                                                placeholder="e.g., Master conditional logic"
+                                                className="flex-1 px-8 py-5 bg-white/60 dark:bg-white/[0.02] border border-slate-100 dark:border-white/5 rounded-[1.5rem] text-sm font-semibold outline-none focus:ring-2 focus:ring-blue-500/20 transition-all shadow-inner"
+                                            />
+                                            {courseData.learning_outcomes.length > 1 && (
+                                                <button
+                                                    onClick={() => removeOutcome(idx)}
+                                                    className="p-3 text-slate-300 hover:text-red-500 transition-colors"
+                                                >
+                                                    <X className="w-6 h-6" />
+                                                </button>
+                                            )}
+                                        </div>
+                                    ))}
+                                </div>
                             </div>
                         </motion.div>
                     )}
 
-                    {step === 4 && (
+                    {step === 2 && (
                         <motion.div
-                            key="step4"
+                            key="step2"
                             initial={{ opacity: 0, x: 20 }}
                             animate={{ opacity: 1, x: 0 }}
                             exit={{ opacity: 0, x: -20 }}
@@ -436,9 +421,9 @@ export default function CourseWizard({ initialData, onSave, onCancel }: WizardPr
                         </motion.div>
                     )}
 
-                    {step === 5 && (
+                    {step === 3 && (
                         <motion.div
-                            key="step5"
+                            key="step3"
                             initial={{ opacity: 0, x: 20 }}
                             animate={{ opacity: 1, x: 0 }}
                             exit={{ opacity: 0, x: -20 }}
