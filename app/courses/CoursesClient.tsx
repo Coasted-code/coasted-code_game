@@ -98,13 +98,13 @@ const courses = [
     id: 'python-programming',
     title: 'Python Programming (Ages 14-17)',
     subtitle: 'Innovate & Launch',
-            description: 'Programming & cybersecurity, applied AI, entrepreneurship, and capstone projects. Launch your tech career early!',
+    description: 'Programming & cybersecurity, applied AI, entrepreneurship, and capstone projects. Launch your tech career early!',
     price: 199,
     duration: '24 weeks',
     level: 'Advanced',
     ageGroup: '14-17 years',
     features: [
-              'Programming & Cybersecurity (Python, JavaScript)',
+      'Programming & Cybersecurity (Python, JavaScript)',
       'Applied Robotics & AI',
       'Entrepreneurship in Tech',
       'Research & Problem Identification',
@@ -189,11 +189,10 @@ export default function CoursesClient() {
                 <button
                   key={group.id}
                   onClick={() => setSelectedAgeGroup(group.id)}
-                  className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 ${
-                    selectedAgeGroup === group.id
+                  className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 ${selectedAgeGroup === group.id
                       ? 'bg-blue-500 text-white shadow-lg'
                       : 'bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-600'
-                  }`}
+                    }`}
                 >
                   {group.label} ({group.count})
                 </button>
@@ -209,11 +208,10 @@ export default function CoursesClient() {
                 <button
                   key={level.id}
                   onClick={() => setSelectedLevel(level.id)}
-                  className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 ${
-                    selectedLevel === level.id
+                  className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 ${selectedLevel === level.id
                       ? 'bg-purple-500 text-white shadow-lg'
                       : 'bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-600'
-                  }`}
+                    }`}
                 >
                   {level.label}
                 </button>
@@ -296,7 +294,7 @@ export default function CoursesClient() {
             Choose the plan that works best for your family
           </p>
         </div>
-        
+
         <div className="grid md:grid-cols-3 gap-6">
           <div className="bg-white dark:bg-slate-800 rounded-xl p-6 border border-slate-200 dark:border-slate-700 shadow-lg">
             <div className="text-center">
@@ -323,13 +321,8 @@ export default function CoursesClient() {
               </ul>
             </div>
           </div>
-          
+
           <div className="bg-gradient-to-br from-blue-500 to-purple-600 rounded-xl p-6 text-white relative">
-            <div className="absolute -top-3 left-1/2 transform -translate-x-1/2">
-              <span className="bg-yellow-400 text-yellow-900 px-3 py-1 rounded-full text-xs font-semibold">
-                MOST POPULAR
-              </span>
-            </div>
             <div className="text-center">
               <h4 className="font-semibold text-lg mb-2">Quarterly</h4>
               <div className="text-3xl font-bold mb-1">$79-149</div>
@@ -354,7 +347,7 @@ export default function CoursesClient() {
               </ul>
             </div>
           </div>
-          
+
           <div className="bg-white dark:bg-slate-800 rounded-xl p-6 border border-slate-200 dark:border-slate-700 shadow-lg">
             <div className="text-center">
               <h4 className="font-semibold text-lg mb-2">Annual</h4>

@@ -148,21 +148,27 @@ export default function StudentLayout({ children }: { children: React.ReactNode 
   }
 
   return (
-    <div suppressHydrationWarning className="min-h-screen bg-gradient-to-br from-blue-50 via-purple-50 to-indigo-50 dark:from-slate-900 dark:via-slate-800 dark:to-slate-900">
+    <div suppressHydrationWarning className="min-h-screen bg-slate-50 dark:bg-[#0B1121] overflow-hidden">
+      {/* Premium Background Effects */}
+      <div className="fixed inset-0 overflow-hidden pointer-events-none z-0">
+        <div className="absolute -top-[20%] -right-[10%] w-[50%] h-[50%] rounded-full bg-blue-500/10 dark:bg-blue-600/10 blur-[120px] mix-blend-screen" />
+        <div className="absolute top-[20%] -left-[10%] w-[40%] h-[40%] rounded-full bg-cyan-500/10 dark:bg-cyan-600/10 blur-[100px] mix-blend-screen" />
+      </div>
+
       {/* Student Portal Layout with Sidebar */}
-      <div className="flex h-screen">
+      <div className="flex relative h-screen z-10">
         {/* Desktop Sidebar */}
         <aside
-          className={`hidden lg:block fixed inset-y-0 left-0 z-50 bg-white/95 dark:bg-slate-800/95 backdrop-blur-xl border-r border-white/20 dark:border-slate-700/20 shadow-2xl transition-all duration-300 ${
-            isSidebarCollapsed ? 'w-16' : 'w-64'
+          className={`hidden lg:block fixed inset-y-0 left-0 z-50 bg-white/80 dark:bg-slate-900/80 backdrop-blur-2xl border-r border-slate-200/50 dark:border-slate-800/50 shadow-xl transition-all duration-300 ${
+            isSidebarCollapsed ? 'w-20' : 'w-72'
           }`}
         >
           <div className="flex flex-col h-full">
             {/* Header */}
-            <div className={`border-b border-white/20 dark:border-slate-700/20 ${isSidebarCollapsed ? 'p-3' : 'p-4 lg:p-6'}`}>
+            <div className={`border-b border-slate-200/50 dark:border-slate-800/50 ${isSidebarCollapsed ? 'p-4' : 'p-6'}`}>
               <div className={`flex items-center ${isSidebarCollapsed ? 'justify-center' : 'justify-between'}`}>
                 <div className={`flex items-center ${isSidebarCollapsed ? 'justify-center' : 'gap-3'}`}>
-                  <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-purple-600 rounded-xl flex items-center justify-center flex-shrink-0">
+                  <div className="w-10 h-10 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-xl flex items-center justify-center flex-shrink-0 shadow-lg shadow-blue-500/20">
                     <GraduationCap className="w-6 h-6 text-white" />
                   </div>
                   {!isSidebarCollapsed && (
@@ -197,12 +203,12 @@ export default function StudentLayout({ children }: { children: React.ReactNode 
 
             {/* Student Info */}
             {user && (
-              <div className={`border-b border-white/20 dark:border-slate-700/20 ${isSidebarCollapsed ? 'p-3' : 'p-4 lg:p-6'}`}>
+              <div className={`border-b border-slate-200/50 dark:border-slate-800/50 ${isSidebarCollapsed ? 'p-3' : 'p-6'}`}>
                 {!isSidebarCollapsed ? (
-                  <div className="bg-gradient-to-br from-blue-50 to-blue-100 dark:from-blue-900/30 dark:to-blue-800/30 rounded-xl p-4">
-                    <div className="text-sm text-slate-600 dark:text-slate-400 mb-1">Welcome back</div>
-                    <div className="font-semibold text-slate-900 dark:text-white truncate">{studentName}</div>
-                    <div className="text-xs text-slate-600 dark:text-slate-400 truncate">{user.email}</div>
+                  <div className="bg-gradient-to-br from-slate-50 to-blue-50/50 dark:from-slate-800 dark:to-slate-800/50 border border-slate-200/50 dark:border-slate-700/50 rounded-2xl p-4">
+                    <div className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Student</div>
+                    <div className="font-bold text-base text-slate-900 dark:text-white truncate">{studentName}</div>
+                    <div className="text-xs text-slate-500 dark:text-slate-400 truncate mt-0.5">{user.email}</div>
                   </div>
                 ) : (
                   <div className="flex justify-center">
@@ -226,19 +232,19 @@ export default function StudentLayout({ children }: { children: React.ReactNode 
                   <Link
                     key={item.href}
                     href={item.href}
-                    className={`flex items-center rounded-xl font-medium transition-all duration-200 group ${
+                    className={`flex items-center rounded-xl font-semibold transition-all duration-300 group ${
                       isSidebarCollapsed 
-                        ? 'justify-center px-2 py-3' 
-                        : 'gap-3 px-4 py-3'
+                        ? 'justify-center px-2 py-3.5' 
+                        : 'gap-3.5 px-4 py-3.5'
                     } ${
                       isActive
-                        ? 'bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 shadow-sm'
-                        : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700/50'
+                        ? 'bg-blue-600 text-white shadow-md shadow-blue-500/20'
+                        : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/50 hover:text-slate-900 dark:hover:text-white'
                     }`}
                     title={isSidebarCollapsed ? item.label : undefined}
                   >
                     <Icon className={`w-5 h-5 flex-shrink-0 transition-colors ${
-                      isActive ? 'text-blue-600 dark:text-blue-400' : 'group-hover:text-slate-900 dark:group-hover:text-white'
+                      isActive ? 'text-white' : 'group-hover:text-slate-900 dark:group-hover:text-white'
                     }`} />
                     {!isSidebarCollapsed && (
                       <span className="truncate">{item.label}</span>
@@ -356,16 +362,16 @@ export default function StudentLayout({ children }: { children: React.ReactNode 
         )}
 
         {/* Main Content */}
-        <div className={`flex-1 flex flex-col transition-all duration-300 ${isSidebarCollapsed ? 'lg:ml-16' : 'lg:ml-64'}`}>
+        <div className={`flex-1 flex flex-col transition-all duration-300 ${isSidebarCollapsed ? 'lg:ml-20' : 'lg:ml-72'} min-w-0`}>
 
           {/* Mobile Header */}
-          <div className="lg:hidden bg-white/95 dark:bg-slate-800/95 backdrop-blur-xl border-b border-white/20 dark:border-slate-700/20 p-3 sm:p-4 sticky top-0 z-30">
+          <div className="lg:hidden bg-white/80 dark:bg-slate-900/80 backdrop-blur-2xl border-b border-slate-200/50 dark:border-slate-800/50 p-4 sticky top-0 z-30 shadow-sm">
             <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2 sm:gap-3">
-                <div className="w-7 h-7 sm:w-8 sm:h-8 bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg flex items-center justify-center">
-                  <GraduationCap className="w-4 h-4 sm:w-5 sm:h-5 text-white" />
+              <div className="flex items-center gap-3">
+                <div className="w-9 h-9 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-xl flex items-center justify-center shadow-lg shadow-blue-500/20">
+                  <GraduationCap className="w-5 h-5 text-white" />
                 </div>
-                <span className="font-semibold text-slate-900 dark:text-white text-sm sm:text-base">Student Portal</span>
+                <span className="font-bold text-slate-900 dark:text-white text-base">Student Portal</span>
               </div>
               <button
                 onClick={() => setIsMobileMenuOpen(true)}

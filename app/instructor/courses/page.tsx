@@ -134,69 +134,60 @@ export default function CourseDirectoryPage() {
   })
 
   return (
-    <div className="min-h-screen p-8 lg:p-12 pb-32 space-y-20 relative overflow-hidden transition-colors duration-700 font-plus-jakarta">
-      {/* Background Decor */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-[5%] right-[5%] w-[800px] h-[800px] bg-blue-500/[0.02] rounded-full blur-[140px]"></div>
-        <div className="absolute bottom-[20%] left-[5%] w-[600px] h-[600px] bg-purple-500/[0.02] rounded-full blur-[140px]"></div>
-      </div>
+    <div className="min-h-screen bg-[#F7F9FC] dark:bg-[#0B0F1A] p-6 lg:p-10 pb-32 space-y-12 transition-colors duration-700 font-plus-jakarta">
+      <div className="max-w-[1400px] mx-auto space-y-10">
+        {/* Professional Header Section */}
+        <div className="flex flex-col md:flex-row items-start md:items-end justify-between gap-8 animate-in fade-in duration-500 pt-4">
+          <div className="flex items-center gap-6">
+            <button
+              onClick={() => router.push('/instructor/dashboard')}
+              className="p-3 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700/80 rounded-xl transition-colors shadow-sm text-slate-500 dark:text-slate-400"
+            >
+              <ArrowLeft strokeWidth={2} className="w-5 h-5" />
+            </button>
+            <div>
+              <h1 className="text-3xl lg:text-4xl font-bold text-slate-900 dark:text-white tracking-tight">
+                Course Directory
+              </h1>
+              <p className="text-slate-500 dark:text-slate-400 mt-2 font-medium">
+                Manage your curriculum and curriculum offerings.
+              </p>
+            </div>
+          </div>
 
-      <div className="relative z-10 max-w-7xl mx-auto space-y-20">
-        {/* Header Section */}
-        <div className="cc-glass rounded-[4rem] p-12 lg:p-20 border-none shadow-2xl relative overflow-hidden group bg-white/40 dark:bg-white/[0.01]">
-          <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-blue-500/[0.02] dark:bg-blue-400/[0.01] rounded-full blur-[120px] -translate-y-1/2 translate-x-1/2 transition-transform duration-[10s] group-hover:scale-110"></div>
-          <div className="flex flex-col md:flex-row items-center justify-between gap-16 relative z-10">
-            <div className="flex items-center gap-10">
-              <button
-                onClick={() => router.push('/instructor/dashboard')}
-                className="p-5 bg-white/60 dark:bg-white/[0.03] hover:bg-slate-900 hover:text-white dark:hover:bg-white dark:hover:text-slate-900 rounded-[2rem] transition-all text-slate-400 border border-slate-100 dark:border-white/5 shadow-sm active:scale-90"
-              >
-                <ArrowLeft strokeWidth={1.5} className="w-7 h-7" />
-              </button>
-              <div className="space-y-6">
-                <div className="flex items-center gap-4">
-                  <div className="w-1.5 h-1.5 rounded-full bg-blue-500 shadow-[0_0_10px_rgba(59,130,246,0.6)] animate-pulse"></div>
-                  <span className="text-[10px] font-bold text-slate-500 dark:text-slate-500 uppercase tracking-[0.4em] leading-none">Curriculum</span>
-                </div>
-                <h1 className="text-6xl lg:text-7xl font-semibold tracking-tight text-slate-900 dark:text-white leading-none uppercase tracking-tight">Courses</h1>
-                <p className="text-slate-500 dark:text-slate-400 text-2xl font-light leading-relaxed max-w-2xl italic opacity-80">Manage your course offerings and student curriculum.</p>
-              </div>
+          <div className="flex flex-col sm:flex-row items-center gap-4 w-full md:w-auto">
+            <div className="relative w-full sm:w-[300px]">
+              <Search strokeWidth={2} className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+              <input
+                type="text"
+                placeholder="Search courses..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="w-full pl-11 pr-4 py-2.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg outline-none focus:ring-2 focus:ring-blue-500/20 text-sm font-medium shadow-sm transition-all text-slate-900 dark:text-white placeholder:text-slate-400"
+              />
             </div>
 
-            <div className="flex flex-col sm:flex-row items-center gap-8 w-full md:w-auto">
-              <div className="relative group/search w-full sm:w-[350px]">
-                <Search strokeWidth={1.5} className="absolute left-8 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400 group-focus-within/search:text-blue-500 transition-colors" />
-                <input
-                  type="text"
-                  placeholder="Filter curriculum..."
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full pl-20 pr-10 py-6 bg-white/60 dark:bg-white/[0.02] border border-slate-100 dark:border-white/5 rounded-[2.5rem] outline-none transition-all placeholder:opacity-20 text-lg font-medium shadow-inner"
-                />
-              </div>
-
-              <div className="relative group/filter w-full sm:w-[200px]">
-                <Filter strokeWidth={1.5} className="absolute left-6 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
-                <select
-                  value={previewAgeGroup}
-                  onChange={(e) => setPreviewAgeGroup(e.target.value)}
-                  className="w-full pl-12 pr-10 py-6 bg-white/60 dark:bg-white/[0.02] border border-slate-100 dark:border-white/5 rounded-[2.5rem] outline-none transition-all text-sm font-bold uppercase tracking-wider shadow-inner appearance-none cursor-pointer text-slate-700 dark:text-slate-300"
-                >
-                  <option value="ALL">All Age Groups</option>
-                  <option value="AGE_6_9">Preview 6-9</option>
-                  <option value="AGE_10_13">Preview 10-13</option>
-                  <option value="AGE_14_17">Preview 14-17</option>
-                </select>
-              </div>
-
-              <button
-                onClick={() => setShowCreateModal(true)}
-                className="cc-btn-primary px-12 py-6 rounded-[2.5rem] flex items-center gap-6 shadow-2xl active:scale-95 text-[11px] font-bold uppercase tracking-[0.3em] transition-all group w-full sm:w-auto"
+            <div className="relative w-full sm:w-[180px]">
+              <Filter strokeWidth={2} className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+              <select
+                value={previewAgeGroup}
+                onChange={(e) => setPreviewAgeGroup(e.target.value)}
+                className="w-full pl-11 pr-8 py-2.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg outline-none focus:ring-2 focus:ring-blue-500/20 text-sm font-medium shadow-sm transition-all appearance-none cursor-pointer text-slate-700 dark:text-slate-300"
               >
-                <Plus strokeWidth={2.5} className="w-5 h-5 group-hover:rotate-90 transition-transform duration-500" />
-                <span>Create Course</span>
-              </button>
+                <option value="ALL">All Categories</option>
+                <option value="AGE_6_9">Ages 6-9</option>
+                <option value="AGE_10_13">Ages 10-13</option>
+                <option value="AGE_14_17">Ages 14-17</option>
+              </select>
             </div>
+
+            <button
+              onClick={() => setShowCreateModal(true)}
+              className="flex items-center justify-center gap-2 px-6 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm rounded-lg transition-colors shadow-sm whitespace-nowrap w-full sm:w-auto"
+            >
+              <Plus strokeWidth={2.5} className="w-4 h-4" />
+              Create Course
+            </button>
           </div>
         </div>
 
@@ -207,136 +198,125 @@ export default function CourseDirectoryPage() {
               <div
                 key={course.id}
                 onClick={() => router.push(`/instructor/courses/${course.id}`)}
-                className="group relative flex flex-col bg-white/40 dark:bg-white/[0.01] border-none rounded-[4.5rem] transition-all duration-700 hover:scale-[1.01] hover:shadow-2xl cursor-pointer overflow-hidden backdrop-blur-md shadow-xl animate-in fade-in slide-in-from-bottom-8"
-                style={{ animationDelay: `${index * 150}ms` }}
+                className="group relative flex flex-col bg-white dark:bg-[#151B2B] border border-slate-200 dark:border-slate-800 rounded-2xl transition-all duration-300 hover:shadow-xl cursor-pointer overflow-hidden animate-in fade-in"
               >
-                <div className="relative h-96 overflow-hidden">
+                <div className="relative h-48 overflow-hidden bg-slate-100 dark:bg-slate-800">
                   <img
                     src={course.course_image || "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=600"}
-                    className="w-full h-full object-cover transition-transform duration-[4s] group-hover:scale-110"
+                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                     alt=""
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent"></div>
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent"></div>
 
-                  <div className="absolute top-10 left-10 flex gap-4">
-                    <span className="px-5 py-2 bg-blue-600/90 backdrop-blur-md text-white text-[9px] font-bold rounded-xl uppercase tracking-widest border border-white/20 shadow-2xl">
+                  <div className="absolute top-4 left-4 flex gap-2">
+                    <span className="px-3 py-1 bg-white/90 backdrop-blur-md text-slate-900 text-[10px] font-bold rounded uppercase tracking-wider shadow-sm">
                       {course.category}
                     </span>
-                    <span className="px-5 py-2 bg-black/40 backdrop-blur-md text-white text-[9px] font-bold rounded-xl uppercase tracking-widest border border-white/10 shadow-2xl">
+                    <span className="px-3 py-1 bg-black/60 backdrop-blur-md text-white text-[10px] font-bold rounded uppercase tracking-wider shadow-sm">
                       {course.age_group} Years
                     </span>
                   </div>
 
-                  <div className="absolute bottom-10 right-10 w-16 h-16 rounded-[1.75rem] bg-white dark:bg-slate-900 border border-white/20 flex items-center justify-center text-slate-900 dark:text-white opacity-0 group-hover:opacity-100 transition-all duration-700 translate-y-8 group-hover:translate-y-0 shadow-[0_30px_60px_rgba(0,0,0,0.4)] relative z-20">
-                    <ArrowRight strokeWidth={2.5} className="w-7 h-7" />
-                  </div>
+                  {course.status === 'PUBLISHED' || course.is_published ? (
+                    <div className="absolute bottom-4 left-4 flex items-center gap-1.5 bg-emerald-500/90 text-white px-2 py-1 rounded text-[10px] uppercase font-bold tracking-wider backdrop-blur-md">
+                      <div className="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></div> Live
+                    </div>
+                  ) : (
+                    <div className="absolute bottom-4 left-4 bg-slate-800/90 text-white px-2 py-1 rounded text-[10px] uppercase font-bold tracking-wider backdrop-blur-md">
+                      Draft
+                    </div>
+                  )}
                 </div>
 
-                <div className="p-12 lg:p-14 flex-1 flex flex-col space-y-12">
-                  <div className="space-y-6">
-                    <div className="flex items-center gap-4 text-[10px] font-bold text-slate-500 uppercase tracking-[0.4em]">
-                      <div className="w-1.5 h-1.5 rounded-full bg-emerald-500/60"></div>
-                      <span>Level {course.difficulty_level || 1} • {course.duration || '8W'} Weeks</span>
+                <div className="p-6 flex-1 flex flex-col space-y-4">
+                  <div>
+                    <div className="flex items-center gap-2 text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-2">
+                      <span>Lvl {course.difficulty_level || 1} • {course.duration || '8W'} Weeks</span>
                     </div>
-                    <h3 className="text-4xl font-semibold text-slate-900 dark:text-white leading-tight group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors duration-700 uppercase tracking-tight">
+                    <h3 className="text-xl font-bold text-slate-900 dark:text-white leading-tight group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors line-clamp-2">
                       {course.title}
                     </h3>
-                    <p className="text-slate-500 dark:text-slate-500 text-lg font-light line-clamp-2 leading-relaxed italic opacity-80">
-                      "{course.description || 'No description available for this course.'}"
+                    <p className="text-slate-500 dark:text-slate-400 text-sm mt-2 line-clamp-2 leading-relaxed">
+                      {course.description || 'No description available for this course.'}
                     </p>
                   </div>
 
-                  <div className="pt-12 border-t border-slate-100 dark:border-white/[0.03] grid grid-cols-2 gap-10 mt-auto">
+                  <div className="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between mt-auto">
                     <div className="flex items-center gap-6">
-                      <div className="w-14 h-14 rounded-2xl bg-white/60 dark:bg-white/[0.02] flex items-center justify-center border border-slate-100 dark:border-white/5 shadow-inner">
-                        <Users strokeWidth={1.5} className="w-6 h-6 text-slate-400" />
+                      <div className="flex items-center gap-2">
+                        <Users className="w-4 h-4 text-slate-400" />
+                        <span className="text-sm font-semibold text-slate-700 dark:text-slate-300">{course._count?.student_enrollments || 0}</span>
                       </div>
-                      <div className="space-y-1">
-                        <p className="text-[9px] font-bold text-slate-400 uppercase tracking-widest opacity-60 leading-none">Students</p>
-                        <p className="text-2xl font-semibold text-slate-800 dark:text-slate-200 tracking-tighter">{course._count?.student_enrollments || 0}</p>
+                      <div className="flex items-center gap-2">
+                        <Star className="w-4 h-4 text-amber-500" />
+                        <span className="text-sm font-semibold text-slate-700 dark:text-slate-300">4.9</span>
                       </div>
                     </div>
-                    <div className="flex items-center gap-6">
-                      <div className="w-14 h-14 rounded-2xl bg-white/60 dark:bg-white/[0.02] flex items-center justify-center border border-slate-100 dark:border-white/5 shadow-inner">
-                        <Star strokeWidth={1.5} className="w-6 h-6 text-amber-500 opacity-60" />
-                      </div>
-                      <div className="space-y-1">
-                        <p className="text-[9px] font-bold text-slate-400 uppercase tracking-widest opacity-60 leading-none">Rating</p>
-                        <p className="text-2xl font-semibold text-slate-800 dark:text-slate-200 tracking-tighter">4.9</p>
-                      </div>
-                    </div>
+                    <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-blue-600 group-hover:translate-x-1 transition-all" />
                   </div>
                 </div>
               </div>
             ))
           ) : (
-            <div className="col-span-full py-40 text-center space-y-12 cc-glass rounded-[5rem] border-none shadow-2xl overflow-hidden group bg-white/40 dark:bg-white/[0.01]">
-              <div className="w-32 h-32 bg-slate-50/50 dark:bg-white/[0.02] rounded-[3rem] flex items-center justify-center mx-auto mb-12 border border-slate-100 dark:border-white/5 shadow-inner group-hover:scale-110 transition-transform duration-1000">
-                <BookOpen strokeWidth={0.5} className="w-16 h-16 text-slate-200 dark:text-slate-800" />
+            <div className="col-span-full py-24 text-center space-y-6 bg-white dark:bg-[#151B2B] rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col items-center justify-center">
+              <div className="w-16 h-16 bg-slate-50 dark:bg-slate-800 rounded-2xl flex items-center justify-center shadow-inner">
+                <BookOpen className="w-8 h-8 text-slate-300 dark:text-slate-600" />
               </div>
-              <div className="space-y-6">
-                <h2 className="text-4xl font-semibold text-slate-900 dark:text-white uppercase tracking-widest leading-none">No Courses</h2>
-                <p className="text-slate-500 dark:text-slate-500 text-2xl font-light max-w-lg mx-auto leading-relaxed italic opacity-60">
-                  No courses found. Create your first course to get started.
+              <div>
+                <h2 className="text-xl font-bold text-slate-900 dark:text-white">No Courses Available</h2>
+                <p className="text-slate-500 dark:text-slate-400 text-sm mt-1 max-w-md mx-auto">
+                  Get started by building your first curriculum offering. Active courses will appear here.
                 </p>
               </div>
               <button
                 onClick={() => setShowCreateModal(true)}
-                className="cc-btn-primary px-16 py-6 rounded-[2.5rem] font-bold text-[11px] uppercase tracking-[0.4em] shadow-2xl active:scale-95 transition-all"
+                className="px-6 py-2.5 bg-blue-600 text-white font-bold text-sm rounded-lg hover:bg-blue-700 transition-colors shadow-sm"
               >
-                Create First Course
+                Assemble First Course
               </button>
             </div>
           )}
         </div>
       </div>
 
-      <style jsx>{`
-        @keyframes blob {
-          0%, 100% { transform: translate(0, 0) scale(1); }
-          33% { transform: translate(30px, -50px) scale(1.1); }
-          66% { transform: translate(-20px, 20px) scale(0.9); }
-        }
-        .animate-blob { animation: blob 20s infinite; }
-      `}</style>
 
       {/* Create Course Modal */}
       {showCreateModal && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 lg:p-12">
-          <div className="absolute inset-0 bg-slate-900/60 backdrop-blur-md animate-in fade-in duration-500" onClick={() => setShowCreateModal(false)}></div>
-          <div className="relative w-full max-w-2xl bg-white dark:bg-[#0B0F1A] rounded-[3rem] shadow-2xl overflow-hidden flex flex-col animate-in zoom-in-95 duration-500">
-            <div className="p-8 border-b border-slate-100 dark:border-white/5 flex items-center justify-between bg-white/50 dark:bg-white/[0.02] backdrop-blur-xl">
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
+          <div className="absolute inset-0 bg-slate-900/60 backdrop-blur-sm animate-in fade-in duration-300" onClick={() => setShowCreateModal(false)}></div>
+          <div className="relative w-full max-w-lg bg-white dark:bg-[#151B2B] rounded-2xl shadow-2xl overflow-hidden flex flex-col animate-in zoom-in-95 duration-300">
+            <div className="p-6 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between bg-slate-50 dark:bg-slate-800/50">
               <div>
-                <h3 className="text-2xl font-bold text-slate-900 dark:text-white tracking-tight">Create Course</h3>
-                <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mt-1">Add details below</p>
+                <h3 className="text-xl font-bold text-slate-900 dark:text-white">Create Course</h3>
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">Configure your new curriculum offering.</p>
               </div>
               <button
                 onClick={() => setShowCreateModal(false)}
-                className="w-10 h-10 flex items-center justify-center rounded-full bg-slate-100 dark:bg-white/5 text-slate-500 hover:bg-slate-200 dark:hover:bg-white/10 transition-colors"
+                className="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-500 transition-colors"
               >
-                <List strokeWidth={2.5} className="w-5 h-5 rotate-45" />
+                <Plus className="w-5 h-5 rotate-45" />
               </button>
             </div>
 
-            <div className="p-8 space-y-6">
-              <div className="space-y-3">
-                <label className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest">Course Title</label>
+            <div className="p-6 space-y-5">
+              <div className="space-y-1.5">
+                <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">Course Title</label>
                 <input
                   type="text"
                   value={newCourse.title}
                   onChange={(e) => setNewCourse({ ...newCourse, title: e.target.value })}
-                  className="w-full px-6 py-4 bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-2xl text-lg font-semibold outline-none focus:ring-2 focus:ring-blue-500/20 transition-all placeholder:text-slate-300"
+                  className="w-full px-4 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg text-sm outline-none focus:ring-2 focus:ring-blue-500/20 transition-all placeholder:text-slate-400"
                   placeholder="e.g. Introduction to Python"
                 />
               </div>
 
-              <div className="grid grid-cols-2 gap-6">
-                <div className="space-y-3">
-                  <label className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest">Category</label>
+              <div className="grid grid-cols-2 gap-5">
+                <div className="space-y-1.5">
+                  <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">Category</label>
                   <select
                     value={newCourse.category}
                     onChange={(e) => setNewCourse({ ...newCourse, category: e.target.value })}
-                    className="w-full px-6 py-4 bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-2xl font-semibold outline-none focus:ring-2 focus:ring-blue-500/20 transition-all"
+                    className="w-full px-4 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg text-sm outline-none focus:ring-2 focus:ring-blue-500/20 transition-all"
                   >
                     <option>Computer Science</option>
                     <option>Robotics</option>
@@ -344,50 +324,47 @@ export default function CourseDirectoryPage() {
                     <option>Design</option>
                   </select>
                 </div>
-                <div className="space-y-3">
-                  <label className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest">Difficulty Level</label>
-                  <div className="grid grid-cols-3 gap-2">
-                    {[1, 2, 3].map(level => (
-                      <button
-                        key={level}
-                        type="button"
-                        onClick={() => setNewCourse({ ...newCourse, difficulty_level: level })}
-                        className={`py-3 rounded-xl font-bold text-sm transition-all ${newCourse.difficulty_level === level
-                          ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-900 shadow-lg'
-                          : 'bg-slate-50 dark:bg-white/5 text-slate-400 hover:bg-slate-100'}`}
-                      >
-                        Lvl {level}
-                      </button>
-                    ))}
-                  </div>
+                <div className="space-y-1.5">
+                  <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">Target Age</label>
+                  <select
+                    value={newCourse.age_group}
+                    onChange={(e) => setNewCourse({ ...newCourse, age_group: e.target.value, age_groups: [e.target.value] })}
+                    className="w-full px-4 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg text-sm outline-none focus:ring-2 focus:ring-blue-500/20 transition-all"
+                  >
+                    <option value="6-9">6-9 Years</option>
+                    <option value="10-13">10-13 Years</option>
+                    <option value="14-17">14-17 Years</option>
+                  </select>
                 </div>
               </div>
 
-              <div className="space-y-3">
-                <label className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest">Description</label>
+              <div className="space-y-1.5">
+                <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">Description</label>
                 <textarea
                   rows={3}
                   value={newCourse.description}
                   onChange={(e) => setNewCourse({ ...newCourse, description: e.target.value })}
-                  className="w-full px-6 py-4 bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-2xl font-medium outline-none focus:ring-2 focus:ring-blue-500/20 transition-all resize-none placeholder:text-slate-300"
-                  placeholder="Overview of the course..."
+                  className="w-full px-4 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg text-sm outline-none focus:ring-2 focus:ring-blue-500/20 transition-all resize-none placeholder:text-slate-400"
+                  placeholder="Overview of the course content..."
                 />
               </div>
 
-              <button
-                onClick={handleCreateCourse}
-                disabled={submitting}
-                className="w-full py-5 bg-blue-600 hover:bg-blue-700 text-white rounded-2xl font-bold text-xs uppercase tracking-widest shadow-xl active:scale-[0.98] transition-all flex items-center justify-center gap-3 disabled:opacity-50 mt-4"
-              >
-                {submitting ? (
-                  <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                ) : (
-                  <>
-                    <Zap className="w-5 h-5" />
-                    <span>Create Course</span>
-                  </>
-                )}
-              </button>
+              <div className="pt-2">
+                <button
+                  onClick={handleCreateCourse}
+                  disabled={submitting || !newCourse.title}
+                  className="w-full py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-bold text-sm shadow-sm transition-all flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+                >
+                  {submitting ? (
+                    <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                  ) : (
+                    <>
+                      <Plus className="w-4 h-4" />
+                      <span>Create & Publish</span>
+                    </>
+                  )}
+                </button>
+              </div>
             </div>
           </div>
         </div>

@@ -89,26 +89,26 @@ export default function TracksPage() {
   );
 
   return (
-    <main className="min-h-screen bg-gradient-to-br from-blue-50 via-purple-50 to-indigo-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-800">
+    <main className="min-h-screen bg-gradient-to-br from-blue-50 via-blue-50 to-blue-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-800">
       {/* Hero Section */}
       <Section className="relative overflow-hidden pb-0 pt-20">
         {/* Animated Background Elements */}
         <div className="absolute inset-0 overflow-hidden">
-          <div className="absolute -left-32 -top-32 h-96 w-96 rounded-full bg-gradient-to-br from-blue-400/20 to-purple-400/20 blur-3xl animate-float-slow" />
-          <div className="absolute -right-32 top-1/3 h-96 w-96 rounded-full bg-gradient-to-br from-purple-400/20 to-indigo-400/20 blur-3xl animate-float-medium" />
-          <div className="absolute left-1/2 bottom-0 h-64 w-64 rounded-full bg-gradient-to-br from-indigo-400/20 to-blue-400/20 blur-3xl animate-float-fast" />
+          <div className="absolute -left-32 -top-32 h-96 w-96 rounded-full bg-gradient-to-br from-blue-400/20 to-blue-400/20 blur-3xl animate-float-slow" />
+          <div className="absolute -right-32 top-1/3 h-96 w-96 rounded-full bg-gradient-to-br from-blue-400/20 to-blue-400/20 blur-3xl animate-float-medium" />
+          <div className="absolute left-1/2 bottom-0 h-64 w-64 rounded-full bg-gradient-to-br from-blue-400/20 to-blue-400/20 blur-3xl animate-float-fast" />
         </div>
         
         <div className="relative z-10 text-center">
           <div className="mb-6 opacity-0 animate-fade-in-up" style={{ animationDelay: '0ms', animationFillMode: 'forwards' }}>
-            <div className="inline-flex items-center gap-3 rounded-full bg-gradient-to-r from-primary/10 via-purple-500/10 to-emerald-500/10 px-6 py-3 text-sm font-medium text-primary backdrop-blur-sm border border-primary/20">
+            <div className="inline-flex items-center gap-3 rounded-full bg-gradient-to-r from-primary/10 via-blue-500/10 to-blue-500/10 px-6 py-3 text-sm font-medium text-primary backdrop-blur-sm border border-primary/20">
               <Sparkles className="h-4 w-4 animate-pulse" />
               <span>Choose Your Learning Path</span>
               <Sparkles className="h-4 w-4 animate-pulse" />
             </div>
           </div>
           
-          <h1 className="text-5xl md:text-6xl lg:text-7xl font-black tracking-tight bg-gradient-to-r from-slate-900 via-primary to-emerald-600 bg-clip-text text-transparent mb-6 opacity-0 animate-fade-in-up" style={{ animationDelay: '200ms', animationFillMode: 'forwards' }}>
+          <h1 className="text-5xl md:text-6xl lg:text-7xl font-black tracking-tight bg-gradient-to-r from-slate-900 via-primary to-blue-600 bg-clip-text text-transparent mb-6 opacity-0 animate-fade-in-up" style={{ animationDelay: '200ms', animationFillMode: 'forwards' }}>
             Learning Tracks
           </h1>
           
@@ -134,8 +134,8 @@ export default function TracksPage() {
         <div className="mt-16 grid grid-cols-1 gap-6 sm:grid-cols-3 opacity-0 animate-fade-in-up" style={{ animationDelay: '800ms', animationFillMode: 'forwards' }}>
           {[
             { icon: Users, value: TRACKS.length, label: 'Learning Tracks', color: 'from-blue-500 to-cyan-500' },
-            { icon: Clock, value: '8-12', label: 'Weeks Duration', color: 'from-emerald-500 to-teal-500' },
-            { icon: GraduationCap, value: '100%', label: 'Project-Based', color: 'from-purple-500 to-pink-500' },
+            { icon: Clock, value: '8-12', label: 'Weeks Duration', color: 'from-blue-500 to-blue-500' },
+            { icon: GraduationCap, value: '100%', label: 'Project-Based', color: 'from-blue-500 to-blue-500' },
           ].map((stat, index) => (
             <div
               key={index}
@@ -157,7 +157,7 @@ export default function TracksPage() {
       {/* Enhanced Filters Section */}
       <Section>
         <div className="relative opacity-0 animate-fade-in-up" style={{ animationDelay: '1000ms', animationFillMode: 'forwards' }}>
-          <div className="absolute inset-0 bg-gradient-to-r from-primary/5 via-purple-500/5 to-emerald-500/5 rounded-3xl blur-xl" />
+          <div className="absolute inset-0 bg-gradient-to-r from-primary/5 via-blue-500/5 to-blue-500/5 rounded-3xl blur-xl" />
           <div className="relative bg-white/80 backdrop-blur-sm rounded-3xl p-8 shadow-xl border border-white/20 dark:bg-slate-800/80 dark:border-slate-700/50">
             <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
               <div className="flex-1">
@@ -233,7 +233,7 @@ export default function TracksPage() {
                     setSelectedAge('all')
                     setSelectedLevel('all')
                   }}
-                  className="bg-gradient-to-r from-primary to-purple-600 text-white px-8 py-3 rounded-2xl font-semibold shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 active:scale-95"
+                  className="bg-gradient-to-r from-primary to-blue-600 text-white px-8 py-3 rounded-2xl font-semibold shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 active:scale-95"
                 >
                   Clear Filters
                 </button>
@@ -245,13 +245,13 @@ export default function TracksPage() {
 
       {/* Enhanced CTA Section */}
       <Section className="relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-purple-500/10 to-emerald-500/10" />
+        <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-blue-500/10 to-blue-500/10" />
         <div className="relative text-center max-w-4xl mx-auto opacity-0 animate-fade-in-up" style={{ animationDelay: '1400ms', animationFillMode: 'forwards' }}>
           <div className="mb-8 animate-bounce" style={{ animationDuration: '3s' }}>
             <div className="text-6xl mb-4">🚀</div>
           </div>
           
-          <h2 className="text-4xl md:text-5xl font-black tracking-tight bg-gradient-to-r from-slate-900 via-primary to-emerald-600 bg-clip-text text-transparent mb-6">
+          <h2 className="text-4xl md:text-5xl font-black tracking-tight bg-gradient-to-r from-slate-900 via-primary to-blue-600 bg-clip-text text-transparent mb-6">
             Ready to Start Your Child's Journey?
           </h2>
           <p className="text-xl text-muted-foreground mb-10 leading-relaxed">
@@ -261,7 +261,7 @@ export default function TracksPage() {
           <div className="flex flex-col gap-4 sm:flex-row sm:justify-center">
             <a
               href="/enroll"
-              className="group inline-flex items-center gap-3 bg-gradient-to-r from-primary to-purple-600 text-white px-8 py-4 rounded-2xl font-bold shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 hover:-translate-y-1"
+              className="group inline-flex items-center gap-3 bg-gradient-to-r from-primary to-blue-600 text-white px-8 py-4 rounded-2xl font-bold shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 hover:-translate-y-1"
             >
               <Rocket className="h-5 w-5 group-hover:animate-bounce" />
               Enroll Now

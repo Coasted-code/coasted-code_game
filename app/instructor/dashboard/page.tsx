@@ -16,7 +16,10 @@ import {
   Activity,
   Shield,
   Filter,
-  FileText
+  FileText,
+  ChevronRight,
+  AlertCircle,
+  Folder
 } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 
@@ -136,305 +139,211 @@ export default function InstructorDashboard() {
   }
 
   return (
-    <div className="min-h-screen p-8 lg:p-12 pb-32 space-y-20 relative overflow-hidden transition-colors duration-700 font-plus-jakarta">
-      {/* Ambient Background Blobs */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-[-10%] right-[-5%] w-[1000px] h-[1000px] bg-blue-500/[0.03] dark:bg-blue-500/[0.05] rounded-full blur-[180px] animate-float-slow"></div>
-        <div className="absolute bottom-[-10%] left-[-10%] w-[900px] h-[900px] bg-purple-500/[0.03] dark:bg-purple-500/[0.05] rounded-full blur-[180px] animate-float-medium"></div>
-        <div className="absolute top-[40%] left-[30%] w-[800px] h-[800px] bg-emerald-500/[0.02] dark:bg-emerald-500/[0.04] rounded-full blur-[180px] animate-float-fast"></div>
-      </div>
-
-      <div className="relative z-10 max-w-7xl mx-auto space-y-12">
+    <div className="min-h-screen bg-[#F7F9FC] dark:bg-[#0B0F1A] p-6 lg:p-10 pb-32 space-y-12 transition-colors duration-700 font-plus-jakarta">
+      <div className="max-w-[1400px] mx-auto space-y-10">
         {/* Header Section */}
-        <div className="flex flex-col xl:flex-row xl:items-end justify-between gap-12 animate-in slide-in-from-bottom-4 duration-700">
-          <div className="space-y-6">
-            <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-blue-500/[0.05] border border-blue-500/10 backdrop-blur-md">
-              <span className="relative flex h-2.5 w-2.5">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-blue-500"></span>
-              </span>
-              <span className="text-xs font-bold text-blue-600 dark:text-blue-400 uppercase tracking-widest">Instructor Dashboard Active</span>
-            </div>
-            <div>
-              <h1 className="text-5xl lg:text-7xl font-bold text-slate-900 dark:text-white tracking-tight leading-[1.1]">
-                Welcome back,<br />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-purple-600 dark:from-blue-400 dark:to-purple-400">
-                  {instructorName}
-                </span>
-              </h1>
-              <p className="text-lg lg:text-xl text-slate-500 dark:text-slate-400 mt-6 font-light max-w-2xl leading-relaxed">
-                Your dashboard is ready. You have <span className="font-semibold text-slate-900 dark:text-white">{stats.upcomingClasses} classes</span> scheduled.
-              </p>
-            </div>
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8 animate-in fade-in duration-500">
+          <div>
+            <h1 className="text-3xl lg:text-4xl font-bold text-slate-900 dark:text-white tracking-tight">
+              Good morning, {instructorName}
+            </h1>
+            <p className="text-slate-500 dark:text-slate-400 mt-2 font-medium">
+              You have <span className="font-bold text-slate-700 dark:text-slate-300">{stats.upcomingClasses} classes</span> today and <span className="text-amber-600 dark:text-amber-500 font-bold hidden sm:inline">3 items needing attention</span>.
+            </p>
           </div>
 
-          <div className="space-y-6 w-full xl:w-auto">
-            {/* Age Group Selector - Glass Pill */}
-            <div className="p-1.5 bg-slate-100/50 dark:bg-white/5 backdrop-blur-xl border border-white/20 dark:border-white/5 rounded-2xl flex items-center overflow-x-auto no-scrollbar">
-              {['all', '6-9', '10-13', '14-17'].map((group) => (
-                <button
-                  key={group}
-                  onClick={() => setSelectedAgeGroup(group)}
-                  className={`px-5 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all duration-300 whitespace-nowrap ${selectedAgeGroup === group
-                    ? 'bg-white dark:bg-blue-600 text-slate-900 dark:text-white shadow-lg shadow-slate-200/50 dark:shadow-blue-900/50 scale-[1.02]'
-                    : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-white/50 dark:hover:bg-white/5'
-                    }`}
-                >
-                  {group === 'all' ? 'All Classes' : `${group} Years`}
-                </button>
-              ))}
-            </div>
-
-            <div className="flex flex-wrap items-center gap-4">
-              <button
-                onClick={() => router.push('/instructor/schedule')}
-                className="flex-1 xl:flex-none cc-btn-outline px-8 py-3.5 rounded-[1.5rem] text-xs font-bold uppercase tracking-wider backdrop-blur-md bg-white/40 dark:bg-white/5 border-slate-200 dark:border-white/10 hover:border-slate-300 dark:hover:border-white/20 hover:bg-white/60 dark:hover:bg-white/10"
-              >
-                <span className="flex items-center justify-center gap-3">
-                  <Calendar className="w-4 h-4" />
-                  Schedule
-                </span>
-              </button>
-              <button
-                onClick={() => router.push('/instructor/courses/new')}
-                className="flex-1 xl:flex-none cc-btn-primary px-10 py-3.5 rounded-[1.5rem] text-xs font-bold uppercase tracking-wider shadow-xl shadow-blue-500/20 hover:shadow-blue-500/30 hover:-translate-y-1"
-              >
-                <span className="flex items-center justify-center gap-3">
-                  <Plus className="w-5 h-5" />
-                  New Course
-                </span>
-              </button>
-              <button
-                onClick={() => router.push('/instructor/schedule')}
-                className="flex-1 xl:flex-none cc-btn-primary px-10 py-3.5 rounded-[1.5rem] text-xs font-bold uppercase tracking-wider shadow-xl shadow-purple-500/20 hover:shadow-purple-500/30 hover:-translate-y-1 bg-gradient-to-r from-purple-600 to-indigo-600 border-none"
-              >
-                <span className="flex items-center justify-center gap-3">
-                  <FileText className="w-5 h-5" />
-                  Submit Report
-                </span>
-              </button>
-            </div>
+          <div className="flex items-center gap-3 w-full lg:w-auto">
+            <button
+              onClick={() => router.push('/instructor/courses/new')}
+              className="flex-1 lg:flex-none flex items-center justify-center gap-2 px-6 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm rounded-lg transition-colors shadow-sm"
+            >
+              <Plus className="w-4 h-4" />
+              Create Course
+            </button>
+            <button
+              onClick={() => router.push('/instructor/schedule')}
+              className="flex-1 lg:flex-none flex items-center justify-center gap-2 px-6 py-2.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700/80 text-slate-700 dark:text-slate-200 font-bold text-sm rounded-lg transition-colors shadow-sm"
+            >
+              <Calendar className="w-4 h-4" />
+              View Schedule
+            </button>
           </div>
         </div>
 
-        {/* Stats Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        {/* Professional Metrics Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {[
-            { label: 'Total Students', value: stats.totalStudents, icon: Users, color: 'text-blue-500', gradient: 'from-blue-500/20 to-blue-500/5' },
-            { label: 'Active Courses', value: stats.totalCourses, icon: BookOpen, color: 'text-purple-500', gradient: 'from-purple-500/20 to-purple-500/5' },
-            { label: 'Upcoming', value: stats.upcomingClasses, icon: Calendar, color: 'text-emerald-500', gradient: 'from-emerald-500/20 to-emerald-500/5' },
-            { label: 'Performance', value: `${stats.completionRate}%`, icon: Activity, color: 'text-amber-500', gradient: 'from-amber-500/20 to-amber-500/5' }
+            { label: 'Total Enrolled Students', value: stats.totalStudents, icon: Users, color: 'text-blue-600', trend: '+12% this month' },
+            { label: 'Active Course Offerings', value: stats.totalCourses, icon: BookOpen, color: 'text-purple-600', trend: '+2 new' },
+            { label: 'Upcoming Live Classes', value: stats.upcomingClasses, icon: Calendar, color: 'text-emerald-600', trend: 'Next: 2:00 PM' },
+            { label: 'Avg. Completion Rate', value: `${stats.completionRate}%`, icon: TrendingUp, color: 'text-amber-600', trend: '+4% vs last week' }
           ].map((stat, i) => (
             <div
               key={i}
-              className="group relative cc-glass p-8 rounded-[2.5rem] border-white/20 dark:border-white/5 overflow-hidden hover:scale-[1.02] transition-all duration-500 animate-in fade-in slide-in-from-bottom-8 fill-mode-backwards"
-              style={{ animationDelay: `${i * 100}ms` }}
+              className="bg-white dark:bg-[#151B2B] p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition-shadow"
             >
-              {/* Card Gradient Background */}
-              <div className={`absolute top-0 right-0 w-32 h-32 bg-gradient-to-br ${stat.gradient} rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 group-hover:scale-150 transition-transform duration-700 opacity-60`}></div>
-
-              <div className="relative z-10">
-                <div className="flex items-start justify-between mb-8">
-                  <div className="p-4 rounded-2xl bg-white/50 dark:bg-white/5 backdrop-blur-xl border border-white/20 dark:border-white/5 shadow-sm group-hover:rotate-12 transition-transform duration-500">
-                    <stat.icon className={`w-6 h-6 ${stat.color}`} />
-                  </div>
-                  {parseInt(stat.value.toString()) > 0 && (
-                    <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 backdrop-blur-md">
-                      <TrendingUp className="w-3 h-3 text-emerald-600 dark:text-emerald-400" />
-                      <span className="text-[10px] font-bold text-emerald-600 dark:text-emerald-400">+2.5%</span>
-                    </div>
-                  )}
+              <div className="flex items-start justify-between">
+                <div>
+                  <p className="text-sm font-semibold text-slate-500 dark:text-slate-400 mb-1">{stat.label}</p>
+                  <h3 className="text-3xl font-bold text-slate-900 dark:text-white mb-2">{stat.value}</h3>
+                  <p className="text-xs font-medium text-slate-500 dark:text-slate-400">{stat.trend}</p>
                 </div>
-
-                <div className="space-y-2">
-                  <h3 className="text-4xl lg:text-5xl font-bold text-slate-900 dark:text-white tracking-tighter">
-                    {stat.value}
-                  </h3>
-                  <p className="text-xs font-bold text-slate-400 uppercase tracking-[0.2em]">{stat.label}</p>
+                <div className={`p-2 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-100 dark:border-slate-700/50 ${stat.color}`}>
+                  <stat.icon className="w-5 h-5" />
                 </div>
               </div>
             </div>
           ))}
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
-          {/* Recent Courses Section */}
-          <div className="lg:col-span-2 space-y-8">
-            <div className="flex items-center justify-between px-2">
-              <h2 className="text-2xl font-bold text-slate-900 dark:text-white tracking-tight flex items-center gap-3">
-                <Sparkles className="w-5 h-5 text-blue-500" />
-                Active Courses
-                {selectedAgeGroup !== 'all' && <span className="px-2 py-0.5 rounded-lg bg-blue-500/10 text-blue-600 dark:text-blue-400 text-[10px] uppercase font-bold tracking-widest">{selectedAgeGroup} Yrs</span>}
-              </h2>
-              <button
-                onClick={() => router.push('/instructor/courses')}
-                className="text-xs font-bold text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 uppercase tracking-widest transition-colors flex items-center gap-2 group"
-              >
-                View All <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-              </button>
+        {/* Needs Attention Alert (Coursera Style) */}
+        <div className="bg-amber-50 dark:bg-amber-500/10 border border-amber-200 dark:border-amber-500/20 rounded-xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div className="flex items-center gap-3">
+            <div className="w-8 h-8 rounded-full bg-amber-100 dark:bg-amber-500/20 flex items-center justify-center p-0 shrink-0">
+               <AlertCircle className="w-4 h-4 text-amber-600 dark:text-amber-400" />
             </div>
+            <div>
+              <p className="font-bold text-amber-900 dark:text-amber-100 text-sm">Needs Attention</p>
+              <p className="text-amber-700 dark:text-amber-300 text-xs mt-0.5">3 submitted assignments await your review in "Intro to AI".</p>
+            </div>
+          </div>
+          <button className="px-4 py-2 bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs rounded-lg transition-colors whitespace-nowrap">
+            Review Assignments
+          </button>
+        </div>
 
-            <div className="cc-glass rounded-[3rem] p-2 border-white/20 dark:border-white/5 overflow-hidden min-h-[200px]">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          {/* Main Column: Active Courses */}
+          <div className="lg:col-span-2 space-y-6">
+            <div className="bg-white dark:bg-[#151B2B] rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+              <div className="p-5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between bg-slate-50/50 dark:bg-[#1A2235]/50">
+                <h2 className="text-lg font-bold text-slate-900 dark:text-white">Recent Courses</h2>
+                <button
+                  onClick={() => router.push('/instructor/courses')}
+                  className="text-sm font-semibold text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-1"
+                >
+                  View All Directory <ChevronRight className="w-4 h-4" />
+                </button>
+              </div>
+
               {recentCourses.length > 0 ? (
-                <div className="grid gap-2">
+                <div className="divide-y divide-slate-100 dark:divide-slate-800/60">
                   {recentCourses.map((course: any, i) => (
                     <div
                       key={i}
-                      onClick={() => router.push(`/instructor/courses/${course.id}`)}
-                      className="group flex items-center gap-6 p-6 rounded-[2.5rem] hover:bg-white/40 dark:hover:bg-white/5 transition-all duration-300 cursor-pointer border border-transparent hover:border-white/20 dark:hover:border-white/5 animate-in fade-in slide-in-from-bottom-2"
+                      className="p-5 flex flex-col sm:flex-row gap-5 hover:bg-slate-50 dark:hover:bg-[#1A2235]/30 transition-colors"
                     >
-                      <div className="w-24 h-24 rounded-[1.5rem] overflow-hidden relative shadow-lg group-hover:shadow-xl transition-shadow flex-shrink-0">
+                      <div className="w-full sm:w-40 h-24 rounded-lg bg-slate-100 dark:bg-slate-800 shrink-0 relative overflow-hidden border border-slate-200/50 dark:border-slate-700/50">
                         {course.course_image ? (
-                          <img src={course.course_image} alt="" className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700" />
+                           <img src={course.course_image} alt="" className="w-full h-full object-cover" />
                         ) : (
-                          <div className="w-full h-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center">
-                            <BookOpen className="w-8 h-8 text-slate-300 dark:text-slate-600" />
-                          </div>
+                           <div className="w-full h-full flex flex-col items-center justify-center text-slate-400">
+                             <BookOpen className="w-6 h-6 mb-1 opacity-50" />
+                             <span className="text-[10px] font-medium uppercase tracking-wider">No Image</span>
+                           </div>
                         )}
-                        <div className="absolute inset-0 bg-black/5 dark:bg-white/5 group-hover:opacity-0 transition-opacity"></div>
                       </div>
-
-                      <div className="flex-1 min-w-0 py-2">
-                        <div className="flex items-center gap-3 mb-2">
-                          <span className="px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-[9px] font-bold text-blue-600 dark:text-blue-400 uppercase tracking-widest">
-                            {course.category || 'Core'}
-                          </span>
-                          {course.age_group && (
-                            <span className="px-3 py-1 rounded-full bg-purple-500/10 border border-purple-500/20 text-[9px] font-bold text-purple-600 dark:text-purple-400 uppercase tracking-widest">
-                              {course.age_group} Yrs
-                            </span>
-                          )}
+                      
+                      <div className="flex-1 min-w-0 flex flex-col justify-center">
+                        <div className="flex items-center gap-2 mb-1.5">
+                           <span className="text-[10px] uppercase tracking-wider font-bold px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-700">
+                             {course.category || 'Core'}
+                           </span>
+                           {course.age_group && (
+                             <span className="text-[10px] uppercase font-bold text-slate-500 dark:text-slate-400">
+                               • {course.age_group.replace('_', '-')} Yrs
+                             </span>
+                           )}
                         </div>
-                        <h3 className="text-xl font-bold text-slate-900 dark:text-white truncate group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
-                          {course.title}
-                        </h3>
-                        <p className="text-sm text-slate-500 dark:text-slate-400 font-medium mt-1 truncate max-w-md opacity-80">
-                          {course.description || 'No description available for this course.'}
-                        </p>
-                      </div>
-
-                      <div className="w-12 h-12 rounded-full bg-white dark:bg-white/10 flex items-center justify-center text-slate-300 dark:text-slate-500 group-hover:text-blue-600 dark:group-hover:text-white group-hover:scale-110 transition-all border border-slate-100 dark:border-white/5 shadow-sm">
-                        <ArrowRight className="w-5 h-5" />
+                        <h3 className="text-base font-bold text-slate-900 dark:text-white mb-1 truncate">{course.title}</h3>
+                        <p className="text-sm text-slate-500 dark:text-slate-400 line-clamp-1 mb-3">{course.description || 'Provide a brief description.'}</p>
+                        
+                        <div className="flex items-center gap-4 mt-auto">
+                          <button onClick={() => router.push(`/instructor/courses/${course.id}`)} className="text-sm font-semibold text-blue-600 dark:text-blue-400 hover:underline">Edit Content</button>
+                          <span className="w-1 h-1 rounded-full bg-slate-300 dark:bg-slate-700"></span>
+                          <button className="text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors">Course Analytics</button>
+                        </div>
                       </div>
                     </div>
                   ))}
                 </div>
               ) : (
-                <div className="py-24 text-center">
-                  <div className="w-20 h-20 bg-slate-50 dark:bg-white/5 rounded-3xl flex items-center justify-center mx-auto mb-6 text-slate-300 dark:text-slate-600 animate-float-medium">
-                    <Filter className="w-10 h-10" />
-                  </div>
-                  <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-2">No active courses</h3>
-                  <p className="text-slate-500 dark:text-slate-400 text-sm mb-8 max-w-xs mx-auto">
-                    {selectedAgeGroup !== 'all' ? `No courses found for age group ${selectedAgeGroup}.` : 'Create your first course.'}
-                  </p>
-                  <button
-                    onClick={() => router.push('/instructor/courses/new')}
-                    className="cc-btn-primary px-8 py-3 rounded-2xl text-xs font-bold uppercase tracking-widest"
-                  >
-                    Create Course
-                  </button>
+                <div className="p-12 text-center flex flex-col items-center justify-center">
+                   <Folder className="w-10 h-10 text-slate-300 dark:text-slate-600 mb-3" />
+                   <p className="text-slate-900 dark:text-white font-bold mb-1">No active courses found</p>
+                   <p className="text-sm text-slate-500 dark:text-slate-400 mb-6">You haven't added any courses to the directory yet.</p>
+                   <button onClick={() => router.push('/instructor/courses/new')} className="px-5 py-2 bg-blue-600 text-white font-bold text-sm rounded-lg hover:bg-blue-700 transition-colors">
+                     Create Your First Course
+                   </button>
                 </div>
               )}
             </div>
           </div>
 
-          {/* Right Column: Schedule & Ops */}
-          <div className="space-y-10">
-            {/* Schedule Card */}
-            <div className="space-y-6">
-              <div className="flex items-center justify-between px-2">
-                <h2 className="text-2xl font-bold text-slate-900 dark:text-white tracking-tight flex items-center gap-3">
-                  <Clock className="w-5 h-5 text-purple-500" />
-                  Upcoming Classes
-                </h2>
-                <button onClick={() => router.push('/instructor/schedule')} className="text-slate-300 hover:text-purple-500 transition-colors">
-                  <MoreVertical className="w-5 h-5" />
-                </button>
+          {/* Right Column: Mini Agenda & Comms */}
+          <div className="space-y-6">
+            
+            {/* Daily Agenda */}
+            <div className="bg-white dark:bg-[#151B2B] rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden flex flex-col h-[380px]">
+              <div className="p-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between bg-slate-50/50 dark:bg-[#1A2235]/50 shrink-0">
+                <div className="flex items-center gap-2">
+                  <Calendar className="w-4 h-4 text-slate-500" />
+                  <h3 className="text-sm font-bold text-slate-900 dark:text-white">Daily Agenda</h3>
+                </div>
+                <button onClick={() => router.push('/instructor/schedule')} className="text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline">Full Calendar</button>
               </div>
-
-              <div className="cc-glass rounded-[3rem] p-8 border-white/20 dark:border-white/5 min-h-[400px] relative overflow-hidden">
+              
+              <div className="p-4 flex-1 overflow-y-auto">
                 {upcomingSchedule.length > 0 ? (
-                  <div className="space-y-8 relative z-10">
+                  <div className="space-y-4">
                     {upcomingSchedule.map((event: any, i) => (
-                      <div key={i} className="flex gap-6 items-start group animate-in fade-in slide-in-from-right-4">
-                        <div className="flex flex-col items-center">
-                          <div className={`w-3 h-3 rounded-full ${event.event_type === 'meeting' ? 'bg-blue-500 shadow-[0_0_15px_rgba(59,130,246,0.5)]' : 'bg-purple-500 shadow-[0_0_15px_rgba(168,85,247,0.5)]'} group-hover:scale-125 transition-transform`}></div>
-                          {i !== upcomingSchedule.length - 1 && <div className={`w-0.5 h-16 bg-gradient-to-b ${event.event_type === 'meeting' ? 'from-blue-500/50' : 'from-purple-500/50'} to-transparent my-2 rounded-full`}></div>}
-                        </div>
-                        <div className="flex-1 pb-2">
-                          <div className="flex items-center gap-2 mb-2">
-                            <span className={`inline-block px-2 py-1 rounded-lg ${event.event_type === 'meeting' ? 'bg-blue-500/10 border-blue-500/10 text-blue-600 dark:text-blue-400' : 'bg-white/50 dark:bg-white/5 border-purple-500/10 text-purple-600 dark:text-purple-400'} border text-[10px] font-bold font-mono`}>
-                              {new Date(event.start_time).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
-                            </span>
-                            {event.event_type === 'meeting' ? (
-                              <span className="inline-block px-2 py-1 rounded-lg bg-blue-500/10 border border-blue-500/10 text-[9px] font-bold text-blue-600 dark:text-blue-400 uppercase">
-                                Meeting
-                              </span>
-                            ) : event.age_group && (
-                              <span className="inline-block px-2 py-1 rounded-lg bg-emerald-500/10 border border-emerald-500/10 text-[9px] font-bold text-emerald-600 dark:text-emerald-400 uppercase">
-                                {event.age_group}
-                              </span>
-                            )}
-                          </div>
-
-                          <h4 className={`text-lg font-bold ${event.event_type === 'meeting' ? 'text-blue-600 dark:text-blue-400' : 'text-slate-900 dark:text-white'} leading-tight group-hover:text-purple-500 transition-colors`}>
-                            {event.title.replace('[MEETING] ', '')}
-                          </h4>
-                          <p className="text-xs font-medium text-slate-400 mt-1 uppercase tracking-wide">
-                            {event.event_type === 'meeting' ? 'Online Conference' : 'Lecture Hall A'}
+                      <div key={i} className="flex gap-4">
+                        <div className="w-12 text-right shrink-0">
+                          <p className="text-xs font-bold text-slate-900 dark:text-white">
+                            {new Date(event.start_time).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit', hour12: true }).split(' ')[0]}
                           </p>
+                          <p className="text-[10px] font-semibold text-slate-500 uppercase">{new Date(event.start_time).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit', hour12: true }).split(' ')[1]}</p>
+                        </div>
+                        <div className="relative pb-4">
+                          <div className="absolute top-1.5 left-0 w-2 h-2 rounded-full bg-blue-500 border-2 border-white dark:border-[#151B2B] z-10"></div>
+                          <div className="absolute top-2 left-[3px] w-0.5 h-full bg-slate-200 dark:bg-slate-700"></div>
+                        </div>
+                        <div className="flex-1 pb-4">
+                          <div className="bg-slate-50 dark:bg-[#1A2235] rounded-md p-3 border border-slate-100 dark:border-slate-700/50">
+                            <h4 className="text-xs font-bold text-slate-900 dark:text-white line-clamp-1">{event.title.replace('[MEETING] ', '')}</h4>
+                            <div className="flex items-center justify-between mt-1">
+                              <p className="text-[10px] font-medium text-slate-500">{event.event_type === 'meeting' ? 'Online Live' : 'On-Site'}</p>
+                              {event.age_group && <span className="text-[9px] uppercase font-bold text-slate-400 bg-slate-200/50 dark:bg-slate-800 px-1 py-0.5 rounded">{event.age_group}</span>}
+                            </div>
+                          </div>
                         </div>
                       </div>
                     ))}
                   </div>
                 ) : (
-                  <div className="absolute inset-0 flex flex-col items-center justify-center text-center p-8 z-10">
-                    <div className="w-16 h-16 rounded-2xl bg-slate-50 dark:bg-white/5 flex items-center justify-center mb-4">
-                      <Clock className="w-8 h-8 text-slate-300 dark:text-slate-600" />
-                    </div>
-                    <p className="font-bold text-slate-900 dark:text-white">No Upcoming Classes</p>
-                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-                      {selectedAgeGroup !== 'all' ? `No classes for ${selectedAgeGroup} group.` : 'No pending lectures.'}
-                    </p>
+                  <div className="h-full flex flex-col items-center justify-center text-center px-4">
+                    <Calendar className="w-8 h-8 text-slate-300 dark:text-slate-600 mb-2" />
+                    <p className="text-sm font-bold text-slate-900 dark:text-white mb-1">Schedule Clear</p>
+                    <p className="text-xs text-slate-500 dark:text-slate-400">You have no upcoming meetings or classes scheduled.</p>
                   </div>
                 )}
+              </div>
+            </div>
 
-                {/* Decorative fade for timeline */}
-                <div className="absolute bottom-0 left-0 w-full h-32 bg-gradient-to-t from-white/80 dark:from-[#0B0F1A]/80 to-transparent pointer-events-none z-0"></div>
-
-                <div className="absolute bottom-6 left-6 right-6 z-20">
-                  <button
-                    onClick={() => router.push('/instructor/schedule')}
-                    className="w-full py-4 bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-bold text-xs uppercase tracking-widest rounded-2xl hover:scale-[1.02] shadow-xl transition-all active:scale-95"
-                  >
-                    Full Calendar
-                  </button>
+            {/* Support / Help Desk Card */}
+            <div className="bg-white dark:bg-[#151B2B] rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm p-5">
+              <div className="flex items-start gap-4">
+                <div className="w-10 h-10 rounded-lg bg-emerald-100 dark:bg-emerald-500/10 flex items-center justify-center shrink-0">
+                  <MessageSquare className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
+                </div>
+                <div>
+                  <h3 className="text-sm font-bold text-slate-900 dark:text-white mb-1">Instructor Help Desk</h3>
+                  <p className="text-xs text-slate-500 dark:text-slate-400 mb-3 leading-relaxed">Need assistance with grading rubrics or curriculum updates? Our admin team is here to help.</p>
+                  <button className="text-xs font-bold text-emerald-600 dark:text-emerald-400 hover:underline">Contact Support &rarr;</button>
                 </div>
               </div>
             </div>
 
-            {/* Inbox Promo */}
-            <div className="cc-glass rounded-[3rem] p-10 border-white/20 dark:border-white/5 relative overflow-hidden group">
-              <div className="absolute inset-0 bg-gradient-to-br from-blue-600 to-purple-600 opacity-90 transition-opacity duration-500 group-hover:opacity-100"></div>
-              <div className="absolute top-[-50%] right-[-50%] w-64 h-64 bg-white/20 rounded-full blur-3xl animate-pulse"></div>
-
-              <div className="relative z-10 text-center">
-                <div className="w-16 h-16 bg-white/20 rounded-2xl flex items-center justify-center mx-auto mb-6 backdrop-blur-md border border-white/20 shadow-inner group-hover:rotate-12 transition-transform duration-700">
-                  <MessageSquare className="w-8 h-8 text-white" />
-                </div>
-                <h3 className="text-2xl font-bold text-white mb-3">Messages</h3>
-                <p className="text-blue-100 text-sm mb-8 leading-relaxed font-medium">
-                  Chat with students and parents.
-                </p>
-                <button
-                  onClick={() => router.push('/instructor/messages')}
-                  className="w-full py-4 bg-white text-blue-600 font-bold text-xs uppercase tracking-widest rounded-2xl hover:bg-white/90 shadow-2xl transition-colors active:scale-95"
-                >
-                  View Messages
-                </button>
-              </div>
-            </div>
           </div>
         </div>
       </div>

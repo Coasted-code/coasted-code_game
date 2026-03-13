@@ -31,7 +31,7 @@ export default function StudentFab() {
       <Link
         href={dest}
         aria-label="Open Student Portal"
-        className="group inline-flex items-center gap-2 rounded-full bg-gradient-to-br from-blue-600 to-emerald-600 px-4 py-3 text-sm font-semibold text-white shadow-xl transition hover:opacity-95 focus:outline-none"
+        className="group inline-flex items-center gap-2 rounded-full bg-gradient-to-br from-blue-600 to-blue-600 px-4 py-3 text-sm font-semibold text-white shadow-xl transition hover:opacity-95 focus:outline-none"
       >
         <span aria-hidden className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-white/15">
           🎒

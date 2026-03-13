@@ -10,11 +10,11 @@ export default function TrackCard({ t, isHovered }: { t?: Track; isHovered?: boo
   const getBadgeColor = (badge: string) => {
     switch (badge) {
       case 'Beginner':
-        return 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-100'
+        return 'bg-blue-100 text-blue-800 dark:bg-blue-900/40 dark:text-blue-100'
       case 'Core':
         return 'bg-blue-100 text-blue-800 dark:bg-blue-900/40 dark:text-blue-100'
       case 'Advanced':
-        return 'bg-purple-100 text-purple-800 dark:bg-purple-900/40 dark:text-purple-100'
+        return 'bg-blue-100 text-blue-800 dark:bg-blue-900/40 dark:text-blue-100'
       default:
         return 'bg-slate-100 text-slate-800 dark:bg-slate-900/40 dark:text-slate-100'
     }
@@ -38,9 +38,9 @@ export default function TrackCard({ t, isHovered }: { t?: Track; isHovered?: boo
       case 'in-lab':
         return 'from-blue-500 to-cyan-500'
       case 'online':
-        return 'from-emerald-500 to-teal-500'
+        return 'from-blue-500 to-blue-500'
       case 'hybrid':
-        return 'from-purple-500 to-pink-500'
+        return 'from-blue-500 to-blue-500'
       default:
         return 'from-slate-500 to-gray-500'
     }
@@ -50,7 +50,7 @@ export default function TrackCard({ t, isHovered }: { t?: Track; isHovered?: boo
     <article className="group relative overflow-hidden rounded-3xl border bg-white/80 backdrop-blur-sm shadow-lg hover:shadow-2xl transition-all duration-500 dark:bg-slate-800/80 dark:border-slate-700/50 hover:-translate-y-2">
              {/* Image Section */}
        <div className="relative h-48 overflow-hidden">
-         <div className="h-full w-full bg-gradient-to-br from-primary/20 via-purple-500/20 to-emerald-500/20 transition-transform duration-600 ease-out group-hover:scale-105" />
+         <div className="h-full w-full bg-gradient-to-br from-primary/20 via-blue-500/20 to-blue-500/20 transition-transform duration-600 ease-out group-hover:scale-105" />
         
         {/* Enhanced Overlay */}
         <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
@@ -81,13 +81,13 @@ export default function TrackCard({ t, isHovered }: { t?: Track; isHovered?: boo
             <Users className="h-4 w-4 text-blue-600 dark:text-blue-400" />
             <span className="text-sm font-medium text-blue-700 dark:text-blue-300">{t.ages}</span>
           </div>
-          <div className="flex items-center gap-2 p-3 rounded-xl bg-gradient-to-br from-emerald-50 to-teal-50 dark:from-emerald-900/20 dark:to-teal-900/20 transition-transform duration-200 group-hover:scale-105">
-            <Clock className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
-            <span className="text-sm font-medium text-emerald-700 dark:text-emerald-300">{t.duration}</span>
+          <div className="flex items-center gap-2 p-3 rounded-xl bg-gradient-to-br from-blue-50 to-blue-50 dark:from-blue-900/20 dark:to-blue-900/20 transition-transform duration-200 group-hover:scale-105">
+            <Clock className="h-4 w-4 text-blue-600 dark:text-blue-400" />
+            <span className="text-sm font-medium text-blue-700 dark:text-blue-300">{t.duration}</span>
           </div>
-          <div className="flex items-center gap-2 p-3 rounded-xl bg-gradient-to-br from-purple-50 to-pink-50 dark:from-purple-900/20 dark:to-pink-900/20 transition-transform duration-200 group-hover:scale-105">
-            <BookOpen className="h-4 w-4 text-purple-600 dark:text-purple-400" />
-            <span className="text-sm font-medium text-purple-700 dark:text-purple-300">3 modules</span>
+          <div className="flex items-center gap-2 p-3 rounded-xl bg-gradient-to-br from-blue-50 to-blue-50 dark:from-blue-900/20 dark:to-blue-900/20 transition-transform duration-200 group-hover:scale-105">
+            <BookOpen className="h-4 w-4 text-blue-600 dark:text-blue-400" />
+            <span className="text-sm font-medium text-blue-700 dark:text-blue-300">3 modules</span>
           </div>
         </div>
 
@@ -139,7 +139,7 @@ export default function TrackCard({ t, isHovered }: { t?: Track; isHovered?: boo
                     </div>
                   </div>
                   <div className="text-right">
-                    <div className="text-2xl font-bold bg-gradient-to-r from-primary to-purple-600 bg-clip-text text-transparent">
+                    <div className="text-2xl font-bold bg-gradient-to-r from-primary to-blue-600 bg-clip-text text-transparent">
                       GHS {mode.price.toLocaleString()}
                     </div>
                     <div className="text-xs text-muted-foreground">per student</div>
@@ -181,7 +181,7 @@ export default function TrackCard({ t, isHovered }: { t?: Track; isHovered?: boo
             {t.outcomes.slice(0, 3).map((outcome, index) => (
               <li 
                 key={index} 
-                className="flex items-start gap-3 p-3 rounded-xl bg-gradient-to-r from-primary/5 to-purple-500/5 border border-primary/10 transition-all duration-200 group-hover:scale-102 group-hover:translate-x-1"
+                className="flex items-start gap-3 p-3 rounded-xl bg-gradient-to-r from-primary/5 to-blue-500/5 border border-primary/10 transition-all duration-200 group-hover:scale-102 group-hover:translate-x-1"
               >
                 <div className="h-2 w-2 rounded-full bg-primary mt-2 flex-shrink-0" />
                 <span className="text-sm text-foreground font-medium">{outcome}</span>
@@ -191,8 +191,8 @@ export default function TrackCard({ t, isHovered }: { t?: Track; isHovered?: boo
         </div>
 
         {/* Enhanced Schedule Info */}
-        <div className="mb-8 p-4 rounded-2xl bg-gradient-to-r from-emerald-50 to-teal-50 dark:from-emerald-900/20 dark:to-teal-900/20 border border-emerald-200/50 dark:border-emerald-700/50">
-          <div className="text-sm text-emerald-700 dark:text-emerald-300 font-medium">
+        <div className="mb-8 p-4 rounded-2xl bg-gradient-to-r from-blue-50 to-blue-50 dark:from-blue-900/20 dark:to-blue-900/20 border border-blue-200/50 dark:border-blue-700/50">
+          <div className="text-sm text-blue-700 dark:text-blue-300 font-medium">
             <span className="font-bold">{t.cadence}</span> • {t.delivery}
           </div>
         </div>
@@ -202,7 +202,7 @@ export default function TrackCard({ t, isHovered }: { t?: Track; isHovered?: boo
           <div className="transition-transform duration-200 hover:scale-105 active:scale-95">
             <Link
               href={`/tracks/${t.slug}`}
-              className="group/btn inline-flex items-center gap-3 rounded-2xl bg-gradient-to-r from-primary to-purple-600 px-6 py-3 text-sm font-bold text-white shadow-lg hover:shadow-xl transition-all duration-300"
+              className="group/btn inline-flex items-center gap-3 rounded-2xl bg-gradient-to-r from-primary to-blue-600 px-6 py-3 text-sm font-bold text-white shadow-lg hover:shadow-xl transition-all duration-300"
             >
               Explore Track
               <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover/btn:translate-x-2" />
@@ -211,7 +211,7 @@ export default function TrackCard({ t, isHovered }: { t?: Track; isHovered?: boo
           
           <div className="text-right">
             <div className="text-xs text-muted-foreground mb-1">Starting from</div>
-            <div className="text-xl font-bold bg-gradient-to-r from-primary to-purple-600 bg-clip-text text-transparent">
+            <div className="text-xl font-bold bg-gradient-to-r from-primary to-blue-600 bg-clip-text text-transparent">
               GHS {t.price.enrollment.toLocaleString()}
             </div>
           </div>

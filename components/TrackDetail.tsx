@@ -33,7 +33,7 @@ export default function TrackDetail({ track }: { track: Track }) {
       </div>
       <div className="opacity-0 animate-fade-in-up" style={{ animationDelay: '100ms', animationFillMode: 'forwards' }}>
         <div className="relative overflow-hidden rounded-3xl border bg-white p-5 shadow-2xl dark:border-slate-800 dark:bg-slate-900">
-          <div className="absolute -right-24 -top-24 h-56 w-56 rounded-full bg-gradient-to-br from-primary to-purple-600 opacity-20 blur-3xl" />
+          <div className="absolute -right-24 -top-24 h-56 w-56 rounded-full bg-gradient-to-br from-primary to-blue-600 opacity-20 blur-3xl" />
           <div className="relative">
             <h3 className="text-sm font-semibold">Representative modules</h3>
             <ol className="mt-3 space-y-3 text-sm text-slate-700 dark:text-slate-300 list-decimal list-inside">

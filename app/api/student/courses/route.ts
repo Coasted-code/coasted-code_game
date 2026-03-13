@@ -60,8 +60,13 @@ export async function GET(request: NextRequest) {
       .eq('status', 'PUBLISHED')
 
     if (standardizedAgeGroup) {
+      let legacyAgeGroup = standardizedAgeGroup;
+      if (standardizedAgeGroup === 'AGE_6_9') legacyAgeGroup = '6-9';
+      if (standardizedAgeGroup === 'AGE_10_13') legacyAgeGroup = '10-13';
+      if (standardizedAgeGroup === 'AGE_14_17') legacyAgeGroup = '14-17';
+
       // Check if it's in the new age_groups array OR matches the legacy age_group string
-      query = query.or(`age_groups.cs.{${standardizedAgeGroup}},age_group.eq.${standardizedAgeGroup}`)
+      query = query.or(`age_groups.cs.{${standardizedAgeGroup}},age_group.eq.${legacyAgeGroup}`)
     }
 
     const { data: courses, error } = await query.order('created_at', { ascending: false })

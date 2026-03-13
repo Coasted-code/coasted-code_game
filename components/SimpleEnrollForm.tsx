@@ -130,11 +130,11 @@ export default function SimpleEnrollForm() {
         </button>
         
         {status === 'ok' && (
-          <div className="p-3 bg-emerald-50 dark:bg-emerald-900/20 rounded-lg">
-            <p className="text-sm text-emerald-700 dark:text-emerald-300">
+          <div className="p-3 bg-blue-50 dark:bg-blue-900/20 rounded-lg">
+            <p className="text-sm text-blue-700 dark:text-blue-300">
               ✅ Enrollment submitted successfully! We'll email you with next steps.
             </p>
-            <p className="text-xs text-emerald-600 dark:text-emerald-400 mt-1">
+            <p className="text-xs text-blue-600 dark:text-blue-400 mt-1">
               <a href="/guardian/auth" className="underline">
                 Create Guardian Account →
               </a> to manage your student's learning.

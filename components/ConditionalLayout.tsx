@@ -2,9 +2,14 @@
 import { usePathname } from 'next/navigation';
 import { useState, lazy, Suspense } from 'react';
 import Navbar from '@/components/Navbar';
+import dynamic from 'next/dynamic';
 
-// Lazy load Chatbot for better performance
-const Chatbot = lazy(() => import('@/components/Chatbot'));
+const Global3DBackground = dynamic(() => import('@/components/Global3DBackground'), {
+  ssr: false
+});
+
+// Lazy load WhatsAppButton for better performance
+const WhatsAppButton = lazy(() => import('@/components/WhatsAppButton'));
 
 interface ConditionalLayoutProps {
   children: React.ReactNode;
@@ -20,10 +25,11 @@ export default function ConditionalLayout({ children }: ConditionalLayoutProps) 
   if (isLoginPage || isStudentPortal || isInstructorPortal) {
     return (
       <>
+        {isLoginPage && <Global3DBackground />}
         {children}
-        {/* AI Chatbot - Available on all pages */}
+        {/* WhatsApp Button - Available on all pages */}
         <Suspense fallback={null}>
-          <Chatbot isOpen={isChatbotOpen} onToggle={() => setIsChatbotOpen(!isChatbotOpen)} />
+          <WhatsAppButton />
         </Suspense>
       </>
     );
@@ -31,18 +37,21 @@ export default function ConditionalLayout({ children }: ConditionalLayoutProps) 
 
   return (
     <>
+      {/* Global 3D Premium Background for all marketing pages */}
+      <Global3DBackground />
+
       {/* Global chrome */}
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-blue-600 focus:px-3 focus:py-2 focus:text-white">Skip to content</a>
       <Navbar />
 
       {/* Page transition wrapper */}
-      <main id="main" className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8">
+      <main id="main" className="relative w-full px-4 sm:px-6 lg:px-8 py-8">
         {children}
       </main>
 
-      {/* AI Chatbot - Available on all pages */}
+      {/* WhatsApp Button - Available on all pages */}
       <Suspense fallback={null}>
-        <Chatbot isOpen={isChatbotOpen} onToggle={() => setIsChatbotOpen(!isChatbotOpen)} />
+        <WhatsAppButton />
       </Suspense>
     </>
   );

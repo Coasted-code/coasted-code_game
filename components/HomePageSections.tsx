@@ -2,119 +2,79 @@
 
 import { motion } from 'framer-motion';
 import {
-  Code,
-  Bot,
-  Brain,
-  Users,
-  Shield,
-  Award,
-  Play,
-  ArrowRight,
-  Star,
-  Clock,
-  Target,
-  Sparkles,
-  CheckCircle,
-  BookOpen,
-  Zap,
-  Globe,
-  Smartphone,
-  Monitor,
-  Tablet,
-  GraduationCap,
-  Trophy,
-  Heart,
-  MessageCircle,
-  Phone,
-  Mail,
-  MapPin,
-  Rocket,
-  Gamepad2,
-  Music,
-  Video,
-  Palette,
-  Lightbulb,
-  Cpu,
-  Database,
-  Cloud,
-  Lock,
-  Eye,
-  TrendingUp,
-  Calendar,
-  BookOpenCheck
+  Code, Bot, Brain, Users, Shield, Award, Play, ArrowRight,
+  Star, Trophy, MessageCircle, MapPin, Target, Sparkles, CheckCircle,
+  BookOpen, Globe, GraduationCap
 } from 'lucide-react';
 import Link from 'next/link';
+import dynamic from 'next/dynamic';
 
-// Professional data for the homepage
+
+
+// Professional data
 const heroFeatures = [
   {
     icon: Brain,
-    title: "AI-Powered Learning",
-    description: "Personalized curriculum that adapts to each student's pace",
-    color: "from-blue-500 to-cyan-500"
+    title: "AI & Machine Learning",
+    description: "Build real AI models and understand the technology shaping our future.",
+    color: "from-blue-100 to-blue-50 text-blue-600 border-blue-200"
   },
   {
     icon: Bot,
-    title: "Robotics & Automation",
-    description: "Hands-on experience with cutting-edge technologies",
-    color: "from-blue-600 to-indigo-600"
+    title: "Robotics Engineering",
+    description: "Hands-on experience designing and programming smart robots.",
+    color: "from-blue-100 to-blue-50 text-blue-600 border-blue-200"
   },
   {
-    icon: Shield,
-    title: "Programming & Cybersecurity",
-    description: "Learn safe coding practices and cybersecurity fundamentals for kids",
-    color: "from-cyan-500 to-teal-500"
+    icon: Code,
+    title: "Software Development",
+    description: "Master Python, web development, and competitive programming.",
+    color: "from-blue-100 to-blue-50 text-blue-600 border-blue-200"
   }
 ];
 
 const stats = [
-  { number: "100+", label: "Students Enrolled", icon: Users, color: "from-blue-500 to-cyan-500" },
-  { number: "25+", label: "Expert Instructors", icon: GraduationCap, color: "from-blue-600 to-indigo-600" },
-  { number: "95%", label: "Success Rate", icon: Trophy, color: "from-cyan-500 to-teal-500" },
-  { number: "24/7", label: "Support Available", icon: MessageCircle, color: "from-sky-500 to-blue-500" }
+  { number: "100+", label: "Students Enrolled", icon: Users },
+  { number: "15+", label: "Expert Instructors", icon: GraduationCap },
+  { number: "95%", label: "Success Rate", icon: Trophy },
+  { number: "24/7", label: "Learning Access", icon: Globe }
 ];
 
 const features = [
   {
-    icon: Brain,
-    title: "AI-Powered Learning",
-    description: "Personalized curriculum that adapts to each student's learning pace and style with intelligent recommendations.",
-    color: "from-blue-500 to-cyan-500",
+    icon: Target,
+    title: "Age-Appropriate Tracks",
+    description: "Curriculum specifically tailored for ages 6-17, ensuring concepts are accessible, hands-on, and engaging.",
     delay: 0.1
   },
   {
-    icon: Bot,
-    title: "Robotics & Automation",
-    description: "Hands-on experience with cutting-edge robotics and automation technologies in our state-of-the-art labs.",
-    color: "from-blue-600 to-indigo-600",
+    icon: Users,
+    title: "Small Class Sizes",
+    description: "We maintain low student-to-teacher ratios to guarantee personalized attention and mentoring for every child.",
     delay: 0.2
   },
   {
-    icon: Shield,
-    title: "Programming & Cybersecurity",
-    description: "Master safe coding practices, cybersecurity fundamentals, and ethical hacking concepts through hands-on projects.",
-    color: "from-cyan-500 to-teal-500",
+    icon: CheckCircle,
+    title: "Project-Based Learning",
+    description: "Students don't just memorize theory; they build impressive portfolios of games, apps, and robots.",
     delay: 0.3
   },
   {
-    icon: Users,
-    title: " Online Classes",
-    description: "Real-time interaction with expert instructorsv with small class sizes for personalized attention.",
-    color: "from-sky-500 to-blue-500",
+    icon: Shield,
+    title: "Safe Environment",
+    description: "A secure, monitored digital platform with robust cybersecurity practices built into the core curriculum.",
     delay: 0.4
   },
   {
-    icon: Shield,
-    title: "Parental Controls",
-    description: "Advanced screen time management and learning progress tracking with detailed analytics and reports.",
-    color: "from-indigo-500 to-blue-500",
+    icon: Sparkles,
+    title: "Gamified Learning",
+    description: "Kids earn badges, points, and certificates as they progress. This gamified learning approach keeps motivation and engagement incredibly high.",
     delay: 0.5
   },
   {
-    icon: Brain,
-    title: "AI Portfolio Creation",
-    description: "Build an impressive AI portfolio showcasing your projects, skills, and achievements for future opportunities.",
-    color: "from-blue-400 to-cyan-400",
+    icon: Award,
+    title: "Industry Mentors",
+    description: "Learn directly from professionals working in top tech companies across Africa and beyond.",
     delay: 0.6
   }
 ];
@@ -122,178 +82,128 @@ const features = [
 const testimonials = [
   {
     name: "Mariam Akogo",
-    role: "Parent",
-    content: "My daughter has learned so much through Coasted Code. The AI-powered learning makes it fun and engaging!",
+    role: "Parent of 10-year-old",
+    content: "Coasted Code completely transformed my daughter's interest in math and logic. The AI-powered learning makes it fun and engaging! She built her first chatbot in just 4 weeks.",
     rating: 5,
-    avatar: Users // Using icon instead of emoji
+    avatar: Users
   },
   {
     name: "Michael Nyini",
-    role: "Student",
-    content: "The robotics classes are amazing! I've built my own robot and learned Python programming.",
+    role: "Student (14)",
+    content: "The robotics classes are amazing! I never thought I could actually build a robot that responds to my code. My instructors are super helpful and the platform is so easy to use.",
     rating: 5,
-    avatar: GraduationCap // Using icon instead of emoji
+    avatar: GraduationCap
   },
   {
     name: "Emma Minta",
-    role: "Parent",
-    content: "The mentors are incredible and my son has gained so much confidence in his coding abilities.",
-    rating: 4.5,
-    avatar: Users // Using icon instead of emoji
+    role: "School Administrator",
+    content: "We integrated Coasted Code's clubs into our extracurriculars and the students love it. It's incredibly professional, well-structured, and gives them real-world tech skills.",
+    rating: 5,
+    avatar: Users
   }
 ];
 
 export function HeroSection() {
   const containerVariants = {
     hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1,
-        delayChildren: 0.2
-      }
-    }
+    visible: { opacity: 1, transition: { staggerChildren: 0.1, delayChildren: 0.1 } }
   };
 
   const itemVariants = {
-    hidden: { opacity: 0, y: 30 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: 0.8,
-        ease: [0.25, 0.46, 0.45, 0.94]
-      }
-    }
+    hidden: { opacity: 0, y: 20 },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] } }
   };
 
   return (
-    <section className="relative min-h-screen flex items-center justify-center px-6 py-20">
+    <section className="relative pt-24 pb-20 lg:pt-32 lg:pb-32 px-6 overflow-hidden">
+      {/* Premium Background Elements handled globally */}
+      <div className="absolute inset-0 z-0 pointer-events-none">
+        <div className="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 rounded-full bg-blue-400/10 dark:bg-blue-900/20 blur-3xl"></div>
+        <div className="absolute bottom-0 left-0 -ml-20 -mb-20 w-96 h-96 rounded-full bg-blue-400/10 dark:bg-blue-900/20 blur-3xl"></div>
+      </div>
+
       <motion.div
         variants={containerVariants}
         initial="hidden"
         animate="visible"
-        className="max-w-7xl mx-auto text-center"
+        className="max-w-7xl mx-auto relative z-10"
       >
-        <motion.div variants={itemVariants} className="mb-8">
-          <motion.div
-            initial={{ scale: 0.9, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            transition={{ duration: 0.8, ease: "easeOut" }}
-            className="flex items-center justify-center mb-8"
-          >
-            <div
-              className="w-20 h-20 bg-blue-600 rounded-2xl flex items-center justify-center shadow-lg shadow-blue-500/20"
-            >
-              <Code className="w-12 h-12 text-white" />
-            </div>
+        <div className="text-center max-w-4xl mx-auto mb-16">
+          <motion.div variants={itemVariants} className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-50 dark:bg-blue-900/30 border border-blue-100 dark:border-blue-800 text-blue-600 dark:text-blue-400 text-sm font-semibold mb-6 shadow-sm">
+            <Sparkles className="w-4 h-4" />
+            <span>Ghana's Premier AI & Tech Academy</span>
           </motion.div>
 
           <motion.h1
-            initial={{ opacity: 0, y: 50 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 0.3 }}
-            className="text-5xl lg:text-7xl font-bold bg-gradient-to-r from-slate-900 via-blue-600 to-cyan-600 bg-clip-text text-transparent mb-6"
+            variants={itemVariants}
+            className="text-5xl sm:text-6xl lg:text-7xl font-extrabold text-slate-900 dark:text-white tracking-tight leading-[1.1] mb-6"
           >
-            Coasted Code
+            Empowering Kids to <br className="hidden sm:block" />
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-blue-600 dark:from-blue-400 dark:to-blue-400">
+              Build the Future
+            </span>
           </motion.h1>
 
           <motion.p
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.5 }}
-            className="text-2xl lg:text-3xl text-slate-600 dark:text-slate-400 font-medium mb-8"
+            variants={itemVariants}
+            className="text-lg sm:text-xl text-slate-600 dark:text-slate-400 leading-relaxed max-w-2xl mx-auto mb-10 font-medium"
           >
-            Hybrid AI, Robotics & Coding School
+            We provide hands-on, gamified learning in AI, Robotics, and Software Development for students aged 6-17. Our top priority is AI learning for kids, equipping your child with the skills to succeed globally.
           </motion.p>
 
-          <motion.p
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.7 }}
-            className="text-lg lg:text-xl text-slate-600 dark:text-slate-300 max-w-3xl mx-auto mb-12"
-          >
-            Empowering students aged 6-17 with cutting-edge technology education through  online classes,
-            in-person labs, and AI-powered personalized learning experiences.
-          </motion.p>
-        </motion.div>
-
-        {/* Explore Programs CTA */}
-        <motion.div
-          variants={itemVariants}
-          className="flex justify-center items-center mb-16"
-        >
-          <Link
-            href="/courses"
-            className="group bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-semibold py-4 px-8 rounded-xl transition-all duration-300 shadow-lg hover:shadow-xl hover:-translate-y-0.5 flex items-center space-x-3"
-          >
-            <BookOpen className="w-5 h-5" />
-            <span>Explore Programs</span>
-            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-          </Link>
-        </motion.div>
-
-        {/* Hero Features */}
-        <motion.div
-          variants={itemVariants}
-          className="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto mb-16"
-        >
-          {heroFeatures.map((feature, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.6 + index * 0.1 }}
-              className="group bg-white/60 dark:bg-slate-800/60 backdrop-blur-sm rounded-xl p-6 border border-slate-200 dark:border-slate-700 hover:border-blue-500/30 transition-all duration-300 text-center"
+          <motion.div variants={itemVariants} className="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <Link
+              href="/courses"
+              className="w-full sm:w-auto px-8 py-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-lg shadow-lg shadow-blue-500/25 hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 flex items-center justify-center gap-2"
             >
-              <div
-                className={`w-12 h-12 bg-blue-50 dark:bg-blue-900/20 rounded-xl flex items-center justify-center mx-auto mb-4 text-blue-600 dark:text-blue-400`}
-              >
-                <feature.icon className="w-6 h-6" />
+              <span>Explore Programs</span>
+              <ArrowRight className="w-5 h-5" />
+            </Link>
+            <Link
+              href="/schools"
+              className="w-full sm:w-auto px-8 py-4 rounded-xl bg-white dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 font-bold text-lg hover:border-slate-300 dark:hover:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 hover:-translate-y-0.5 transition-all duration-300 shadow-sm"
+            >
+              Partner with Us
+            </Link>
+          </motion.div>
+        </div>
+
+        {/* Hero Features Cards - Premium SaaS Layout */}
+        <motion.div variants={itemVariants} className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto mb-24">
+          {heroFeatures.map((feature, idx) => (
+            <div
+              key={idx}
+              className="group bg-white dark:bg-slate-900 rounded-2xl p-8 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-xl hover:border-blue-200 dark:hover:border-slate-700 transition-all duration-300 hover:-translate-y-1"
+            >
+              <div className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${feature.color} border shadow-inner flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300`}>
+                <feature.icon className="w-7 h-7" />
               </div>
-              <h3 className="font-semibold text-slate-900 dark:text-white text-lg mb-2">{feature.title}</h3>
-              <p className="text-slate-600 dark:text-slate-400 text-sm">{feature.description}</p>
-            </motion.div>
+              <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-3">{feature.title}</h3>
+              <p className="text-slate-600 dark:text-slate-400 leading-relaxed text-sm">
+                {feature.description}
+              </p>
+            </div>
           ))}
         </motion.div>
 
-        {/* Animated Stats */}
-        <motion.div
-          variants={itemVariants}
-          className="grid grid-cols-2 lg:grid-cols-4 gap-8 max-w-4xl mx-auto"
-        >
-          {stats.map((stat, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 50, scale: 0.9 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              transition={{ delay: 1.2 + index * 0.1 }}
-              whileHover={{
-                y: -5,
-                scale: 1.02,
-                transition: { duration: 0.3 }
-              }}
-              className="text-center group"
-            >
-              <motion.div
-                whileHover={{ rotate: 360 }}
-                transition={{ duration: 0.6 }}
-                className={`w-14 h-14 bg-slate-50 dark:bg-slate-800 rounded-xl flex items-center justify-center mx-auto mb-4 border border-slate-100 dark:border-slate-700 text-blue-600 dark:text-blue-400`}
-              >
-                <stat.icon className="w-7 h-7" />
-              </motion.div>
-              <motion.div
-                initial={{ scale: 0 }}
-                animate={{ scale: 1 }}
-                transition={{ delay: 1.5 + index * 0.1, type: "spring", stiffness: 200 }}
-                className="text-3xl font-bold text-slate-900 dark:text-white mb-2"
-              >
-                {stat.number}
-              </motion.div>
-              <div className="text-sm text-slate-600 dark:text-slate-400">{stat.label}</div>
-            </motion.div>
-          ))}
+        {/* Clean Stats Row */}
+        <motion.div variants={itemVariants} className="pt-10 border-t border-slate-200 dark:border-slate-800">
+          <p className="text-center text-sm font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-8">Trusted by parents and schools</p>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-4xl mx-auto">
+            {stats.map((stat, idx) => (
+              <div key={idx} className="text-center">
+                <div className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-2">
+                  {stat.number}
+                </div>
+                <div className="text-sm font-medium text-slate-500 dark:text-slate-400 flex items-center justify-center gap-1.5">
+                  <stat.icon className="w-4 h-4" />
+                  <span>{stat.label}</span>
+                </div>
+              </div>
+            ))}
+          </div>
         </motion.div>
+
       </motion.div>
     </section>
   );
@@ -301,215 +211,146 @@ export function HeroSection() {
 
 export function FeaturesSection() {
   return (
-    <section className="py-20 px-6">
-      <motion.div
-        initial={{ opacity: 0, y: 50 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.8 }}
-        className="max-w-7xl mx-auto"
-      >
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="text-center mb-16"
-        >
-          <h2 className="text-4xl lg:text-5xl font-bold text-slate-900 dark:text-white mb-6">
-            Why Choose Coasted Code?
+    <section className="py-24 px-6 relative z-10">
+      <div className="max-w-7xl mx-auto">
+        <div className="text-center max-w-3xl mx-auto mb-16">
+          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-slate-900 dark:text-white tracking-tight mb-6">
+            The Coasted Code Advantage
           </h2>
-          <p className="text-xl text-slate-600 dark:text-slate-400 max-w-3xl mx-auto">
-            Our innovative approach combines the best of online and in-person learning with cutting-edge technology.
+          <p className="text-lg text-slate-600 dark:text-slate-400 leading-relaxed font-medium">
+            We don't just teach code; we build problem solvers. Our curriculum is designed to foster creativity, resilience, and technical brilliance.
           </p>
-        </motion.div>
+        </div>
 
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8, delay: 0.4 }}
-          className="grid md:grid-cols-2 lg:grid-cols-3 gap-8"
-        >
-          {features.map((feature, index) => (
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {features.map((feature, idx) => (
             <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 50, scale: 0.9 }}
-              whileInView={{ opacity: 1, y: 0, scale: 1 }}
-              viewport={{ once: true }}
+              key={idx}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-50px" }}
               transition={{ duration: 0.6, delay: feature.delay }}
-              whileHover={{
-                y: -10,
-                scale: 1.02,
-                transition: { duration: 0.3 }
-              }}
-              className="group bg-white/80 dark:bg-slate-800/80 backdrop-blur-xl rounded-3xl p-8 border border-white/20 shadow-xl hover:shadow-2xl transition-all duration-500"
+              className="bg-white dark:bg-slate-900 rounded-[2rem] p-8 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-xl transition-all duration-300"
             >
-              <motion.div
-                whileHover={{ rotate: 360, scale: 1.1 }}
-                transition={{ duration: 0.6 }}
-                className={`w-16 h-16 bg-gradient-to-br ${feature.color} rounded-2xl flex items-center justify-center mb-6 shadow-lg group-hover:shadow-xl`}
-              >
-                <feature.icon className="w-8 h-8 text-white" />
-              </motion.div>
-              <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-4">{feature.title}</h3>
-              <p className="text-slate-600 dark:text-slate-400 leading-relaxed">{feature.description}</p>
+              <div className="w-12 h-12 bg-blue-50 dark:bg-slate-800 rounded-xl flex items-center justify-center mb-6 text-blue-600 dark:text-blue-400 border border-blue-100 dark:border-slate-700">
+                <feature.icon className="w-6 h-6" />
+              </div>
+              <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-3 tracking-tight">{feature.title}</h3>
+              <p className="text-slate-600 dark:text-slate-400 leading-relaxed">
+                {feature.description}
+              </p>
             </motion.div>
           ))}
-        </motion.div>
-      </motion.div>
+        </div>
+      </div>
     </section>
   );
 }
 
 export function TestimonialsSection() {
   return (
-    <section className="py-20 px-6">
-      <motion.div
-        initial={{ opacity: 0, y: 50 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.8 }}
-        className="max-w-7xl mx-auto"
-      >
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="text-center mb-16"
-        >
-          <h2 className="text-4xl lg:text-5xl font-bold text-slate-900 dark:text-white mb-6">
-            Success Stories
-          </h2>
-          <p className="text-xl text-slate-600 dark:text-slate-400">
-            Real feedback from our community of students and parents.
-          </p>
-        </motion.div>
+    <section className="py-24 px-6 relative overflow-hidden z-10">
+      {/* Decorative blobs */}
+      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-slate-50 dark:bg-slate-900 rounded-full blur-3xl opacity-50 pointer-events-none -mr-40 -mt-20"></div>
 
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8, delay: 0.4 }}
-          className="grid md:grid-cols-3 gap-8"
-        >
-          {testimonials.map((testimonial, index) => (
+      <div className="max-w-7xl mx-auto relative z-10">
+        <div className="text-center max-w-3xl mx-auto mb-16">
+          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-slate-900 dark:text-white tracking-tight mb-6">
+            Hear From Our Community
+          </h2>
+          <p className="text-lg text-slate-600 dark:text-slate-400 leading-relaxed font-medium">
+            The impact of our programs speaks through the success and joy of our students and their families.
+          </p>
+        </div>
+
+        <div className="grid md:grid-cols-3 gap-8">
+          {testimonials.map((testimonial, idx) => (
             <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 50, scale: 0.9 }}
-              whileInView={{ opacity: 1, y: 0, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: index * 0.1 }}
-              whileHover={{
-                y: -5,
-                scale: 1.02,
-                transition: { duration: 0.3 }
-              }}
-              className="bg-white/80 dark:bg-slate-800/80 backdrop-blur-xl rounded-3xl p-8 border border-white/20 shadow-xl hover:shadow-2xl transition-all duration-300"
+              key={idx}
+              initial={{ opacity: 0, scale: 0.95, y: 20 }}
+              whileInView={{ opacity: 1, scale: 1, y: 0 }}
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{ duration: 0.6, delay: idx * 0.1 }}
+              className="bg-white dark:bg-slate-900 rounded-[2rem] p-8 border border-slate-200 dark:border-slate-800 shadow-lg shadow-slate-200/20 dark:shadow-none flex flex-col h-full relative"
             >
-              <div className="text-center mb-6">
-                <div className="flex justify-center mb-4">
-                  <div className="w-16 h-16 bg-blue-100 dark:bg-blue-900/30 rounded-full flex items-center justify-center text-blue-600 dark:text-blue-400">
-                    <testimonial.avatar className="w-8 h-8" />
-                  </div>
+              {/* Quote mark decoration */}
+              <div className="absolute top-6 right-8 text-6xl text-slate-100 dark:text-slate-800 font-serif leading-none opacity-50 select-none">"</div>
+
+              <div className="flex gap-1 mb-6 relative z-10">
+                {[...Array(5)].map((_, i) => (
+                  <Star key={i} className="w-5 h-5 text-blue-400 fill-blue-400" />
+                ))}
+              </div>
+
+              <blockquote className="text-slate-700 dark:text-slate-300 text-lg leading-relaxed mb-8 flex-grow relative z-10">
+                "{testimonial.content}"
+              </blockquote>
+
+              <div className="flex items-center gap-4 mt-auto border-t border-slate-100 dark:border-slate-800 pt-6">
+                <div className="w-12 h-12 bg-blue-50 dark:bg-slate-800 rounded-full flex items-center justify-center text-blue-600 dark:text-blue-400 border border-blue-100 dark:border-slate-700">
+                  <testimonial.avatar className="w-6 h-6" />
                 </div>
-                <div className="flex justify-center mb-4">
-                  {Array.from({ length: Math.max(0, Math.min(5, Math.round(Number(testimonial.rating) || 0))) }).map((_, i) => (
-                    <Star key={i} className="w-5 h-5 text-yellow-500 fill-current" />
-                  ))}
-                </div>
-                <blockquote className="text-slate-700 dark:text-slate-300 mb-6 italic leading-relaxed">
-                  "{testimonial.content}"
-                </blockquote>
-                <div className="mb-6">
-                  <div className="font-bold text-slate-900 dark:text-white">
+                <div>
+                  <div className="font-bold text-slate-900 dark:text-white leading-tight">
                     {testimonial.name}
                   </div>
-                  <div className="text-slate-600 dark:text-slate-400 text-sm">
+                  <div className="text-slate-500 dark:text-slate-400 text-sm font-medium mt-1">
                     {testimonial.role}
                   </div>
                 </div>
               </div>
-
             </motion.div>
           ))}
-        </motion.div>
-      </motion.div>
+        </div>
+      </div>
     </section>
   );
 }
 
 export function CTASection() {
   return (
-    <section className="py-20 px-6">
-      <motion.div
-        initial={{ opacity: 0, y: 50 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.8 }}
-        className="max-w-4xl mx-auto text-center"
-      >
+    <section className="py-24 px-6 relative z-10">
+      <div className="max-w-6xl mx-auto">
         <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
-          whileInView={{ opacity: 1, scale: 1 }}
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-          whileHover={{ scale: 1.02 }}
-          className="bg-gradient-to-br from-blue-500 via-cyan-500 to-indigo-500 rounded-3xl p-12 text-white shadow-2xl"
+          transition={{ duration: 0.8 }}
+          className="relative bg-slate-900 dark:bg-slate-900 rounded-[2.5rem] p-12 lg:p-20 overflow-hidden shadow-2xl"
         >
-          <motion.h2
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.4 }}
-            className="text-4xl lg:text-5xl font-bold mb-6"
-          >
-            Ready to Start Learning?
-          </motion.h2>
-          <motion.p
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.6 }}
-            className="text-xl mb-8 opacity-90"
-          >
-            Join thousands of students already learning with Coasted Code
-          </motion.p>
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.8 }}
-            className="flex flex-col sm:flex-row gap-6 justify-center"
-          >
-            <motion.div
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-            >
+          {/* Awesome Background gradient for the CTA */}
+          <div className="absolute inset-0 opacity-40">
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,#3b82f6_0%,transparent_50%)]"></div>
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_bottom_left,#8b5cf6_0%,transparent_50%)]"></div>
+          </div>
+
+          <div className="relative z-10 max-w-3xl mx-auto text-center">
+            <h2 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight mb-6">
+              Ready to Shape the Future?
+            </h2>
+            <p className="text-xl text-slate-300 leading-relaxed max-w-2xl mx-auto mb-10 font-medium">
+              Join the thousands of students already learning to code and build incredible technology with Coasted Code Academy.
+            </p>
+
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <Link
                 href="/courses"
-                className="group bg-white text-blue-600 font-bold py-4 px-8 rounded-2xl transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-1 flex items-center justify-center space-x-3"
+                className="w-full sm:w-auto px-10 py-4 rounded-xl bg-white text-slate-900 font-bold text-lg shadow-xl hover:shadow-2xl hover:scale-105 transition-all duration-300 group flex items-center justify-center gap-2"
               >
-                <span>Enroll Now</span>
+                <span>Enroll Your Child</span>
                 <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
               </Link>
-            </motion.div>
-            <motion.div
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-            >
               <Link
                 href="/contact"
-                className="group bg-white/20 backdrop-blur-xl border border-white/30 text-white font-bold py-4 px-8 rounded-2xl transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-1 flex items-center justify-center space-x-3"
+                className="w-full sm:w-auto px-10 py-4 rounded-xl bg-slate-800/50 hover:bg-slate-700/50 border border-slate-700 text-white font-bold text-lg backdrop-blur-sm shadow-xl hover:-translate-y-1 transition-all duration-300 flex items-center justify-center gap-2"
               >
-                <span>Contact Us</span>
                 <MessageCircle className="w-5 h-5" />
+                <span>Contact Admissions</span>
               </Link>
-            </motion.div>
-          </motion.div>
+            </div>
+          </div>
         </motion.div>
-      </motion.div>
+      </div>
     </section>
   );
 }

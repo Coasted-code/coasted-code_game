@@ -2,8 +2,8 @@
 
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import Section from '@/components/Section'
-import { Phone, Mail, MessageCircle } from 'lucide-react'
+import { Phone, Mail, MessageCircle, MapPin, Clock, ArrowRight, CheckCircle, AlertCircle, Building, Users } from 'lucide-react'
+import Link from 'next/link'
 
 const PHONE = process.env.NEXT_PUBLIC_PHONE || '+233 54 384 5970'
 const PHONE_TEL = (process.env.NEXT_PUBLIC_PHONE || '+233543845970').replace(/\s+/g, '')
@@ -11,134 +11,174 @@ const EMAIL = process.env.NEXT_PUBLIC_EMAIL || 'info@coastedcode.com'
 
 export default function ContactPage() {
   return (
-    <main>
+    <main className="bg-slate-50 dark:bg-slate-950 min-h-screen pb-20">
       {/* HERO */}
-      <Section id="contact" className="relative overflow-hidden pb-6">
-        <div className="grid items-center gap-10 lg:grid-cols-2">
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55 }}
-          >
-            <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
-              Let’s build brilliant young makers together
-            </h1>
-            <p className="mt-3 text-lg text-slate-600 dark:text-slate-300">
-              Reach out for school partnerships, parent questions, or general support. We’ll reply within 24 hours.
-            </p>
+      <div className="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 pt-20 pb-16">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="grid items-center gap-12 lg:grid-cols-2">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5 }}
+            >
+              <h1 className="text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-6 leading-tight">
+                Let’s build brilliant <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-blue-600">young makers</span> together
+              </h1>
+              <p className="text-lg text-slate-600 dark:text-slate-400 mb-10 leading-relaxed">
+                Reach out for school partnerships, parent questions, or general support. Our team aims to reply within 24 hours.
+              </p>
 
-            {/* Action tiles */}
-            <div className="mt-6 grid gap-3 sm:grid-cols-3">
-              <ContactTile
-                title="Call"
-                desc={PHONE}
-                href={`tel:${PHONE_TEL}`}
-                emoji={<Phone className="w-6 h-6 text-blue-600" />}
-              />
-              <ContactTile
-                title="Email"
-                desc={EMAIL}
-                href={`mailto:${EMAIL}`}
-                emoji={<Mail className="w-6 h-6 text-blue-600" />}
-              />
-              <ContactTile
-                title="WhatsApp"
-                desc="+233 WhatsApp"
-                href={`https://wa.me/${PHONE_TEL.replace('+', '')}`}
-                emoji={<MessageCircle className="w-6 h-6 text-blue-600" />}
-                target="_blank"
-              />
-            </div>
-          </motion.div>
-
-          {/* Map card */}
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.08 }}
-          >
-            <div className="overflow-hidden rounded-3xl border bg-white shadow-2xl dark:border-slate-800 dark:bg-slate-900">
-              <div className="flex items-center justify-between p-5">
-                <div>
-                  <div className="text-sm font-semibold">Cape Coast, Ghana</div>
-                  <div className="text-xs text-slate-500 dark:text-slate-400">Hybrid: online + in‑person labs</div>
-                </div>
-                <span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700 dark:bg-blue-900/30 dark:text-blue-300">
-                  Open for partners
-                </span>
+              {/* Action tiles */}
+              <div className="grid gap-4 sm:grid-cols-3">
+                <ContactTile
+                  title="Call Us"
+                  desc={PHONE}
+                  href={`tel:${PHONE_TEL}`}
+                  icon={Phone}
+                />
+                <ContactTile
+                  title="Email Us"
+                  desc={EMAIL}
+                  href={`mailto:${EMAIL}`}
+                  icon={Mail}
+                />
+                <ContactTile
+                  title="WhatsApp"
+                  desc="Chat with us"
+                  href={`https://wa.me/${PHONE_TEL.replace('+', '')}`}
+                  icon={MessageCircle}
+                  target="_blank"
+                />
               </div>
-              <iframe
-                title="Coasted Code – Cape Coast Map"
-                className="h-64 w-full border-t dark:border-slate-800"
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                src="https://www.google.com/maps?q=Cape%20Coast%2C%20Ghana&output=embed"
-              />
-            </div>
-          </motion.div>
+            </motion.div>
+
+            {/* Map card */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.5, delay: 0.1 }}
+              className="relative"
+            >
+              <div className="absolute inset-0 bg-blue-500/10 dark:bg-blue-500/5 rounded-[2.5rem] transform translate-x-4 translate-y-4 -z-10"></div>
+              <div className="overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-xl dark:border-slate-800 dark:bg-slate-900">
+                <div className="flex items-center justify-between p-6 border-b border-slate-100 dark:border-slate-800">
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-full bg-blue-50 dark:bg-blue-900/30 flex items-center justify-center">
+                      <MapPin className="w-5 h-5 text-blue-600 dark:text-blue-400" />
+                    </div>
+                    <div>
+                      <div className="font-bold text-slate-900 dark:text-white">Cape Coast, Ghana</div>
+                      <div className="text-xs text-slate-500 dark:text-slate-400">Hybrid: online + in-person</div>
+                    </div>
+                  </div>
+                  <span className="rounded-full bg-green-50 border border-green-200 px-3 py-1 text-xs font-bold text-green-700 dark:bg-green-900/30 dark:border-green-800 dark:text-green-400">
+                    Active HQ
+                  </span>
+                </div>
+                <iframe
+                  title="Coasted Code – Cape Coast Map"
+                  className="h-72 w-full grayscale-[20%] contrast-125 dark:invert-[90%] dark:hue-rotate-180 dark:contrast-100"
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  src="https://www.google.com/maps?q=Cape%20Coast%2C%20Ghana&output=embed"
+                />
+              </div>
+            </motion.div>
+          </div>
         </div>
-      </Section>
+      </div>
 
       {/* FORM + INFO */}
-      <Section className="pt-0">
-        <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr]">
+      <div className="max-w-7xl mx-auto px-6 py-20">
+        <div className="grid gap-12 lg:grid-cols-[1.2fr_0.8fr]">
           <motion.div
-            initial={{ opacity: 0, y: 14 }}
+            initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
+            viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="rounded-3xl border bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900"
+            className="rounded-[2rem] border border-slate-200 bg-white p-8 md:p-10 shadow-lg dark:border-slate-800 dark:bg-slate-900"
           >
-            <h2 className="text-lg font-semibold">Send us a message</h2>
-            <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
-              Parents, schools, or partners—tell us what you’re looking for. We’ll get back fast.
-            </p>
+            <div className="mb-8">
+              <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-2">Send us a message</h2>
+              <p className="text-slate-600 dark:text-slate-400">
+                Parents, schools, or partners—tell us what you’re looking for. We read every single message.
+              </p>
+            </div>
             <ContactForm />
           </motion.div>
 
           {/* Office hours & quick links */}
           <motion.div
-            initial={{ opacity: 0, y: 14 }}
+            initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.55, delay: 0.05 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.1 }}
             className="space-y-6"
           >
-            <Card title="Office hours">
-              <ul className="text-sm text-slate-700 dark:text-slate-300">
-                <li>Mon–Fri: 9:00–17:30 GMT</li>
-                <li>Sat: 10:00–14:00 GMT</li>
-                <li>Sun & holidays: by arrangement</li>
+            <div className="rounded-[2rem] border border-slate-200 bg-white p-8 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+              <div className="flex items-center gap-3 mb-6">
+                <div className="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-900/30 flex items-center justify-center">
+                  <Clock className="w-5 h-5 text-blue-600 dark:text-blue-400" />
+                </div>
+                <h3 className="text-lg font-bold text-slate-900 dark:text-white">Office Hours</h3>
+              </div>
+              <ul className="space-y-3 text-slate-600 dark:text-slate-400 font-medium">
+                <li className="flex justify-between border-b border-slate-100 dark:border-slate-800 pb-2">
+                  <span>Mon–Fri</span>
+                  <span className="text-slate-900 dark:text-white font-bold">9:00–17:30 GMT</span>
+                </li>
+                <li className="flex justify-between border-b border-slate-100 dark:border-slate-800 pb-2">
+                  <span>Saturday</span>
+                  <span className="text-slate-900 dark:text-white font-bold">10:00–14:00 GMT</span>
+                </li>
+                <li className="flex justify-between pt-1">
+                  <span>Sun & Holidays</span>
+                  <span className="text-slate-900 dark:text-white font-bold">By arrangement</span>
+                </li>
               </ul>
-            </Card>
+            </div>
 
-            <Card title="What to expect">
-              <ul className="list-disc pl-5 text-sm text-slate-700 dark:text-slate-300">
-                <li>Friendly support for parents & schools</li>
-                <li>Safeguarding-first approach</li>
-                <li>Clear pricing & timelines</li>
-                <li>Live classes via Google Meet + in-person labs</li>
+            <div className="rounded-[2rem] border border-slate-200 bg-white p-8 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+              <div className="flex items-center gap-3 mb-6">
+                <div className="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-900/30 flex items-center justify-center">
+                  <Users className="w-5 h-5 text-blue-600 dark:text-blue-400" />
+                </div>
+                <h3 className="text-lg font-bold text-slate-900 dark:text-white">What to Expect</h3>
+              </div>
+              <ul className="space-y-3">
+                {[
+                  'Friendly support for parents & schools',
+                  'Safeguarding-first approach',
+                  'Clear pricing & accurate timelines',
+                  'Live classes via Google Meet + in-person'
+                ].map((item, i) => (
+                  <li key={i} className="flex items-start gap-3 text-slate-600 dark:text-slate-400">
+                    <CheckCircle className="w-5 h-5 text-green-500 shrink-0 mt-0.5" />
+                    <span>{item}</span>
+                  </li>
+                ))}
               </ul>
-            </Card>
+            </div>
 
-            <motion.div
-              initial={{ opacity: 0, y: 8 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.45, delay: 0.1 }}
-              className="rounded-3xl border bg-slate-900 p-6 text-white shadow-sm dark:border-slate-800"
-            >
-              <div className="text-lg font-semibold">For Schools</div>
-              <p className="mt-1 text-sm text-blue-50">
-                Need a turnkey STEM club or bootcamp? Estimate cost & staffing with our quick planner.
-              </p>
-              <a href="/schools" className="mt-3 inline-flex rounded-xl bg-white/10 px-4 py-2 text-sm font-semibold backdrop-blur hover:bg-white/20">
-                Open Planner →
-              </a>
-            </motion.div>
+            <div className="rounded-[2rem] border-0 bg-gradient-to-br from-blue-600 to-blue-700 p-8 text-white shadow-xl relative overflow-hidden">
+              <div className="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full blur-2xl -mr-10 -mt-10"></div>
+              <div className="relative z-10">
+                <div className="flex items-center gap-2 mb-3">
+                  <Building className="w-5 h-5 text-blue-200" />
+                  <div className="text-lg font-bold">For Schools</div>
+                </div>
+                <p className="text-blue-100 mb-6 leading-relaxed">
+                  Need a turnkey STEM club or bootcamp? Estimate your program cost & staffing with our quick interactive planner.
+                </p>
+                <Link href="/schools" className="inline-flex items-center gap-2 rounded-xl bg-white text-blue-700 px-5 py-3 font-bold hover:bg-slate-50 transition-colors hover:shadow-md">
+                  <span>Open Planner</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+              </div>
+            </div>
           </motion.div>
         </div>
-      </Section>
+      </div>
     </main>
   )
 }
@@ -146,33 +186,23 @@ export default function ContactPage() {
 /* ----------------- Components ----------------- */
 
 function ContactTile({
-  title, desc, href, emoji, target
-}: { title: string; desc: string; href: string; emoji: React.ReactNode; target?: string }) {
+  title, desc, href, icon: Icon, target
+}: { title: string; desc: string; href: string; icon: any; target?: string }) {
   return (
-    <motion.a
-      initial={{ y: 8, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.45 }}
+    <a
       href={href}
       target={target}
       rel={target === '_blank' ? 'noopener noreferrer' : undefined}
-      className="group rounded-2xl border p-4 transition hover:-translate-y-0.5 hover:shadow-sm dark:border-slate-800 hover:border-blue-200 dark:hover:border-blue-900"
+      className="group block rounded-2xl border border-slate-200 p-5 bg-slate-50 transition-all hover:-translate-y-1 hover:shadow-md dark:border-slate-800 dark:bg-slate-800/50 hover:border-blue-300 dark:hover:border-blue-800"
     >
-      <div className="rounded-lg bg-blue-50 w-12 h-12 flex items-center justify-center dark:bg-slate-800">{emoji}</div>
-      <div className="mt-4 font-semibold">{title}</div>
-      <div className="text-sm text-slate-600 group-hover:text-slate-800 dark:text-slate-300 dark:group-hover:text-slate-200">
+      <div className="rounded-xl bg-white w-12 h-12 flex items-center justify-center dark:bg-slate-800 shadow-sm border border-slate-100 dark:border-slate-700 mb-4 group-hover:scale-110 transition-transform">
+        <Icon className="w-5 h-5 text-blue-600 dark:text-blue-400" />
+      </div>
+      <div className="font-bold text-slate-900 dark:text-white">{title}</div>
+      <div className="text-sm text-slate-500 mt-1 truncate">
         {desc}
       </div>
-    </motion.a>
-  )
-}
-
-function Card({ title, children }: { title: string; children: React.ReactNode }) {
-  return (
-    <div className="rounded-3xl border bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-      <div className="text-sm font-semibold">{title}</div>
-      <div className="mt-2">{children}</div>
-    </div>
+    </a>
   )
 }
 
@@ -191,7 +221,7 @@ function ContactForm() {
     setStatus('loading')
     try {
       const fd = new FormData()
-      fd.append('kind', 'contact') // tag for your /api/partner inbox
+      fd.append('kind', 'contact')
       fd.append('name', form.name)
       fd.append('email', form.email)
       fd.append('phone', form.phone)
@@ -206,16 +236,16 @@ function ContactForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="mt-4 grid gap-3">
-      <div className="grid gap-3 md:grid-cols-2">
+    <form onSubmit={onSubmit} className="grid gap-5">
+      <div className="grid gap-5 md:grid-cols-2">
         <Input
-          label="Your name"
+          label="Your Name"
           value={form.name}
           onChange={v => setForm(s => ({ ...s, name: v }))}
           required
         />
         <Input
-          label="Email"
+          label="Email Address"
           type="email"
           value={form.email}
           onChange={v => setForm(s => ({ ...s, email: v }))}
@@ -223,18 +253,18 @@ function ContactForm() {
         />
       </div>
 
-      <div className="grid gap-3 md:grid-cols-2">
+      <div className="grid gap-5 md:grid-cols-2">
         <Input
-          label="Phone (optional)"
+          label="Phone Number"
           value={form.phone}
           onChange={v => setForm(s => ({ ...s, phone: v }))}
-          placeholder={PHONE}
+          placeholder="+233..."
         />
         <Input
-          label="Subject (optional)"
+          label="Subject"
           value={form.subject}
           onChange={v => setForm(s => ({ ...s, subject: v }))}
-          placeholder="Partnership, Parent enquiry, Support..."
+          placeholder="I'm interested in..."
         />
       </div>
 
@@ -246,32 +276,37 @@ function ContactForm() {
         required
       />
 
-      <div className="mt-2 flex flex-wrap items-center gap-3">
+      <div className="mt-4 flex flex-col sm:flex-row items-center gap-4">
         <button
           disabled={!canSubmit || status === 'loading'}
-          className="inline-flex items-center rounded-xl bg-blue-600 px-5 py-3 text-white font-semibold shadow hover:bg-blue-700 disabled:opacity-60"
+          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-8 py-4 text-white font-bold shadow-md hover:bg-blue-700 hover:shadow-lg hover:-translate-y-0.5 transition-all disabled:opacity-60 disabled:hover:translate-y-0"
         >
-          {status === 'loading' ? 'Sending…' : 'Send message'}
+          <span>{status === 'loading' ? 'Sending Message…' : 'Send Message'}</span>
+          {!status && <ArrowRight className="w-5 h-5" />}
         </button>
 
-        {status === 'ok' && (
-          <motion.span
-            initial={{ opacity: 0, x: 6 }}
-            animate={{ opacity: 1, x: 0 }}
-            className="text-sm font-medium text-emerald-600"
-          >
-            Thank you! We’ll reply within 24 hours.
-          </motion.span>
-        )}
-        {status === 'error' && (
-          <motion.span
-            initial={{ opacity: 0, x: 6 }}
-            animate={{ opacity: 1, x: 0 }}
-            className="text-sm font-medium text-red-600"
-          >
-            Something went wrong—please try again.
-          </motion.span>
-        )}
+        <div className="flex-1">
+          {status === 'ok' && (
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              className="px-4 py-3 bg-green-50 border border-green-200 text-green-700 rounded-xl text-sm font-medium flex items-center gap-2 dark:bg-green-900/30 dark:border-green-800 dark:text-green-400"
+            >
+              <CheckCircle className="w-4 h-4" />
+              Thank you! We’ll reply within 24 hours.
+            </motion.div>
+          )}
+          {status === 'error' && (
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              className="px-4 py-3 bg-red-50 border border-red-200 text-red-700 rounded-xl text-sm font-medium flex items-center gap-2 dark:bg-red-900/30 dark:border-red-800 dark:text-red-400"
+            >
+              <AlertCircle className="w-4 h-4" />
+              Something went wrong. Please try again.
+            </motion.div>
+          )}
+        </div>
       </div>
     </form>
   )
@@ -288,15 +323,15 @@ function Input({
   placeholder?: string
 }) {
   return (
-    <label className="group grid gap-1">
-      <span className="text-xs font-medium text-slate-500">{label}{required && <span className="text-red-500"> *</span>}</span>
+    <label className="grid gap-1.5 focus-within:text-blue-600 dark:focus-within:text-blue-400 transition-colors">
+      <span className="text-xs font-bold uppercase tracking-wider text-slate-500 ml-1">{label}{required && <span className="text-red-500">*</span>}</span>
       <input
         value={value}
         onChange={e => onChange(e.target.value)}
         type={type}
         placeholder={placeholder}
         required={required}
-        className="rounded-xl border px-4 py-3 outline-none transition focus:ring-2 focus:ring-blue-600 bg-white text-slate-900 border-slate-300 dark:bg-slate-800 dark:text-white dark:border-slate-600 placeholder-slate-500 dark:placeholder-slate-400"
+        className="w-full rounded-xl border border-slate-200 px-4 py-3 bg-slate-50 text-slate-900 outline-none transition-all focus:bg-white focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:bg-slate-800/50 dark:text-white dark:border-slate-700 dark:focus:bg-slate-800 placeholder-slate-400"
       />
     </label>
   )
@@ -312,14 +347,14 @@ function Textarea({
   required?: boolean
 }) {
   return (
-    <label className="group grid gap-1">
-      <span className="text-xs font-medium text-slate-500">{label}{required && <span className="text-red-500"> *</span>}</span>
+    <label className="grid gap-1.5 focus-within:text-blue-600 dark:focus-within:text-blue-400 transition-colors">
+      <span className="text-xs font-bold uppercase tracking-wider text-slate-500 ml-1">{label}{required && <span className="text-red-500">*</span>}</span>
       <textarea
         value={value}
         onChange={e => onChange(e.target.value)}
         rows={rows}
         required={required}
-        className="rounded-2xl border px-4 py-3 outline-none transition focus:ring-2 focus:ring-blue-600 bg-white text-slate-900 border-slate-300 dark:bg-slate-800 dark:text-white dark:border-slate-600 placeholder-slate-500 dark:placeholder-slate-400"
+        className="w-full rounded-xl border border-slate-200 px-4 py-3 bg-slate-50 text-slate-900 outline-none transition-all focus:bg-white focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:bg-slate-800/50 dark:text-white dark:border-slate-700 dark:focus:bg-slate-800 placeholder-slate-400 resize-y min-h-[120px]"
       />
     </label>
   )

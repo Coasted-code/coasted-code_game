@@ -105,7 +105,7 @@ export default function WeeklyChallenges() {
   const getDifficultyColor = (difficulty: string) => {
     switch (difficulty) {
       case 'easy':
-        return 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-100'
+        return 'bg-blue-100 text-blue-800 dark:bg-blue-900/40 dark:text-blue-100'
       case 'medium':
         return 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900/40 dark:text-yellow-100'
       case 'hard':
@@ -122,7 +122,7 @@ export default function WeeklyChallenges() {
       case 2:
         return <Award className="h-6 w-6 text-gray-400" />
       case 3:
-        return <Award className="h-6 w-6 text-amber-600" />
+        return <Award className="h-6 w-6 text-blue-600" />
       default:
         return <div className="w-6 h-6 rounded-full bg-slate-200 dark:bg-slate-700 flex items-center justify-center text-xs font-bold">
           {rank}
@@ -138,7 +138,7 @@ export default function WeeklyChallenges() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
-          className="inline-flex items-center gap-3 rounded-full bg-gradient-to-r from-yellow-500/10 to-orange-500/10 px-6 py-3 text-sm font-medium text-yellow-700 dark:text-yellow-300 backdrop-blur-sm border border-yellow-200 dark:border-yellow-800 mb-6"
+          className="inline-flex items-center gap-3 rounded-full bg-gradient-to-r from-yellow-500/10 to-blue-500/10 px-6 py-3 text-sm font-medium text-yellow-700 dark:text-yellow-300 backdrop-blur-sm border border-yellow-200 dark:border-yellow-800 mb-6"
         >
           <Trophy className="h-4 w-4" />
           <span>Weekly Challenges</span>
@@ -172,7 +172,7 @@ export default function WeeklyChallenges() {
               >
                 <div className="flex items-start justify-between mb-4">
                   <div className="flex items-center gap-3">
-                    <div className="p-2 rounded-lg bg-gradient-to-r from-primary to-purple-600 text-white">
+                    <div className="p-2 rounded-lg bg-gradient-to-r from-primary to-blue-600 text-white">
                       {getChallengeIcon(challenge.type)}
                     </div>
                     <div>
@@ -194,7 +194,7 @@ export default function WeeklyChallenges() {
                       setSelectedChallenge(challenge)
                       setShowSubmissionForm(true)
                     }}
-                    className="flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-primary to-purple-600 text-white text-sm font-semibold hover:shadow-lg transition-all duration-300"
+                    className="flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-primary to-blue-600 text-white text-sm font-semibold hover:shadow-lg transition-all duration-300"
                   >
                     <Upload className="h-4 w-4" />
                     Submit
@@ -243,11 +243,11 @@ export default function WeeklyChallenges() {
                   transition={{ duration: 0.6, delay: index * 0.1 }}
                   className={`flex items-center gap-4 p-4 rounded-xl transition-all duration-300 ${
                     index === 0 
-                      ? 'bg-gradient-to-r from-yellow-500/10 to-orange-500/10 border border-yellow-200 dark:border-yellow-800' 
+                      ? 'bg-gradient-to-r from-yellow-500/10 to-blue-500/10 border border-yellow-200 dark:border-yellow-800' 
                       : index === 1 
                       ? 'bg-gradient-to-r from-gray-500/10 to-slate-500/10 border border-gray-200 dark:border-gray-800'
                       : index === 2
-                      ? 'bg-gradient-to-r from-amber-500/10 to-yellow-500/10 border border-amber-200 dark:border-amber-800'
+                      ? 'bg-gradient-to-r from-blue-500/10 to-yellow-500/10 border border-blue-200 dark:border-blue-800'
                       : 'bg-gradient-to-r from-slate-50 to-white dark:from-slate-700 dark:to-slate-800 border border-slate-200 dark:border-slate-700'
                   }`}
                 >
@@ -262,7 +262,7 @@ export default function WeeklyChallenges() {
                   </div>
                   
                   <div className="ml-auto text-right">
-                    <div className="text-2xl font-bold bg-gradient-to-r from-primary to-purple-600 bg-clip-text text-transparent">
+                    <div className="text-2xl font-bold bg-gradient-to-r from-primary to-blue-600 bg-clip-text text-transparent">
                       {submission.points}
                     </div>
                     <div className="text-sm text-muted-foreground">points</div>
@@ -276,7 +276,7 @@ export default function WeeklyChallenges() {
                 <motion.button
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-primary to-purple-600 text-white font-semibold hover:shadow-lg transition-all duration-300"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-primary to-blue-600 text-white font-semibold hover:shadow-lg transition-all duration-300"
                 >
                   View Full Leaderboard
                   <ChevronRight className="h-4 w-4" />
@@ -305,7 +305,7 @@ export default function WeeklyChallenges() {
               onClick={(e) => e.stopPropagation()}
             >
               <div className="flex items-center gap-3 mb-6">
-                <div className="p-2 rounded-lg bg-gradient-to-r from-primary to-purple-600 text-white">
+                <div className="p-2 rounded-lg bg-gradient-to-r from-primary to-blue-600 text-white">
                   {getChallengeIcon(selectedChallenge.type)}
                 </div>
                 <div>
@@ -352,7 +352,7 @@ export default function WeeklyChallenges() {
                   </button>
                   <button
                     type="submit"
-                    className="flex-1 bg-gradient-to-r from-primary to-purple-600 text-white px-4 py-3 rounded-xl font-semibold hover:shadow-lg transition-all duration-300"
+                    className="flex-1 bg-gradient-to-r from-primary to-blue-600 text-white px-4 py-3 rounded-xl font-semibold hover:shadow-lg transition-all duration-300"
                   >
                     Submit Challenge
                   </button>

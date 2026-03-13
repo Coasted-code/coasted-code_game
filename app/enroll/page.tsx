@@ -7,7 +7,8 @@ import {
   Users,
   Award,
   CheckCircle,
-  Shield
+  Shield,
+  ArrowLeft
 } from 'lucide-react';
 import Link from 'next/link';
 import MultiStepEnrollmentForm from '@/components/MultiStepEnrollmentForm';
@@ -16,168 +17,119 @@ import { COURSES } from '@/app/(data)/courses';
 function EnrollContent() {
   const sp = useSearchParams();
   const defaultAge = sp.get('age') ?? '10-13';
-  const [showAllTopics, setShowAllTopics] = useState(false);
   const selectedCourse = useMemo(() => COURSES.find(c => c.id === defaultAge), [defaultAge]);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-slate-50 to-cyan-50 dark:from-slate-900 dark:via-slate-800 dark:to-slate-900">
+    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 pb-20 relative overflow-hidden">
+      {/* Decorative background elements */}
+      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-blue-100 dark:bg-blue-900/20 rounded-full blur-3xl opacity-50 pointer-events-none -z-10 -translate-y-1/2 translate-x-1/3"></div>
+      <div className="absolute top-[40%] left-0 w-[400px] h-[400px] bg-blue-100 dark:bg-blue-900/10 rounded-full blur-3xl opacity-50 pointer-events-none -z-10 -translate-x-1/2"></div>
+
       {/* Header */}
-      <div className="bg-white/80 dark:bg-slate-800/80 backdrop-blur-xl border-b border-white/20 dark:border-slate-700/20">
-        <div className="container mx-auto px-4 sm:px-6 py-4 sm:py-8">
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div className="bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl border-b border-slate-200 dark:border-slate-800 sticky top-0 z-40">
+        <div className="max-w-7xl mx-auto px-6 py-4">
+          <div className="flex items-center justify-between gap-4">
             <Link
               href="/courses"
-              className="flex items-center gap-2 text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors text-sm sm:text-base"
+              className="flex items-center gap-2 text-slate-500 hover:text-blue-600 dark:text-slate-400 dark:hover:text-blue-400 transition-colors font-medium border border-transparent hover:border-blue-100 dark:hover:border-blue-900/50 bg-transparent hover:bg-blue-50 dark:hover:bg-blue-900/20 px-3 py-1.5 rounded-lg"
             >
-              <svg className="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-              </svg>
-              <span className="hidden sm:inline">Back to Courses</span>
-              <span className="sm:hidden">Back</span>
+              <ArrowLeft className="w-4 h-4" />
+              <span className="hidden sm:inline">Back</span>
             </Link>
             <div className="text-center flex-1">
-              <h1 className="text-xl sm:text-2xl lg:text-3xl font-bold text-slate-900 dark:text-white">Complete Enrollment</h1>
-              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1">Secure payment via Mobile Money, Bank Transfer, or Card</p>
+              <h1 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">Complete Enrollment</h1>
             </div>
-            <div className="w-16 sm:w-24"></div> {/* Spacer for centering */}
+            <div className="w-[72px]"></div> {/* Spacer for perfect centering */}
           </div>
         </div>
       </div>
 
       {/* Main Content */}
-      <div className="container mx-auto px-4 sm:px-6 py-6 sm:py-12">
-        <div className="max-w-4xl mx-auto">
+      <div className="max-w-7xl mx-auto px-6 py-12">
+        <div className="grid lg:grid-cols-[1.3fr_0.9fr] gap-10 xl:gap-16 items-start">
+
+          {/* Multi-Step Form */}
           <div className="w-full">
-            {/* Multi-Step Form */}
             <MultiStepEnrollmentForm />
           </div>
 
+          {/* Contextual Info Sidebar (What You'll Learn & Included) */}
+          <div className="space-y-6 lg:sticky lg:top-28">
 
+            {/* What's Included */}
+            <div className="bg-white dark:bg-slate-900 rounded-[2rem] p-8 border border-slate-200 dark:border-slate-800 shadow-sm">
+              <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-6 flex items-center gap-3">
+                <div className="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-900/30 flex items-center justify-center">
+                  <Gift className="w-5 h-5 text-blue-600 dark:text-blue-400" />
+                </div>
+                What's Included
+              </h3>
 
-          {/* What You'll Learn */}
-          {selectedCourse && (
-            <div className="mt-6 sm:mt-8 bg-white/80 dark:bg-slate-800/80 backdrop-blur-xl rounded-xl sm:rounded-2xl p-4 sm:p-8 border border-white/20 dark:border-slate-700/20">
-              <div className="flex items-center justify-between mb-4 sm:mb-6">
-                <h3 className="text-lg sm:text-xl font-semibold text-slate-900 dark:text-white">
-                  What You'll Learn ({selectedCourse.title})
-                </h3>
-                <Link
-                  href={`/courses?age=${encodeURIComponent(selectedCourse.id)}`}
-                  className="text-sm text-blue-600 dark:text-blue-400 hover:underline"
-                >
-                  Explore courses
-                </Link>
+              <div className="space-y-5">
+                <div className="flex items-start gap-4">
+                  <div className="w-10 h-10 bg-green-50 dark:bg-green-900/30 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5 border border-green-100 dark:border-green-800">
+                    <CheckCircle className="w-5 h-5 text-green-600 dark:text-green-400" />
+                  </div>
+                  <div>
+                    <h4 className="font-bold text-slate-900 dark:text-white mb-1">Robotics Starter Kit</h4>
+                    <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Delivered within 5-7 business days directly to your home.</p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-4">
+                  <div className="w-10 h-10 bg-blue-50 dark:bg-blue-900/30 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5 border border-blue-100 dark:border-blue-800">
+                    <Users className="w-5 h-5 text-blue-600 dark:text-blue-400" />
+                  </div>
+                  <div>
+                    <h4 className="font-bold text-slate-900 dark:text-white mb-1">Weekly Live Classes</h4>
+                    <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Interactive online sessions guided by expert instructors.</p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-4">
+                  <div className="w-10 h-10 bg-blue-50 dark:bg-blue-900/30 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5 border border-blue-100 dark:border-blue-800">
+                    <Award className="w-5 h-5 text-blue-600 dark:text-blue-400" />
+                  </div>
+                  <div>
+                    <h4 className="font-bold text-slate-900 dark:text-white mb-1">Full Curriculum Access</h4>
+                    <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">24/7 unlimited access to all lessons and project files.</p>
+                  </div>
+                </div>
               </div>
+            </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                {selectedCourse.content.slice(0, 4).map((topic) => (
-                  <Link
-                    key={topic}
-                    href={`/courses?age=${encodeURIComponent(selectedCourse.id)}`}
-                    className="group flex items-start gap-3 p-3 rounded-lg border border-slate-200 dark:border-slate-700 hover:border-blue-300 dark:hover:border-blue-600 hover:bg-blue-50/50 dark:hover:bg-blue-900/10 transition-colors"
-                  >
-                    <svg className="w-5 h-5 text-blue-600 dark:text-blue-400 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                    </svg>
-                    <span className="text-slate-800 dark:text-slate-200 group-hover:text-blue-700 dark:group-hover:text-blue-300 text-sm">
-                      {topic}
-                    </span>
-                  </Link>
-                ))}
-              </div>
+            {/* What You'll Learn */}
+            {selectedCourse && (
+              <div className="bg-slate-900 dark:bg-slate-800 rounded-[2rem] p-8 shadow-xl text-white relative overflow-hidden">
+                <div className="absolute top-0 right-0 w-32 h-32 bg-blue-500/20 rounded-full blur-2xl -mr-10 -mt-10"></div>
 
-              {selectedCourse.content.length > 4 && (
-                <details className="group mt-4">
-                  <summary className="text-sm font-medium text-blue-600 dark:text-blue-400 cursor-pointer list-none select-none hover:underline">
-                    +{selectedCourse.content.length - 4} more topics
-                  </summary>
-                  <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    {selectedCourse.content.slice(4).map((topic) => (
-                      <Link
-                        key={topic}
-                        href={`/courses?age=${encodeURIComponent(selectedCourse.id)}`}
-                        className="group flex items-start gap-3 p-3 rounded-lg border border-slate-200 dark:border-slate-700 hover:border-blue-300 dark:hover:border-blue-600 hover:bg-blue-50/50 dark:hover:bg-blue-900/10 transition-colors"
-                      >
-                        <svg className="w-5 h-5 text-blue-600 dark:text-blue-400 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                        </svg>
-                        <span className="text-slate-800 dark:text-slate-200 group-hover:text-blue-700 dark:group-hover:text-blue-300 text-sm">
-                          {topic}
-                        </span>
-                      </Link>
+                <div className="relative z-10">
+                  <div className="flex items-center justify-between mb-6">
+                    <h3 className="text-xl font-bold">
+                      Curriculum Peek
+                    </h3>
+                  </div>
+
+                  <div className="space-y-4">
+                    {selectedCourse.content.slice(0, 5).map((topic, i) => (
+                      <div key={i} className="flex items-start gap-3 text-sm text-blue-100">
+                        <CheckCircle className="w-4 h-4 text-blue-400 shrink-0 mt-0.5" />
+                        <span className="leading-relaxed">{topic}</span>
+                      </div>
                     ))}
                   </div>
-                </details>
-              )}
-            </div>
-          )}
 
-          {/* What's Included */}
-          <div className="mt-6 sm:mt-8 bg-white/80 dark:bg-slate-800/80 backdrop-blur-xl rounded-xl sm:rounded-2xl p-4 sm:p-8 border border-white/20 dark:border-slate-700/20">
-            <h3 className="text-lg sm:text-xl font-semibold text-slate-900 dark:text-white mb-4 sm:mb-6 flex items-center gap-2">
-              <Gift className="w-4 h-4 sm:w-5 sm:h-5 text-blue-500" />
-              What's Included
-            </h3>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
-              <div className="flex items-center gap-2 sm:gap-3">
-                <div className="w-6 h-6 sm:w-8 sm:h-8 bg-green-100 dark:bg-green-900/30 rounded-full flex items-center justify-center flex-shrink-0">
-                  <CheckCircle className="w-3 h-3 sm:w-4 sm:h-4 text-green-600 dark:text-green-400" />
-                </div>
-                <div className="min-w-0 flex-1">
-                  <h4 className="font-medium text-slate-900 dark:text-white text-sm sm:text-base">Robotics Starter Kit</h4>
-                  <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400">Delivered within 5-7 business days</p>
+                  <div className="mt-8 pt-6 border-t border-slate-700">
+                    <div className="flex items-center gap-2 text-sm text-slate-400 justify-center">
+                      <Shield className="w-4 h-4" />
+                      <span>30-Day Money Back Guarantee</span>
+                    </div>
+                  </div>
                 </div>
               </div>
-              <div className="flex items-center gap-2 sm:gap-3">
-                <div className="w-6 h-6 sm:w-8 sm:h-8 bg-blue-100 dark:bg-blue-900/30 rounded-full flex items-center justify-center flex-shrink-0">
-                  <Users className="w-3 h-3 sm:w-4 sm:h-4 text-blue-600 dark:text-blue-400" />
-                </div>
-                <div className="min-w-0 flex-1">
-                  <h4 className="font-medium text-slate-900 dark:text-white text-sm sm:text-base">Weekly Online Meetups</h4>
-                  <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400">Interactive sessions with peers</p>
-                </div>
-              </div>
-              <div className="flex items-center gap-2 sm:gap-3">
-                <div className="w-6 h-6 sm:w-8 sm:h-8 bg-sky-100 dark:bg-sky-900/30 rounded-full flex items-center justify-center flex-shrink-0">
-                  <Award className="w-3 h-3 sm:w-4 sm:h-4 text-sky-600 dark:text-sky-400" />
-                </div>
-                <div className="min-w-0 flex-1">
-                  <h4 className="font-medium text-slate-900 dark:text-white text-sm sm:text-base">Course Access</h4>
-                  <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400">Unlimited access to all lessons</p>
-                </div>
-              </div>
-              <div className="flex items-center gap-2 sm:gap-3">
-                <div className="w-6 h-6 sm:w-8 sm:h-8 bg-slate-100 dark:bg-slate-800/50 rounded-full flex items-center justify-center flex-shrink-0">
-                  <Clock className="w-3 h-3 sm:w-4 sm:h-4 text-slate-600 dark:text-slate-400" />
-                </div>
-                <div className="min-w-0 flex-1">
-                  <h4 className="font-medium text-slate-900 dark:text-white text-sm sm:text-base">30-Day Trial</h4>
-                  <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400">No monthly charge for first 30 days</p>
-                </div>
-              </div>
-            </div>
+            )}
           </div>
 
-          {/* Trust Indicators */}
-          <div className="mt-6 sm:mt-8 bg-gradient-to-r from-slate-50 to-blue-50 dark:from-slate-800/50 dark:to-blue-900/20 rounded-xl sm:rounded-2xl p-4 sm:p-6 border border-slate-200 dark:border-slate-700">
-            <div className="text-center">
-              <h4 className="font-semibold text-slate-900 dark:text-white mb-3">Trusted by Parents</h4>
-              <div className="flex items-center justify-center gap-6 text-sm text-slate-600 dark:text-slate-400">
-                <div className="flex items-center gap-1">
-                  <Users className="w-4 h-4" />
-                  <span>500+ Students</span>
-                </div>
-                <div className="flex items-center gap-1">
-                  <CheckCircle className="w-4 h-4" />
-                  <span>Secure Payment</span>
-                </div>
-                <div className="flex items-center gap-1">
-                  <Shield className="w-4 h-4" />
-                  <span>Money Back</span>
-                </div>
-              </div>
-            </div>
-          </div>
         </div>
       </div>
     </div>

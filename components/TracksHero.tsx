@@ -3,7 +3,7 @@
 export default function TracksHero() {
   return (
     <div className="relative overflow-hidden">
-      <div className="pointer-events-none absolute -left-16 -top-24 h-72 w-72 rounded-full bg-amber-200/50 blur-3xl dark:bg-amber-900/30" />
+      <div className="pointer-events-none absolute -left-16 -top-24 h-72 w-72 rounded-full bg-blue-200/50 blur-3xl dark:bg-blue-900/30" />
       <div className="pointer-events-none absolute -right-20 top-1/3 h-72 w-72 rounded-full bg-blue-200/60 blur-3xl dark:bg-blue-900/30" />
 
       <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end">
