@@ -328,7 +328,7 @@ export default function CourseDirectoryPage() {
                   <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">Target Age</label>
                   <select
                     value={newCourse.age_group}
-                    onChange={(e) => setNewCourse({ ...newCourse, age_group: e.target.value, age_groups: [e.target.value] })}
+                    onChange={(e) => setNewCourse({ ...newCourse, age_group: e.target.value })}
                     className="w-full px-4 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg text-sm outline-none focus:ring-2 focus:ring-blue-500/20 transition-all"
                   >
                     <option value="6-9">6-9 Years</option>

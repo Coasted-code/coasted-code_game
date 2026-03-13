@@ -15,8 +15,8 @@
     "test:supabase": "echo 'Visit http://localhost:3000/test-supabase to run tests'"
   },
   "dependencies": {
-    "@react-three/drei": "^10.7.7",
-    "@react-three/fiber": "^9.5.0",
+    "@react-three/drei": "^9.102.0",
+    "@react-three/fiber": "^8.17.10",
     "@sendgrid/mail": "^8.1.5",
     "@supabase/ssr": "^0.8.0",
     "@supabase/supabase-js": "^2.38.4",
