@@ -37,7 +37,6 @@ import {
   Loader2
 } from 'lucide-react'
 import FileUploadZone from '@/components/instructor/FileUploadZone'
-import CourseWizard from '@/components/instructor/CourseWizard'
 
 export default function CourseDetailsPage() {
   const router = useRouter()
@@ -393,12 +392,89 @@ export default function CourseDetailsPage() {
 
   if (isEditing) {
     return (
-      <div className="min-h-screen bg-slate-50 dark:bg-[#0B0F1A] p-8 lg:p-12">
-        <CourseWizard
-          initialData={editData}
-          onSave={handleSave}
-          onCancel={() => setIsEditing(false)}
-        />
+      <div className="min-h-screen bg-slate-50 dark:bg-[#0B0F1A] p-8 lg:p-12 pb-40">
+        <div className="max-w-4xl mx-auto space-y-12">
+            <header className="flex items-center justify-between mb-8">
+            <button
+                onClick={() => setIsEditing(false)}
+                className="p-4 bg-white dark:bg-white/5 rounded-2xl border border-slate-200 dark:border-white/10 text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all shadow-sm group"
+            >
+                <ArrowLeft className="w-5 h-5 group-hover:-translate-x-1 transition-transform" />
+            </button>
+            <h1 className="text-2xl font-black text-slate-900 dark:text-white uppercase tracking-tight">Edit Course</h1>
+            </header>
+
+            <form onSubmit={(e) => { e.preventDefault(); handleSave(editData); }} className="cc-glass rounded-[4rem] p-12 lg:p-16 border-none shadow-2xl bg-white/40 dark:bg-white/[0.01] space-y-16">
+                
+                <div className="space-y-12">
+                    <div className="space-y-4">
+                        <label className="text-[10px] font-bold text-slate-400 uppercase tracking-[0.4em] px-2">Course Title</label>
+                        <input
+                            type="text"
+                            value={editData.title}
+                            onChange={(e) => setEditData({ ...editData, title: e.target.value })}
+                            className="w-full px-8 py-5 bg-white/60 dark:bg-white/[0.02] border border-slate-100 dark:border-white/5 rounded-[2rem] text-lg font-semibold outline-none focus:ring-2 focus:ring-blue-500/20 transition-all shadow-inner"
+                        />
+                    </div>
+
+                    <div className="space-y-4">
+                        <label className="text-[10px] font-bold text-slate-400 uppercase tracking-[0.4em] px-2">Description</label>
+                        <textarea
+                            rows={4}
+                            value={editData.description}
+                            onChange={(e) => setEditData({ ...editData, description: e.target.value })}
+                            className="w-full px-8 py-6 bg-white/60 dark:bg-white/[0.02] border border-slate-100 dark:border-white/5 rounded-[2rem] text-sm font-light leading-relaxed outline-none focus:ring-2 focus:ring-blue-500/20 transition-all shadow-inner resize-none"
+                        />
+                    </div>
+                    
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                         <div className="space-y-8">
+                            <label className="text-[10px] font-bold text-slate-400 uppercase tracking-[0.4em] px-2">Difficulty Level: L{editData.difficulty_level}</label>
+                            <div className="flex items-center gap-6 px-4">
+                                <span className="text-xs font-bold text-slate-400">1</span>
+                                <input
+                                    type="range"
+                                    min="1" max="5" step="1"
+                                    value={editData.difficulty_level}
+                                    onChange={(e) => setEditData({ ...editData, difficulty_level: parseInt(e.target.value) })}
+                                    className="flex-1 h-2 bg-slate-100 dark:bg-white/10 rounded-full appearance-none cursor-pointer accent-blue-600"
+                                />
+                                <span className="text-xs font-bold text-blue-600">5</span>
+                            </div>
+                        </div>
+                        <div className="space-y-4">
+                            <label className="text-[10px] font-bold text-slate-400 uppercase tracking-[0.4em] px-2">Duration (Weeks)</label>
+                            <input
+                                type="number"
+                                min="1"
+                                value={editData.duration_weeks}
+                                onChange={(e) => setEditData({ ...editData, duration_weeks: parseInt(e.target.value) || 1 })}
+                                className="w-full px-8 py-5 bg-white/60 dark:bg-white/[0.02] border border-slate-100 dark:border-white/5 rounded-[2rem] text-lg font-bold outline-none focus:ring-2 focus:ring-blue-500/20 transition-all shadow-inner"
+                            />
+                        </div>
+                    </div>
+                </div>
+
+                <div className="pt-10 flex items-center justify-end gap-6 border-t border-slate-100 dark:border-white/5">
+                    <button
+                        type="button"
+                        onClick={() => setIsEditing(false)}
+                        className="px-8 py-4 text-slate-500 hover:bg-slate-50 dark:hover:bg-white/5 rounded-[1.5rem] font-bold text-xs uppercase tracking-widest transition-all"
+                    >
+                        Cancel
+                    </button>
+
+                    <button
+                        type="submit"
+                        disabled={editStatus === 'syncing'}
+                        className="px-10 py-4 bg-slate-900 dark:bg-white text-white dark:text-slate-900 rounded-[1.5rem] font-bold text-xs uppercase tracking-widest flex items-center gap-3 hover:scale-[1.02] transition-all shadow-xl active:scale-95 disabled:opacity-50"
+                    >
+                        {editStatus === 'syncing' ? 'Saving...' : 'Save Changes'}
+                        {editStatus === 'syncing' ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
+                    </button>
+                </div>
+            </form>
+        </div>
       </div>
     )
   }
