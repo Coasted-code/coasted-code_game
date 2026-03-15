@@ -80,7 +80,11 @@ export default function CourseDirectoryPage() {
 
     // Preview logic: must be published and match the selected age group
     const isPublished = c.status === 'PUBLISHED' || c.is_published === true
-    const matchesAgeGroup = c.age_groups?.includes(previewAgeGroup) || c.age_group === previewAgeGroup
+    
+    // Check if the exact enum matches the array of age groups
+    const matchesAgeGroup = Array.isArray(c.age_groups) 
+        ? c.age_groups.includes(previewAgeGroup)
+        : c.age_group === previewAgeGroup || c.age_groups === previewAgeGroup
 
     return matchesSearch && isPublished && matchesAgeGroup
   })
@@ -165,7 +169,9 @@ export default function CourseDirectoryPage() {
                       {course.category}
                     </span>
                     <span className="px-3 py-1 bg-black/60 backdrop-blur-md text-white text-[10px] font-bold rounded uppercase tracking-wider shadow-sm">
-                      {course.age_group} Years
+                      {Array.isArray(course.age_groups) && course.age_groups.length > 0 
+                        ? course.age_groups.map((g: string) => g.replace('AGE_', '').replace('_', '-')).join(', ') 
+                        : (course.age_group || 'All')} Years
                     </span>
                   </div>
 
