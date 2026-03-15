@@ -30,57 +30,9 @@ export default function CourseDirectoryPage() {
   const [loading, setLoading] = useState(true)
   const [mounted, setMounted] = useState(false)
   const [searchQuery, setSearchQuery] = useState('')
-  const [showCreateModal, setShowCreateModal] = useState(false)
-  const [submitting, setSubmitting] = useState(false)
   const [previewAgeGroup, setPreviewAgeGroup] = useState('ALL')
-  const [newCourse, setNewCourse] = useState({
-    title: '',
-    category: 'Computer Science',
-    age_group: '6-9',
-    difficulty_level: 1,
-    description: ''
-  })
   const router = useRouter()
-
-  useEffect(() => {
-    setMounted(true)
-    fetchCourses()
-  }, [])
-
-  const handleCreateCourse = async () => {
-    if (!newCourse.title) return
-    setSubmitting(true)
-
-    try {
-      const token = localStorage.getItem('instructorToken')
-      if (!token) return
-
-      const response = await fetch('/api/instructor/courses', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${token}`
-        },
-        body: JSON.stringify(newCourse)
-      })
-
-      if (response.ok) {
-        setShowCreateModal(false)
-        fetchCourses()
-        setNewCourse({
-          title: '',
-          category: 'Computer Science',
-          age_group: '6-9',
-          difficulty_level: 1,
-          description: ''
-        })
-      }
-    } catch (error) {
-      console.error('Failed to create course:', error)
-    } finally {
-      setSubmitting(false)
-    }
-  }
+  // Modal logic removed, routing to course wizard instead
 
   const fetchCourses = async () => {
     try {
@@ -182,7 +134,7 @@ export default function CourseDirectoryPage() {
             </div>
 
             <button
-              onClick={() => setShowCreateModal(true)}
+              onClick={() => router.push('/instructor/courses/new')}
               className="flex items-center justify-center gap-2 px-6 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm rounded-lg transition-colors shadow-sm whitespace-nowrap w-full sm:w-auto"
             >
               <Plus strokeWidth={2.5} className="w-4 h-4" />
@@ -231,7 +183,7 @@ export default function CourseDirectoryPage() {
                 <div className="p-6 flex-1 flex flex-col space-y-4">
                   <div>
                     <div className="flex items-center gap-2 text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-2">
-                      <span>Lvl {course.difficulty_level || 1} • {course.duration || '8W'} Weeks</span>
+                      <span>Lvl {course.difficulty_level || 1} • {course.duration_weeks ? `${course.duration_weeks}W` : 'Flex'} Duration</span>
                     </div>
                     <h3 className="text-xl font-bold text-slate-900 dark:text-white leading-tight group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors line-clamp-2">
                       {course.title}
@@ -243,13 +195,9 @@ export default function CourseDirectoryPage() {
 
                   <div className="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between mt-auto">
                     <div className="flex items-center gap-6">
-                      <div className="flex items-center gap-2">
+                      <div className="flex items-center gap-2" title="Enrolled Students">
                         <Users className="w-4 h-4 text-slate-400" />
                         <span className="text-sm font-semibold text-slate-700 dark:text-slate-300">{course._count?.student_enrollments || 0}</span>
-                      </div>
-                      <div className="flex items-center gap-2">
-                        <Star className="w-4 h-4 text-amber-500" />
-                        <span className="text-sm font-semibold text-slate-700 dark:text-slate-300">4.9</span>
                       </div>
                     </div>
                     <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-blue-600 group-hover:translate-x-1 transition-all" />
@@ -269,7 +217,7 @@ export default function CourseDirectoryPage() {
                 </p>
               </div>
               <button
-                onClick={() => setShowCreateModal(true)}
+                onClick={() => router.push('/instructor/courses/new')}
                 className="px-6 py-2.5 bg-blue-600 text-white font-bold text-sm rounded-lg hover:bg-blue-700 transition-colors shadow-sm"
               >
                 Assemble First Course
@@ -280,95 +228,6 @@ export default function CourseDirectoryPage() {
       </div>
 
 
-      {/* Create Course Modal */}
-      {showCreateModal && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
-          <div className="absolute inset-0 bg-slate-900/60 backdrop-blur-sm animate-in fade-in duration-300" onClick={() => setShowCreateModal(false)}></div>
-          <div className="relative w-full max-w-lg bg-white dark:bg-[#151B2B] rounded-2xl shadow-2xl overflow-hidden flex flex-col animate-in zoom-in-95 duration-300">
-            <div className="p-6 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between bg-slate-50 dark:bg-slate-800/50">
-              <div>
-                <h3 className="text-xl font-bold text-slate-900 dark:text-white">Create Course</h3>
-                <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">Configure your new curriculum offering.</p>
-              </div>
-              <button
-                onClick={() => setShowCreateModal(false)}
-                className="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-500 transition-colors"
-              >
-                <Plus className="w-5 h-5 rotate-45" />
-              </button>
-            </div>
-
-            <div className="p-6 space-y-5">
-              <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">Course Title</label>
-                <input
-                  type="text"
-                  value={newCourse.title}
-                  onChange={(e) => setNewCourse({ ...newCourse, title: e.target.value })}
-                  className="w-full px-4 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg text-sm outline-none focus:ring-2 focus:ring-blue-500/20 transition-all placeholder:text-slate-400"
-                  placeholder="e.g. Introduction to Python"
-                />
-              </div>
-
-              <div className="grid grid-cols-2 gap-5">
-                <div className="space-y-1.5">
-                  <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">Category</label>
-                  <select
-                    value={newCourse.category}
-                    onChange={(e) => setNewCourse({ ...newCourse, category: e.target.value })}
-                    className="w-full px-4 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg text-sm outline-none focus:ring-2 focus:ring-blue-500/20 transition-all"
-                  >
-                    <option>Computer Science</option>
-                    <option>Robotics</option>
-                    <option>AI & Data</option>
-                    <option>Design</option>
-                  </select>
-                </div>
-                <div className="space-y-1.5">
-                  <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">Target Age</label>
-                  <select
-                    value={newCourse.age_group}
-                    onChange={(e) => setNewCourse({ ...newCourse, age_group: e.target.value })}
-                    className="w-full px-4 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg text-sm outline-none focus:ring-2 focus:ring-blue-500/20 transition-all"
-                  >
-                    <option value="6-9">6-9 Years</option>
-                    <option value="10-13">10-13 Years</option>
-                    <option value="14-17">14-17 Years</option>
-                  </select>
-                </div>
-              </div>
-
-              <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">Description</label>
-                <textarea
-                  rows={3}
-                  value={newCourse.description}
-                  onChange={(e) => setNewCourse({ ...newCourse, description: e.target.value })}
-                  className="w-full px-4 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg text-sm outline-none focus:ring-2 focus:ring-blue-500/20 transition-all resize-none placeholder:text-slate-400"
-                  placeholder="Overview of the course content..."
-                />
-              </div>
-
-              <div className="pt-2">
-                <button
-                  onClick={handleCreateCourse}
-                  disabled={submitting || !newCourse.title}
-                  className="w-full py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-bold text-sm shadow-sm transition-all flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
-                >
-                  {submitting ? (
-                    <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                  ) : (
-                    <>
-                      <Plus className="w-4 h-4" />
-                      <span>Create & Publish</span>
-                    </>
-                  )}
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   )
 }

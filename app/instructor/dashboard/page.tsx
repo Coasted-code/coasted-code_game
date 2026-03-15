@@ -93,8 +93,21 @@ export default function InstructorDashboard() {
           setStats(prev => ({ ...prev, upcomingClasses: upcoming.length }))
         }
 
-        // Placeholder for students count until API is ready
-        setStats(prev => ({ ...prev, totalStudents: 124, completionRate: 85 }))
+        // Fetch actual students count
+        const studentsResponse = await fetch('/api/instructor/students', {
+          headers: { 'Authorization': `Bearer ${token}` }
+        })
+
+        if (studentsResponse.ok) {
+          const studentsData = await studentsResponse.json()
+          setStats(prev => ({ 
+            ...prev, 
+            totalStudents: studentsData.students?.length || 0, 
+            completionRate: 0 // Placeholder until real metrics are available
+          }))
+        } else {
+          setStats(prev => ({ ...prev, totalStudents: 0, completionRate: 0 }))
+        }
       } catch (error) {
         console.error('Failed to fetch dashboard data:', error)
       } finally {
@@ -170,17 +183,16 @@ export default function InstructorDashboard() {
           </div>
         </div>
 
-        {/* Professional Metrics Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {[
-            { label: 'Total Enrolled Students', value: stats.totalStudents, icon: Users, color: 'text-blue-600', trend: '+12% this month' },
-            { label: 'Active Course Offerings', value: stats.totalCourses, icon: BookOpen, color: 'text-purple-600', trend: '+2 new' },
-            { label: 'Upcoming Live Classes', value: stats.upcomingClasses, icon: Calendar, color: 'text-emerald-600', trend: 'Next: 2:00 PM' },
-            { label: 'Avg. Completion Rate', value: `${stats.completionRate}%`, icon: TrendingUp, color: 'text-amber-600', trend: '+4% vs last week' }
+            { label: 'Total Enrolled Students', value: stats.totalStudents, icon: Users, color: 'text-blue-600', trend: 'Active' },
+            { label: 'Active Course Offerings', value: stats.totalCourses, icon: BookOpen, color: 'text-purple-600', trend: 'Directory' },
+            { label: 'Upcoming Live Classes', value: stats.upcomingClasses, icon: Calendar, color: 'text-emerald-600', trend: 'Scheduled' },
+            { label: 'Avg. Completion Rate', value: `${stats.completionRate}%`, icon: TrendingUp, color: 'text-amber-600', trend: 'Metrics' }
           ].map((stat, i) => (
             <div
               key={i}
-              className="bg-white dark:bg-[#151B2B] p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition-shadow"
+              className="bg-white dark:bg-[#151B2B] p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between"
             >
               <div className="flex items-start justify-between">
                 <div>
@@ -194,22 +206,6 @@ export default function InstructorDashboard() {
               </div>
             </div>
           ))}
-        </div>
-
-        {/* Needs Attention Alert (Coursera Style) */}
-        <div className="bg-amber-50 dark:bg-amber-500/10 border border-amber-200 dark:border-amber-500/20 rounded-xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-full bg-amber-100 dark:bg-amber-500/20 flex items-center justify-center p-0 shrink-0">
-               <AlertCircle className="w-4 h-4 text-amber-600 dark:text-amber-400" />
-            </div>
-            <div>
-              <p className="font-bold text-amber-900 dark:text-amber-100 text-sm">Needs Attention</p>
-              <p className="text-amber-700 dark:text-amber-300 text-xs mt-0.5">3 submitted assignments await your review in "Intro to AI".</p>
-            </div>
-          </div>
-          <button className="px-4 py-2 bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs rounded-lg transition-colors whitespace-nowrap">
-            Review Assignments
-          </button>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">

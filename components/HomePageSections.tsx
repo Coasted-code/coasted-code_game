@@ -122,89 +122,99 @@ export function HeroSection() {
         <div className="absolute bottom-0 left-0 -ml-20 -mb-20 w-96 h-96 rounded-full bg-blue-400/10 dark:bg-blue-900/20 blur-3xl"></div>
       </div>
 
-      <motion.div
-        variants={containerVariants}
-        initial="hidden"
-        animate="visible"
-        className="max-w-7xl mx-auto relative z-10"
-      >
-        <div className="text-center max-w-4xl mx-auto mb-16">
-          <motion.div variants={itemVariants} className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-50 dark:bg-blue-900/30 border border-blue-100 dark:border-blue-800 text-blue-600 dark:text-blue-400 text-sm font-semibold mb-6 shadow-sm">
-            <Sparkles className="w-4 h-4" />
-            <span>Ghana's Premier AI & Tech Academy</span>
-          </motion.div>
-
-          <motion.h1
-            variants={itemVariants}
-            className="text-5xl sm:text-6xl lg:text-7xl font-extrabold text-slate-900 dark:text-white tracking-tight leading-[1.1] mb-6"
-          >
-            Empowering Kids to <br className="hidden sm:block" />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-blue-600 dark:from-blue-400 dark:to-blue-400">
-              Build the Future
-            </span>
-          </motion.h1>
-
-          <motion.p
-            variants={itemVariants}
-            className="text-lg sm:text-xl text-slate-600 dark:text-slate-400 leading-relaxed max-w-2xl mx-auto mb-10 font-medium"
-          >
-            We provide hands-on, gamified learning in AI, Robotics, and Software Development for students aged 6-17. Our top priority is AI learning for kids, equipping your child with the skills to succeed globally.
-          </motion.p>
-
-          <motion.div variants={itemVariants} className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Link
-              href="/courses"
-              className="w-full sm:w-auto px-8 py-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-lg shadow-lg shadow-blue-500/25 hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 flex items-center justify-center gap-2"
-            >
-              <span>Explore Programs</span>
-              <ArrowRight className="w-5 h-5" />
-            </Link>
-            <Link
-              href="/schools"
-              className="w-full sm:w-auto px-8 py-4 rounded-xl bg-white dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 font-bold text-lg hover:border-slate-300 dark:hover:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 hover:-translate-y-0.5 transition-all duration-300 shadow-sm"
-            >
-              Partner with Us
-            </Link>
-          </motion.div>
-        </div>
-
-        {/* Hero Features Cards - Premium SaaS Layout */}
-        <motion.div variants={itemVariants} className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto mb-24">
-          {heroFeatures.map((feature, idx) => (
-            <div
-              key={idx}
-              className="group bg-white dark:bg-slate-900 rounded-2xl p-8 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-xl hover:border-blue-200 dark:hover:border-slate-700 transition-all duration-300 hover:-translate-y-1"
-            >
-              <div className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${feature.color} border shadow-inner flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300`}>
-                <feature.icon className="w-7 h-7" />
+      <div className="max-w-7xl mx-auto relative z-10">
+        <motion.div
+          variants={containerVariants}
+          initial="hidden"
+          animate="visible"
+        >
+          <div className="text-center max-w-4xl mx-auto mb-16 px-4">
+            <motion.div variants={itemVariants}>
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-50 dark:bg-blue-900/30 border border-blue-100 dark:border-blue-800 text-blue-600 dark:text-blue-400 text-sm font-semibold mb-6 shadow-sm">
+                <Sparkles className="w-4 h-4" />
+                <span>Ghana's Premier AI & Tech Academy</span>
               </div>
-              <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-3">{feature.title}</h3>
-              <p className="text-slate-600 dark:text-slate-400 leading-relaxed text-sm">
-                {feature.description}
-              </p>
-            </div>
-          ))}
-        </motion.div>
+            </motion.div>
 
-        {/* Clean Stats Row */}
-        <motion.div variants={itemVariants} className="pt-10 border-t border-slate-200 dark:border-slate-800">
-          <p className="text-center text-sm font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-8">Trusted by parents and schools</p>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-4xl mx-auto">
-            {stats.map((stat, idx) => (
-              <div key={idx} className="text-center">
-                <div className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-2">
-                  {stat.number}
-                </div>
-                <div className="text-sm font-medium text-slate-500 dark:text-slate-400 flex items-center justify-center gap-1.5">
-                  <stat.icon className="w-4 h-4" />
-                  <span>{stat.label}</span>
-                </div>
+            <motion.h1
+              variants={itemVariants}
+            >
+              <div className="text-5xl sm:text-6xl lg:text-7xl font-extrabold text-slate-900 dark:text-white tracking-tight leading-[1.1] mb-6">
+                Empowering Kids to <br className="hidden sm:block" />
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-blue-600 dark:from-blue-400 dark:to-blue-400">
+                  Build the Future
+                </span>
               </div>
+            </motion.h1>
+
+            <motion.p
+              variants={itemVariants}
+            >
+              <div className="text-lg sm:text-xl text-slate-600 dark:text-slate-400 leading-relaxed max-w-2xl mx-auto mb-10 font-medium">
+                We provide hands-on, gamified learning in AI, Robotics, and Software Development for students aged 6-17. Our top priority is AI learning for kids, equipping your child with the skills to succeed globally.
+              </div>
+            </motion.p>
+
+            <motion.div variants={itemVariants}>
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <Link
+                  href="/courses"
+                  className="w-full sm:w-auto px-8 py-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-lg shadow-lg shadow-blue-500/25 hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 flex items-center justify-center gap-2"
+                >
+                  <span>Explore Programs</span>
+                  <ArrowRight className="w-5 h-5" />
+                </Link>
+                <Link
+                  href="/schools"
+                  className="w-full sm:w-auto px-8 py-4 rounded-xl bg-white dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 font-bold text-lg hover:border-slate-300 dark:hover:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 hover:-translate-y-0.5 transition-all duration-300 shadow-sm"
+                >
+                  Partner with Us
+                </Link>
+              </div>
+            </motion.div>
+          </div>
+
+          {/* Hero Features Cards - Premium SaaS Layout */}
+          <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto mb-24 px-4">
+            {heroFeatures.map((feature, idx) => (
+              <motion.div
+                key={idx}
+                variants={itemVariants}
+              >
+                <div className="group bg-white dark:bg-slate-900 rounded-2xl p-8 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-xl hover:border-blue-200 dark:hover:border-slate-700 transition-all duration-300 hover:-translate-y-1 h-full">
+                  <div className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${feature.color} border shadow-inner flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300`}>
+                    <feature.icon className="w-7 h-7" />
+                  </div>
+                  <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-3">{feature.title}</h3>
+                  <p className="text-slate-600 dark:text-slate-400 leading-relaxed text-sm">
+                    {feature.description}
+                  </p>
+                </div>
+              </motion.div>
             ))}
           </div>
-        </motion.div>
 
-      </motion.div>
+          {/* Clean Stats Row */}
+          <div className="pt-10 border-t border-slate-200 dark:border-slate-800 px-4">
+            <motion.div variants={itemVariants}>
+              <p className="text-center text-sm font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-8">Trusted by parents and schools</p>
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-4xl mx-auto">
+                {stats.map((stat, idx) => (
+                  <div key={idx} className="text-center">
+                    <div className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-2">
+                      {stat.number}
+                    </div>
+                    <div className="text-sm font-medium text-slate-500 dark:text-slate-400 flex items-center justify-center gap-1.5">
+                      <stat.icon className="w-4 h-4" />
+                      <span>{stat.label}</span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </motion.div>
+          </div>
+        </motion.div>
+      </div>
     </section>
   );
 }
@@ -213,7 +223,7 @@ export function FeaturesSection() {
   return (
     <section className="py-24 px-6 relative z-10">
       <div className="max-w-7xl mx-auto">
-        <div className="text-center max-w-3xl mx-auto mb-16">
+        <div className="text-center max-w-3xl mx-auto mb-16 px-4">
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-slate-900 dark:text-white tracking-tight mb-6">
             The Coasted Code Advantage
           </h2>
@@ -222,7 +232,7 @@ export function FeaturesSection() {
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 px-4">
           {features.map((feature, idx) => (
             <motion.div
               key={idx}
@@ -230,15 +240,16 @@ export function FeaturesSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-50px" }}
               transition={{ duration: 0.6, delay: feature.delay }}
-              className="bg-white dark:bg-slate-900 rounded-[2rem] p-8 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-xl transition-all duration-300"
             >
-              <div className="w-12 h-12 bg-blue-50 dark:bg-slate-800 rounded-xl flex items-center justify-center mb-6 text-blue-600 dark:text-blue-400 border border-blue-100 dark:border-slate-700">
-                <feature.icon className="w-6 h-6" />
+              <div className="bg-white dark:bg-slate-900 rounded-[2rem] p-8 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-xl transition-all duration-300 h-full">
+                <div className="w-12 h-12 bg-blue-50 dark:bg-slate-800 rounded-xl flex items-center justify-center mb-6 text-blue-600 dark:text-blue-400 border border-blue-100 dark:border-slate-700">
+                  <feature.icon className="w-6 h-6" />
+                </div>
+                <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-3 tracking-tight">{feature.title}</h3>
+                <p className="text-slate-600 dark:text-slate-400 leading-relaxed">
+                  {feature.description}
+                </p>
               </div>
-              <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-3 tracking-tight">{feature.title}</h3>
-              <p className="text-slate-600 dark:text-slate-400 leading-relaxed">
-                {feature.description}
-              </p>
             </motion.div>
           ))}
         </div>
@@ -254,7 +265,7 @@ export function TestimonialsSection() {
       <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-slate-50 dark:bg-slate-900 rounded-full blur-3xl opacity-50 pointer-events-none -mr-40 -mt-20"></div>
 
       <div className="max-w-7xl mx-auto relative z-10">
-        <div className="text-center max-w-3xl mx-auto mb-16">
+        <div className="text-center max-w-3xl mx-auto mb-16 px-4">
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-slate-900 dark:text-white tracking-tight mb-6">
             Hear From Our Community
           </h2>
@@ -263,7 +274,7 @@ export function TestimonialsSection() {
           </p>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-8">
+        <div className="grid md:grid-cols-3 gap-8 px-4">
           {testimonials.map((testimonial, idx) => (
             <motion.div
               key={idx}
@@ -271,31 +282,32 @@ export function TestimonialsSection() {
               whileInView={{ opacity: 1, scale: 1, y: 0 }}
               viewport={{ once: true, margin: "-50px" }}
               transition={{ duration: 0.6, delay: idx * 0.1 }}
-              className="bg-white dark:bg-slate-900 rounded-[2rem] p-8 border border-slate-200 dark:border-slate-800 shadow-lg shadow-slate-200/20 dark:shadow-none flex flex-col h-full relative"
             >
-              {/* Quote mark decoration */}
-              <div className="absolute top-6 right-8 text-6xl text-slate-100 dark:text-slate-800 font-serif leading-none opacity-50 select-none">"</div>
+              <div className="bg-white dark:bg-slate-900 rounded-[2rem] p-8 border border-slate-200 dark:border-slate-800 shadow-lg shadow-slate-200/20 dark:shadow-none flex flex-col h-full relative">
+                {/* Quote mark decoration */}
+                <div className="absolute top-6 right-8 text-6xl text-slate-100 dark:text-slate-800 font-serif leading-none opacity-50 select-none">"</div>
 
-              <div className="flex gap-1 mb-6 relative z-10">
-                {[...Array(5)].map((_, i) => (
-                  <Star key={i} className="w-5 h-5 text-blue-400 fill-blue-400" />
-                ))}
-              </div>
-
-              <blockquote className="text-slate-700 dark:text-slate-300 text-lg leading-relaxed mb-8 flex-grow relative z-10">
-                "{testimonial.content}"
-              </blockquote>
-
-              <div className="flex items-center gap-4 mt-auto border-t border-slate-100 dark:border-slate-800 pt-6">
-                <div className="w-12 h-12 bg-blue-50 dark:bg-slate-800 rounded-full flex items-center justify-center text-blue-600 dark:text-blue-400 border border-blue-100 dark:border-slate-700">
-                  <testimonial.avatar className="w-6 h-6" />
+                <div className="flex gap-1 mb-6 relative z-10">
+                  {[...Array(5)].map((_, i) => (
+                    <Star key={i} className="w-5 h-5 text-blue-400 fill-blue-400" />
+                  ))}
                 </div>
-                <div>
-                  <div className="font-bold text-slate-900 dark:text-white leading-tight">
-                    {testimonial.name}
+
+                <blockquote className="text-slate-700 dark:text-slate-300 text-lg leading-relaxed mb-8 flex-grow relative z-10">
+                  "{testimonial.content}"
+                </blockquote>
+
+                <div className="flex items-center gap-4 mt-auto border-t border-slate-100 dark:border-slate-800 pt-6">
+                  <div className="w-12 h-12 bg-blue-50 dark:bg-slate-800 rounded-full flex items-center justify-center text-blue-600 dark:text-blue-400 border border-blue-100 dark:border-slate-700">
+                    <testimonial.avatar className="w-6 h-6" />
                   </div>
-                  <div className="text-slate-500 dark:text-slate-400 text-sm font-medium mt-1">
-                    {testimonial.role}
+                  <div>
+                    <div className="font-bold text-slate-900 dark:text-white leading-tight">
+                      {testimonial.name}
+                    </div>
+                    <div className="text-slate-500 dark:text-slate-400 text-sm font-medium mt-1">
+                      {testimonial.role}
+                    </div>
                   </div>
                 </div>
               </div>
@@ -316,37 +328,38 @@ export function CTASection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
-          className="relative bg-slate-900 dark:bg-slate-900 rounded-[2.5rem] p-12 lg:p-20 overflow-hidden shadow-2xl"
         >
-          {/* Awesome Background gradient for the CTA */}
-          <div className="absolute inset-0 opacity-40">
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,#3b82f6_0%,transparent_50%)]"></div>
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_bottom_left,#8b5cf6_0%,transparent_50%)]"></div>
-          </div>
+          <div className="relative bg-slate-900 dark:bg-slate-900 rounded-[2.5rem] p-12 lg:p-20 overflow-hidden shadow-2xl">
+            {/* Awesome Background gradient for the CTA */}
+            <div className="absolute inset-0 opacity-40">
+              <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,#3b82f6_0%,transparent_50%)]"></div>
+              <div className="absolute inset-0 bg-[radial-gradient(circle_at_bottom_left,#8b5cf6_0%,transparent_50%)]"></div>
+            </div>
 
-          <div className="relative z-10 max-w-3xl mx-auto text-center">
-            <h2 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight mb-6">
-              Ready to Shape the Future?
-            </h2>
-            <p className="text-xl text-slate-300 leading-relaxed max-w-2xl mx-auto mb-10 font-medium">
-              Join the thousands of students already learning to code and build incredible technology with Coasted Code Academy.
-            </p>
+            <div className="relative z-10 max-w-3xl mx-auto text-center px-4">
+              <h2 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight mb-6">
+                Ready to Shape the Future?
+              </h2>
+              <p className="text-xl text-slate-300 leading-relaxed max-w-2xl mx-auto mb-10 font-medium">
+                Join the thousands of students already learning to code and build incredible technology with Coasted Code Academy.
+              </p>
 
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Link
-                href="/courses"
-                className="w-full sm:w-auto px-10 py-4 rounded-xl bg-white text-slate-900 font-bold text-lg shadow-xl hover:shadow-2xl hover:scale-105 transition-all duration-300 group flex items-center justify-center gap-2"
-              >
-                <span>Enroll Your Child</span>
-                <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-              </Link>
-              <Link
-                href="/contact"
-                className="w-full sm:w-auto px-10 py-4 rounded-xl bg-slate-800/50 hover:bg-slate-700/50 border border-slate-700 text-white font-bold text-lg backdrop-blur-sm shadow-xl hover:-translate-y-1 transition-all duration-300 flex items-center justify-center gap-2"
-              >
-                <MessageCircle className="w-5 h-5" />
-                <span>Contact Admissions</span>
-              </Link>
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <Link
+                  href="/courses"
+                  className="w-full sm:w-auto px-10 py-4 rounded-xl bg-white text-slate-900 font-bold text-lg shadow-xl hover:shadow-2xl hover:scale-105 transition-all duration-300 group flex items-center justify-center gap-2"
+                >
+                  <span>Enroll Your Child</span>
+                  <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                </Link>
+                <Link
+                  href="/contact"
+                  className="w-full sm:w-auto px-10 py-4 rounded-xl bg-slate-800/50 hover:bg-slate-700/50 border border-slate-700 text-white font-bold text-lg backdrop-blur-sm shadow-xl hover:-translate-y-1 transition-all duration-300 flex items-center justify-center gap-2"
+                >
+                  <MessageCircle className="w-5 h-5" />
+                  <span>Contact Admissions</span>
+                </Link>
+              </div>
             </div>
           </div>
         </motion.div>

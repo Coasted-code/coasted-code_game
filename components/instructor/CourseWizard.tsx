@@ -25,7 +25,7 @@ export default function CourseWizard({ initialData, onSave, onCancel }: WizardPr
         category: initialData?.category || CourseCategory.CODING,
         age_groups: initialData?.age_groups || [],
         difficulty_level: initialData?.difficulty_level || 1,
-        status: initialData?.status || CourseStatus.DRAFT,
+        status: initialData?.status || CourseStatus.PUBLISHED,
         duration_weeks: initialData?.duration_weeks || 4,
         learning_outcomes: initialData?.learning_outcomes || [''],
         video_links: initialData?.video_links || [''],

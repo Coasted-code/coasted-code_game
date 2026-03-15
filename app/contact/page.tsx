@@ -57,7 +57,7 @@ export default function ContactPage() {
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.5, delay: 0.1 }}
-              className="relative"
+              className={"relative" as any}
             >
               <div className="absolute inset-0 bg-blue-500/10 dark:bg-blue-500/5 rounded-[2.5rem] transform translate-x-4 translate-y-4 -z-10"></div>
               <div className="overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-xl dark:border-slate-800 dark:bg-slate-900">
@@ -96,7 +96,7 @@ export default function ContactPage() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="rounded-[2rem] border border-slate-200 bg-white p-8 md:p-10 shadow-lg dark:border-slate-800 dark:bg-slate-900"
+            className={"rounded-[2rem] border border-slate-200 bg-white p-8 md:p-10 shadow-lg dark:border-slate-800 dark:bg-slate-900" as any}
           >
             <div className="mb-8">
               <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-2">Send us a message</h2>
@@ -113,7 +113,7 @@ export default function ContactPage() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className="space-y-6"
+            className={"space-y-6" as any}
           >
             <div className="rounded-[2rem] border border-slate-200 bg-white p-8 shadow-sm dark:border-slate-800 dark:bg-slate-900">
               <div className="flex items-center gap-3 mb-6">
@@ -290,7 +290,7 @@ function ContactForm() {
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
-              className="px-4 py-3 bg-green-50 border border-green-200 text-green-700 rounded-xl text-sm font-medium flex items-center gap-2 dark:bg-green-900/30 dark:border-green-800 dark:text-green-400"
+              className={"px-4 py-3 bg-green-50 border border-green-200 text-green-700 rounded-xl text-sm font-medium flex items-center gap-2 dark:bg-green-900/30 dark:border-green-800 dark:text-green-400" as any}
             >
               <CheckCircle className="w-4 h-4" />
               Thank you! We’ll reply within 24 hours.
@@ -300,7 +300,7 @@ function ContactForm() {
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
-              className="px-4 py-3 bg-red-50 border border-red-200 text-red-700 rounded-xl text-sm font-medium flex items-center gap-2 dark:bg-red-900/30 dark:border-red-800 dark:text-red-400"
+              className={"px-4 py-3 bg-red-50 border border-red-200 text-red-700 rounded-xl text-sm font-medium flex items-center gap-2 dark:bg-red-900/30 dark:border-red-800 dark:text-red-400" as any}
             >
               <AlertCircle className="w-4 h-4" />
               Something went wrong. Please try again.

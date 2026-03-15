@@ -64,8 +64,24 @@ export async function POST(request: NextRequest) {
       tags
     } = courseData
 
-    // Normalize age groups to array
-    const normalizedAgeGroups = age_groups || (age_group ? [age_group] : [])
+    // Normalize age groups to array and proper enum format
+    const rawAgeGroups = age_groups || (age_group ? [age_group] : [])
+    const normalizedAgeGroups = rawAgeGroups.map((ag: string) => {
+      const g = ag.toString().toUpperCase()
+      if (g.includes('6') || g.includes('9')) return 'AGE_6_9'
+      if (g.includes('10') || g.includes('13')) return 'AGE_10_13'
+      if (g.includes('14') || g.includes('17')) return 'AGE_14_17'
+      return ag
+    }).filter(Boolean)
+
+    // Backward compatibility for legacy string column
+    let legacyAgeGroup = age_group || '6-9'
+    if (normalizedAgeGroups.length > 0) {
+      if (normalizedAgeGroups[0] === 'AGE_6_9') legacyAgeGroup = '6-9'
+      else if (normalizedAgeGroups[0] === 'AGE_10_13') legacyAgeGroup = '10-13'
+      else if (normalizedAgeGroups[0] === 'AGE_14_17') legacyAgeGroup = '14-17'
+    }
+
     const courseStatus = status || (is_published ? 'PUBLISHED' : 'DRAFT')
 
     const publishedStatus = is_published !== undefined ? is_published : true
@@ -83,6 +99,7 @@ export async function POST(request: NextRequest) {
       description,
       instructor_id: instructor.instructorId,
       age_groups: normalizedAgeGroups,
+      age_group: legacyAgeGroup,
       status: courseStatus,
       difficulty_level: difficulty_level || 1,
       category,

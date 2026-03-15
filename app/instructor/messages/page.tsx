@@ -8,19 +8,46 @@ export default function MessagesPage() {
   const [conversations, setConversations] = useState<any[]>([])
   const [activeChat, setActiveChat] = useState<any>(null)
   const [messageInput, setMessageInput] = useState('')
+  const [searchQuery, setSearchQuery] = useState('')
   const [loading, setLoading] = useState(true)
   const router = useRouter()
 
   useEffect(() => {
-    // fetchConversations()
-    // Mock data for now as backend might need complex setup
-    setConversations([
-      { id: 1, name: 'Alice Smith', lastMessage: 'Can you help with the assignment?', time: '10:30 AM', unread: 2 },
-      { id: 2, name: 'Bob Johnson', lastMessage: 'Thanks for the feedback!', time: 'Yesterday', unread: 0 },
-      { id: 3, name: 'Lead Instructor', lastMessage: ' Meeting rescheduled to 2 PM.', time: 'Tue', unread: 1 },
-    ])
-    setLoading(false)
+    fetchContacts()
   }, [])
+
+  const fetchContacts = async () => {
+    try {
+      const token = localStorage.getItem('instructorToken')
+      if (!token) {
+        router.push('/instructor/login')
+        return
+      }
+
+      const response = await fetch('/api/instructor/messages/contacts', {
+        headers: { 'Authorization': `Bearer ${token}` }
+      })
+
+      if (response.ok) {
+        const data = await response.json()
+        const formattedContacts = (data.contacts || []).map((contact: any) => ({
+          id: `${contact.type}-${contact.id}`,
+          name: contact.name,
+          email: contact.email,
+          type: contact.type, // 'student' or 'instructor'
+          lastMessage: `Start chatting with ${contact.name.split(' ')[0]}`,
+          time: 'New',
+          unread: 0,
+          messages: []
+        }))
+        setConversations(formattedContacts)
+      }
+    } catch (error) {
+      console.error('Failed to fetch contacts:', error)
+    } finally {
+      setLoading(false)
+    }
+  }
 
   const handleSendMessage = (e: React.FormEvent) => {
     e.preventDefault()
@@ -44,11 +71,15 @@ export default function MessagesPage() {
   const openChat = (conv: any) => {
     setActiveChat({
       ...conv,
-      messages: [
-        { id: 1, text: conv.lastMessage, sender: 'them', time: conv.time }
+      messages: conv.messages && conv.messages.length > 0 ? conv.messages : [
+        { id: Date.now(), text: `You are now interacting with ${conv.name}. Start exchanging updates!`, sender: 'system', time: 'Just now' }
       ]
     })
   }
+
+  const filteredConversations = conversations.filter(c =>
+    c.name.toLowerCase().includes(searchQuery.toLowerCase())
+  )
 
   return (
     <div className="h-[calc(100vh-80px)] p-6 lg:p-10 font-plus-jakarta bg-slate-50 dark:bg-[#0B0F1A] flex gap-8">
@@ -60,29 +91,38 @@ export default function MessagesPage() {
             <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
             <input
               type="text"
-              placeholder="Search..."
+              placeholder="Search contacts..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
               className="w-full pl-10 pr-4 py-3 bg-slate-50 dark:bg-white/5 border border-slate-100 dark:border-white/5 rounded-2xl text-sm outline-none focus:ring-2 focus:ring-blue-500/20"
             />
           </div>
         </div>
 
         <div className="flex-1 overflow-y-auto p-4 space-y-2 custom-scrollbar">
-          {conversations.map(conv => (
-            <div
-              key={conv.id}
-              onClick={() => openChat(conv)}
-              className={`p-4 rounded-2xl cursor-pointer transition-all ${activeChat?.id === conv.id ? 'bg-blue-50 dark:bg-blue-500/10 border border-blue-100 dark:border-blue-500/20' : 'hover:bg-slate-50 dark:hover:bg-white/5 border border-transparent'}`}
-            >
-              <div className="flex justify-between mb-1">
-                <span className={`font-bold text-sm ${activeChat?.id === conv.id ? 'text-blue-700 dark:text-blue-400' : 'text-slate-900 dark:text-white'}`}>{conv.name}</span>
-                <span className="text-[10px] text-slate-400 font-bold">{conv.time}</span>
+          {loading ? (
+            <div className="text-center text-sm font-bold text-slate-400 mt-10">Loading contacts...</div>
+          ) : filteredConversations.length === 0 ? (
+            <div className="text-center text-sm font-bold text-slate-400 mt-10">No contacts found.</div>
+          ) : (
+            filteredConversations.map(conv => (
+              <div
+                key={conv.id}
+                onClick={() => openChat(conv)}
+                className={`p-4 rounded-2xl cursor-pointer transition-all ${activeChat?.id === conv.id ? 'bg-blue-50 dark:bg-blue-500/10 border border-blue-100 dark:border-blue-500/20' : 'hover:bg-slate-50 dark:hover:bg-white/5 border border-transparent'}`}
+              >
+                <div className="flex justify-between mb-1 items-start">
+                  <div>
+                    <span className={`font-bold text-sm block ${activeChat?.id === conv.id ? 'text-blue-700 dark:text-blue-400' : 'text-slate-900 dark:text-white'}`}>{conv.name}</span>
+                    <span className={`text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded flex items-center w-fit mt-1 ${conv.type === 'instructor' ? 'bg-purple-100 dark:bg-purple-500/20 text-purple-600 dark:text-purple-400' : 'bg-slate-100 dark:bg-white/10 text-slate-500 dark:text-slate-400'}`}>
+                      {conv.type}
+                    </span>
+                  </div>
+                  <span className="text-[10px] text-slate-400 font-bold">{conv.time}</span>
+                </div>
               </div>
-              <div className="flex justify-between items-center">
-                <p className="text-xs text-slate-500 dark:text-slate-400 line-clamp-1 opacity-80">{conv.lastMessage}</p>
-                {conv.unread > 0 && <span className="w-5 h-5 rounded-full bg-blue-600 text-white text-[10px] flex items-center justify-center font-bold shadow-lg shadow-blue-500/30">{conv.unread}</span>}
-              </div>
-            </div>
-          ))}
+            ))
+          )}
         </div>
       </div>
 
@@ -96,8 +136,13 @@ export default function MessagesPage() {
                   <span className="font-bold text-slate-500 dark:text-slate-300">{activeChat.name.charAt(0)}</span>
                 </div>
                 <div>
-                  <h3 className="font-bold text-slate-900 dark:text-white">{activeChat.name}</h3>
-                  <p className="text-[10px] font-bold text-emerald-500 uppercase tracking-wider flex items-center gap-1">
+                  <h3 className="font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                    {activeChat.name}
+                    <span className={`text-[10px] uppercase font-bold tracking-widest px-1.5 py-0.5 rounded ${activeChat.type === 'instructor' ? 'bg-purple-50 text-purple-600 dark:bg-purple-500/10 dark:text-purple-400 border border-purple-200 dark:border-purple-500/20' : 'bg-slate-50 text-slate-500 dark:bg-slate-800 dark:text-slate-400 border border-slate-200 dark:border-slate-700'}`}>
+                      {activeChat.type}
+                    </span>
+                  </h3>
+                  <p className="text-[10px] font-bold text-emerald-500 uppercase tracking-wider flex items-center gap-1 mt-0.5">
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
                     Online
                   </p>
@@ -118,14 +163,20 @@ export default function MessagesPage() {
 
             <div className="flex-1 overflow-y-auto p-8 pt-24 space-y-6 custom-scrollbar bg-slate-50/50 dark:bg-black/20">
               {activeChat.messages?.map((msg: any) => (
-                <div key={msg.id} className={`flex ${msg.sender === 'me' ? 'justify-end' : 'justify-start'}`}>
-                  <div className={`max-w-[70%] p-4 rounded-2xl text-sm leading-relaxed shadow-lg ${msg.sender === 'me'
-                      ? 'bg-blue-600 text-white rounded-tr-none'
-                      : 'bg-white dark:bg-white/10 text-slate-700 dark:text-slate-200 rounded-tl-none'
-                    }`}>
-                    <p>{msg.text}</p>
-                    <p className={`text-[10px] mt-2 font-bold opacity-60 flex justify-end`}>{msg.time}</p>
-                  </div>
+                <div key={msg.id} className={`flex ${msg.sender === 'system' ? 'justify-center' : msg.sender === 'me' ? 'justify-end' : 'justify-start'}`}>
+                  {msg.sender === 'system' ? (
+                    <div className="px-4 py-2 bg-slate-100 dark:bg-white/5 rounded-full text-xs font-bold text-slate-500 dark:text-slate-400 tracking-wide">
+                      {msg.text}
+                    </div>
+                  ) : (
+                    <div className={`max-w-[70%] p-4 rounded-2xl text-sm leading-relaxed shadow-lg ${msg.sender === 'me'
+                        ? 'bg-blue-600 text-white rounded-tr-none'
+                        : 'bg-white dark:bg-white/5 text-slate-700 dark:text-slate-200 rounded-tl-none border border-slate-100 dark:border-white/5'
+                      }`}>
+                      <p>{msg.text}</p>
+                      <p className={`text-[10px] mt-2 font-bold opacity-60 flex justify-end`}>{msg.time}</p>
+                    </div>
+                  )}
                 </div>
               ))}
             </div>

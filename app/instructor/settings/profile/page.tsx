@@ -3,56 +3,64 @@
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import {
-  User,
-  Mail,
-  Phone,
-  MapPin,
-  Globe,
-  Linkedin,
-  Twitter,
-  BookOpen,
-  Briefcase,
-  GraduationCap,
-  ChevronLeft,
-  Save,
-  Sparkles,
-  Camera,
-  Info,
-  Layout,
-  Shield,
-  Bell,
-  ArrowRight,
-  ShieldCheck,
-  Cpu,
-  ArrowLeft,
-  Activity
+  User, Mail, Phone, MapPin, Briefcase, GraduationCap, ArrowLeft, Save,
+  Shield, Bell, Layout
 } from 'lucide-react'
 
 export default function EditProfilePage() {
   const router = useRouter()
   const [isLoading, setIsLoading] = useState(false)
+  const [isFetching, setIsFetching] = useState(true)
   const [mounted, setMounted] = useState(false)
+  
   const [profileData, setProfileData] = useState({
-    name: 'John Doe',
-    email: 'john.doe@coastedcode.com',
-    phone: '+1 (555) 123-4567',
-    bio: 'Experienced coding instructor with 5+ years of teaching children programming fundamentals. Passionate about empowering the next generation of builders.',
-    specialization: 'Python, JavaScript, Scratch',
-    experience: '5 years',
-    education: 'Computer Science Degree',
-    location: 'San Francisco, CA',
-    website: 'https://johndoe.dev',
-    linkedin: 'https://linkedin.com/in/johndoe',
-    twitter: 'https://twitter.com/johndoe'
+    name: '',
+    email: '',
+    phone: '',
+    bio: '',
+    specialization: '',
+    experience: '',
+    education: '',
+    location: '',
   })
 
   useEffect(() => {
     setMounted(true)
-    const token = localStorage.getItem('instructorToken')
-    if (token) {
-      // Data fetch logic would go here
-    }
+    fetchProfile()
   }, [])
+
+  const fetchProfile = async () => {
+    setIsFetching(true)
+    try {
+      const token = localStorage.getItem('instructorToken')
+      if (!token) {
+        router.push('/instructor/login')
+        return
+      }
+
+      const res = await fetch('/api/instructor/profile', {
+        headers: { 'Authorization': `Bearer ${token}` }
+      })
+
+      if (res.ok) {
+        const data = await res.json()
+        setProfileData({
+          name: data.name || '',
+          email: data.email || '',
+          phone: data.phone || '',
+          bio: data.bio || '',
+          specialization: data.specialization || '',
+          experience: data.experience || '',
+          education: data.education || '',
+          location: data.location || '',
+        })
+      }
+    } catch (error) {
+      console.error('Failed to fetch profile:', error)
+    } finally {
+      setIsFetching(false)
+    }
+  }
 
   const handleInputChange = (field: string, value: string) => {
     setProfileData(prev => ({ ...prev, [field]: value }))
@@ -62,14 +70,24 @@ export default function EditProfilePage() {
     setIsLoading(true)
     try {
       const token = localStorage.getItem('instructorToken')
-      if (!token) {
-        router.push('/instructor/login')
-        return
+      if (!token) return
+
+      const res = await fetch('/api/instructor/profile', {
+        method: 'POST',
+        headers: {
+          'Authorization': `Bearer ${token}`,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(profileData)
+      })
+
+      if (res.ok) {
+        // Show success indicator (optional)
+      } else {
+        console.error('Failed to save profile')
       }
-      await new Promise(resolve => setTimeout(resolve, 1500))
-      // Success logic
     } catch (error) {
-      console.error('Failed to update profile:', error)
+      console.error('Error saving profile:', error)
     } finally {
       setIsLoading(false)
     }
@@ -77,235 +95,170 @@ export default function EditProfilePage() {
 
   if (!mounted) return null
 
-  const InputWrapper = ({ label, children, tip }: { label: string, children: React.ReactNode, tip?: string }) => (
-    <div className="space-y-4">
-      <div className="flex items-center justify-between px-2">
-        <label className="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-[0.4em] leading-none">{label}</label>
-        {tip && <span className="text-[9px] text-slate-400 font-bold uppercase tracking-widest opacity-40">{tip}</span>}
-      </div>
+  const InputWrapper = ({ label, children }: { label: string, children: React.ReactNode }) => (
+    <div className="space-y-2">
+      <label className="text-sm font-medium text-slate-700 dark:text-slate-300">{label}</label>
       {children}
     </div>
   )
 
-  return (
-    <div className="min-h-screen p-8 lg:p-12 pb-32 space-y-20 relative overflow-hidden transition-colors duration-700 font-plus-jakarta">
-      {/* Background Decor */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-[5%] right-[5%] w-[800px] h-[800px] bg-blue-500/[0.02] rounded-full blur-[140px]"></div>
-        <div className="absolute bottom-[5%] left-[5%] w-[600px] h-[600px] bg-purple-500/[0.02] rounded-full blur-[140px]"></div>
-      </div>
+  const StandardInput = ({ 
+    icon: Icon, 
+    value, 
+    onChange, 
+    type = 'text', 
+    placeholder = '' 
+  }: { 
+    icon: any, value: string, onChange: (val: string) => void, type?: string, placeholder?: string 
+  }) => (
+    <div className="relative">
+      <Icon className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" />
+      <input
+        type={type}
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        placeholder={placeholder}
+        className="w-full pl-12 pr-4 py-3 bg-white dark:bg-[#0B0F1A] border border-slate-200 dark:border-slate-800 rounded-xl text-slate-900 dark:text-white focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-none transition-all"
+      />
+    </div>
+  )
 
-      <div className="relative z-10 max-w-7xl mx-auto space-y-20">
-        {/* Header Section */}
-        <div className="cc-glass rounded-[4rem] p-12 lg:p-20 border-none shadow-2xl relative overflow-hidden group bg-white/40 dark:bg-white/[0.01]">
-          <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-blue-500/[0.02] dark:bg-blue-400/[0.01] rounded-full blur-[120px] -translate-y-1/2 translate-x-1/2"></div>
-          <div className="flex flex-col md:flex-row items-center justify-between gap-16 relative z-10">
-            <div className="flex items-center gap-12">
-              <button
-                onClick={() => router.back()}
-                className="p-5 bg-white/60 dark:bg-white/[0.03] hover:bg-slate-900 hover:text-white dark:hover:bg-white dark:hover:text-slate-900 rounded-[2rem] transition-all text-slate-400 border border-slate-100 dark:border-white/5 shadow-sm active:scale-90"
-              >
-                <ArrowLeft strokeWidth={1.5} className="w-7 h-7" />
-              </button>
-              <div className="space-y-4">
-                <div className="flex items-center gap-4">
-                  <div className="w-1.5 h-1.5 rounded-full bg-blue-500 shadow-[0_0_10px_rgba(59,130,246,0.6)] animate-pulse"></div>
-                  <span className="text-[10px] font-bold text-slate-500 dark:text-slate-500 uppercase tracking-[0.4em] leading-none">Security Protocol</span>
-                </div>
-                <h1 className="text-6xl lg:text-7xl font-semibold tracking-tight text-slate-900 dark:text-white leading-none uppercase tracking-tight">Profile</h1>
-                <p className="text-slate-500 dark:text-slate-400 text-2xl font-light leading-relaxed max-w-2xl italic opacity-80">Define your structural identity and operational persona within the instructional matrix.</p>
-              </div>
-            </div>
+  return (
+    <div className="min-h-screen bg-slate-50 dark:bg-[#0B0F1A] p-6 lg:p-10 pb-32 font-plus-jakarta transition-colors duration-700">
+      <div className="max-w-[1400px] mx-auto space-y-8">
+        
+        {/* Header */}
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 bg-white dark:bg-[#151B2B] p-8 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm relative overflow-hidden">
+          <div className="flex items-center gap-6 relative z-10">
             <button
-              onClick={handleSave}
-              disabled={isLoading}
-              className="cc-btn-primary px-12 py-6 rounded-[2.5rem] flex items-center gap-6 shadow-2xl active:scale-95 disabled:opacity-50 text-[11px] font-bold uppercase tracking-[0.3em] transition-all"
+              onClick={() => router.push('/instructor/projects')}
+              className="p-3 text-slate-400 hover:text-slate-900 dark:hover:text-white bg-slate-100 dark:bg-slate-800/50 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-xl transition-all"
             >
-              <span>{isLoading ? 'Syncing...' : 'Commit Node'}</span>
-              <Save strokeWidth={2} className="w-5 h-5 group-hover:rotate-12 transition-transform duration-500" />
+              <ArrowLeft className="w-6 h-6" />
             </button>
+            <div>
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-500/10 text-blue-600 dark:text-blue-400 text-xs font-semibold uppercase tracking-wider mb-2">
+                Settings
+              </div>
+              <h1 className="text-3xl font-bold text-slate-900 dark:text-white">Profile</h1>
+              <p className="text-slate-500 dark:text-slate-400 mt-1">Manage your public instructor details and personal information.</p>
+            </div>
           </div>
+          <button
+            onClick={handleSave}
+            disabled={isLoading || isFetching}
+            className="px-8 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-medium shadow-lg shadow-blue-500/20 transition-all flex items-center justify-center gap-2 disabled:opacity-50"
+          >
+            <Save className="w-5 h-5" />
+            {isLoading ? 'Saving...' : 'Save Changes'}
+          </button>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-16">
-          {/* Navigation Sidebar */}
-          <div className="lg:col-span-3 space-y-10">
-            <div className="cc-glass rounded-[3.5rem] p-4 border-none shadow-2xl bg-white/40 dark:bg-white/[0.01] backdrop-blur-xl">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          
+          {/* Sidebar */}
+          <div className="lg:col-span-3 space-y-4">
+            <div className="bg-white dark:bg-[#151B2B] rounded-3xl p-3 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col gap-1">
               {[
-                { id: 'profile', icon: User, label: 'Identity', active: true, path: '/instructor/settings/profile' },
+                { id: 'profile', icon: User, label: 'Profile Settings', active: true, path: '/instructor/settings/profile' },
                 { id: 'security', icon: Shield, label: 'Security', active: false, path: '/instructor/settings/security' },
-                { id: 'notifications', icon: Bell, label: 'Alerts', active: false, path: '/instructor/settings/notifications' },
-                { id: 'theme', icon: Layout, label: 'Interface', active: false, path: '/instructor/settings/theme' }
+                { id: 'notifications', icon: Bell, label: 'Notifications', active: false, path: '/instructor/settings/notifications' },
+                { id: 'theme', icon: Layout, label: 'Appearance', active: false, path: '/instructor/settings/theme' }
               ].map(item => (
                 <button
                   key={item.id}
                   onClick={() => router.push(item.path)}
-                  className={`w-full flex items-center gap-6 px-8 py-6 rounded-[2.5rem] transition-all duration-700 relative group ${item.active ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-900 shadow-2xl' : 'text-slate-400 hover:bg-slate-900/5 hover:text-slate-900 dark:hover:text-white'}`}
+                  className={`w-full flex items-center gap-4 px-5 py-4 rounded-2xl transition-all ${
+                    item.active 
+                      ? 'bg-blue-50 dark:bg-blue-500/10 text-blue-600 dark:text-blue-400 font-semibold' 
+                      : 'text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800/50 hover:text-slate-900 dark:hover:text-white'
+                  }`}
                 >
-                  <item.icon strokeWidth={1.5} className={`w-6 h-6 transition-transform group-hover:rotate-6 ${item.active ? 'text-white dark:text-slate-900' : 'text-slate-300'}`} />
-                  <span className="text-[11px] font-bold uppercase tracking-[0.3em] leading-none">{item.label}</span>
-                  {item.active && (
-                    <div className="absolute right-6 w-1.5 h-1.5 rounded-full bg-blue-500 shadow-[0_0_8px_rgba(59,130,246,0.6)]"></div>
-                  )}
+                  <item.icon className="w-5 h-5" />
+                  <span>{item.label}</span>
                 </button>
               ))}
             </div>
-
-            <div className="cc-glass rounded-[3.5rem] p-12 border-none shadow-2xl bg-white/40 dark:bg-white/[0.01] text-center space-y-6">
-              <Activity strokeWidth={1} className="w-16 h-16 text-blue-500 mx-auto opacity-20" />
-              <div className="space-y-2">
-                <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest leading-none opacity-60">System Integrity</p>
-                <h4 className="text-sm font-semibold text-slate-900 dark:text-white uppercase tracking-tight">Level 5: Optimal</h4>
-              </div>
-            </div>
           </div>
 
-          {/* Main Content Area */}
-          <div className="lg:col-span-9 space-y-16">
-            {/* Identity Sections */}
-            <div className="cc-glass rounded-[4rem] p-12 lg:p-20 border-none shadow-2xl space-y-20 bg-white/40 dark:bg-white/[0.01]">
-              <div className="flex flex-col md:flex-row items-center gap-12">
-                <div className="relative group">
-                  <div className="w-40 h-40 bg-white dark:bg-[#0B0F1A] rounded-[3.5rem] flex items-center justify-center border border-slate-100 dark:border-white/[0.05] shadow-inner overflow-hidden relative z-10">
-                    <User strokeWidth={1} className="w-20 h-20 text-slate-100 dark:text-slate-800" />
-                  </div>
-                  <button className="absolute -bottom-4 -right-4 p-6 bg-slate-900 dark:bg-white text-white dark:text-slate-900 rounded-[2rem] shadow-2xl hover:scale-110 transition-all active:scale-95 ring-[12px] ring-white/10 dark:ring-[#0B0F1A]/50 z-20 group-hover:rotate-6 duration-700">
-                    <Camera strokeWidth={1.5} className="w-6 h-6" />
-                  </button>
-                </div>
-                <div className="text-center md:text-left space-y-4">
-                  <h3 className="text-4xl font-semibold text-slate-900 dark:text-white tracking-tight uppercase leading-none">Identity Parameters</h3>
-                  <p className="text-slate-500 dark:text-slate-400 text-xl font-light italic opacity-60 max-w-lg">Define your professional persona within the instructional matrix.</p>
-                </div>
+          {/* Main Form */}
+          <div className="lg:col-span-9 space-y-8">
+            
+            {isFetching ? (
+              <div className="bg-white dark:bg-[#151B2B] rounded-3xl p-12 border border-slate-200 dark:border-slate-800 shadow-sm flex justify-center items-center min-h-[400px]">
+                <div className="w-8 h-8 border-4 border-blue-600 border-t-transparent rounded-full animate-spin"></div>
               </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
-                <InputWrapper label="Professional Moniker" tip="Registry Name">
-                  <div className="relative">
-                    <User strokeWidth={1.5} className="absolute left-8 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" />
-                    <input
-                      type="text"
-                      value={profileData.name}
-                      onChange={(e) => handleInputChange('name', e.target.value)}
-                      className="w-full pl-20 pr-10 py-6 bg-white/60 dark:bg-white/[0.02] border border-slate-100 dark:border-white/5 rounded-[2rem] text-xl font-semibold outline-none focus:ring-2 focus:ring-blue-500/20 transition-all shadow-inner"
-                    />
-                  </div>
-                </InputWrapper>
-                <InputWrapper label="Transmission Channel" tip="Secure Email">
-                  <div className="relative">
-                    <Mail strokeWidth={1.5} className="absolute left-8 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" />
-                    <input
-                      type="email"
-                      value={profileData.email}
-                      onChange={(e) => handleInputChange('email', e.target.value)}
-                      className="w-full pl-20 pr-10 py-6 bg-white/60 dark:bg-white/[0.02] border border-slate-100 dark:border-white/5 rounded-[2rem] text-xl font-semibold outline-none focus:ring-2 focus:ring-blue-500/20 transition-all shadow-inner"
-                    />
-                  </div>
-                </InputWrapper>
-                <InputWrapper label="Voice Registry" tip="Auth Mobile">
-                  <div className="relative">
-                    <Phone strokeWidth={1.5} className="absolute left-8 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" />
-                    <input
-                      type="text"
-                      value={profileData.phone}
-                      onChange={(e) => handleInputChange('phone', e.target.value)}
-                      className="w-full pl-20 pr-10 py-6 bg-white/60 dark:bg-white/[0.02] border border-slate-100 dark:border-white/5 rounded-[2rem] text-xl font-semibold outline-none focus:ring-2 focus:ring-blue-500/20 transition-all shadow-inner"
-                    />
-                  </div>
-                </InputWrapper>
-                <InputWrapper label="Geographic Locus" tip="Base Station">
-                  <div className="relative">
-                    <MapPin strokeWidth={1.5} className="absolute left-8 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" />
-                    <input
-                      type="text"
-                      value={profileData.location}
-                      onChange={(e) => handleInputChange('location', e.target.value)}
-                      className="w-full pl-20 pr-10 py-6 bg-white/60 dark:bg-white/[0.02] border border-slate-100 dark:border-white/5 rounded-[2rem] text-xl font-semibold outline-none focus:ring-2 focus:ring-blue-500/20 transition-all shadow-inner"
-                    />
-                  </div>
-                </InputWrapper>
-              </div>
-
-              <InputWrapper label="Identity Abstract" tip="Pedagogical Mission">
-                <textarea
-                  rows={6}
-                  value={profileData.bio}
-                  onChange={(e) => handleInputChange('bio', e.target.value)}
-                  className="w-full px-12 py-10 bg-white/60 dark:bg-white/[0.02] border border-slate-100 dark:border-white/5 rounded-[3.5rem] text-xl font-light leading-relaxed outline-none focus:ring-2 focus:ring-blue-500/20 transition-all placeholder:italic shadow-inner resize-none opacity-80"
-                  placeholder="Provide a professional summary..."
-                />
-              </InputWrapper>
-            </div>
-
-            {/* Professional Matrix */}
-            <div className="cc-glass rounded-[4rem] p-12 lg:p-20 border-none shadow-2xl space-y-16 bg-white/40 dark:bg-white/[0.01]">
-              <div className="flex items-center gap-8">
-                <div className="w-16 h-16 bg-slate-900 dark:bg-white text-white dark:text-slate-900 rounded-[2rem] flex items-center justify-center border border-white/10 dark:border-black/10 shadow-2xl transition-transform hover:rotate-6 duration-700">
-                  <Briefcase strokeWidth={1.5} className="w-8 h-8" />
-                </div>
-                <h3 className="text-4xl font-semibold text-slate-900 dark:text-white tracking-tight uppercase leading-none">Skills Matrix</h3>
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
-                <InputWrapper label="Specialization Cluster" tip="Core Competencies">
-                  <input
-                    type="text"
-                    value={profileData.specialization}
-                    onChange={(e) => handleInputChange('specialization', e.target.value)}
-                    className="w-full px-10 py-6 bg-white/60 dark:bg-white/[0.02] border border-slate-100 dark:border-white/5 rounded-[2rem] text-xl font-semibold outline-none focus:ring-2 focus:ring-blue-500/20 transition-all shadow-inner"
-                  />
-                </InputWrapper>
-                <InputWrapper label="Temporal Experience" tip="Years in Field">
-                  <input
-                    type="text"
-                    value={profileData.experience}
-                    onChange={(e) => handleInputChange('experience', e.target.value)}
-                    className="w-full px-10 py-6 bg-white/60 dark:bg-white/[0.02] border border-slate-100 dark:border-white/5 rounded-[2rem] text-xl font-semibold outline-none focus:ring-2 focus:ring-blue-500/20 transition-all shadow-inner"
-                  />
-                </InputWrapper>
-                <div className="md:col-span-2">
-                  <InputWrapper label="Academic Accreditation" tip="Validated Credentials">
-                    <div className="relative">
-                      <GraduationCap strokeWidth={1.5} className="absolute left-8 top-1/2 -translate-y-1/2 w-6 h-6 text-slate-400" />
-                      <input
-                        type="text"
-                        value={profileData.education}
-                        onChange={(e) => handleInputChange('education', e.target.value)}
-                        className="w-full pl-22 pr-10 py-6 bg-white/60 dark:bg-white/[0.02] border border-slate-100 dark:border-white/5 rounded-[2rem] text-xl font-semibold outline-none focus:ring-2 focus:ring-blue-500/20 transition-all shadow-inner"
-                      />
+            ) : (
+              <>
+                {/* Basic Details */}
+                <div className="bg-white dark:bg-[#151B2B] rounded-3xl p-8 lg:p-10 border border-slate-200 dark:border-slate-800 shadow-sm space-y-8">
+                  <div className="flex items-center gap-4 border-b border-slate-100 dark:border-slate-800 pb-6">
+                    <div className="p-3 bg-blue-50 dark:bg-blue-500/10 rounded-xl text-blue-600 dark:text-blue-400">
+                      <User className="w-6 h-6" />
                     </div>
+                    <div>
+                      <h2 className="text-xl font-semibold text-slate-900 dark:text-white">Basic Information</h2>
+                      <p className="text-sm text-slate-500 dark:text-slate-400">Update your name, contact details, and location.</p>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <InputWrapper label="Full Name">
+                      <StandardInput icon={User} value={profileData.name} onChange={(v) => handleInputChange('name', v)} placeholder="Jane Doe" />
+                    </InputWrapper>
+                    <InputWrapper label="Email Address">
+                      <StandardInput icon={Mail} value={profileData.email} onChange={(v) => handleInputChange('email', v)} type="email" placeholder="jane@example.com" />
+                    </InputWrapper>
+                    <InputWrapper label="Phone Number">
+                      <StandardInput icon={Phone} value={profileData.phone} onChange={(v) => handleInputChange('phone', v)} placeholder="+1 (555) 000-0000" />
+                    </InputWrapper>
+                    <InputWrapper label="Location">
+                      <StandardInput icon={MapPin} value={profileData.location} onChange={(v) => handleInputChange('location', v)} placeholder="City, Country" />
+                    </InputWrapper>
+                  </div>
+
+                  <InputWrapper label="Bio">
+                    <textarea
+                      rows={5}
+                      value={profileData.bio}
+                      onChange={(e) => handleInputChange('bio', e.target.value)}
+                      placeholder="Write a short summary about your experience and teaching style..."
+                      className="w-full px-5 py-4 bg-white dark:bg-[#0B0F1A] border border-slate-200 dark:border-slate-800 rounded-xl text-slate-900 dark:text-white focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-none transition-all resize-none"
+                    />
                   </InputWrapper>
                 </div>
-              </div>
-            </div>
 
-            {/* Compliance Footer */}
-            <div className="cc-glass p-12 lg:p-16 rounded-[4rem] border-none shadow-2xl flex flex-col md:flex-row items-center gap-12 bg-blue-600/[0.03] dark:bg-white/[0.01]">
-              <div className="w-24 h-24 bg-white/60 dark:bg-white/[0.02] rounded-[3rem] flex items-center justify-center border border-slate-100 dark:border-white/5 shadow-inner transition-transform hover:scale-110 duration-1000">
-                <ShieldCheck strokeWidth={1} className="w-12 h-12 text-blue-500" />
-              </div>
-              <div className="flex-1 text-center md:text-left space-y-4">
-                <h4 className="text-sm font-bold text-blue-600 dark:text-blue-400 uppercase tracking-[0.4em] leading-none mb-2">Metadata Sovereignty</h4>
-                <p className="text-lg text-slate-500 dark:text-slate-400 leading-relaxed font-light italic opacity-80">
-                  Identity markers are cached across the distributed instructional matrix. mutations may require up to 300 seconds for global consistency.
-                </p>
-              </div>
-              <button className="text-[11px] font-bold text-slate-900 dark:text-white uppercase tracking-[0.4em] flex items-center gap-4 group transition-all">
-                Registry Policy <ArrowRight strokeWidth={2} className="w-5 h-5 group-hover:translate-x-3 transition-transform duration-700" />
-              </button>
-            </div>
+                {/* Professional Details */}
+                <div className="bg-white dark:bg-[#151B2B] rounded-3xl p-8 lg:p-10 border border-slate-200 dark:border-slate-800 shadow-sm space-y-8">
+                  <div className="flex items-center gap-4 border-b border-slate-100 dark:border-slate-800 pb-6">
+                    <div className="p-3 bg-purple-50 dark:bg-purple-500/10 rounded-xl text-purple-600 dark:text-purple-400">
+                      <Briefcase className="w-6 h-6" />
+                    </div>
+                    <div>
+                      <h2 className="text-xl font-semibold text-slate-900 dark:text-white">Professional Background</h2>
+                      <p className="text-sm text-slate-500 dark:text-slate-400">Highlight your expertise and educational background.</p>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <InputWrapper label="Core Specialization">
+                      <StandardInput icon={Briefcase} value={profileData.specialization} onChange={(v) => handleInputChange('specialization', v)} placeholder="e.g. Python, Robotics" />
+                    </InputWrapper>
+                    <InputWrapper label="Years of Experience">
+                      <StandardInput icon={User} value={profileData.experience} onChange={(v) => handleInputChange('experience', v)} placeholder="e.g. 5 years" />
+                    </InputWrapper>
+                    <div className="md:col-span-2">
+                      <InputWrapper label="Educational Background">
+                        <StandardInput icon={GraduationCap} value={profileData.education} onChange={(v) => handleInputChange('education', v)} placeholder="e.g. B.S. in Computer Science from MIT" />
+                      </InputWrapper>
+                    </div>
+                  </div>
+                </div>
+              </>
+            )}
           </div>
         </div>
       </div>
-
-      <style jsx>{`
-        @keyframes blob {
-          0%, 100% { transform: translate(0, 0) scale(1); }
-          33% { transform: translate(30px, -50px) scale(1.1); }
-          66% { transform: translate(-20px, 20px) scale(0.9); }
-        }
-        .animate-blob { animation: blob 20s infinite; }
-      `}</style>
     </div>
   )
 }

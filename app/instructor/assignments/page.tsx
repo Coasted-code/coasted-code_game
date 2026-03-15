@@ -196,23 +196,17 @@ export default function AssignmentsPage() {
 
       <main className="max-w-7xl mx-auto p-6 lg:p-10 space-y-10">
 
-        {/* Stats Overview (Optional, keeps it looking premium) */}
+        {/* Stats Overview */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {[
-            { label: 'Active Assignments', value: assignments.length, icon: FileText, color: 'text-blue-600', bg: 'bg-blue-600/10' },
-            { label: 'Total Submissions', value: '142', icon: TrendingUp, color: 'text-emerald-600', bg: 'bg-emerald-600/10' },
-            { label: 'Pending Grades', value: '8', icon: AlertCircle, color: 'text-amber-600', bg: 'bg-amber-600/10' },
-          ].map((stat, i) => (
-            <div key={i} className="bg-white dark:bg-white/5 border border-slate-200 dark:border-white/5 p-6 rounded-2xl flex items-center justify-between shadow-sm">
-              <div>
-                <p className="text-sm font-medium text-slate-500 dark:text-slate-400">{stat.label}</p>
-                <p className="text-3xl font-bold text-slate-900 dark:text-white mt-1">{stat.value}</p>
-              </div>
-              <div className={`p-4 rounded-xl ${stat.bg}`}>
-                <stat.icon className={`w-6 h-6 ${stat.color}`} />
-              </div>
+          <div className="bg-white dark:bg-white/5 border border-slate-200 dark:border-white/5 p-6 rounded-2xl flex items-center justify-between shadow-sm hover:shadow-md transition-shadow">
+            <div>
+              <p className="text-sm font-medium text-slate-500 dark:text-slate-400">Active Assignments</p>
+              <p className="text-3xl font-bold text-slate-900 dark:text-white mt-1">{assignments.length}</p>
             </div>
-          ))}
+            <div className="p-4 rounded-xl bg-blue-600/10">
+              <FileText className="w-6 h-6 text-blue-600" />
+            </div>
+          </div>
         </div>
 
         {/* Assignments Grid */}

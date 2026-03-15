@@ -119,18 +119,11 @@ export default function StudentsPage() {
                         </div>
                       </div>
 
-                      <div className="w-full grid grid-cols-2 gap-4 py-4 border-t border-slate-100 dark:border-white/5 mb-4">
-                        <div className="text-center">
-                          <p className="text-lg font-bold text-slate-900 dark:text-white">{student.attendanceRate || '0%'}</p>
-                          <p className="text-[10px] uppercase font-bold text-slate-400">Attendance</p>
-                        </div>
-                        <div className="text-center border-l border-slate-100 dark:border-white/5">
-                          <div className="flex items-center justify-center gap-1 text-amber-500 font-bold">
-                            <span>4.8</span>
-                            <Star className="w-3 h-3 fill-current" />
-                          </div>
-                          <p className="text-[10px] uppercase font-bold text-slate-400">Rating</p>
-                        </div>
+                      <div className="w-full text-center py-4 border-t border-slate-100 dark:border-white/5 mb-4">
+                        <p className="text-sm font-bold text-slate-900 dark:text-white">
+                          Joined {student.joinedAt ? new Date(student.joinedAt).toLocaleDateString() : 'Recently'}
+                        </p>
+                        <p className="text-[10px] uppercase font-bold text-slate-400">Enrollment Date</p>
                       </div>
 
                       <button className="w-full py-2.5 bg-slate-50 dark:bg-white/5 hover:bg-slate-900 hover:text-white dark:hover:bg-white dark:hover:text-slate-900 rounded-xl text-xs font-bold uppercase tracking-wider transition-all flex items-center justify-center gap-2">
