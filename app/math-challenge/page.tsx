@@ -397,7 +397,6 @@ export default function MathChallengePage() {
             <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
           </button>
 
-          <p className="mt-3.5 text-xs text-slate-400 dark:text-slate-500">Ages 6–17 · Works on any device · No account needed</p>
 
           {/* Feature pills */}
           <div className="flex flex-wrap items-center justify-center gap-3 mt-14">
@@ -535,9 +534,8 @@ export default function MathChallengePage() {
           <div className="w-full max-w-lg mb-5">
             <div className="flex items-center justify-between mb-3">
               <div className="flex items-center gap-2">
-                <span className="text-[10px] uppercase tracking-widest text-slate-400 dark:text-slate-600 font-semibold">Question</span>
+                <span className="text-[10px] uppercase tracking-widest text-slate-400 dark:text-slate-400 font-semibold">Question</span>
                 <span className="text-sm font-bold text-slate-900 dark:text-white">{questionIndex + 1}</span>
-                <span className="text-[10px] text-slate-400 dark:text-slate-500">/ {TOTAL_QUESTIONS}</span>
               </div>
 
               {streak >= 2 && (
@@ -587,8 +585,6 @@ export default function MathChallengePage() {
           {/* Countdown bar */}
           <div className="w-full max-w-lg mb-6">
             <div className="flex justify-between mb-1">
-              <span className="text-[10px] uppercase tracking-widest text-slate-400 dark:text-slate-500 font-semibold">Time</span>
-              <span className={`text-[10px] font-bold font-mono transition-colors ${timerDanger ? 'text-red-500' : 'text-slate-400 dark:text-slate-600'}`}>{qTimer}s</span>
             </div>
             <div className="h-1.5 rounded-full bg-slate-200 dark:bg-white/5 overflow-hidden">
               <div
@@ -600,7 +596,7 @@ export default function MathChallengePage() {
 
           {/* Question card */}
           <div key={questionKey} className="w-full max-w-lg anim-scale">
-            <div className="relative bg-white dark:bg-white/3 border border-slate-200 dark:border-white/8 rounded-3xl px-8 py-10 text-center mb-5 shadow-md dark:shadow-2xl overflow-hidden">
+            <div className="relative bg-white dark:bg-slate-800/60 border border-slate-200 dark:border-white/10 rounded-3xl px-8 py-10 text-center mb-5 shadow-md dark:shadow-2xl overflow-hidden">
               <div className="absolute inset-0 bg-gradient-to-br from-blue-500/3 dark:from-blue-600/4 to-transparent pointer-events-none" />
               <p className="relative text-5xl md:text-6xl font-extrabold tracking-tight leading-none text-slate-900 dark:text-white">
                 {question.text}
@@ -622,22 +618,20 @@ export default function MathChallengePage() {
                     disabled={selected !== null}
                     className={`group flex items-center gap-3 px-5 py-4 rounded-2xl border font-bold transition-all duration-200 text-left ${
                       dimmed
-                        ? 'bg-slate-50 dark:bg-white/2 border-slate-100 dark:border-white/4 text-slate-400 dark:text-slate-500 cursor-default'
                         : selected !== null && isCorrect
-                        ? 'bg-green-50 dark:bg-green-500/12 border-green-300 dark:border-green-500/60 text-green-700 dark:text-green-300 shadow-md shadow-green-500/10'
+                        ? 'bg-green-50 dark:bg-green-500/15 border-green-300 dark:border-green-500/60 text-green-700 dark:text-green-300 shadow-md shadow-green-500/10'
                         : isWrong
-                        ? 'bg-red-50 dark:bg-red-500/12 border-red-300 dark:border-red-500/60 text-red-700 dark:text-red-300'
-                        : 'bg-white dark:bg-white/4 border-slate-200 dark:border-white/8 text-slate-800 dark:text-white hover:bg-slate-50 dark:hover:bg-white/7 hover:border-slate-300 dark:hover:border-white/15 hover:scale-[1.01] active:scale-[0.99] shadow-sm dark:shadow-none'
+                        ? 'bg-red-50 dark:bg-red-500/15 border-red-300 dark:border-red-500/60 text-red-700 dark:text-red-300'
+                        : 'bg-white dark:bg-slate-800/60 border-slate-200 dark:border-white/10 text-slate-800 dark:text-white hover:bg-slate-50 dark:hover:bg-slate-700/60 hover:border-slate-300 dark:hover:border-white/20 hover:scale-[1.01] active:scale-[0.99] shadow-sm dark:shadow-none'
                     }`}
                   >
                     <span className={`flex-shrink-0 w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold transition-colors ${
                       dimmed
-                        ? 'bg-slate-100 dark:bg-white/4 text-slate-400 dark:text-slate-500'
                         : selected !== null && isCorrect
                         ? 'bg-green-100 dark:bg-green-500/25 text-green-600 dark:text-green-400'
                         : isWrong
                         ? 'bg-red-100 dark:bg-red-500/25 text-red-600 dark:text-red-400'
-                        : 'bg-slate-100 dark:bg-white/6 text-slate-500 dark:text-slate-500 group-hover:bg-blue-50 dark:group-hover:bg-blue-500/15 group-hover:text-blue-600 dark:group-hover:text-blue-400'
+                        : 'bg-slate-100 dark:bg-white/10 text-slate-500 dark:text-slate-200 group-hover:bg-blue-50 dark:group-hover:bg-blue-500/20 group-hover:text-blue-600 dark:group-hover:text-blue-300'
                     }`}>
                       {LABELS[i]}
                     </span>
@@ -650,7 +644,6 @@ export default function MathChallengePage() {
             </div>
           </div>
 
-          <div className="mt-8 flex items-center gap-1.5 text-slate-400 dark:text-slate-500 text-[10px]">
             <Clock className="w-3 h-3" />
             <span className="font-mono">Total elapsed: {totalTimer}s</span>
           </div>
@@ -684,7 +677,7 @@ export default function MathChallengePage() {
               <CircleProgress value={score} max={TOTAL_QUESTIONS} size={104} stroke={9} color="#3B82F6">
                 <div className="text-center">
                   <p className="text-3xl font-extrabold text-slate-900 dark:text-white leading-none">{score}</p>
-                  <p className="text-[9px] text-slate-400 dark:text-slate-600 uppercase tracking-wider mt-1">Score</p>
+                  <p className="text-[9px] text-slate-400 dark:text-slate-400 uppercase tracking-wider mt-1">Score</p>
                 </div>
               </CircleProgress>
 
@@ -694,14 +687,14 @@ export default function MathChallengePage() {
                   { Icon: Clock,  label: 'Total time', value: `${totalTimer}s`,            from: '#3B82F6', to: '#8B5CF6' },
                   { Icon: Hash,   label: 'Correct',    value: `${score} / ${TOTAL_QUESTIONS}`, from: '#F59E0B', to: '#EF4444' },
                 ].map(({ Icon, label, value, from, to }) => (
-                  <div key={label} className="flex items-center gap-3 px-4 py-2.5 rounded-xl bg-white dark:bg-white/3 border border-slate-200 dark:border-white/6 shadow-sm dark:shadow-none">
+                  <div key={label} className="flex items-center gap-3 px-4 py-2.5 rounded-xl bg-white dark:bg-slate-800/50 border border-slate-200 dark:border-white/10 shadow-sm dark:shadow-none">
                     <div className="w-6 h-6 rounded-lg flex items-center justify-center flex-shrink-0"
                       style={{ background: `linear-gradient(135deg, ${from}20, ${to}20)` }}>
                       <Icon className="w-3.5 h-3.5" style={{ color: from }} />
                     </div>
                     <div>
                       <p className="text-slate-900 dark:text-white font-bold text-sm leading-none">{value}</p>
-                      <p className="text-slate-400 dark:text-slate-600 text-[10px] mt-0.5">{label}</p>
+                      <p className="text-slate-400 dark:text-slate-400 text-[10px] mt-0.5">{label}</p>
                     </div>
                   </div>
                 ))}
@@ -709,8 +702,8 @@ export default function MathChallengePage() {
             </div>
 
             {/* Answer breakdown */}
-            <div className="bg-white dark:bg-white/2 border border-slate-200 dark:border-white/6 rounded-2xl p-4 mb-5 shadow-sm dark:shadow-none">
-              <p className="text-[10px] text-slate-400 dark:text-slate-600 uppercase tracking-widest font-semibold mb-3">Question breakdown</p>
+            <div className="bg-white dark:bg-slate-800/40 border border-slate-200 dark:border-white/10 rounded-2xl p-4 mb-5 shadow-sm dark:shadow-none">
+              <p className="text-[10px] text-slate-400 dark:text-slate-400 uppercase tracking-widest font-semibold mb-3">Question breakdown</p>
               <div className="flex gap-1.5">
                 {answerHistory.map((r, i) => (
                   <div key={i} className="flex-1 flex flex-col items-center gap-1">
@@ -719,7 +712,6 @@ export default function MathChallengePage() {
                         ? <CheckCircle2 className="w-3.5 h-3.5 text-green-500 dark:text-green-400" />
                         : <XCircle className="w-3.5 h-3.5 text-red-500 dark:text-red-400" />}
                     </div>
-                    <span className="text-[9px] text-slate-400 dark:text-slate-500">{i + 1}</span>
                   </div>
                 ))}
               </div>
@@ -738,7 +730,7 @@ export default function MathChallengePage() {
 
             {/* Lead capture */}
             {!submitted ? (
-              <div className="bg-white dark:bg-white/2 border border-slate-200 dark:border-white/6 rounded-2xl p-5 mb-5 shadow-sm dark:shadow-none">
+              <div className="bg-white dark:bg-slate-800/40 border border-slate-200 dark:border-white/10 rounded-2xl p-5 mb-5 shadow-sm dark:shadow-none">
                 <div className="flex items-center gap-3 mb-4">
                   <div className="w-9 h-9 rounded-xl bg-blue-50 dark:bg-blue-600/12 border border-blue-200 dark:border-blue-500/15 flex items-center justify-center flex-shrink-0">
                     <Mail className="w-4 h-4 text-blue-600 dark:text-blue-400" />
@@ -785,7 +777,6 @@ export default function MathChallengePage() {
                       ? <span className="w-4 h-4 border-2 border-white/25 border-t-white rounded-full animate-spin" />
                       : <><Shield className="w-3.5 h-3.5" /> Send My Report</>}
                   </button>
-                  <p className="text-[10px] text-slate-400 dark:text-slate-500 text-center">
                     Parent/guardian use only · We never collect children&apos;s personal data · GDPR compliant
                   </p>
                 </form>
@@ -852,7 +843,6 @@ export default function MathChallengePage() {
               <RotateCcw className="w-3.5 h-3.5" />
               Play another round
             </button>
-            <span className="text-slate-200 dark:text-slate-500">·</span>
             <Link href="/" className="hover:text-slate-600 dark:hover:text-slate-300 transition-colors">Back to home</Link>
           </div>
         </div>
