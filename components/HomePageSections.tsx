@@ -147,13 +147,13 @@ export function HeroSection() {
               </div>
             </motion.h1>
 
-            <motion.p
+            <motion.div
               variants={itemVariants}
             >
               <div className="text-lg sm:text-xl text-slate-600 dark:text-slate-400 leading-relaxed max-w-2xl mx-auto mb-10 font-medium">
                 We provide hands-on, gamified learning in AI, Robotics, and Software Development for students aged 6-17. Our top priority is AI learning for kids, equipping your child with the skills to succeed globally.
               </div>
-            </motion.p>
+            </motion.div>
 
             <motion.div variants={itemVariants}>
               <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
@@ -368,12 +368,82 @@ export function CTASection() {
   );
 }
 
+export function MathChallengeSection() {
+  return (
+    <section className="py-20 px-6 relative z-10 overflow-hidden">
+      <div className="max-w-5xl mx-auto">
+        <div className="relative rounded-3xl bg-gradient-to-br from-slate-900 via-blue-950 to-indigo-950 overflow-hidden shadow-2xl">
+          {/* Background glow blobs */}
+          <div className="absolute top-0 right-0 w-72 h-72 rounded-full bg-blue-600/20 blur-3xl pointer-events-none" />
+          <div className="absolute bottom-0 left-0 w-72 h-72 rounded-full bg-indigo-600/20 blur-3xl pointer-events-none" />
+
+          <div className="relative z-10 flex flex-col md:flex-row items-center gap-10 px-8 py-12 md:px-14 md:py-14">
+            {/* Left */}
+            <div className="flex-1 text-center md:text-left">
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-500/20 border border-blue-500/30 text-blue-300 text-xs font-semibold mb-5">
+                <Brain className="w-3.5 h-3.5" />
+                Free · No login required · 2 minutes
+              </div>
+              <h2 className="text-3xl md:text-4xl font-extrabold text-white leading-tight mb-4">
+                Train Your Brain with the<br className="hidden md:block" />
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-400"> AI Maths Challenge</span>
+              </h2>
+              <p className="text-slate-400 text-base leading-relaxed mb-8 max-w-lg">
+                7 adaptive questions. Real-time difficulty. A personalised AI performance report at the end — free for any child aged 6–17.
+              </p>
+              <div className="flex flex-col sm:flex-row items-center md:items-start gap-3">
+                <Link
+                  href="/math-challenge"
+                  className="inline-flex items-center gap-2 px-8 py-4 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-2xl transition-all active:scale-95 shadow-lg shadow-blue-900/50 text-sm"
+                >
+                  <Play className="w-4 h-4 fill-white" />
+                  Start the Challenge
+                </Link>
+                <div className="flex items-center gap-4 text-slate-400 text-xs">
+                  {['Ages 6–17', 'Adaptive AI', 'Free Report'].map(t => (
+                    <span key={t} className="flex items-center gap-1">
+                      <CheckCircle className="w-3 h-3 text-green-400" />{t}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* Right — decorative score card */}
+            <div className="flex-shrink-0 w-56">
+              <div className="bg-white/5 border border-white/10 rounded-2xl p-5 backdrop-blur text-center">
+                <div className="text-4xl mb-2">🏆</div>
+                <p className="text-white font-extrabold text-lg">Maths Star</p>
+                <p className="text-slate-400 text-xs mb-4">Score: 6 / 7</p>
+                <div className="grid grid-cols-2 gap-2 text-center text-xs">
+                  <div className="bg-white/5 rounded-xl py-2">
+                    <p className="text-green-400 font-bold text-base">86%</p>
+                    <p className="text-slate-500">Accuracy</p>
+                  </div>
+                  <div className="bg-white/5 rounded-xl py-2">
+                    <p className="text-blue-400 font-bold text-base">48s</p>
+                    <p className="text-slate-500">Time</p>
+                  </div>
+                </div>
+                <div className="mt-3 h-1.5 rounded-full bg-white/10 overflow-hidden">
+                  <div className="h-full w-[86%] bg-gradient-to-r from-blue-500 to-cyan-500 rounded-full" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
 // Default export for dynamic import
 export default function HomePageSections() {
   return (
     <>
       <HeroSection />
       <FeaturesSection />
+      <MathChallengeSection />
       <TestimonialsSection />
       <CTASection />
     </>

@@ -85,7 +85,7 @@ export default function NotificationsSettingsPage() {
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 bg-white dark:bg-[#151B2B] p-8 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm relative overflow-hidden">
           <div className="flex items-center gap-6 relative z-10">
             <button
-              onClick={() => router.push('/instructor/projects')}
+              onClick={() => router.push('/instructor/dashboard')}
               className="p-3 text-slate-400 hover:text-slate-900 dark:hover:text-white bg-slate-100 dark:bg-slate-800/50 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-xl transition-all"
             >
               <ArrowLeft className="w-6 h-6" />

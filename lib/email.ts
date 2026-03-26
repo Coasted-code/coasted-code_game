@@ -533,6 +533,187 @@ Questions? Contact us at support@coasted-code.com
   return { subject, html, text };
 }
 
+// ─── Math Challenge lead confirmation ────────────────────────────────────────
+
+export async function sendMathChallengeConfirmation(
+  email: string,
+  opts: { age_band: string; score: number; total: number; accuracy: number }
+): Promise<void> {
+  try {
+    const template = getMathChallengeConfirmationTemplate(opts)
+    await sendMail({
+      from: 'Coasted Code <noreply@coasted-code.com>',
+      to: email,
+      subject: template.subject,
+      html: template.html,
+      text: template.text,
+    })
+    console.log(`Math challenge confirmation sent to ${email}`)
+  } catch (error) {
+    // Non-blocking — lead is already saved; email failure must not break the response
+    console.error('Failed to send math challenge confirmation email:', error)
+  }
+}
+
+function getMathChallengeConfirmationTemplate(opts: {
+  age_band: string; score: number; total: number; accuracy: number
+}): EmailTemplate {
+  const { age_band, score, total, accuracy } = opts
+  const subject = `Your child's AI Maths Challenge results — Coasted Code`
+
+  const badgeLabel =
+    accuracy === 100 ? 'Perfect Mind' :
+    accuracy >= 80   ? 'Maths Star' :
+    accuracy >= 60   ? 'Brain Builder' :
+    accuracy >= 40   ? 'Rising Thinker' :
+                       'Champion-in-Training'
+
+  const summary =
+    accuracy >= 80
+      ? `Outstanding performance! ${score} out of ${total} correct shows strong mental maths skills.`
+      : accuracy >= 60
+      ? `Solid effort. Getting ${score} out of ${total} right is a great foundation for continued growth.`
+      : `A good start! ${score} out of ${total} — with the right support, rapid improvement is within reach.`
+
+  const appUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://coastedcode.com'
+
+  const html = `
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maths Challenge Results</title>
+</head>
+<body style="margin:0;padding:0;background:#f1f5f9;font-family:'Segoe UI',Arial,sans-serif;color:#1e293b;">
+  <table width="100%" cellpadding="0" cellspacing="0" style="background:#f1f5f9;padding:40px 16px;">
+    <tr><td align="center">
+      <table width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:#ffffff;border-radius:16px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,0.07);">
+
+        <!-- Header -->
+        <tr>
+          <td style="background:linear-gradient(135deg,#1d4ed8 0%,#4f46e5 100%);padding:40px 40px 32px;text-align:center;">
+            <p style="margin:0 0 8px;font-size:13px;font-weight:600;letter-spacing:2px;color:rgba(255,255,255,0.6);text-transform:uppercase;">Coasted Code</p>
+            <h1 style="margin:0;font-size:28px;font-weight:800;color:#ffffff;line-height:1.2;">AI Maths Challenge</h1>
+            <p style="margin:8px 0 0;color:rgba(255,255,255,0.75);font-size:15px;">Your child's performance report</p>
+          </td>
+        </tr>
+
+        <!-- Score block -->
+        <tr>
+          <td style="padding:36px 40px 0;">
+            <table width="100%" cellpadding="0" cellspacing="0">
+              <tr>
+                <td align="center" style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:28px 20px;">
+                  <p style="margin:0 0 4px;font-size:11px;font-weight:700;letter-spacing:1.5px;color:#94a3b8;text-transform:uppercase;">Badge earned</p>
+                  <p style="margin:0 0 16px;font-size:22px;font-weight:800;color:#1e293b;">${badgeLabel}</p>
+
+                  <table cellpadding="0" cellspacing="0" style="margin:0 auto;">
+                    <tr>
+                      <td align="center" style="padding:0 16px;">
+                        <p style="margin:0;font-size:32px;font-weight:900;color:#1d4ed8;">${score}/${total}</p>
+                        <p style="margin:4px 0 0;font-size:11px;color:#94a3b8;text-transform:uppercase;letter-spacing:1px;">Score</p>
+                      </td>
+                      <td style="width:1px;background:#e2e8f0;padding:0;margin:0;">&nbsp;</td>
+                      <td align="center" style="padding:0 16px;">
+                        <p style="margin:0;font-size:32px;font-weight:900;color:#10b981;">${accuracy}%</p>
+                        <p style="margin:4px 0 0;font-size:11px;color:#94a3b8;text-transform:uppercase;letter-spacing:1px;">Accuracy</p>
+                      </td>
+                      <td style="width:1px;background:#e2e8f0;padding:0;">&nbsp;</td>
+                      <td align="center" style="padding:0 16px;">
+                        <p style="margin:0;font-size:18px;font-weight:800;color:#8b5cf6;">Ages ${age_band}</p>
+                        <p style="margin:4px 0 0;font-size:11px;color:#94a3b8;text-transform:uppercase;letter-spacing:1px;">Group</p>
+                      </td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+
+        <!-- AI summary -->
+        <tr>
+          <td style="padding:28px 40px 0;">
+            <table width="100%" cellpadding="0" cellspacing="0">
+              <tr>
+                <td style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:20px 24px;">
+                  <p style="margin:0 0 6px;font-size:11px;font-weight:700;letter-spacing:1.5px;color:#3b82f6;text-transform:uppercase;">AI Performance Summary</p>
+                  <p style="margin:0;font-size:14px;color:#334155;line-height:1.65;">${summary}</p>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+
+        <!-- Body copy -->
+        <tr>
+          <td style="padding:28px 40px 0;">
+            <p style="margin:0 0 14px;font-size:15px;color:#475569;line-height:1.7;">
+              Thank you for trying the Coasted Code AI Maths Challenge. This free session gives you a snapshot of your child's current mental maths ability — and where structured learning can take them next.
+            </p>
+            <p style="margin:0;font-size:15px;color:#475569;line-height:1.7;">
+              Our live classes for ages 6–17 combine maths, coding, AI and robotics in small groups led by expert instructors. Children typically show measurable improvement within the first 4 weeks.
+            </p>
+          </td>
+        </tr>
+
+        <!-- CTA -->
+        <tr>
+          <td style="padding:32px 40px 0;text-align:center;">
+            <a href="${appUrl}/enroll"
+               style="display:inline-block;background:linear-gradient(135deg,#1d4ed8,#4f46e5);color:#ffffff;font-size:15px;font-weight:700;text-decoration:none;padding:14px 36px;border-radius:10px;letter-spacing:0.3px;">
+              View Course Plans &rarr;
+            </a>
+            <p style="margin:12px 0 0;font-size:12px;color:#94a3b8;">No commitment required · Spaces fill fast</p>
+          </td>
+        </tr>
+
+        <!-- Divider -->
+        <tr><td style="padding:36px 40px 0;"><div style="height:1px;background:#f1f5f9;"></div></td></tr>
+
+        <!-- Footer -->
+        <tr>
+          <td style="padding:24px 40px 36px;text-align:center;">
+            <p style="margin:0 0 6px;font-size:12px;color:#94a3b8;">
+              Coasted Code &mdash; Ghana&apos;s AI &amp; Coding School for Kids
+            </p>
+            <p style="margin:0;font-size:11px;color:#cbd5e1;line-height:1.6;">
+              You received this because a parent or guardian submitted their email after completing the free maths challenge.<br />
+              <a href="${appUrl}/unsubscribe" style="color:#94a3b8;">Unsubscribe</a>
+            </p>
+          </td>
+        </tr>
+
+      </table>
+    </td></tr>
+  </table>
+</body>
+</html>`
+
+  const text = `
+AI Maths Challenge Results — Coasted Code
+
+Badge: ${badgeLabel}
+Score: ${score} out of ${total}
+Accuracy: ${accuracy}%
+Age group: ${age_band}
+
+${summary}
+
+Our live classes for ages 6–17 combine maths, coding, AI and robotics in small groups.
+Children typically show measurable improvement within the first 4 weeks.
+
+View course plans: ${appUrl}/enroll
+
+---
+Coasted Code — Ghana's AI & Coding School for Kids
+Unsubscribe: ${appUrl}/unsubscribe
+`
+
+  return { subject, html, text }
+}
+
 function getAccountVerificationTemplate(firstName: string, verificationLink: string): EmailTemplate {
   const subject = 'Verify Your Coasted Code Account ✉️';
   

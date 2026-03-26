@@ -80,6 +80,7 @@ export default function MessagesPage() {
     try {
       setLoading(true);
       const response = await fetch(`/api/messages?user_email=${encodeURIComponent(user?.email || '')}&user_type=student`);
+      if (!response.ok && response.headers.get('content-type')?.includes('text/html')) throw new Error('Server error')
       const data = await response.json();
       
       if (data.success) {
@@ -112,6 +113,7 @@ export default function MessagesPage() {
 
     try {
       const response = await fetch(`/api/messages?user_email=${encodeURIComponent(user.email)}&user_type=student`);
+      if (!response.ok && response.headers.get('content-type')?.includes('text/html')) throw new Error('Server error')
       const data = await response.json();
       
       if (data.success) {

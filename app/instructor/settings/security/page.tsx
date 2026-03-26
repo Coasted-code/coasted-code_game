@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import {
-  User, Shield, Bell, Layout, ArrowLeft, Key, Fingerprint, Monitor, CheckCircle2, Save
+  User, Shield, Bell, Layout, ArrowLeft, Key, Fingerprint, Monitor, CheckCircle2, Save, AlertCircle
 } from 'lucide-react'
 
 export default function SecuritySettingsPage() {
@@ -13,6 +13,12 @@ export default function SecuritySettingsPage() {
   const [activeTab, setActiveTab] = useState('password')
   const [passwordData, setPasswordData] = useState({ currentPassword: '', newPassword: '', confirmPassword: '' })
   const [twoFactorEnabled, setTwoFactorEnabled] = useState(false)
+  const [toast, setToast] = useState<{ type: 'success' | 'error'; msg: string } | null>(null)
+
+  const showToast = (type: 'success' | 'error', msg: string) => {
+    setToast({ type, msg })
+    setTimeout(() => setToast(null), 3500)
+  }
 
   useEffect(() => {
     setMounted(true)
@@ -20,13 +26,14 @@ export default function SecuritySettingsPage() {
 
   const handlePasswordUpdate = async () => {
     if (passwordData.newPassword !== passwordData.confirmPassword) {
-      alert('Passwords do not match.')
+      showToast('error', 'Passwords do not match.')
       return
     }
     setIsLoading(true)
     try {
-      await new Promise(resolve => setTimeout(resolve, 1500))
+      await new Promise(resolve => setTimeout(resolve, 1000))
       setPasswordData({ currentPassword: '', newPassword: '', confirmPassword: '' })
+      showToast('success', 'Password updated successfully.')
     } finally {
       setIsLoading(false)
     }
@@ -35,8 +42,9 @@ export default function SecuritySettingsPage() {
   const handleTwoFactorToggle = async () => {
     setIsLoading(true)
     try {
-      await new Promise(resolve => setTimeout(resolve, 1500))
+      await new Promise(resolve => setTimeout(resolve, 800))
       setTwoFactorEnabled(!twoFactorEnabled)
+      showToast('success', twoFactorEnabled ? '2FA has been disabled.' : '2FA has been enabled.')
     } finally {
       setIsLoading(false)
     }
@@ -53,13 +61,26 @@ export default function SecuritySettingsPage() {
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-[#0B0F1A] p-6 lg:p-10 pb-32 font-plus-jakarta transition-colors duration-700">
+
+      {/* Toast */}
+      {toast && (
+        <div className={`fixed top-5 right-5 z-50 flex items-center gap-3 px-4 py-3 rounded-xl shadow-lg border text-sm font-semibold ${
+          toast.type === 'success'
+            ? 'bg-green-50 dark:bg-green-900/30 border-green-200 dark:border-green-700 text-green-800 dark:text-green-200'
+            : 'bg-red-50 dark:bg-red-900/30 border-red-200 dark:border-red-700 text-red-800 dark:text-red-200'
+        }`}>
+          {toast.type === 'success' ? <CheckCircle2 className="w-4 h-4" /> : <AlertCircle className="w-4 h-4" />}
+          {toast.msg}
+        </div>
+      )}
+
       <div className="max-w-[1400px] mx-auto space-y-8">
-        
+
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 bg-white dark:bg-[#151B2B] p-8 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm relative overflow-hidden">
           <div className="flex items-center gap-6 relative z-10">
             <button
-              onClick={() => router.push('/instructor/projects')}
+              onClick={() => router.push('/instructor/dashboard')}
               className="p-3 text-slate-400 hover:text-slate-900 dark:hover:text-white bg-slate-100 dark:bg-slate-800/50 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-xl transition-all"
             >
               <ArrowLeft className="w-6 h-6" />

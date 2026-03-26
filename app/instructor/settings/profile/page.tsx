@@ -3,8 +3,8 @@
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import {
-  User, Mail, Phone, MapPin, Briefcase, GraduationCap, ArrowLeft, Save,
-  Shield, Bell, Layout
+  User, Mail, Phone, MapPin, Briefcase, ArrowLeft, Save,
+  Shield, Bell, Layout, CheckCircle2, AlertCircle
 } from 'lucide-react'
 
 export default function EditProfilePage() {
@@ -12,7 +12,8 @@ export default function EditProfilePage() {
   const [isLoading, setIsLoading] = useState(false)
   const [isFetching, setIsFetching] = useState(true)
   const [mounted, setMounted] = useState(false)
-  
+  const [toast, setToast] = useState<{ type: 'success' | 'error'; msg: string } | null>(null)
+
   const [profileData, setProfileData] = useState({
     name: '',
     email: '',
@@ -20,7 +21,6 @@ export default function EditProfilePage() {
     bio: '',
     specialization: '',
     experience: '',
-    education: '',
     location: '',
   })
 
@@ -51,7 +51,6 @@ export default function EditProfilePage() {
           bio: data.bio || '',
           specialization: data.specialization || '',
           experience: data.experience || '',
-          education: data.education || '',
           location: data.location || '',
         })
       }
@@ -82,12 +81,15 @@ export default function EditProfilePage() {
       })
 
       if (res.ok) {
-        // Show success indicator (optional)
+        setToast({ type: 'success', msg: 'Profile saved successfully.' })
+        setTimeout(() => setToast(null), 3500)
       } else {
-        console.error('Failed to save profile')
+        setToast({ type: 'error', msg: 'Failed to save. Please try again.' })
+        setTimeout(() => setToast(null), 3500)
       }
     } catch (error) {
-      console.error('Error saving profile:', error)
+      setToast({ type: 'error', msg: 'An error occurred. Please try again.' })
+      setTimeout(() => setToast(null), 3500)
     } finally {
       setIsLoading(false)
     }
@@ -95,7 +97,7 @@ export default function EditProfilePage() {
 
   if (!mounted) return null
 
-  const InputWrapper = ({ label, children }: { label: string, children: React.ReactNode }) => (
+  const InputWrapper = ({ label, children }: { label: string; children: React.ReactNode }) => (
     <div className="space-y-2">
       <label className="text-sm font-medium text-slate-700 dark:text-slate-300">{label}</label>
       {children}
@@ -125,13 +127,26 @@ export default function EditProfilePage() {
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-[#0B0F1A] p-6 lg:p-10 pb-32 font-plus-jakarta transition-colors duration-700">
+
+      {/* Toast */}
+      {toast && (
+        <div className={`fixed top-5 right-5 z-50 flex items-center gap-3 px-4 py-3 rounded-xl shadow-lg border text-sm font-semibold ${
+          toast.type === 'success'
+            ? 'bg-green-50 dark:bg-green-900/30 border-green-200 dark:border-green-700 text-green-800 dark:text-green-200'
+            : 'bg-red-50 dark:bg-red-900/30 border-red-200 dark:border-red-700 text-red-800 dark:text-red-200'
+        }`}>
+          {toast.type === 'success' ? <CheckCircle2 className="w-4 h-4" /> : <AlertCircle className="w-4 h-4" />}
+          {toast.msg}
+        </div>
+      )}
+
       <div className="max-w-[1400px] mx-auto space-y-8">
-        
+
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 bg-white dark:bg-[#151B2B] p-8 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm relative overflow-hidden">
           <div className="flex items-center gap-6 relative z-10">
             <button
-              onClick={() => router.push('/instructor/projects')}
+              onClick={() => router.push('/instructor/dashboard')}
               className="p-3 text-slate-400 hover:text-slate-900 dark:hover:text-white bg-slate-100 dark:bg-slate-800/50 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-xl transition-all"
             >
               <ArrowLeft className="w-6 h-6" />
@@ -236,7 +251,7 @@ export default function EditProfilePage() {
                     </div>
                     <div>
                       <h2 className="text-xl font-semibold text-slate-900 dark:text-white">Professional Background</h2>
-                      <p className="text-sm text-slate-500 dark:text-slate-400">Highlight your expertise and educational background.</p>
+                      <p className="text-sm text-slate-500 dark:text-slate-400">Highlight your expertise and experience.</p>
                     </div>
                   </div>
 
@@ -247,11 +262,6 @@ export default function EditProfilePage() {
                     <InputWrapper label="Years of Experience">
                       <StandardInput icon={User} value={profileData.experience} onChange={(v) => handleInputChange('experience', v)} placeholder="e.g. 5 years" />
                     </InputWrapper>
-                    <div className="md:col-span-2">
-                      <InputWrapper label="Educational Background">
-                        <StandardInput icon={GraduationCap} value={profileData.education} onChange={(v) => handleInputChange('education', v)} placeholder="e.g. B.S. in Computer Science from MIT" />
-                      </InputWrapper>
-                    </div>
                   </div>
                 </div>
               </>

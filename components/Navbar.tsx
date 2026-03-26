@@ -42,6 +42,7 @@ export default function Navbar() {
   const navLinks = [
     { name: 'Home', path: '/' },
     { name: 'Courses', path: '/courses' },
+    { name: 'Maths Challenge', path: '/math-challenge' },
     { name: 'For Schools', path: '/schools' },
     { name: 'Team', path: '/team' },
     { name: 'Contact', path: '/contact' }
