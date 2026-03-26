@@ -406,7 +406,7 @@ export default function MathChallengePage() {
               { Icon: Clock,      label: 'Per-question countdown' },
               { Icon: BarChart3,  label: 'AI performance report'  },
               { Icon: Award,      label: 'Badge & level awarded'  },
-            ] as { Icon: React.ElementType; label: string }[]).map(({ Icon, label }) => (
+            ] as { Icon: React.FC<{ className?: string }>; label: string }[]).map(({ Icon, label }) => (
               <div key={label} className="flex items-center gap-2 px-4 py-2 rounded-full bg-white dark:bg-white/4 border border-slate-200 dark:border-white/8 text-xs text-slate-500 dark:text-slate-400 font-medium shadow-sm dark:shadow-none">
                 <Icon className="w-3.5 h-3.5 text-slate-400 dark:text-slate-500" />
                 {label}
