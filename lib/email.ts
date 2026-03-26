@@ -539,19 +539,49 @@ export async function sendMathChallengeConfirmation(
   email: string,
   opts: { age_band: string; score: number; total: number; accuracy: number }
 ): Promise<void> {
+  // Zoho requires the from address to exactly match the authenticated SMTP user
+  const fromAddress = `Coasted Code <${process.env.SMTP_USER || 'info@coastedcode.com'}>`
+  const notifyAddress = process.env.SMTP_USER || 'info@coastedcode.com'
+
   try {
     const template = getMathChallengeConfirmationTemplate(opts)
+
+    // 1. Send report to parent
     await sendMail({
-      from: 'Coasted Code <noreply@coasted-code.com>',
+      from: fromAddress,
       to: email,
       subject: template.subject,
       html: template.html,
       text: template.text,
     })
-    console.log(`Math challenge confirmation sent to ${email}`)
+    console.log(`Math challenge report sent to parent: ${email}`)
   } catch (error) {
-    // Non-blocking — lead is already saved; email failure must not break the response
-    console.error('Failed to send math challenge confirmation email:', error)
+    console.error('Failed to send parent report email:', error)
+  }
+
+  try {
+    // 2. Notify Coasted Code of the new lead
+    await sendMail({
+      from: fromAddress,
+      to: notifyAddress,
+      subject: `New maths challenge lead — ${email}`,
+      html: `
+        <div style="font-family:Arial,sans-serif;max-width:480px;padding:24px;background:#f8fafc;border-radius:12px;">
+          <h2 style="margin:0 0 16px;color:#1e293b;font-size:18px;">New Lead from AI Maths Challenge</h2>
+          <table style="width:100%;border-collapse:collapse;font-size:14px;color:#334155;">
+            <tr><td style="padding:8px 0;font-weight:600;width:130px;">Parent email</td><td style="padding:8px 0;">${email}</td></tr>
+            <tr><td style="padding:8px 0;font-weight:600;">Age group</td><td style="padding:8px 0;">${opts.age_band}</td></tr>
+            <tr><td style="padding:8px 0;font-weight:600;">Score</td><td style="padding:8px 0;">${opts.score} / ${opts.total}</td></tr>
+            <tr><td style="padding:8px 0;font-weight:600;">Accuracy</td><td style="padding:8px 0;">${opts.accuracy}%</td></tr>
+            <tr><td style="padding:8px 0;font-weight:600;">Submitted</td><td style="padding:8px 0;">${new Date().toLocaleString('en-GB', { timeZone: 'Africa/Accra' })} (Ghana time)</td></tr>
+          </table>
+          <p style="margin:20px 0 0;font-size:13px;color:#64748b;">This lead has been saved to your Supabase dashboard under <strong>math_challenge_leads</strong>.</p>
+        </div>`,
+      text: `New lead: ${email} | Age: ${opts.age_band} | Score: ${opts.score}/${opts.total} | Accuracy: ${opts.accuracy}%`,
+    })
+    console.log(`Lead notification sent to: ${notifyAddress}`)
+  } catch (error) {
+    console.error('Failed to send lead notification email:', error)
   }
 }
 
