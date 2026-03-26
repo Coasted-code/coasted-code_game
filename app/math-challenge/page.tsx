@@ -166,7 +166,7 @@ function PageBg({ children }: { children: React.ReactNode }) {
         {(['÷', '+', '×', '−', '%', '²', '='] as const).map((sym, i) => (
           <span
             key={sym}
-            className="absolute font-bold select-none text-slate-200 dark:text-slate-800"
+            className="absolute font-bold select-none text-slate-200 dark:text-white/5"
             style={{
               fontSize: `${28 + (i % 3) * 10}px`,
               left: `${(i * 13) + 4}%`,
@@ -397,7 +397,7 @@ export default function MathChallengePage() {
             <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
           </button>
 
-          <p className="mt-3.5 text-xs text-slate-400 dark:text-slate-700">Ages 6–17 · Works on any device · No account needed</p>
+          <p className="mt-3.5 text-xs text-slate-400 dark:text-slate-500">Ages 6–17 · Works on any device · No account needed</p>
 
           {/* Feature pills */}
           <div className="flex flex-wrap items-center justify-center gap-3 mt-14">
@@ -416,7 +416,7 @@ export default function MathChallengePage() {
 
           {/* Live preview card */}
           <div className="mt-16 mx-auto max-w-xs">
-            <p className="text-[10px] text-slate-400 dark:text-slate-700 uppercase tracking-widest mb-3 font-semibold">Preview</p>
+            <p className="text-[10px] text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-3 font-semibold">Preview</p>
             <div className="bg-white dark:bg-white/3 border border-slate-200 dark:border-white/8 rounded-3xl p-6 text-left shadow-lg dark:shadow-2xl">
               <div className="flex items-center justify-between mb-3">
                 <span className="text-[10px] text-slate-400 dark:text-slate-600 font-semibold uppercase tracking-wider">Q4 of 7</span>
@@ -452,7 +452,7 @@ export default function MathChallengePage() {
             <Brain className="w-6 h-6 text-blue-600 dark:text-blue-400" />
           </div>
           <h2 className="text-3xl md:text-4xl font-extrabold mb-2 text-center tracking-tight text-slate-900 dark:text-white">Select age group</h2>
-          <p className="text-slate-500 dark:text-slate-500 mb-12 text-center text-sm max-w-xs">
+          <p className="text-slate-500 dark:text-slate-400 mb-12 text-center text-sm max-w-xs">
             Questions, timing, and difficulty are calibrated to each age band.
           </p>
 
@@ -496,10 +496,10 @@ export default function MathChallengePage() {
                   <Icon className={`w-5 h-5 ${accent}`} />
                 </div>
                 <p className="text-xl font-extrabold text-slate-900 dark:text-white mb-0.5">Ages {range}</p>
-                <p className="text-xs text-slate-500 leading-snug mb-5">{desc}</p>
+                <p className="text-xs text-slate-500 dark:text-slate-400 leading-snug mb-5">{desc}</p>
                 <div className="flex flex-wrap gap-1.5">
                   {topics.map(t => (
-                    <span key={t} className="text-[10px] px-2 py-0.5 rounded-full bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/8 text-slate-500 dark:text-slate-500 font-medium">{t}</span>
+                    <span key={t} className="text-[10px] px-2 py-0.5 rounded-full bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/8 text-slate-500 dark:text-slate-400 font-medium">{t}</span>
                   ))}
                 </div>
                 <div className="absolute top-5 right-5 w-6 h-6 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all group-hover:translate-x-0.5"
@@ -512,7 +512,7 @@ export default function MathChallengePage() {
             ))}
           </div>
 
-          <button onClick={() => setScreen('hero')} className="mt-10 text-xs text-slate-400 hover:text-slate-600 dark:text-slate-700 dark:hover:text-slate-400 transition-colors">
+          <button onClick={() => setScreen('hero')} className="mt-10 text-xs text-slate-400 hover:text-slate-600 dark:text-slate-500 dark:hover:text-slate-300 transition-colors">
             ← Back
           </button>
         </div>
@@ -537,7 +537,7 @@ export default function MathChallengePage() {
               <div className="flex items-center gap-2">
                 <span className="text-[10px] uppercase tracking-widest text-slate-400 dark:text-slate-600 font-semibold">Question</span>
                 <span className="text-sm font-bold text-slate-900 dark:text-white">{questionIndex + 1}</span>
-                <span className="text-[10px] text-slate-400 dark:text-slate-700">/ {TOTAL_QUESTIONS}</span>
+                <span className="text-[10px] text-slate-400 dark:text-slate-500">/ {TOTAL_QUESTIONS}</span>
               </div>
 
               {streak >= 2 && (
@@ -587,7 +587,7 @@ export default function MathChallengePage() {
           {/* Countdown bar */}
           <div className="w-full max-w-lg mb-6">
             <div className="flex justify-between mb-1">
-              <span className="text-[10px] uppercase tracking-widest text-slate-400 dark:text-slate-700 font-semibold">Time</span>
+              <span className="text-[10px] uppercase tracking-widest text-slate-400 dark:text-slate-500 font-semibold">Time</span>
               <span className={`text-[10px] font-bold font-mono transition-colors ${timerDanger ? 'text-red-500' : 'text-slate-400 dark:text-slate-600'}`}>{qTimer}s</span>
             </div>
             <div className="h-1.5 rounded-full bg-slate-200 dark:bg-white/5 overflow-hidden">
@@ -622,7 +622,7 @@ export default function MathChallengePage() {
                     disabled={selected !== null}
                     className={`group flex items-center gap-3 px-5 py-4 rounded-2xl border font-bold transition-all duration-200 text-left ${
                       dimmed
-                        ? 'bg-slate-50 dark:bg-white/2 border-slate-100 dark:border-white/4 text-slate-300 dark:text-slate-700 cursor-default'
+                        ? 'bg-slate-50 dark:bg-white/2 border-slate-100 dark:border-white/4 text-slate-400 dark:text-slate-500 cursor-default'
                         : selected !== null && isCorrect
                         ? 'bg-green-50 dark:bg-green-500/12 border-green-300 dark:border-green-500/60 text-green-700 dark:text-green-300 shadow-md shadow-green-500/10'
                         : isWrong
@@ -632,7 +632,7 @@ export default function MathChallengePage() {
                   >
                     <span className={`flex-shrink-0 w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold transition-colors ${
                       dimmed
-                        ? 'bg-slate-100 dark:bg-white/4 text-slate-300 dark:text-slate-700'
+                        ? 'bg-slate-100 dark:bg-white/4 text-slate-400 dark:text-slate-500'
                         : selected !== null && isCorrect
                         ? 'bg-green-100 dark:bg-green-500/25 text-green-600 dark:text-green-400'
                         : isWrong
@@ -650,7 +650,7 @@ export default function MathChallengePage() {
             </div>
           </div>
 
-          <div className="mt-8 flex items-center gap-1.5 text-slate-300 dark:text-slate-800 text-[10px]">
+          <div className="mt-8 flex items-center gap-1.5 text-slate-400 dark:text-slate-500 text-[10px]">
             <Clock className="w-3 h-3" />
             <span className="font-mono">Total elapsed: {totalTimer}s</span>
           </div>
@@ -719,7 +719,7 @@ export default function MathChallengePage() {
                         ? <CheckCircle2 className="w-3.5 h-3.5 text-green-500 dark:text-green-400" />
                         : <XCircle className="w-3.5 h-3.5 text-red-500 dark:text-red-400" />}
                     </div>
-                    <span className="text-[9px] text-slate-400 dark:text-slate-700">{i + 1}</span>
+                    <span className="text-[9px] text-slate-400 dark:text-slate-500">{i + 1}</span>
                   </div>
                 ))}
               </div>
@@ -757,7 +757,7 @@ export default function MathChallengePage() {
                     placeholder="Parent / guardian email"
                     value={email}
                     onChange={e => setEmail(e.target.value)}
-                    className="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/8 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-400 dark:focus:border-blue-500/30 transition-all"
+                    className="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/8 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-400 dark:focus:border-blue-500/30 transition-all"
                   />
                   <label className="flex items-start gap-3 cursor-pointer group">
                     <button
@@ -785,7 +785,7 @@ export default function MathChallengePage() {
                       ? <span className="w-4 h-4 border-2 border-white/25 border-t-white rounded-full animate-spin" />
                       : <><Shield className="w-3.5 h-3.5" /> Send My Report</>}
                   </button>
-                  <p className="text-[10px] text-slate-400 dark:text-slate-800 text-center">
+                  <p className="text-[10px] text-slate-400 dark:text-slate-500 text-center">
                     Parent/guardian use only · We never collect children&apos;s personal data · GDPR compliant
                   </p>
                 </form>
@@ -852,7 +852,7 @@ export default function MathChallengePage() {
               <RotateCcw className="w-3.5 h-3.5" />
               Play another round
             </button>
-            <span className="text-slate-200 dark:text-slate-700">·</span>
+            <span className="text-slate-200 dark:text-slate-500">·</span>
             <Link href="/" className="hover:text-slate-600 dark:hover:text-slate-300 transition-colors">Back to home</Link>
           </div>
         </div>
