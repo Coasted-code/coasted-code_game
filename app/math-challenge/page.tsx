@@ -585,6 +585,8 @@ export default function MathChallengePage() {
           {/* Countdown bar */}
           <div className="w-full max-w-lg mb-6">
             <div className="flex justify-between mb-1">
+              <span className="text-[10px] uppercase tracking-widest text-slate-400 dark:text-slate-400 font-semibold">Time</span>
+              <span className={`text-[10px] font-bold font-mono transition-colors ${timerDanger ? 'text-red-500' : 'text-slate-400 dark:text-slate-300'}`}>{qTimer}s</span>
             </div>
             <div className="h-1.5 rounded-full bg-slate-200 dark:bg-white/5 overflow-hidden">
               <div
@@ -715,6 +717,7 @@ export default function MathChallengePage() {
                         ? <CheckCircle2 className="w-3.5 h-3.5 text-green-500 dark:text-green-400" />
                         : <XCircle className="w-3.5 h-3.5 text-red-500 dark:text-red-400" />}
                     </div>
+                    <span className="text-[9px] text-slate-400 dark:text-slate-400">{i + 1}</span>
                   </div>
                 ))}
               </div>
