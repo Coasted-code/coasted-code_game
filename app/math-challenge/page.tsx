@@ -780,6 +780,7 @@ export default function MathChallengePage() {
                       ? <span className="w-4 h-4 border-2 border-white/25 border-t-white rounded-full animate-spin" />
                       : <><Shield className="w-3.5 h-3.5" /> Send My Report</>}
                   </button>
+                  <p className="text-[10px] text-slate-400 dark:text-slate-400 text-center">
                     Parent/guardian use only · We never collect children&apos;s personal data · GDPR compliant
                   </p>
                 </form>
