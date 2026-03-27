@@ -646,6 +646,7 @@ export default function MathChallengePage() {
             </div>
           </div>
 
+          <div className="mt-8 flex items-center gap-1.5 text-slate-400 dark:text-slate-600 text-[10px]">
             <Clock className="w-3 h-3" />
             <span className="font-mono">Total elapsed: {totalTimer}s</span>
           </div>
