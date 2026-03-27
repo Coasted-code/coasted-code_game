@@ -69,14 +69,14 @@ Please respond to ${email} within 24 hours.
     try {
       await resend.emails.send({
         from: 'Coasted Code <noreply@coastedcode.org>',
-        to: 'coastedcode@gmail.com',
+        to: 'info@coastedcode.com',
         subject: emailSubject,
         text: emailBody,
         replyTo: email
       })
-      console.log('✅ Email sent to coastedcode@gmail.com successfully')
+      console.log('✅ Email sent to info@coastedcode.com successfully')
     } catch (emailError) {
-      console.error('❌ Failed to send email to coastedcode@gmail.com:', emailError)
+      console.error('❌ Failed to send email to info@coastedcode.com:', emailError)
       // Continue with confirmation email even if this fails
     }
 
@@ -102,7 +102,7 @@ What happens next:
 3. We'll schedule a call to discuss details
 4. We'll provide a detailed implementation plan
 
-If you have any urgent questions, please don't hesitate to reach out to us at coastedcode@gmail.com.
+If you have any urgent questions, please don't hesitate to reach out to us at info@coastedcode.com.
 
 Best regards,
 The Coasted Code Team
@@ -114,7 +114,7 @@ The Coasted Code Team
         to: email,
         subject: confirmationSubject,
         text: confirmationBody,
-        replyTo: 'coastedcode@gmail.com'
+        replyTo: 'info@coastedcode.com'
       })
       console.log('✅ Confirmation email sent to requester successfully')
     } catch (confirmationError) {

@@ -13,7 +13,6 @@ const teamMembers = [
     image: '/team/images/Fred.png',
     bio: 'Computer Engineer and Researcher with 4+ years teaching experience. Passionate about making coding accessible to young minds.',
     expertise: ['Python', 'AI/ML', 'Robotics', 'Curriculum Design'],
-    education: 'BSc Computer Science & Engineering, UMaT',
     linkedin: 'https://www.linkedin.com/in/minta-frederick-kwame/',
     github: 'https://github.com/Kwame-Minta2021',
     email: 'frederickminta@gmail.com'
@@ -22,9 +21,8 @@ const teamMembers = [
     name: 'Ellen Adwoa Nyini',
     role: 'Programs Manager & Talent Recruiter',
     image: '/team/images/Ellen.png',
-    bio: 'Computer Science & Engineering graduate with expertise in Arduino, Raspberry Pi, and hands-on robotics projects.',
+    bio: 'Experienced in Arduino, Raspberry Pi, and hands-on robotics projects, with a strong focus on quality programs and talent development.',
     expertise: ['Quality Assurance', 'Project Management', 'Machine Learning'],
-    education: 'BSc Computer Science & Engineering, UMaT',
     linkedin: 'https://www.linkedin.com/in/ellen-adwoa-nyini-38a372214',
     github: '#',
     email: 'ellennyini@gmail.com'
@@ -35,7 +33,6 @@ const teamMembers = [
     image: '/team/images/Esther.png',
     bio: 'Cybersecurity specialist and child online safety advocate, ensuring the digital environment remains secure and productive.',
     expertise: ['Online Safety', 'Cybersecurity', 'Child Protection'],
-    education: 'BSc Computer Science, Academic City University',
     linkedin: 'https://www.linkedin.com/in/esther-ilori-folarin/',
     github: '#',
     email: 'estherifeoluwa091@gmail.com'
@@ -46,7 +43,6 @@ const teamMembers = [
     image: '/team/images/Kenn.png',
     bio: 'AI & Machine Learning Instructor who excels at making complex technical concepts simple, engaging, and fun.',
     expertise: ['Artificial Intelligence', 'Machine Learning', 'Python'],
-    education: 'BSc Computer Science, UMaT',
     linkedin: 'http://www.linkedin.com/in/kennedy-akogo-348429227',
     github: '#',
     email: 'akogokennedy@gmail.com'
@@ -57,7 +53,6 @@ const teamMembers = [
     image: '/team/images/Linda.png',
     bio: 'Education specialist focused on student engagement and emotional health. Ensures every child thrives in our programs.',
     expertise: ['Student Support', 'Parent Communication', 'Safeguarding'],
-    education: 'BSc Biomedical Engineering, Academic City University',
     linkedin: 'https://www.linkedin.com/in/linda-essilfie/',
     github: '#',
     email: 'Linda.Essilfie@acity.edu.gh'
@@ -68,7 +63,6 @@ const teamMembers = [
     image: '/team/images/Albert.jpg',
     bio: 'Systems Engineer with a passion for building robust partnerships with schools and organizations across Ghana.',
     expertise: ['Operations Management', 'Business Strategy', 'Outreach'],
-    education: 'MSc Systems Engineering, GWU (USA)',
     linkedin: 'https://www.linkedin.com/in/albert-essilfie-054237080l/',
     github: '#',
     email: 'albertessilfie71@gmail.com'
@@ -101,12 +95,12 @@ export default function TeamPage() {
               Passionate educators, engineers, and innovators dedicated to inspiring the next generation of tech leaders in Ghana.
             </p>
             <div className="flex flex-wrap justify-center gap-4">
-              <Link href="#openings" className="px-8 py-4 rounded-xl bg-blue-600 text-white font-bold hover:bg-blue-700 shadow-md hover:shadow-xl hover:-translate-y-0.5 transition-all">
+              <a href="mailto:info@coastedcode.com?subject=Job Application – Coasted Code" className="px-8 py-4 rounded-xl bg-blue-600 text-white font-bold hover:bg-blue-700 shadow-md hover:shadow-xl hover:-translate-y-0.5 transition-all">
                 Join Our Team
-              </Link>
-              <Link href="/contact" className="px-8 py-4 rounded-xl bg-white dark:bg-slate-800 text-slate-900 dark:text-white border border-slate-200 dark:border-slate-700 font-bold hover:bg-slate-50 dark:hover:bg-slate-700 shadow-sm transition-all">
+              </a>
+              <a href="mailto:info@coastedcode.com?subject=Partnership Enquiry – Coasted Code" className="px-8 py-4 rounded-xl bg-white dark:bg-slate-800 text-slate-900 dark:text-white border border-slate-200 dark:border-slate-700 font-bold hover:bg-slate-50 dark:hover:bg-slate-700 shadow-sm transition-all">
                 Partner With Us
-              </Link>
+              </a>
             </div>
           </motion.div>
         </div>
@@ -184,13 +178,9 @@ export default function TeamPage() {
                   ))}
                 </div>
 
-                <p className="text-xs text-center text-slate-500 dark:text-slate-500 mb-6 font-medium">
-                  {member.education}
-                </p>
-
                 {/* Socials */}
                 <div className="flex justify-center gap-4">
-                  <a href={`mailto:${member.email}`} className="text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+                  <a href={`mailto:info@coastedcode.com?subject=Attn: ${encodeURIComponent(member.name)}`} className="text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
                     <span className="sr-only">Email</span>
                     <Mail className="w-5 h-5" />
                   </a>
