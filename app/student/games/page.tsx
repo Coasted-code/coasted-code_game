@@ -3,47 +3,46 @@
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import {
-  Gamepad2, Play, Trophy, ArrowRight, Users, Zap,
-  Star, Lock, ChevronRight, Hash, Brain
+  Gamepad2, Play, Users, Zap, Star,
+  Hash, Brain, ArrowRight, Lock, ChevronRight
 } from 'lucide-react'
 
-const games = [
-  {
-    id: 'quiz',
-    title: 'Coasted Quiz',
-    tagline: 'Live class showdown',
-    description: 'Join a real-time quiz battle hosted by your instructor. Enter the PIN and compete for the top spot on the leaderboard.',
-    icon: Gamepad2,
-    gradient: 'from-blue-600 to-indigo-600',
-    glow: 'shadow-blue-500/25',
-    border: 'hover:border-blue-500/50',
-    tag: 'Live',
-    tagColor: 'bg-blue-500/15 text-blue-400 border-blue-500/20',
-    ctaColor: 'text-blue-500',
-    stats: [
-      { label: 'Players', value: 'Up to 30' },
-      { label: 'Format', value: 'PIN to join' },
-      { label: 'Type', value: 'Live quiz' },
-    ],
-    cta: 'Join Game',
-    locked: false,
-  },
+// ─── Game data ────────────────────────────────────────────────────────────────
+const FEATURED = {
+  id: 'quiz',
+  title: 'Coasted Quiz',
+  tagline: 'Live Class Showdown',
+  description:
+    'Join a real-time quiz battle hosted by your instructor. Enter the 6-digit PIN and compete live against your classmates for the top spot on the leaderboard.',
+  icon: Gamepad2,
+  from: '#2563EB',
+  to: '#4F46E5',
+  tag: 'Live',
+  tagLight: 'bg-white/20 text-white border-white/25',
+  stats: [
+    { label: 'Players', value: 'Up to 30' },
+    { label: 'Format',  value: 'PIN to join' },
+    { label: 'Mode',    value: 'Live quiz' },
+  ],
+  cta: 'Join Game',
+  locked: false,
+}
+
+const GAMES = [
   {
     id: 'quest',
     title: 'Code Quest',
-    tagline: 'Solo coding adventure',
-    description: 'Help CODI the robot navigate alien planets using code blocks. Unlock worlds, collect stars, and master programming logic.',
+    tagline: 'Solo Adventure',
+    description: 'Help CODI the robot navigate alien planets using code blocks. Unlock worlds and master programming logic.',
     icon: Brain,
-    gradient: 'from-purple-600 to-pink-600',
-    glow: 'shadow-purple-500/25',
-    border: 'hover:border-purple-500/50',
+    from: '#7C3AED',
+    to: '#DB2777',
     tag: 'Adventure',
-    tagColor: 'bg-purple-500/15 text-purple-400 border-purple-500/20',
+    tagColor: 'bg-purple-500/15 text-purple-400 border-purple-500/25',
     ctaColor: 'text-purple-500',
     stats: [
       { label: 'Worlds', value: '4 Planets' },
-      { label: 'Style', value: 'Block code' },
-      { label: 'Type', value: 'Solo' },
+      { label: 'Style',  value: 'Block code' },
     ],
     cta: 'Start Quest',
     locked: false,
@@ -51,19 +50,17 @@ const games = [
   {
     id: 'relay',
     title: 'Code Relay',
-    tagline: 'Team pair-programming challenge',
-    description: 'Two teams race to arrange scrambled algorithms in the correct order. The fastest team with the right solution wins each round.',
+    tagline: 'Team Challenge',
+    description: 'Two teams race to arrange scrambled algorithms in the correct order. Fastest correct solution wins the round.',
     icon: Users,
-    gradient: 'from-emerald-600 to-teal-600',
-    glow: 'shadow-emerald-500/25',
-    border: 'hover:border-emerald-500/50',
+    from: '#059669',
+    to: '#0891B2',
     tag: 'New',
-    tagColor: 'bg-emerald-500/15 text-emerald-400 border-emerald-500/20',
+    tagColor: 'bg-emerald-500/15 text-emerald-400 border-emerald-500/25',
     ctaColor: 'text-emerald-500',
     stats: [
-      { label: 'Teams', value: '2 teams' },
+      { label: 'Teams',  value: '2 teams' },
       { label: 'Rounds', value: '5 rounds' },
-      { label: 'Type', value: 'Pass & play' },
     ],
     cta: 'Play Together',
     locked: false,
@@ -71,33 +68,32 @@ const games = [
   {
     id: 'math',
     title: 'Maths Challenge',
-    tagline: 'AI adaptive maths race',
+    tagline: 'AI Adaptive Race',
     description: '7 questions that get harder as you go. Beat the clock, earn badges and get your AI performance report.',
     icon: Hash,
-    gradient: 'from-orange-500 to-red-600',
-    glow: 'shadow-orange-500/25',
-    border: 'hover:border-orange-500/50',
+    from: '#EA580C',
+    to: '#DC2626',
     tag: 'Free',
-    tagColor: 'bg-orange-500/15 text-orange-400 border-orange-500/20',
+    tagColor: 'bg-orange-500/15 text-orange-400 border-orange-500/25',
     ctaColor: 'text-orange-500',
     stats: [
       { label: 'Questions', value: '7 per game' },
-      { label: 'Ages', value: '6–17' },
-      { label: 'Type', value: 'Solo timed' },
+      { label: 'Ages',      value: '6 – 17' },
     ],
     cta: 'Take Challenge',
     locked: false,
   },
 ]
 
+// ─── Component ────────────────────────────────────────────────────────────────
 export default function GamesPage() {
   const router = useRouter()
-  const [pin, setPin] = useState('')
-  const [showPinModal, setShowPinModal] = useState(false)
-  const [pinError, setPinError] = useState('')
+  const [pin, setPin]               = useState('')
+  const [showPin, setShowPin]       = useState(false)
+  const [pinError, setPinError]     = useState('')
 
-  const handleCardClick = (id: string) => {
-    if (id === 'quiz')  { setShowPinModal(true); return }
+  const go = (id: string) => {
+    if (id === 'quiz')  { setShowPin(true); return }
     if (id === 'quest') { router.push('/student/games/code-quest'); return }
     if (id === 'relay') { router.push('/student/games/team-challenge'); return }
     if (id === 'math')  { router.push('/math-challenge'); return }
@@ -109,137 +105,243 @@ export default function GamesPage() {
     router.push(`/play/${pin}`)
   }
 
+  const FeaturedIcon = FEATURED.icon
+
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-[#070B14] text-slate-900 dark:text-white">
+    <div className="min-h-screen bg-slate-100 dark:bg-[#07090F] text-slate-900 dark:text-white">
       <style>{`
-        @keyframes floatUp { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
-        @keyframes fadeIn  { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
-        .float  { animation: floatUp 4s ease-in-out infinite }
-        .fade-in{ animation: fadeIn 0.5s cubic-bezier(0.22,1,0.36,1) both }
+        @keyframes fadeUp   { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+        @keyframes shimmer  { 0%{transform:translateX(-100%)} 100%{transform:translateX(200%)} }
+        .anim-up { animation: fadeUp 0.5s cubic-bezier(.22,1,.36,1) both }
       `}</style>
 
-      {/* Ambient glows */}
+      {/* ── Page background noise/glow ───────────────────────────────────── */}
       <div className="pointer-events-none fixed inset-0 overflow-hidden">
-        <div className="absolute -top-40 -left-40 w-[600px] h-[600px] rounded-full bg-blue-500/5 dark:bg-blue-700/6 blur-[120px]" />
-        <div className="absolute -bottom-40 -right-40 w-[600px] h-[600px] rounded-full bg-purple-500/5 dark:bg-purple-700/6 blur-[120px]" />
+        <div className="absolute -top-60 -left-60 w-[700px] h-[700px] rounded-full bg-blue-600/8 dark:bg-blue-600/6 blur-[140px]" />
+        <div className="absolute -bottom-60 -right-60 w-[700px] h-[700px] rounded-full bg-violet-600/8 dark:bg-violet-600/6 blur-[140px]" />
       </div>
 
-      <div className="relative z-10 max-w-6xl mx-auto px-6 py-12">
+      <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 py-10 pb-16">
 
-        {/* Header */}
-        <div className="text-center mb-14 fade-in">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 dark:bg-blue-500/10 border border-blue-200 dark:border-blue-500/20 text-blue-600 dark:text-blue-400 text-xs font-semibold uppercase tracking-wider mb-6">
+        {/* ── Header ─────────────────────────────────────────────────────── */}
+        <div className="mb-10 anim-up">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-600/10 dark:bg-blue-500/15 border border-blue-500/20 text-blue-600 dark:text-blue-400 text-[11px] font-bold uppercase tracking-widest mb-4">
             <Zap className="w-3 h-3" />
             Game Arena
           </div>
-          <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight mb-3">
-            Choose Your Challenge
-          </h1>
-          <p className="text-slate-500 dark:text-slate-300 text-lg max-w-md mx-auto">
-            Four ways to learn, compete, and grow. Pick your game.
-          </p>
+          <div className="flex items-end justify-between">
+            <div>
+              <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight leading-none text-slate-900 dark:text-white">
+                Choose Your Game
+              </h1>
+              <p className="text-slate-500 dark:text-slate-400 mt-2 text-sm sm:text-base">
+                Four ways to learn, compete, and grow.
+              </p>
+            </div>
+            <div className="hidden sm:flex items-center gap-1.5 text-xs text-slate-400 dark:text-slate-500">
+              <Star className="w-3.5 h-3.5 text-yellow-400 fill-yellow-400" />
+              More coming soon
+            </div>
+          </div>
         </div>
 
-        {/* Game grid */}
-        <div className="grid md:grid-cols-2 gap-5">
-          {games.map((game, i) => {
+        {/* ── Featured card (Quiz) ────────────────────────────────────────── */}
+        <button
+          onClick={() => go(FEATURED.id)}
+          className="group relative w-full text-left rounded-3xl overflow-hidden mb-5 anim-up shadow-xl hover:shadow-2xl transition-shadow duration-300"
+          style={{ animationDelay: '0.06s' }}
+        >
+          {/* Gradient banner */}
+          <div
+            className="relative h-44 sm:h-52 flex items-center px-8 overflow-hidden"
+            style={{ background: `linear-gradient(135deg, ${FEATURED.from}, ${FEATURED.to})` }}
+          >
+            {/* Shimmer sweep */}
+            <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+              style={{ background: 'linear-gradient(105deg, transparent 40%, rgba(255,255,255,0.12) 50%, transparent 60%)' }}
+            />
+            {/* Decorative circles */}
+            <div className="absolute -top-10 -right-10 w-52 h-52 rounded-full border border-white/10" />
+            <div className="absolute -top-20 -right-20 w-80 h-80 rounded-full border border-white/8" />
+            <div className="absolute bottom-0 left-1/2 w-72 h-72 rounded-full border border-white/5 -translate-x-1/2 translate-y-1/2" />
+
+            <div className="relative flex items-center gap-5">
+              {/* Icon bubble */}
+              <div className="w-16 h-16 rounded-2xl bg-white/20 backdrop-blur-sm border border-white/30 flex items-center justify-center flex-shrink-0 shadow-lg group-hover:scale-105 transition-transform duration-300">
+                <FeaturedIcon className="w-8 h-8 text-white" />
+              </div>
+              <div>
+                <span className={`inline-block text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full border mb-2 ${FEATURED.tagLight}`}>
+                  {FEATURED.tag}
+                </span>
+                <h2 className="text-2xl sm:text-3xl font-extrabold text-white leading-none">{FEATURED.title}</h2>
+                <p className="text-white/70 text-sm font-semibold mt-0.5 uppercase tracking-wider">{FEATURED.tagline}</p>
+              </div>
+            </div>
+
+            {/* Large play button top-right */}
+            <div className="absolute right-7 top-1/2 -translate-y-1/2 hidden sm:flex w-12 h-12 rounded-full bg-white/20 border border-white/30 items-center justify-center group-hover:scale-110 group-hover:bg-white/30 transition-all duration-300">
+              <Play className="w-5 h-5 text-white fill-white ml-0.5" />
+            </div>
+          </div>
+
+          {/* Card body */}
+          <div className="bg-white dark:bg-[#0f1420] border-x border-b border-slate-200 dark:border-white/8 rounded-b-3xl px-8 py-5 flex flex-col sm:flex-row sm:items-center gap-5">
+            <p className="text-slate-500 dark:text-slate-300 text-sm leading-relaxed flex-1">
+              {FEATURED.description}
+            </p>
+            <div className="flex sm:flex-col items-center sm:items-end gap-4 sm:gap-3 flex-shrink-0">
+              {/* Stat pills */}
+              <div className="flex gap-2 flex-wrap sm:justify-end">
+                {FEATURED.stats.map(s => (
+                  <div key={s.label} className="px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-100 dark:border-white/8 text-center">
+                    <p className="text-xs font-bold text-slate-900 dark:text-white leading-none">{s.value}</p>
+                    <p className="text-[10px] text-slate-400 mt-0.5">{s.label}</p>
+                  </div>
+                ))}
+              </div>
+              {/* CTA */}
+              <div
+                className="flex items-center gap-1.5 text-sm font-bold whitespace-nowrap px-5 py-2.5 rounded-xl text-white group-hover:opacity-90 transition-opacity"
+                style={{ background: `linear-gradient(135deg, ${FEATURED.from}, ${FEATURED.to})` }}
+              >
+                {FEATURED.cta}
+                <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+              </div>
+            </div>
+          </div>
+        </button>
+
+        {/* ── Three smaller cards ─────────────────────────────────────────── */}
+        <div className="grid sm:grid-cols-3 gap-4">
+          {GAMES.map((game, i) => {
             const Icon = game.icon
             return (
               <button
                 key={game.id}
-                onClick={() => handleCardClick(game.id)}
+                onClick={() => go(game.id)}
                 disabled={game.locked}
-                className={`group relative text-left bg-white dark:bg-white/3 border border-slate-200 dark:border-white/6 ${game.border} rounded-3xl p-7 transition-all duration-300 hover:scale-[1.01] hover:shadow-2xl ${game.glow} active:scale-[0.99] overflow-hidden fade-in`}
-                style={{ animationDelay: `${i * 0.08}s` }}
+                className="group relative text-left rounded-3xl overflow-hidden anim-up shadow-md hover:shadow-xl transition-shadow duration-300"
+                style={{ animationDelay: `${0.12 + i * 0.07}s` }}
               >
-                {/* Background gradient splash */}
-                <div className={`absolute top-0 right-0 w-48 h-48 rounded-full bg-gradient-to-br ${game.gradient} opacity-0 group-hover:opacity-5 dark:group-hover:opacity-8 blur-3xl transition-opacity duration-500 -translate-y-1/2 translate-x-1/2`} />
-
-                {/* Top row */}
-                <div className="flex items-start justify-between mb-5">
-                  <div className={`w-13 h-13 rounded-2xl bg-gradient-to-br ${game.gradient} p-3 shadow-lg ${game.glow} flex-shrink-0`}>
-                    <Icon className="w-6 h-6 text-white" />
-                  </div>
-                  <div className="flex items-center gap-2">
-                    {game.locked && <Lock className="w-4 h-4 text-slate-400" />}
-                    <span className={`text-[10px] font-bold px-2.5 py-1 rounded-full border uppercase tracking-wider ${game.tagColor}`}>
-                      {game.tag}
-                    </span>
-                  </div>
-                </div>
-
-                {/* Title */}
-                <h2 className="text-xl font-extrabold text-slate-900 dark:text-white mb-0.5">{game.title}</h2>
-                <p className="text-xs text-slate-500 dark:text-slate-400 font-semibold uppercase tracking-wider mb-3">{game.tagline}</p>
-                <p className="text-sm text-slate-500 dark:text-slate-300 leading-relaxed mb-6">{game.description}</p>
-
-                {/* Stats */}
-                <div className="flex gap-3 mb-6">
-                  {game.stats.map(s => (
-                    <div key={s.label} className="flex-1 bg-slate-50 dark:bg-white/4 rounded-xl px-3 py-2 border border-slate-100 dark:border-white/8">
-                      <p className="text-xs font-bold text-slate-900 dark:text-white leading-none">{s.value}</p>
-                      <p className="text-[10px] text-slate-400 dark:text-slate-400 mt-0.5">{s.label}</p>
-                    </div>
-                  ))}
-                </div>
-
-                {/* CTA */}
-                <div className="flex items-center gap-2 text-sm font-bold">
-                  <span className={`bg-gradient-to-r ${game.gradient} bg-clip-text text-transparent`}>
-                    {game.locked ? 'Coming soon' : game.cta}
+                {/* Gradient top band */}
+                <div
+                  className="relative h-28 flex items-center justify-center overflow-hidden"
+                  style={{ background: `linear-gradient(135deg, ${game.from}, ${game.to})` }}
+                >
+                  {/* Shimmer */}
+                  <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+                    style={{ background: 'linear-gradient(105deg, transparent 35%, rgba(255,255,255,0.15) 50%, transparent 65%)' }}
+                  />
+                  <div className="absolute inset-0 opacity-20"
+                    style={{ backgroundImage: 'radial-gradient(circle at 70% 50%, rgba(255,255,255,0.3) 0%, transparent 60%)' }}
+                  />
+                  {/* Tag */}
+                  <span className="absolute top-3 right-3 text-[9px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full bg-white/20 text-white border border-white/25">
+                    {game.tag}
                   </span>
-                  {!game.locked && <ChevronRight className={`w-4 h-4 group-hover:translate-x-0.5 transition-transform ${game.ctaColor}`} />}
+                  {/* Icon */}
+                  <div className="w-14 h-14 rounded-2xl bg-white/20 border border-white/30 flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform duration-300">
+                    <Icon className="w-7 h-7 text-white" />
+                  </div>
+                  {game.locked && (
+                    <div className="absolute inset-0 bg-black/40 flex items-center justify-center">
+                      <Lock className="w-6 h-6 text-white/70" />
+                    </div>
+                  )}
+                </div>
+
+                {/* Card body */}
+                <div className="bg-white dark:bg-[#0f1420] border-x border-b border-slate-200 dark:border-white/8 rounded-b-3xl px-5 py-4">
+                  <h3 className="text-base font-extrabold text-slate-900 dark:text-white leading-tight">{game.title}</h3>
+                  <p className="text-[10px] text-slate-400 font-semibold uppercase tracking-wider mt-0.5 mb-2">{game.tagline}</p>
+                  <p className="text-xs text-slate-500 dark:text-slate-300 leading-relaxed mb-4 line-clamp-3">{game.description}</p>
+
+                  {/* Stat row */}
+                  <div className="flex gap-2 mb-4">
+                    {game.stats.map(s => (
+                      <div key={s.label} className="flex-1 bg-slate-50 dark:bg-white/5 rounded-xl px-2.5 py-1.5 border border-slate-100 dark:border-white/8">
+                        <p className="text-[11px] font-bold text-slate-900 dark:text-white leading-none">{s.value}</p>
+                        <p className="text-[9px] text-slate-400 mt-0.5">{s.label}</p>
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* CTA link */}
+                  <div className="flex items-center gap-1 text-xs font-bold">
+                    <span
+                      className="bg-clip-text text-transparent"
+                      style={{ backgroundImage: `linear-gradient(135deg, ${game.from}, ${game.to})` }}
+                    >
+                      {game.locked ? 'Coming soon' : game.cta}
+                    </span>
+                    {!game.locked && (
+                      <ChevronRight
+                        className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform"
+                        style={{ color: game.from }}
+                      />
+                    )}
+                  </div>
                 </div>
               </button>
             )
           })}
         </div>
 
-        {/* Bottom note */}
-        <div className="text-center mt-10">
-          <div className="inline-flex items-center gap-2 text-xs text-slate-400">
-            <Star className="w-3.5 h-3.5 text-yellow-400 fill-yellow-400" />
-            More games coming soon — suggest one to your instructor
-          </div>
-        </div>
       </div>
 
-      {/* PIN Modal */}
-      {showPinModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/10 rounded-3xl p-8 w-full max-w-sm shadow-2xl fade-in">
-            <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-600 flex items-center justify-center mb-5 mx-auto">
-              <Gamepad2 className="w-7 h-7 text-white" />
-            </div>
-            <h2 className="text-2xl font-extrabold text-center text-slate-900 dark:text-white mb-1">Join Quiz</h2>
-            <p className="text-slate-500 dark:text-slate-400 text-sm text-center mb-6">Enter the 6-digit PIN from your instructor</p>
-
-            <form onSubmit={handleJoin} className="space-y-4">
-              <input
-                type="text"
-                value={pin}
-                onChange={e => { setPin(e.target.value.replace(/\D/g, '').slice(0, 6)); setPinError('') }}
-                placeholder="000000"
-                autoFocus
-                className="w-full py-4 text-center text-3xl font-bold tracking-[0.5em] rounded-2xl border-2 border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/5 text-slate-900 dark:text-white focus:border-blue-500 dark:focus:border-blue-400 outline-none transition placeholder:tracking-normal placeholder:text-slate-300 placeholder:text-xl"
-              />
-              {pinError && <p className="text-xs text-red-500 text-center">{pinError}</p>}
-              <button
-                type="submit"
-                disabled={pin.length !== 6}
-                className="w-full py-3.5 bg-blue-600 hover:bg-blue-500 disabled:opacity-40 text-white font-bold rounded-2xl transition-all active:scale-[0.98] flex items-center justify-center gap-2"
-              >
-                <Play className="w-4 h-4 fill-white" />
-                Enter Game
-              </button>
-            </form>
-
-            <button
-              onClick={() => { setShowPinModal(false); setPin(''); setPinError('') }}
-              className="w-full mt-3 py-2 text-sm text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 transition-colors"
+      {/* ── PIN Modal ──────────────────────────────────────────────────────── */}
+      {showPin && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+          <div className="bg-white dark:bg-[#0f1420] border border-slate-200 dark:border-white/10 rounded-3xl w-full max-w-sm shadow-2xl overflow-hidden anim-up">
+            {/* Modal gradient header */}
+            <div
+              className="h-24 flex items-center justify-center relative overflow-hidden"
+              style={{ background: `linear-gradient(135deg, ${FEATURED.from}, ${FEATURED.to})` }}
             >
-              Cancel
-            </button>
+              <div className="absolute inset-0 opacity-20"
+                style={{ backgroundImage: 'radial-gradient(circle at 60% 40%, rgba(255,255,255,0.4) 0%, transparent 60%)' }}
+              />
+              <div className="relative w-14 h-14 rounded-2xl bg-white/25 border border-white/35 flex items-center justify-center">
+                <Gamepad2 className="w-7 h-7 text-white" />
+              </div>
+            </div>
+
+            <div className="px-8 py-6">
+              <h2 className="text-xl font-extrabold text-center text-slate-900 dark:text-white mb-1">Join Quiz</h2>
+              <p className="text-slate-500 dark:text-slate-400 text-sm text-center mb-6">
+                Enter the 6-digit PIN from your instructor
+              </p>
+
+              <form onSubmit={handleJoin} className="space-y-3">
+                <input
+                  type="text"
+                  inputMode="numeric"
+                  value={pin}
+                  onChange={e => { setPin(e.target.value.replace(/\D/g, '').slice(0, 6)); setPinError('') }}
+                  placeholder="000000"
+                  autoFocus
+                  className="w-full py-4 text-center text-3xl font-bold tracking-[0.5em] rounded-2xl border-2 border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/5 text-slate-900 dark:text-white focus:border-blue-500 dark:focus:border-blue-500 outline-none transition placeholder:tracking-normal placeholder:text-slate-300 placeholder:text-xl"
+                />
+                {pinError && <p className="text-xs text-red-500 text-center">{pinError}</p>}
+                <button
+                  type="submit"
+                  disabled={pin.length !== 6}
+                  className="w-full py-3.5 disabled:opacity-40 text-white font-bold rounded-2xl transition-all active:scale-[0.98] flex items-center justify-center gap-2"
+                  style={{ background: `linear-gradient(135deg, ${FEATURED.from}, ${FEATURED.to})` }}
+                >
+                  <Play className="w-4 h-4 fill-white" />
+                  Enter Game
+                </button>
+              </form>
+
+              <button
+                onClick={() => { setShowPin(false); setPin(''); setPinError('') }}
+                className="w-full mt-3 py-2 text-sm text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 transition-colors"
+              >
+                Cancel
+              </button>
+            </div>
           </div>
         </div>
       )}
