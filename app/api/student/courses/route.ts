@@ -51,13 +51,9 @@ export async function GET(request: NextRequest) {
 
     let query = supabaseAdmin
       .from('courses')
-      .select(`
-        *,
-        instructors(
-          *
-        )
-      `)
-      .eq('status', 'PUBLISHED')
+      .select('*')
+      .or('status.eq.PUBLISHED,is_published.eq.true')
+      .not('instructor_id', 'is', null)
 
     if (standardizedAgeGroup) {
       let legacyAgeGroup = standardizedAgeGroup;
@@ -76,28 +72,11 @@ export async function GET(request: NextRequest) {
       return NextResponse.json({ error: 'Failed to fetch courses', details: error.message }, { status: 500 })
     }
 
-    // Format courses with instructor info
-    const formattedCourses = courses?.map((course: any) => {
-      let instructor = null;
-      if (course.instructors) {
-        const instructorsArray = Array.isArray(course.instructors) ? course.instructors : [course.instructors];
-        if (instructorsArray.length > 0 && instructorsArray[0]) {
-          const instructorData = instructorsArray[0];
-          instructor = {
-            id: instructorData.id,
-            name: instructorData.name,
-            bio: instructorData.bio,
-            specialization: instructorData.specialization
-          };
-        }
-      }
-
-      return {
-        ...course,
-        ageGroups: course.age_groups,
-        instructor
-      };
-    }) || []
+    const formattedCourses = courses?.map((course: any) => ({
+      ...course,
+      ageGroups: course.age_groups,
+      instructor: null
+    })) || []
 
     return NextResponse.json({
       success: true,

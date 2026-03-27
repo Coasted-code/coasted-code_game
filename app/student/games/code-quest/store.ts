@@ -1,4 +1,5 @@
 import { create } from 'zustand'
+import { persist } from 'zustand/middleware'
 
 export type CommandType = 'up' | 'down' | 'left' | 'right' | 'jump' | 'collect' | 'repeat2' | 'repeat3'
 
@@ -6,22 +7,30 @@ export interface LevelData {
     id: string
     world: number
     level: number
-    grid: number[][] // 0: empty, 1: obstacle, 2: finish, 3: star
+    title: string
+    hint: string
+    grid: number[][]
     grid_size: number
     starsRequired: number
+    minBlocks: number
     startPos: { x: number, y: number }
     availableBlocks: CommandType[]
     maxBlocks: number
 }
 
 interface GameState {
-    // Player state
+    // Player identity (persisted)
     playerNickname: string
     avatarMetadata: { color: string, accessory: string }
+
+    // Progress (persisted)
+    completedLevels: Record<string, number> // levelId -> stars earned (1-3)
+
+    // Player runtime state
     playerPos: { x: number, y: number }
     playerDir: 'up' | 'down' | 'left' | 'right'
     starsCollected: number
-    collectedStars: string[] // Format: "x-y"
+    collectedStars: string[]
 
     // Sequence state
     sequence: CommandType[]
@@ -40,6 +49,7 @@ interface GameState {
     // Actions
     setNickname: (name: string) => void
     updateAvatar: (metadata: Partial<{ color: string, accessory: string }>) => void
+    setLevelComplete: (id: string, stars: number) => void
     addToSequence: (command: CommandType) => void
     removeFromSequence: (index: number) => void
     setSequence: (sequence: CommandType[]) => void
@@ -52,64 +62,84 @@ interface GameState {
     setShowPauseModal: (show: boolean) => void
 }
 
-export const useGameStore = create<GameState>((set, get) => ({
-    playerNickname: 'CODI',
-    avatarMetadata: { color: '#8B5CF6', accessory: 'none' },
-    playerPos: { x: 0, y: 0 },
-    playerDir: 'right',
-    starsCollected: 0,
-    collectedStars: [],
-    sequence: [],
-    isExecuting: false,
-    currentStep: -1,
-    isCodeMode: false,
-    showHintModal: false,
-    showPauseModal: false,
-    currentLevel: null,
-    gameState: 'idle',
+export const useGameStore = create<GameState>()(
+    persist(
+        (set, get) => ({
+            playerNickname: 'CODI',
+            avatarMetadata: { color: '#8B5CF6', accessory: 'none' },
+            completedLevels: {},
+            playerPos: { x: 0, y: 0 },
+            playerDir: 'right',
+            starsCollected: 0,
+            collectedStars: [],
+            sequence: [],
+            isExecuting: false,
+            currentStep: -1,
+            isCodeMode: false,
+            showHintModal: false,
+            showPauseModal: false,
+            currentLevel: null,
+            gameState: 'idle',
 
-    setNickname: (name) => set({ playerNickname: name }),
+            setNickname: (name) => set({ playerNickname: name }),
 
-    updateAvatar: (metadata) => set((state) => ({
-        avatarMetadata: { ...state.avatarMetadata, ...metadata }
-    })),
+            updateAvatar: (metadata) => set((state) => ({
+                avatarMetadata: { ...state.avatarMetadata, ...metadata }
+            })),
 
-    addToSequence: (command) => set((state) => ({
-        sequence: [...state.sequence, command]
-    })),
+            setLevelComplete: (id, stars) => set((state) => ({
+                completedLevels: {
+                    ...state.completedLevels,
+                    [id]: Math.max(stars, state.completedLevels[id] || 0)
+                }
+            })),
 
-    removeFromSequence: (index) => set((state) => ({
-        sequence: state.sequence.filter((_, i) => i !== index)
-    })),
+            addToSequence: (command) => set((state) => ({
+                sequence: [...state.sequence, command]
+            })),
 
-    setSequence: (sequence) => set({ sequence }),
+            removeFromSequence: (index) => set((state) => ({
+                sequence: state.sequence.filter((_, i) => i !== index)
+            })),
 
-    clearSequence: () => set({ sequence: [] }),
+            setSequence: (sequence) => set({ sequence }),
 
-    runSequence: () => set({ isExecuting: true, gameState: 'running' }),
+            clearSequence: () => set({ sequence: [] }),
 
-    resetLevel: () => {
-        const level = get().currentLevel
-        if (level) {
-            set({
-                playerPos: level.startPos,
-                playerDir: 'right',
-                starsCollected: 0,
-                collectedStars: [],
-                isExecuting: false,
-                currentStep: -1,
-                gameState: 'idle',
-                showHintModal: false,
-                showPauseModal: false
+            runSequence: () => set({ isExecuting: true, gameState: 'running' }),
+
+            resetLevel: () => {
+                const level = get().currentLevel
+                if (level) {
+                    set({
+                        playerPos: level.startPos,
+                        playerDir: 'right',
+                        starsCollected: 0,
+                        collectedStars: [],
+                        isExecuting: false,
+                        currentStep: -1,
+                        gameState: 'idle',
+                        showHintModal: false,
+                        showPauseModal: false
+                    })
+                }
+            },
+
+            setPlayerPos: (pos) => set({ playerPos: pos }),
+
+            toggleCodeMode: () => set((state) => ({ isCodeMode: !state.isCodeMode })),
+
+            setShowHintModal: (show) => set({ showHintModal: show }),
+
+            setShowPauseModal: (show) => set({ showPauseModal: show })
+        }),
+        {
+            name: 'code-quest-store',
+            partialize: (state) => ({
+                playerNickname: state.playerNickname,
+                avatarMetadata: state.avatarMetadata,
+                completedLevels: state.completedLevels
             })
         }
-    },
-
-    setPlayerPos: (pos) => set({ playerPos: pos }),
-
-    toggleCodeMode: () => set((state) => ({ isCodeMode: !state.isCodeMode })),
-
-    setShowHintModal: (show) => set({ showHintModal: show }),
-
-    setShowPauseModal: (show) => set({ showPauseModal: show })
-}))
+    )
+)

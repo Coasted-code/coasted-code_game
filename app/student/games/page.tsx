@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import {
   Gamepad2, Play, Users, Zap, Star,
-  Hash, Brain, ArrowRight, Lock, ChevronRight
+  Hash, Brain, ArrowRight, Lock, ChevronRight, Code2
 } from 'lucide-react'
 
 // ─── Game data ────────────────────────────────────────────────────────────────
@@ -83,6 +83,24 @@ const GAMES = [
     cta: 'Take Challenge',
     locked: false,
   },
+  {
+    id: 'codelingo',
+    title: 'CodeLingo',
+    tagline: 'Python Learning Path',
+    description: 'Master Python through 15 progressive levels. Write real code, earn badges, and track your streak from Hello World to advanced concepts.',
+    icon: Code2,
+    from: '#0EA5E9',
+    to: '#6366F1',
+    tag: 'Python',
+    tagColor: 'bg-sky-500/15 text-sky-400 border-sky-500/25',
+    ctaColor: 'text-sky-500',
+    stats: [
+      { label: 'Levels',  value: '15 levels' },
+      { label: 'Language', value: 'Python' },
+    ],
+    cta: 'Start Coding',
+    locked: false,
+  },
 ]
 
 // ─── Component ────────────────────────────────────────────────────────────────
@@ -96,7 +114,8 @@ export default function GamesPage() {
     if (id === 'quiz')  { setShowPin(true); return }
     if (id === 'quest') { router.push('/student/games/code-quest'); return }
     if (id === 'relay') { router.push('/student/games/team-challenge'); return }
-    if (id === 'math')  { router.push('/math-challenge'); return }
+    if (id === 'math')       { router.push('/math-challenge'); return }
+    if (id === 'codelingo')  { router.push('/student/games/codelingo'); return }
   }
 
   const handleJoin = (e: React.FormEvent) => {
@@ -135,7 +154,7 @@ export default function GamesPage() {
                 Choose Your Game
               </h1>
               <p className="text-slate-500 dark:text-slate-400 mt-2 text-sm sm:text-base">
-                Four ways to learn, compete, and grow.
+                Five ways to learn, compete, and grow.
               </p>
             </div>
             <div className="hidden sm:flex items-center gap-1.5 text-xs text-slate-400 dark:text-slate-500">

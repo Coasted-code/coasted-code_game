@@ -1,37 +1,41 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
-import { useGameStore, CommandType } from '../app/student/games/code-quest/store'
+import { useEffect } from 'react'
+import { useGameStore } from '../app/student/games/code-quest/store'
 
 export function useGameExecutor() {
-    const {
-        sequence,
-        isExecuting,
-        currentLevel,
-        playerPos,
-        setPlayerPos,
-        resetLevel
-    } = useGameStore()
-
-    const stepInterval = useRef<NodeJS.Timeout | null>(null)
+    const isExecuting = useGameStore((s) => s.isExecuting)
 
     useEffect(() => {
-        if (isExecuting && sequence.length > 0) {
-            executeSequence()
-        }
-        return () => {
-            if (stepInterval.current) clearInterval(stepInterval.current)
-        }
+        if (!isExecuting) return
+        executeSequence()
     }, [isExecuting])
 
     const executeSequence = async () => {
-        let currentX = playerPos.x
-        let currentY = playerPos.y
-        let stars = 0
+        const { sequence, currentLevel } = useGameStore.getState()
+        if (!currentLevel || sequence.length === 0) {
+            useGameStore.setState({ gameState: 'fail', isExecuting: false })
+            return
+        }
+
+        const grid = currentLevel.grid
+        const gridSize = currentLevel.grid_size
+
+        let currentX = currentLevel.startPos.x
+        let currentY = currentLevel.startPos.y
         let failed = false
 
-        const grid = currentLevel?.grid || []
-        const gridSize = currentLevel?.grid_size || 4
+        // Helper: auto-collect star on a cell
+        const tryAutoCollect = (x: number, y: number) => {
+            const key = `${x}-${y}`
+            const state = useGameStore.getState()
+            if (grid[y]?.[x] === 3 && !state.collectedStars.includes(key)) {
+                useGameStore.setState((s) => ({
+                    starsCollected: s.starsCollected + 1,
+                    collectedStars: [...s.collectedStars, key]
+                }))
+            }
+        }
 
         for (let i = 0; i < sequence.length; i++) {
             if (failed) break
@@ -39,55 +43,78 @@ export function useGameExecutor() {
             const cmd = sequence[i]
             useGameStore.setState({ currentStep: i })
 
-            // Wait for animation
-            await new Promise(resolve => setTimeout(resolve, 600))
+            await new Promise(resolve => setTimeout(resolve, 550))
 
             let nextX = currentX
             let nextY = currentY
-            let nextDir = useGameStore.getState().playerDir
+            const currentDir = useGameStore.getState().playerDir
+            let nextDir = currentDir
 
             switch (cmd) {
-                case 'up': nextY--; nextDir = 'up'; break
-                case 'down': nextY++; nextDir = 'down'; break
-                case 'left': nextX--; nextDir = 'left'; break
+                case 'up':    nextY--; nextDir = 'up';    break
+                case 'down':  nextY++; nextDir = 'down';  break
+                case 'left':  nextX--; nextDir = 'left';  break
                 case 'right': nextX++; nextDir = 'right'; break
-                case 'collect':
-                    if (grid[currentY][currentX] === 3 && !useGameStore.getState().collectedStars.includes(`${currentX}-${currentY}`)) {
-                        useGameStore.setState((state) => ({
-                            starsCollected: state.starsCollected + 1,
-                            collectedStars: [...state.collectedStars, `${currentX}-${currentY}`]
-                        }))
-                    }
+
+                case 'jump': {
+                    // Jump 2 cells in current facing direction, over possible obstacle
+                    if (currentDir === 'up')    nextY -= 2
+                    else if (currentDir === 'down')  nextY += 2
+                    else if (currentDir === 'left')  nextX -= 2
+                    else if (currentDir === 'right') nextX += 2
+                    nextDir = currentDir
                     break
+                }
+
+                case 'collect': {
+                    // Explicit collect (also handled by auto-collect on move)
+                    tryAutoCollect(currentX, currentY)
+                    continue // no position change, skip boundary check
+                }
+
+                default:
+                    continue // no-op for repeat2/repeat3
             }
 
             // Boundary check
             if (nextX < 0 || nextX >= gridSize || nextY < 0 || nextY >= gridSize) {
                 failed = true
+                break
             }
-            // Obstacle check
-            else if (grid[nextY][nextX] === 1) {
+
+            // Obstacle check (destination must not be an obstacle)
+            if (grid[nextY]?.[nextX] === 1) {
                 failed = true
-            } else {
-                currentX = nextX
-                currentY = nextY
-                useGameStore.setState({ playerPos: { x: currentX, y: currentY }, playerDir: nextDir })
+                break
             }
+
+            // Move the player
+            currentX = nextX
+            currentY = nextY
+            useGameStore.setState({ playerPos: { x: currentX, y: currentY }, playerDir: nextDir })
+
+            // Auto-collect any star on the new cell
+            tryAutoCollect(currentX, currentY)
         }
 
-        // Final check
-        await new Promise(resolve => setTimeout(resolve, 600))
-
-        if (grid[currentY][currentX] === 2) {
-            if (useGameStore.getState().starsCollected >= (currentLevel.starsRequired || 0)) {
-                useGameStore.setState({ gameState: 'success', isExecuting: false })
-            } else {
-                // Not enough stars! Show fail or a message
-                useGameStore.setState({ gameState: 'fail', isExecuting: false })
-            }
+        if (failed) {
+            await new Promise(resolve => setTimeout(resolve, 300))
+            useGameStore.setState({ gameState: 'fail', isExecuting: false })
             return
         }
-        useGameStore.setState({ gameState: 'fail', isExecuting: false })
-        // Auto reset after a delay or let user reset
+
+        // Final check: are we at the finish?
+        await new Promise(resolve => setTimeout(resolve, 400))
+
+        const state = useGameStore.getState()
+        if (grid[currentY]?.[currentX] === 2) {
+            if (state.starsCollected >= (currentLevel.starsRequired || 0)) {
+                useGameStore.setState({ gameState: 'success', isExecuting: false })
+            } else {
+                useGameStore.setState({ gameState: 'fail', isExecuting: false })
+            }
+        } else {
+            useGameStore.setState({ gameState: 'fail', isExecuting: false })
+        }
     }
 }
