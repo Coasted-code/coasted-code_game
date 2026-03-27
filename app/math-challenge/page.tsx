@@ -618,6 +618,7 @@ export default function MathChallengePage() {
                     disabled={selected !== null}
                     className={`group flex items-center gap-3 px-5 py-4 rounded-2xl border font-bold transition-all duration-200 text-left ${
                       dimmed
+                        ? 'bg-slate-50 dark:bg-slate-800/30 border-slate-100 dark:border-white/6 text-slate-300 dark:text-slate-500 cursor-default'
                         : selected !== null && isCorrect
                         ? 'bg-green-50 dark:bg-green-500/15 border-green-300 dark:border-green-500/60 text-green-700 dark:text-green-300 shadow-md shadow-green-500/10'
                         : isWrong
@@ -627,6 +628,7 @@ export default function MathChallengePage() {
                   >
                     <span className={`flex-shrink-0 w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold transition-colors ${
                       dimmed
+                        ? 'bg-slate-100 dark:bg-white/5 text-slate-300 dark:text-slate-500'
                         : selected !== null && isCorrect
                         ? 'bg-green-100 dark:bg-green-500/25 text-green-600 dark:text-green-400'
                         : isWrong
