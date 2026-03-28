@@ -20,12 +20,13 @@ export default function ConditionalLayout({ children }: ConditionalLayoutProps) 
   const isLoginPage = pathname === '/login';
   const isStudentPortal = pathname.startsWith('/student');
   const isInstructorPortal = pathname.startsWith('/instructor');
+  const isLeadInstructorPortal = pathname.startsWith('/lead-instructor');
   const [isChatbotOpen, setIsChatbotOpen] = useState(false);
 
-  if (isLoginPage || isStudentPortal || isInstructorPortal) {
+  if (isLoginPage || isStudentPortal || isInstructorPortal || isLeadInstructorPortal) {
     return (
       <>
-        {isLoginPage && <Global3DBackground />}
+        <Global3DBackground />
         {children}
         {/* WhatsApp Button - Available on all pages */}
         <Suspense fallback={null}>

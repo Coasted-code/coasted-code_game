@@ -152,13 +152,7 @@ export default function StudentLayout({ children }: { children: React.ReactNode 
   }
 
   return (
-    <div suppressHydrationWarning className="min-h-screen bg-slate-50 dark:bg-[#0B1121] overflow-hidden">
-      {/* Premium Background Effects */}
-      <div className="fixed inset-0 overflow-hidden pointer-events-none z-0">
-        <div className="absolute -top-[20%] -right-[10%] w-[50%] h-[50%] rounded-full bg-blue-500/10 dark:bg-blue-600/10 blur-[120px] mix-blend-screen" />
-        <div className="absolute top-[20%] -left-[10%] w-[40%] h-[40%] rounded-full bg-cyan-500/10 dark:bg-cyan-600/10 blur-[100px] mix-blend-screen" />
-      </div>
-
+    <div suppressHydrationWarning className="min-h-screen bg-transparent overflow-hidden">
       {/* Student Portal Layout with Sidebar */}
       <div className="flex relative h-screen z-10">
         {/* Desktop Sidebar */}
