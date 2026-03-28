@@ -20,7 +20,8 @@ import {
   X,
   ChevronLeft,
   ChevronRight,
-  Library
+  Library,
+  Calendar
 } from 'lucide-react'
 import { useAuth } from '@/lib/supabase/auth';
 import { supabase } from '@/lib/supabase/client';
@@ -29,6 +30,7 @@ const sidebarItems = [
   { href: '/student', label: 'Overview', icon: Home },
   { href: '/student/courses', label: 'Courses', icon: Library },
   { href: '/student/modules', label: 'Course Modules', icon: BookOpen },
+  { href: '/student/schedule', label: 'Schedule', icon: Calendar },
   { href: '/student/projects', label: 'Projects', icon: Folder },
   { href: '/student/assignments', label: 'Assignments', icon: FileText },
   { href: '/student/messages', label: 'Messages', icon: MessageSquare },
