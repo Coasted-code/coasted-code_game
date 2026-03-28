@@ -91,11 +91,10 @@ export default function LeadInstructorLayout({
 
     const navItems = [
         { name: 'Dashboard', href: '/lead-instructor/dashboard', icon: LayoutDashboard },
+        { name: 'Schedule', href: '/lead-instructor/schedule', icon: Calendar },
         { name: 'Assignments', href: '/lead-instructor/assignments', icon: Briefcase },
         { name: 'Reports', href: '/lead-instructor/reports', icon: FileText },
         { name: 'Meetings', href: '/lead-instructor/meetings', icon: Calendar },
-        // Reuse Settings/Students? Maybe Lead wants to see all students?
-        // For now stick to requirements.
     ]
 
     return (
