@@ -59,27 +59,30 @@ export default function ModulesPage() {
       try {
         setLoading(true);
 
-        // 1. Fetch student age group and meet link (centralized age group source)
+        // 1. Fetch student age group (optional — used only for filtering)
         const ageGroupRes = await fetch(`/api/student/meet-link?student_email=${encodeURIComponent(user.email)}`);
         const ageGroupData = await ageGroupRes.json();
         const detectedAgeGroup = ageGroupData.success ? ageGroupData.ageGroup : null;
 
         if (detectedAgeGroup) {
           setStudentAgeGroup(detectedAgeGroup);
+        }
 
-          // 2. Fetch courses matching that age group
-          const coursesRes = await fetch(`/api/student/courses?age_group=${encodeURIComponent(detectedAgeGroup)}`);
-          const coursesData = await coursesRes.json();
-          if (coursesData.success) {
-            setCourses(coursesData.courses || []);
-          }
+        // 2. Always fetch published courses — filter by age group if available, otherwise show all
+        const coursesUrl = detectedAgeGroup
+          ? `/api/student/courses?age_group=${encodeURIComponent(detectedAgeGroup)}`
+          : `/api/student/courses`;
+        const coursesRes = await fetch(coursesUrl);
+        const coursesData = await coursesRes.json();
+        if (coursesData.success) {
+          setCourses(coursesData.courses || []);
+        }
 
-          // 3. Fetch modules (optional fallback or for deeper navigation)
-          const modulesRes = await fetch(`/api/student/modules?student_email=${encodeURIComponent(user.email)}`);
-          const modulesData = await modulesRes.json();
-          if (modulesData.success) {
-            setInstructorModules(modulesData.modules || []);
-          }
+        // 3. Fetch modules (optional — for deeper navigation within enrolled courses)
+        const modulesRes = await fetch(`/api/student/modules?student_email=${encodeURIComponent(user.email)}`);
+        const modulesData = await modulesRes.json();
+        if (modulesData.success) {
+          setInstructorModules(modulesData.modules || []);
         }
 
         // 4. Fetch currently enrolled course for "Continue" button

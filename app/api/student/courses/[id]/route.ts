@@ -11,24 +11,15 @@ export async function GET(
   try {
     const { id: courseId } = await params
 
-    // Fetch course details with instructor information
+    // Fetch course details
     const { data: course, error: courseError } = await supabaseAdmin
       .from('courses')
-      .select(`
-        *,
-        instructors (
-          id,
-          name,
-          bio,
-          specialization,
-          experience
-        )
-      `)
+      .select('*')
       .eq('id', courseId)
-      .eq('status', 'PUBLISHED')
+      .or('status.eq.PUBLISHED,is_published.eq.true')
       .single()
 
-    if (courseError) {
+    if (courseError || !course) {
       console.error('Course not found or not published:', courseError)
       return NextResponse.json({ error: 'Course not found' }, { status: 404 })
     }
@@ -60,16 +51,8 @@ export async function GET(
       ...course,
       resources: resources || [],
       modules: modules || [],
-      instructor: course.instructors ? {
-        name: course.instructors.name,
-        bio: course.instructors.bio,
-        specialization: course.instructors.specialization,
-        experience: course.instructors.experience
-      } : null
+      instructor: null
     }
-
-    // Remove the instructors object from the response
-    delete formattedCourse.instructors
 
     return NextResponse.json({ success: true, course: formattedCourse })
 

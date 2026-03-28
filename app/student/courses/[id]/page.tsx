@@ -35,40 +35,8 @@ export default function StudentCoursePage() {
           setActiveVideoUrl(data.course.video_links[0])
         }
       } else {
-        // ... fallback logic
-        // Fallback to mock data if API fails
-        const mockCourse = {
-          id: courseId,
-          title: "Introduction to Python Programming",
-          description: "Learn the basics of Python programming with fun projects and games!",
-          age_group: "10-13",
-          difficulty_level: 2,
-          category: "coding",
-          duration_weeks: 4,
-          max_students: 20,
-          price: 800,
-          course_image: "https://images.unsplash.com/photo-1526379095098-d400fd0bf935?w=500",
-          video_links: [
-            "https://youtube.com/watch?v=kqtD5dpn9C8",
-            "https://youtube.com/watch?v=rfscVS0vtbw",
-            "https://vimeo.com/123456789"
-          ],
-          learning_objectives: [
-            "Understand basic Python syntax",
-            "Create simple programs",
-            "Use variables and functions"
-          ],
-          prerequisites: [
-            "Basic computer skills",
-            "No prior programming experience needed"
-          ],
-          tags: ["Python", "Beginner", "Fun", "Programming"],
-          instructor: {
-            name: "John Doe",
-            bio: "Experienced coding instructor with 5+ years of teaching children programming fundamentals."
-          }
-        }
-        setCourse(mockCourse)
+        // Course not found or not published
+        setCourse(null)
       }
     } catch (error) {
       console.error('Failed to fetch course:', error)
@@ -171,6 +139,47 @@ export default function StudentCoursePage() {
           </div>
         )}
       </div>
+
+      {/* Video Links Playlist */}
+      {course.video_links && course.video_links.length > 1 && (
+        <div className="bg-white rounded-[2.5rem] p-8 shadow-sm border border-slate-100">
+          <h3 className="text-sm font-bold text-slate-900 uppercase tracking-widest mb-5">Video Playlist</h3>
+          <div className="space-y-2">
+            {course.video_links.map((url: string, idx: number) => {
+              const isActive = activeVideoUrl === url
+              const label = url.includes('youtube') || url.includes('youtu.be')
+                ? `YouTube Video ${idx + 1}`
+                : url.includes('vimeo')
+                ? `Vimeo Video ${idx + 1}`
+                : url.includes('drive.google')
+                ? `Google Drive Video ${idx + 1}`
+                : `Video ${idx + 1}`
+              return (
+                <button
+                  key={idx}
+                  onClick={() => {
+                    setActiveVideoUrl(url)
+                    window.scrollTo({ top: 0, behavior: 'smooth' })
+                  }}
+                  className={`w-full flex items-center gap-4 p-4 rounded-2xl border text-left transition-all ${
+                    isActive
+                      ? 'bg-blue-50 border-blue-200 text-blue-700'
+                      : 'bg-slate-50 border-slate-100 text-slate-700 hover:bg-blue-50 hover:border-blue-200'
+                  }`}
+                >
+                  <div className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 ${isActive ? 'bg-blue-600' : 'bg-slate-200'}`}>
+                    <Play className={`w-4 h-4 ${isActive ? 'text-white fill-white' : 'text-slate-500'}`} />
+                  </div>
+                  <span className="text-sm font-bold uppercase tracking-wide">{label}</span>
+                  {isActive && (
+                    <span className="ml-auto text-[10px] font-black text-blue-600 uppercase tracking-widest">Playing</span>
+                  )}
+                </button>
+              )
+            })}
+          </div>
+        </div>
+      )}
 
       {/* Structured Curriculum Section */}
       {course.modules && course.modules.length > 0 && (

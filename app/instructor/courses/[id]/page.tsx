@@ -905,22 +905,49 @@ export default function CourseDetailsPage() {
                       />
 
                       <div className="space-y-4 pt-4">
-                        <label className="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-[0.4em] px-2">External Video Link (YouTube/Vimeo)</label>
-                        <div className="relative group">
-                          <input
-                            type="url"
-                            value={editData.video_links.find(l => l && (l.startsWith('http') && !l.includes('supabase'))) || ''}
-                            onChange={(e) => {
-                              const newLink = e.target.value;
-                              const otherLinks = editData.video_links.filter(l => !l || !l.startsWith('http') || l.includes('supabase'));
-                              setEditData({ ...editData, video_links: newLink ? [newLink, ...otherLinks] : otherLinks });
-                            }}
-                            placeholder="https://www.youtube.com/watch?v=..."
-                            className="w-full px-8 py-4 bg-slate-50 dark:bg-white/[0.02] border border-slate-200 dark:border-white/5 rounded-2xl text-sm font-medium outline-none focus:ring-2 focus:ring-blue-500/20 transition-all shadow-inner"
-                          />
-                          <div className="absolute right-6 top-1/2 -translate-y-1/2 text-slate-300">
-                            <Play className="w-4 h-4" />
-                          </div>
+                        <div className="flex items-center justify-between px-2">
+                          <label className="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-[0.4em]">Video Links (YouTube / Vimeo / Drive)</label>
+                          <button
+                            type="button"
+                            onClick={() => setEditData({ ...editData, video_links: [...editData.video_links, ''] })}
+                            className="flex items-center gap-1 text-[10px] font-bold text-blue-600 hover:text-blue-700 uppercase tracking-widest"
+                          >
+                            <Plus className="w-3 h-3" /> Add Link
+                          </button>
+                        </div>
+                        <div className="space-y-3">
+                          {editData.video_links.map((link, idx) => (
+                            <div key={idx} className="flex items-center gap-2">
+                              <div className="relative flex-1">
+                                <Play className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-300 pointer-events-none" />
+                                <input
+                                  type="url"
+                                  value={link}
+                                  onChange={(e) => {
+                                    const updated = [...editData.video_links];
+                                    updated[idx] = e.target.value;
+                                    setEditData({ ...editData, video_links: updated });
+                                  }}
+                                  placeholder="https://www.youtube.com/watch?v=..."
+                                  className="w-full pl-10 pr-4 py-4 bg-slate-50 dark:bg-white/[0.02] border border-slate-200 dark:border-white/5 rounded-2xl text-sm font-medium outline-none focus:ring-2 focus:ring-blue-500/20 transition-all shadow-inner"
+                                />
+                              </div>
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  const updated = editData.video_links.filter((_, i) => i !== idx);
+                                  setEditData({ ...editData, video_links: updated });
+                                }}
+                                className="w-10 h-10 flex items-center justify-center rounded-xl bg-red-50 dark:bg-red-900/20 text-red-500 hover:bg-red-100 dark:hover:bg-red-900/40 transition-colors flex-shrink-0"
+                                title="Remove video link"
+                              >
+                                <X className="w-4 h-4" />
+                              </button>
+                            </div>
+                          ))}
+                          {editData.video_links.length === 0 && (
+                            <p className="text-xs text-slate-400 italic px-2">No video links yet. Click "Add Link" to add one.</p>
+                          )}
                         </div>
                       </div>
                     </div>

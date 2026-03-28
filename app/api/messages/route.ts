@@ -216,6 +216,35 @@ export async function POST(request: NextRequest) {
   }
 }
 
+// PATCH - Mark messages as read
+export async function PATCH(request: NextRequest) {
+  try {
+    const { instructor_id, student_email } = await request.json()
+
+    if (!instructor_id || !student_email) {
+      return NextResponse.json({ error: 'instructor_id and student_email are required' }, { status: 400 })
+    }
+
+    // Mark all student messages in this conversation as read
+    const { error } = await supabaseAdmin
+      .from('messages')
+      .update({ read: true })
+      .eq('instructor_id', instructor_id)
+      .eq('student_email', student_email)
+      .eq('sender_type', 'student')
+      .eq('read', false)
+
+    if (error) {
+      console.error('Failed to mark messages as read:', error)
+      return NextResponse.json({ error: 'Failed to mark as read' }, { status: 500 })
+    }
+
+    return NextResponse.json({ success: true })
+  } catch (error) {
+    return NextResponse.json({ error: 'Internal server error' }, { status: 500 })
+  }
+}
+
 // DELETE - Delete a message or clear conversation
 export async function DELETE(request: NextRequest) {
   try {

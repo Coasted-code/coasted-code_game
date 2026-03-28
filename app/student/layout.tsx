@@ -3,12 +3,12 @@
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
-import { 
-  BookOpen, 
-  GraduationCap, 
-  MessageSquare, 
-  Gamepad2, 
-  Settings, 
+import {
+  BookOpen,
+  GraduationCap,
+  MessageSquare,
+  Gamepad2,
+  Settings,
   Shield,
   Home,
   FileText,
@@ -19,13 +19,15 @@ import {
   Menu,
   X,
   ChevronLeft,
-  ChevronRight
+  ChevronRight,
+  Library
 } from 'lucide-react'
 import { useAuth } from '@/lib/supabase/auth';
 import { supabase } from '@/lib/supabase/client';
 
 const sidebarItems = [
   { href: '/student', label: 'Overview', icon: Home },
+  { href: '/student/courses', label: 'Courses', icon: Library },
   { href: '/student/modules', label: 'Course Modules', icon: BookOpen },
   { href: '/student/projects', label: 'Projects', icon: Folder },
   { href: '/student/assignments', label: 'Assignments', icon: FileText },
