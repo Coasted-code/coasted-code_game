@@ -24,7 +24,7 @@ export default function SchoolsPage() {
                 <Building className="w-4 h-4" />
                 <span>B2B Education Partnerships</span>
               </div>
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-6 leading-tight">
+              <h1 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-6 leading-tight">
                 Empower Your Students with <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-blue-600">Future Tech</span>
               </h1>
               <p className="text-lg md:text-xl text-slate-600 dark:text-slate-400 mb-8 leading-relaxed">

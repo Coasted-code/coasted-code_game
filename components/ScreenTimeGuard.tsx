@@ -15,7 +15,7 @@ export default function ScreenTimeGuard({ children }: { children: React.ReactNod
       const used = getTodayUsedSeconds()
       const nowRemaining = Math.max(0, quota - used - accRef.current)
       setRemaining(nowRemaining)
-
+//this is the code that checks if the screen time limit has been
       if (nowRemaining <= 0) {
         if (!locked) setLocked(true)
         lastTick.current = null
@@ -36,6 +36,7 @@ export default function ScreenTimeGuard({ children }: { children: React.ReactNod
       }
       if (!locked) requestAnimationFrame(tick)
     }
+  //this is the code that tracks the screen time
     const f = requestAnimationFrame(tick)
     const vis = () => { lastTick.current = null }
     document.addEventListener('visibilitychange', vis)
@@ -53,6 +54,7 @@ export default function ScreenTimeGuard({ children }: { children: React.ReactNod
   const mins = Math.ceil(remaining / 60)
 
   return (
+    //this is the code that displays the screen time limit reached message
     <div className="relative">
       <div aria-hidden className="pointer-events-none absolute inset-0 z-10 bg-black/40 backdrop-blur-sm" />
       <div className="relative z-20 grid place-items-center">

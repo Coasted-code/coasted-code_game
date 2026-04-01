@@ -382,7 +382,7 @@ export default function StudentLayout({ children }: { children: React.ReactNode 
           </div>
 
           {/* Page Content */}
-          <main className="flex-1 p-3 sm:p-4 lg:p-6 overflow-y-auto">
+          <main className="portal-main flex-1 p-3 sm:p-4 lg:p-6 overflow-y-auto">
             {children}
           </main>
         </div>

@@ -55,7 +55,7 @@ export default function CodeQuestPlay() {
         : 100
 
     return (
-        <div className="min-h-screen bg-[#0B0F2E] text-white font-plus-jakarta flex flex-col overflow-hidden">
+        <div className="owns-bg min-h-screen bg-[#0B0F2E] text-white font-plus-jakarta flex flex-col overflow-hidden">
             {/* Header */}
             <div className="px-6 py-4 bg-black/20 backdrop-blur-md flex items-center justify-between border-b border-white/5 relative z-50">
                 <div className="flex items-center gap-4">

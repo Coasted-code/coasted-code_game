@@ -45,8 +45,8 @@ export default function ConditionalLayout({ children }: ConditionalLayoutProps) 
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-blue-600 focus:px-3 focus:py-2 focus:text-white">Skip to content</a>
       <Navbar />
 
-      {/* Page transition wrapper */}
-      <main id="main" className="relative w-full px-4 sm:px-6 lg:px-8 py-8">
+      {/* Page transition wrapper — pages manage their own padding */}
+      <main id="main" className="marketing-main relative w-full overflow-x-hidden">
         {children}
       </main>
 

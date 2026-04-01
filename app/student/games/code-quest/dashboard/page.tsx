@@ -31,7 +31,7 @@ export default function CodeQuestDashboard() {
     }
 
     return (
-        <div className="min-h-screen bg-[#0B0F2E] text-white font-plus-jakarta flex flex-col">
+        <div className="owns-bg min-h-screen bg-[#0B0F2E] text-white font-plus-jakarta flex flex-col">
             {/* Top Bar */}
             <div className="p-6 flex items-center justify-between border-b border-white/5">
                 <button

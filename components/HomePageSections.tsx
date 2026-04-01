@@ -115,7 +115,7 @@ export function HeroSection() {
   };
 
   return (
-    <section className="relative pt-24 pb-20 lg:pt-32 lg:pb-32 px-6 overflow-hidden">
+    <section className="relative pt-16 pb-12 sm:pt-24 sm:pb-20 lg:pt-32 lg:pb-32 px-4 sm:px-6 overflow-hidden">
       {/* Premium Background Elements handled globally */}
       <div className="absolute inset-0 z-0 pointer-events-none">
         <div className="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 rounded-full bg-blue-400/10 dark:bg-blue-900/20 blur-3xl"></div>
@@ -139,7 +139,7 @@ export function HeroSection() {
             <motion.h1
               variants={itemVariants}
             >
-              <div className="text-5xl sm:text-6xl lg:text-7xl font-extrabold text-slate-900 dark:text-white tracking-tight leading-[1.1] mb-6">
+              <div className="text-[2rem] xs:text-4xl sm:text-5xl lg:text-7xl font-extrabold text-slate-900 dark:text-white tracking-tight leading-[1.15] mb-6">
                 Empowering Kids to <br className="hidden sm:block" />
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-blue-600 dark:from-blue-400 dark:to-blue-400">
                   Build the Future
@@ -329,7 +329,7 @@ export function CTASection() {
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
         >
-          <div className="relative bg-slate-900 dark:bg-slate-900 rounded-[2.5rem] p-12 lg:p-20 overflow-hidden shadow-2xl">
+          <div className="relative bg-slate-900 dark:bg-slate-900 rounded-[2rem] sm:rounded-[2.5rem] p-6 sm:p-12 lg:p-20 overflow-hidden shadow-2xl">
             {/* Awesome Background gradient for the CTA */}
             <div className="absolute inset-0 opacity-40">
               <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,#3b82f6_0%,transparent_50%)]"></div>
@@ -337,7 +337,7 @@ export function CTASection() {
             </div>
 
             <div className="relative z-10 max-w-3xl mx-auto text-center px-4">
-              <h2 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight mb-6">
+              <h2 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight mb-4 sm:mb-6">
                 Ready to Shape the Future?
               </h2>
               <p className="text-xl text-slate-300 leading-relaxed max-w-2xl mx-auto mb-10 font-medium">
@@ -377,7 +377,7 @@ export function MathChallengeSection() {
           <div className="absolute top-0 right-0 w-72 h-72 rounded-full bg-blue-600/20 blur-3xl pointer-events-none" />
           <div className="absolute bottom-0 left-0 w-72 h-72 rounded-full bg-indigo-600/20 blur-3xl pointer-events-none" />
 
-          <div className="relative z-10 flex flex-col md:flex-row items-center gap-10 px-8 py-12 md:px-14 md:py-14">
+          <div className="relative z-10 flex flex-col md:flex-row items-center gap-8 px-5 py-8 sm:px-8 sm:py-12 md:px-14 md:py-14">
             {/* Left */}
             <div className="flex-1 text-center md:text-left">
               <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-500/20 border border-blue-500/30 text-blue-300 text-xs font-semibold mb-5">
@@ -410,7 +410,7 @@ export function MathChallengeSection() {
             </div>
 
             {/* Right — decorative score card */}
-            <div className="flex-shrink-0 w-56">
+            <div className="flex-shrink-0 w-full max-w-[14rem] md:w-56">
               <div className="bg-white/5 border border-white/10 rounded-2xl p-5 backdrop-blur text-center">
                 <div className="text-4xl mb-2">🏆</div>
                 <p className="text-white font-extrabold text-lg">Maths Star</p>

@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import { FileText, CheckCircle, Clock, AlertTriangle, ChevronDown, Check } from 'lucide-react'
-import CommentThread from '@/app/components/CommentThread'
+import CommentThread from '@/components/instructor/CommentThread'
 
 export default function ReportsPage() {
     const [reports, setReports] = useState<any[]>([])

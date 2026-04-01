@@ -245,7 +245,7 @@ export default function InstructorLayout({
           </div>
         </header>
 
-        <main className="flex-1 w-full max-w-[1920px] mx-auto">
+        <main className="portal-main flex-1 w-full max-w-[1920px] mx-auto">
           {children}
         </main>
       </div>

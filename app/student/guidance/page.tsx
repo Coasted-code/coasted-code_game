@@ -229,7 +229,7 @@ export default function GuidancePage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0B0F1A] pb-32 relative overflow-hidden font-plus-jakarta transition-colors duration-700">
+    <div className="owns-bg min-h-screen bg-[#0B0F1A] pb-32 relative overflow-hidden font-plus-jakarta transition-colors duration-700">
       
       {/* Dynamic Background Effects */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
