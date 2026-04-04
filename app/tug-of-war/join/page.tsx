@@ -112,7 +112,7 @@ export default function JoinGamePage() {
 
         if (updateError) throw updateError
       } else {
-        const { error: insertError } = await supabase
+        const { data: inserted, error: insertError } = await supabase
           .from('tow_players')
           .insert({
             game_id: game.id,
@@ -121,8 +121,16 @@ export default function JoinGamePage() {
             display_name: displayName.trim(),
             is_instructor: false,
           })
+          .select('id')
+          .single()
 
         if (insertError) throw insertError
+
+        // For guest players (no Supabase auth), store their player row ID so the
+        // lobby and play page can identify them across navigation.
+        if (!user && inserted?.id) {
+          localStorage.setItem('guestPlayerId', inserted.id)
+        }
       }
 
       router.push(`/tug-of-war/lobby/${code.toUpperCase()}`)

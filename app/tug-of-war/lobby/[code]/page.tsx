@@ -20,14 +20,19 @@ export default function LobbyPage({ params }: { params: Promise<{ code: string }
   const [copied, setCopied]         = useState(false)
   const [isInstructor, setIsInstructor] = useState(false)
   const [joining, setJoining]       = useState(false)
+  const [guestPlayerId, setGuestPlayerId] = useState<string | null>(null)
 
   // Detect instructor via localStorage (not Supabase user id)
   useEffect(() => {
     setIsInstructor(!!localStorage.getItem('instructorToken'))
+    setGuestPlayerId(localStorage.getItem('guestPlayerId'))
   }, [])
 
   const myPlayer = !isInstructor
-    ? players.find(p => p.user_id === user?.id && !p.is_instructor) ?? null
+    ? players.find(p =>
+        !p.is_instructor &&
+        (user ? p.user_id === user.id : p.id === guestPlayerId)
+      ) ?? null
     : null
   const myTeam = myPlayer?.team_id && teams
     ? teams.find(t => t.id === myPlayer.team_id) ?? null
@@ -235,14 +240,14 @@ export default function LobbyPage({ params }: { params: Promise<{ code: string }
                             animate={{ opacity: 1, x: 0 }}
                             exit={{ opacity: 0, x: 8 }}
                             className={`flex items-center gap-2 px-2 py-1.5 rounded-lg ${
-                              player.user_id === user?.id ? `${colors.bg} bg-opacity-20` : 'bg-white/5'
+                              player.id === myPlayer?.id ? `${colors.bg} bg-opacity-20` : 'bg-white/5'
                             }`}
                           >
                             <div className={`w-2 h-2 rounded-full flex-shrink-0 ${colors.bg}`} />
                             <span className="text-white text-sm font-medium flex-1 truncate">
                               {player.display_name}
                             </span>
-                            {player.user_id === user?.id && (
+                            {player.id === myPlayer?.id && (
                               <span className="text-[10px] font-bold text-white/50">(you)</span>
                             )}
                             {/* Instructor: move to other team */}

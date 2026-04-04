@@ -61,10 +61,15 @@ export default function PlayPage({ params }: { params: Promise<{ code: string }>
   const buzzWindowRef = useRef<NodeJS.Timeout | null>(null)
 
   const [isInstructor, setIsInstructor] = useState(false)
+  const [guestPlayerId, setGuestPlayerId] = useState<string | null>(null)
   useEffect(() => {
     setIsInstructor(!!localStorage.getItem('instructorToken'))
+    setGuestPlayerId(localStorage.getItem('guestPlayerId'))
   }, [])
-  const myPlayer = players.find(p => p.user_id === user?.id && !p.is_instructor) ?? null
+  const myPlayer = players.find(p =>
+    !p.is_instructor &&
+    (user ? p.user_id === user.id : p.id === guestPlayerId)
+  ) ?? null
   const myTeam = myPlayer?.team_id && teams ? teams.find(t => t.id === myPlayer.team_id) ?? null : null
   const canBuzz = phase === 'question' && !isInstructor && !!myTeam && !buzzWinner
   const canAnswer = phase === 'answering' && !!myTeam && buzzWinner?.team_id === myTeam.id
