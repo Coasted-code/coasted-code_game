@@ -190,7 +190,7 @@ export default function PlayPage({ params }: { params: Promise<{ code: string }>
         const result = payload as AnswerResultPayload
         setLastResult(result)
         setCorrectAnswer(question?.correct_index ?? null)
-        setSelectedAnswer(result.correct ? result.correct : selectedAnswer)
+        setSelectedAnswer(result.correct ? (question?.correct_index ?? selectedAnswer) : selectedAnswer)
 
         if (result.correct) {
           sounds.correct()
