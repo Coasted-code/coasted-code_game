@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import {
   Gamepad2, Play, Users, Zap, Star,
-  Hash, Brain, ArrowRight, Lock, ChevronRight, Code2
+  Hash, Brain, ArrowRight, Lock, ChevronRight, Code2, Swords
 } from 'lucide-react'
 
 // ─── Game data ────────────────────────────────────────────────────────────────
@@ -101,6 +101,24 @@ const GAMES = [
     cta: 'Start Coding',
     locked: false,
   },
+  {
+    id: 'tug-of-war',
+    title: 'Tug of Code',
+    tagline: 'Team Quiz Battle',
+    description: 'Two teams battle it out in a live quiz showdown. Buzz in first, answer correctly, and pull the rope to your side. First to the target score wins!',
+    icon: Swords,
+    from: '#F59E0B',
+    to: '#EF4444',
+    tag: 'Live',
+    tagColor: 'bg-orange-500/15 text-orange-400 border-orange-500/25',
+    ctaColor: 'text-orange-500',
+    stats: [
+      { label: 'Teams', value: '2 teams' },
+      { label: 'Mode',  value: 'Live buzz' },
+    ],
+    cta: 'Join Battle',
+    locked: false,
+  },
 ]
 
 // ─── Component ────────────────────────────────────────────────────────────────
@@ -116,6 +134,7 @@ export default function GamesPage() {
     if (id === 'relay') { router.push('/student/games/team-challenge'); return }
     if (id === 'math')       { router.push('/math-challenge'); return }
     if (id === 'codelingo')  { router.push('/student/games/codelingo'); return }
+    if (id === 'tug-of-war') { router.push('/tug-of-war/join'); return }
   }
 
   const handleJoin = (e: React.FormEvent) => {
@@ -154,7 +173,7 @@ export default function GamesPage() {
                 Choose Your Game
               </h1>
               <p className="text-slate-500 dark:text-slate-400 mt-2 text-sm sm:text-base">
-                Five ways to learn, compete, and grow.
+                Six ways to learn, compete, and grow.
               </p>
             </div>
             <div className="hidden sm:flex items-center gap-1.5 text-xs text-slate-400 dark:text-slate-500">

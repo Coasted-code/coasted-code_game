@@ -18,7 +18,8 @@ import {
   Bell,
   Search,
   ShieldCheck,
-  Gamepad2
+  Gamepad2,
+  Swords
 } from 'lucide-react'
 
 export default function InstructorLayout({
@@ -118,6 +119,7 @@ export default function InstructorLayout({
     { name: 'Assignments', href: '/instructor/assignments', icon: FileText },
     { name: 'Projects', href: '/instructor/projects', icon: Code2 },
     { name: 'Games', href: '/instructor/quizzes', icon: Gamepad2 },
+    { name: 'Tug of Code', href: '/tug-of-war/create', icon: Swords },
     { name: 'Messages', href: '/instructor/messages', icon: MessageSquare },
     { name: 'Students', href: '/instructor/students', icon: Users },
     { name: 'Settings', href: '/instructor/settings', icon: Settings },

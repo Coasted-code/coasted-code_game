@@ -14,7 +14,6 @@ import {
   FileText,
   Folder,
   CheckSquare,
-  Users,
   LogOut,
   Menu,
   X,
