@@ -537,7 +537,7 @@ export default function PlayPage({ params }: { params: Promise<{ code: string }>
           )}
 
           {/* No question yet — show scoreboard */}
-          {!question && phase !== 'loading' && (
+          {!question && (
             <div className="flex-1 flex items-center justify-center">
               <Scoreboard
                 leftTeam={leftTeam}
