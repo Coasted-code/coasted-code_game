@@ -97,26 +97,40 @@ export default function JoinGamePage() {
   const handleJoinTeam = async () => {
     if (!game || !selectedTeam || !displayName.trim()) return
     setJoining(true)
+    setError('')
 
-    const existing = user
-      ? players.find(p => p.user_id === user.id && !p.is_instructor)
-      : null
+    try {
+      const existing = user
+        ? players.find(p => p.user_id === user.id && !p.is_instructor)
+        : null
 
-    if (existing) {
-      await supabase.from('tow_players')
-        .update({ team_id: selectedTeam, display_name: displayName.trim() })
-        .eq('id', existing.id)
-    } else {
-      await supabase.from('tow_players').insert({
-        game_id: game.id,
-        team_id: selectedTeam,
-        user_id: user?.id ?? null,
-        display_name: displayName.trim(),
-        is_instructor: false,
-      })
+      if (existing) {
+        const { error: updateError } = await supabase
+          .from('tow_players')
+          .update({ team_id: selectedTeam, display_name: displayName.trim() })
+          .eq('id', existing.id)
+
+        if (updateError) throw updateError
+      } else {
+        const { error: insertError } = await supabase
+          .from('tow_players')
+          .insert({
+            game_id: game.id,
+            team_id: selectedTeam,
+            user_id: user?.id ?? null,
+            display_name: displayName.trim(),
+            is_instructor: false,
+          })
+
+        if (insertError) throw insertError
+      }
+
+      router.push(`/tug-of-war/lobby/${code.toUpperCase()}`)
+    } catch (err: any) {
+      console.error('Failed to join team:', err)
+      setError(err?.message ?? 'Failed to join team. Please try again.')
+      setJoining(false)
     }
-
-    router.push(`/tug-of-war/lobby/${code.toUpperCase()}`)
   }
 
   // ─────────────────────────────────────────────────────────────────────────
@@ -295,6 +309,13 @@ export default function JoinGamePage() {
                   })}
                 </div>
               </div>
+
+              {/* Error */}
+              {error && (
+                <p className="text-red-400 text-sm text-center bg-red-500/10 border border-red-500/20 rounded-xl px-4 py-2">
+                  {error}
+                </p>
+              )}
 
               {/* Confirm button */}
               <button
