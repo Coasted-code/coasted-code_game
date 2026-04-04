@@ -84,7 +84,7 @@ export default function CreateGamePage() {
       // Seed question bank if needed
       await seedQuestionsIfNeeded(config)
 
-      router.push(`/tug-of-war/lobby/${roomCode}`)
+      router.push(`/tug-of-war/host/${roomCode}`)
     } catch (err: any) {
       setError(err?.message ?? 'Something went wrong. Please try again.')
     } finally {
