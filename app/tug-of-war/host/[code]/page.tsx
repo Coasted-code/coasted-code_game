@@ -1,6 +1,6 @@
 'use client'
 
-import { use, useEffect, useState, useCallback } from 'react'
+import { use, useEffect, useRef, useState, useCallback } from 'react'
 import { useRouter } from 'next/navigation'
 import { motion, AnimatePresence } from 'framer-motion'
 import { supabase } from '@/lib/supabase/client'
@@ -20,6 +20,7 @@ export default function InstructorHostPage({ params }: { params: Promise<{ code:
   const [loading, setLoading] = useState(true)
   const [copiedCode, setCopiedCode] = useState(false)
   const [copiedLink, setCopiedLink] = useState(false)
+  const lobbyChannelRef = useRef<ReturnType<typeof supabase.channel> | null>(null)
 
   // Guard — only instructors can access this page
   useEffect(() => {
@@ -56,12 +57,20 @@ export default function InstructorHostPage({ params }: { params: Promise<{ code:
     load()
   }, [code, router])
 
-  // ── Realtime player updates ───────────────────────────────────────────────
+  // ── Realtime: subscribe to the shared lobby channel so we can broadcast ──
 
   useEffect(() => {
     if (!game) return
 
-    const channel = supabase
+    // Subscribe to tow-lobby-{code} — this is the channel students listen on
+    // for the game-start event. We must be subscribed to broadcast on it.
+    const lobbyChannel = supabase
+      .channel(`tow-lobby-${code}`)
+      .subscribe()
+    lobbyChannelRef.current = lobbyChannel
+
+    // Separate channel for DB change notifications (player joins, game status)
+    const dbChannel = supabase
       .channel(`tow-host-${code}`)
       .on('postgres_changes', {
         event: '*', schema: 'public', table: 'tow_players',
@@ -76,12 +85,16 @@ export default function InstructorHostPage({ params }: { params: Promise<{ code:
       .on('postgres_changes', {
         event: 'UPDATE', schema: 'public', table: 'tow_games',
         filter: `id=eq.${game.id}`,
-      }, ({ new: updated }) => {
+      }, ({ new: updated }: any) => {
         if (updated.status === 'active') router.push(`/tug-of-war/play/${code}`)
       })
       .subscribe()
 
-    return () => { channel.unsubscribe() }
+    return () => {
+      lobbyChannel.unsubscribe()
+      dbChannel.unsubscribe()
+      lobbyChannelRef.current = null
+    }
   }, [game, code, router])
 
   // ── Move player between teams ─────────────────────────────────────────────
@@ -99,9 +112,9 @@ export default function InstructorHostPage({ params }: { params: Promise<{ code:
   // ── Start game ────────────────────────────────────────────────────────────
 
   const startGame = useCallback(async () => {
-    if (!game || !canStart) return
+    if (!game || !lobbyChannelRef.current) return
     await supabase.from('tow_games').update({ status: 'active' }).eq('id', game.id)
-    await supabase.channel(`tow-lobby-${code}`).send({
+    await lobbyChannelRef.current.send({
       type: 'broadcast',
       event: 'game-start',
       payload: { countdown: true },
