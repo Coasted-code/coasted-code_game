@@ -57,7 +57,7 @@ export default function Footer() {
               </span>
             </div>
             <p className="text-slate-600 dark:text-slate-400 mb-8 leading-relaxed max-w-sm">
-              Ghana's premier AI and Robotics school for kids. We empower the next generation of innovators with cutting-edge technology education and hands-on guidance.
+              Ghana's AI and Robotics school for kids aged 6–17. In-person labs, live online classes, and school partnerships — reaching students across Ghana and beyond.
             </p>
             <div className="flex flex-wrap gap-4">
               {socialLinks.map((social) => (

@@ -83,7 +83,7 @@ export default function CourseCard({ course }: CourseCardProps) {
         {/* Features */}
         {course.outcomes && course.outcomes.length > 0 && (
           <div className="mb-6">
-            <h4 className="font-semibold text-slate-900 dark:text-white mb-2">What you'll learn:</h4>
+            <h4 className="font-semibold text-slate-900 dark:text-white mb-2">Skills covered</h4>
             <div className="space-y-1">
               {course.outcomes.slice(0, 3).map((outcome, index) => (
                 <div key={index} className="flex items-center gap-2 text-sm text-slate-600 dark:text-slate-400">

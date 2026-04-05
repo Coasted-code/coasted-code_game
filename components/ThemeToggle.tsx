@@ -35,10 +35,7 @@ export default function ThemeToggle() {
   // Don't render until mounted to prevent hydration issues
   if (!mounted) {
     return (
-      <div className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">
-        <span className="text-base">💻</span>
-        <span className="hidden sm:inline">System</span>
-      </div>
+      <div className="w-9 h-9 rounded-xl border border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-800" />
     )
   }
 

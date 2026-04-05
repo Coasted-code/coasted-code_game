@@ -34,10 +34,10 @@ const heroFeatures = [
 ];
 
 const stats = [
-  { number: "100+", label: "Students Enrolled", icon: Users },
-  { number: "15+", label: "Expert Instructors", icon: GraduationCap },
-  { number: "95%", label: "Success Rate", icon: Trophy },
-  { number: "24/7", label: "Learning Access", icon: Globe }
+  { number: "50+", label: "Students since 2025", icon: Users },
+  { number: "15+", label: "Instructors & Mentors", icon: GraduationCap },
+  { number: "3", label: "Learning Modes", icon: Globe },
+  { number: "6–17", label: "Ages We Teach", icon: Trophy }
 ];
 
 const features = [
@@ -151,7 +151,7 @@ export function HeroSection() {
               variants={itemVariants}
             >
               <div className="text-lg sm:text-xl text-slate-600 dark:text-slate-400 leading-relaxed max-w-2xl mx-auto mb-10 font-medium">
-                We provide hands-on, gamified learning in AI, Robotics, and Software Development for students aged 6-17. Our top priority is AI learning for kids, equipping your child with the skills to succeed globally.
+                From building their first robot to training a real AI model — kids across Ghana aged 6 to 17 leave our classes with something they actually made. Live sessions, in-person labs, and online programs built to scale.
               </div>
             </motion.div>
 
@@ -197,7 +197,7 @@ export function HeroSection() {
           {/* Clean Stats Row */}
           <div className="pt-10 border-t border-slate-200 dark:border-slate-800 px-4">
             <motion.div variants={itemVariants}>
-              <p className="text-center text-sm font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-8">Trusted by parents and schools</p>
+              <p className="text-center text-sm font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-8">By the numbers</p>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-4xl mx-auto">
                 {stats.map((stat, idx) => (
                   <div key={idx} className="text-center">
@@ -225,10 +225,10 @@ export function FeaturesSection() {
       <div className="max-w-7xl mx-auto">
         <div className="text-center max-w-3xl mx-auto mb-16 px-4">
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-slate-900 dark:text-white tracking-tight mb-6">
-            The Coasted Code Advantage
+            Built differently, on purpose
           </h2>
           <p className="text-lg text-slate-600 dark:text-slate-400 leading-relaxed font-medium">
-            We don't just teach code; we build problem solvers. Our curriculum is designed to foster creativity, resilience, and technical brilliance.
+            Every decision — class size, age groupings, project scope — is deliberate. Here's what that looks like in practice.
           </p>
         </div>
 
@@ -270,7 +270,7 @@ export function TestimonialsSection() {
             Hear From Our Community
           </h2>
           <p className="text-lg text-slate-600 dark:text-slate-400 leading-relaxed font-medium">
-            The impact of our programs speaks through the success and joy of our students and their families.
+            Parents, students, and school admins — in their own words.
           </p>
         </div>
 
@@ -341,7 +341,7 @@ export function CTASection() {
                 Ready to Shape the Future?
               </h2>
               <p className="text-xl text-slate-300 leading-relaxed max-w-2xl mx-auto mb-10 font-medium">
-                Join the thousands of students already learning to code and build incredible technology with Coasted Code Academy.
+                Your child won't just watch tutorials — they'll build real projects, join live classes, and leave with a portfolio they're proud of.
               </p>
 
               <div className="flex flex-col sm:flex-row items-center justify-center gap-4">

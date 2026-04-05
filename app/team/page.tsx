@@ -92,7 +92,7 @@ export default function TeamPage() {
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-blue-600">Coasted Code</span>
             </h1>
             <p className="text-lg md:text-xl text-slate-600 dark:text-slate-400 mb-10 max-w-2xl mx-auto leading-relaxed">
-              Passionate educators, engineers, and innovators dedicated to inspiring the next generation of tech leaders in Ghana.
+              Engineers, educators, and mentors based in Ghana since 2025 — building toward a future where any child across Africa can learn to build with technology.
             </p>
             <div className="flex flex-wrap justify-center gap-4">
               <a href="mailto:info@coastedcode.com?subject=Job Application – Coasted Code" className="px-8 py-4 rounded-xl bg-blue-600 text-white font-bold hover:bg-blue-700 shadow-md hover:shadow-xl hover:-translate-y-0.5 transition-all">
@@ -115,9 +115,8 @@ export default function TeamPage() {
           <div className="relative z-10">
             <h2 className="text-3xl font-extrabold text-white mb-6">Our Mission</h2>
             <p className="text-lg md:text-xl text-blue-100 leading-relaxed max-w-3xl mx-auto">
-              To democratize access to quality STEM education in Ghana, empowering young minds aged 6-17 with the skills,
-              confidence, and creativity to become the innovators and problem-solvers of tomorrow. We prioritize
-              hands-on, gamified AI learning for kids, ensuring every child can explore, create, and build with technology.
+              To give every child in Ghana — and eventually across Africa — the chance to build real things with technology.
+              Whether that's a first Python script at age 8 or a working robot at 14, we want them leaving with something they made themselves.
             </p>
           </div>
         </div>
