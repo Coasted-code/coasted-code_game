@@ -72,9 +72,9 @@ const AFRICA_INTERIOR: [number, number][] = [
 const AFRICA_POINTS = [...AFRICA_OUTLINE, ...AFRICA_INTERIOR]
 const NODE_COUNT    = AFRICA_POINTS.length  // 63
 
-// Ghana — Accra: lon -1°, lat 7.9°
-const GHANA_NX = 0.243
-const GHANA_NY = 0.408
+// Ghana — Legon, Greater Accra: lon -0.187°, lat 5.65°
+const GHANA_NX = 0.274
+const GHANA_NY = 0.447
 
 const FLOAT_DURATION = 20000
 const FORM_DURATION  = 8000

@@ -67,7 +67,7 @@ export default function ContactPage() {
                       <MapPin className="w-5 h-5 text-blue-600 dark:text-blue-400" />
                     </div>
                     <div>
-                      <div className="font-bold text-slate-900 dark:text-white">Cape Coast, Ghana</div>
+                      <div className="font-bold text-slate-900 dark:text-white">Legon, Greater Accra</div>
                       <div className="text-xs text-slate-500 dark:text-slate-400">Hybrid: online + in-person</div>
                     </div>
                   </div>
@@ -76,11 +76,11 @@ export default function ContactPage() {
                   </span>
                 </div>
                 <iframe
-                  title="Coasted Code – Cape Coast Map"
+                  title="Coasted Code – Legon, Greater Accra"
                   className="h-72 w-full grayscale-[20%] contrast-125 dark:invert-[90%] dark:hue-rotate-180 dark:contrast-100"
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
-                  src="https://www.google.com/maps?q=Cape%20Coast%2C%20Ghana&output=embed"
+                  src="https://www.google.com/maps?q=Legon%2C+Greater+Accra%2C+Ghana&output=embed"
                 />
               </div>
             </motion.div>

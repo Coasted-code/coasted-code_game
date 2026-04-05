@@ -169,7 +169,7 @@ export default function Footer() {
             <div className="w-10 h-10 rounded-full bg-white dark:bg-slate-800 flex items-center justify-center shadow-sm border border-slate-100 dark:border-slate-700">
               <MapPin className="w-4.5 h-4.5 text-slate-500 dark:text-slate-400" />
             </div>
-            <span className="font-medium text-sm">Accra, Ghana</span>
+            <span className="font-medium text-sm">Legon, Greater Accra, Ghana</span>
           </div>
         </motion.div>
 
