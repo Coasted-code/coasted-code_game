@@ -75,7 +75,7 @@ export default function Navbar() {
                 <Link
                   key={link.path}
                   href={link.path}
-                  className={`relative rounded-xl px-4 py-2 text-sm font-medium transition-all duration-300 whitespace-nowrap overflow-hidden group ${active
+                  className={`relative rounded-xl px-3 py-2 text-sm font-medium transition-all duration-300 whitespace-nowrap group ${active
                       ? 'text-white'
                       : 'text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-white'
                     }`}

@@ -95,7 +95,8 @@
 .portal-main > div.owns-bg,
 .portal-main > main.owns-bg,
 .marketing-main > div.owns-bg,
-.marketing-main > main.owns-bg {
+.marketing-main > main.owns-bg,
+.marketing-main > section.owns-bg {
   background-color: revert;
   background-image: revert;
 }
