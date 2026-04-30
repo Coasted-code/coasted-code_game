@@ -1,0 +1,262 @@
+COASTED CODE GAMES — PROPOSED NEW GAMES
+========================================
+Target audience: ages 6-17
+Goal: fill gaps in current lineup (Coasted Quiz, Tug of Code, Code Quest,
+CodeLingo, Code Relay, Maths Challenge).
+
+
+================================================================
+AGES 6-9 — EARLY LITERACY & LOGIC
+================================================================
+
+1. BUG HUNT
+-----------
+How it works:
+  - A short illustrated story plays out (e.g., "Help the frog cross the
+    pond"). The story is broken into 4-6 picture cards representing actions.
+  - Cards are shuffled. Child drags them into the correct order on a track.
+  - When the order is correct, the story plays as an animation.
+  - Difficulty rises: more cards, decoy cards, branching outcomes.
+
+What it teaches:
+  - Sequencing — the foundational concept behind every program.
+  - Cause and effect (this step makes that step possible).
+  - Reading-light: works for pre-readers via icons + voice-over.
+
+
+2. TURTLE TRAILS
+----------------
+How it works:
+  - Logo-style turtle on a grid. Player taps arrow blocks (forward, left,
+    right, repeat-N) to draw shapes.
+  - Levels start with "draw a square" and progress to stars, spirals,
+    flowers. After level 5, a "repeat" block unlocks.
+  - Bonus mode: free draw — kids invent shapes and share them.
+
+What it teaches:
+  - Spatial reasoning and angles.
+  - Loops as a way to avoid repetition (intro to DRY).
+  - Procedural thinking: small instructions combine into big results.
+
+
+3. STORY MAKER
+--------------
+How it works:
+  - Pick a character (animal, robot, hero), a background, and drag motion
+    blocks (move, jump, say, wait) onto a timeline.
+  - Press play to watch the story act out. No win/lose — pure creation.
+  - Stories can be saved to a class gallery for peers to play.
+
+What it teaches:
+  - Event-driven thinking (this happens, then that happens).
+  - Creativity + computational thinking together.
+  - Confidence: every output is a "win," lowers the barrier to coding.
+
+
+================================================================
+AGES 8-12 — LOOPS, CONDITIONALS, VARIABLES
+================================================================
+
+4. MAZE MAGE
+------------
+How it works:
+  - Wizard stands at the start of a maze. Player builds a spell (block
+    program) using move, turn, cast, if-wall-then, repeat blocks.
+  - Press cast — the spell runs. If wizard reaches the goal, level clears.
+  - Each chapter introduces one new concept: chapter 1 sequence, chapter 2
+    loops, chapter 3 conditionals, chapter 4 variables (mana counter).
+
+What it teaches:
+  - Loops (repeat-until-wall).
+  - Conditionals (if path-clear then move).
+  - Decomposition — break a maze into sub-routines.
+
+
+5. ROBOT RESCUE
+---------------
+How it works:
+  - Grid-based puzzle. Robot must collect batteries and avoid hazards to
+    reach a stranded friend.
+  - Player programs the robot with blocks. Score = (level cleared) +
+    (fewer blocks used = better, "code golf").
+  - Three-star rating per level rewards efficient solutions.
+
+What it teaches:
+  - Optimization: writing less code that does more.
+  - Loops and functions (define a "patrol" routine, reuse it).
+  - Planning before executing — debugging by simulation.
+
+
+6. PATTERN POP
+--------------
+How it works:
+  - Fast-paced single-player. A sequence appears (numbers, colors, shapes,
+    or code output). Player taps the correct next item from 4 choices.
+  - 30-second rounds. Speed multiplies points.
+  - Leaderboard per class.
+
+What it teaches:
+  - Pattern recognition — core to algorithms and data structures.
+  - Reading code output (later levels show snippets like
+    `for i in range(3): print(i*2)`).
+  - Mental math and logic under time pressure.
+
+
+7. DEBUG DUEL
+-------------
+How it works:
+  - Live 1v1 (or team) match. Both players see the same code snippet with
+    a bug (typo, wrong operator, off-by-one).
+  - First to tap the correct fix from multiple choice wins the round.
+  - Best of 5 rounds. Pairs naturally with existing Tug of Code as a
+    "skirmish" mode between team rounds.
+
+What it teaches:
+  - Code reading fluency.
+  - Debugging mindset: spot what's wrong, not just write what's right.
+  - Calm under pressure — useful in real interviews and exams.
+
+
+================================================================
+AGES 12-17 — REAL SYNTAX & CS CONCEPTS
+================================================================
+
+8. CODE ARENA (CodeCombat-style)
+--------------------------------
+How it works:
+  - Top-down character controlled by Python or JavaScript code.
+  - Player writes real code in an editor: `hero.move_right()`,
+    `if enemy.distance < 5: hero.attack()`.
+  - PvP mode: two players' code battles in the same arena. Spectators
+    watch the fight unfold.
+  - Builds directly on top of existing CodeLingo Python progression.
+
+What it teaches:
+  - Real programming syntax (Python or JS).
+  - Object methods and properties.
+  - Strategy: writing code that handles unknown opponents (defensive
+    programming).
+
+
+9. SQL QUEST
+------------
+How it works:
+  - A mystery story unfolds across a fictional school database (students,
+    classes, attendance, grades).
+  - Each chapter poses a question: "Which student missed Mr. Owusu's class
+    most often last term?" Player writes a SQL SELECT to find the answer.
+  - Hints unlock progressively. Correct answer advances the story.
+
+What it teaches:
+  - SQL: SELECT, WHERE, JOIN, GROUP BY, ORDER BY.
+  - Data thinking — questions answered by querying, not by guessing.
+  - Real workplace skill, applicable from age 14 upward.
+
+
+10. ALGORITHM ARENA
+-------------------
+How it works:
+  - Player is given a function signature and 5 input/output examples.
+    Example: `reverse_words("hello world") -> "world hello"`.
+  - Player writes Python in-app. Test runner scores by:
+      correctness (passing tests)
+      + speed (time to submit)
+      - code length penalty (rewards concise solutions).
+  - Live multiplayer ladder — climb the ranks across the class.
+
+What it teaches:
+  - Function design from spec (test-driven thinking).
+  - String/list manipulation, recursion, time complexity.
+  - Competitive programming mindset, prep for olympiads.
+
+
+11. CYBER SLEUTH
+----------------
+How it works:
+  - Detective storyline. Each "case" is a beginner cybersecurity puzzle:
+      decode a Caesar cipher,
+      decode base64 from an "intercepted message,"
+      spot suspicious entries in a log file,
+      crack a weak 4-digit PIN by reasoning.
+  - Player uses an in-app toolkit (cipher wheel, base64 converter, log
+    filter) plus their own notes.
+
+What it teaches:
+  - Cryptography basics and why weak crypto fails.
+  - Log analysis and incident response thinking.
+  - Internet hygiene — high relevance for teens online.
+
+
+12. BUILD-A-BOT
+---------------
+How it works:
+  - Visual workspace: drag a sensor (button, light, distance) and an
+    actuator (LED, motor, speaker) onto a virtual breadboard.
+  - Write a small Python or block program: "when button pressed, blink LED
+    3 times."
+  - Run the simulation. Bot reacts on screen. Optional: export to real
+    micro:bit / Arduino code.
+
+What it teaches:
+  - Hardware/software bridge — code controls real things.
+  - Event handlers and state machines.
+  - Pathway to robotics and IoT careers.
+
+
+================================================================
+CROSS-AGE MULTIPLAYER (EXTEND LIVE GAMES)
+================================================================
+
+13. CODE BINGO
+--------------
+How it works:
+  - Each student gets a 4x4 card filled with random code snippets.
+  - Host (instructor) calls a concept: "a for loop," "a list," "a
+    function definition," "an if statement."
+  - Students tap any snippet on their card matching the called concept.
+  - First to a full row, column, or diagonal yells "Bingo!"
+
+What it teaches:
+  - Code recognition — turning syntax into vocabulary.
+  - Vocabulary across many concepts in one short session.
+  - Active listening and quick scanning of code.
+
+
+14. SPEED TYPER
+---------------
+How it works:
+  - Player is shown a code snippet (5-30 lines depending on level).
+  - Type it exactly, including indentation. WPM and accuracy tracked.
+  - Mistakes block progress until corrected — teaches careful typing.
+  - Class leaderboard per snippet.
+
+What it teaches:
+  - Syntax fluency — muscle memory for braces, colons, indents.
+  - Attention to detail (a single typo breaks code).
+  - Confidence with a real keyboard for younger students.
+
+
+15. GUESS THE OUTPUT
+--------------------
+How it works:
+  - Kahoot-style live game. Host shows a short code snippet on the big
+    screen with a 4-option multiple choice for what it prints.
+  - Students buzz in on their device. Faster correct = more points.
+  - 10 questions per round. Reuses Coasted Quiz infrastructure.
+
+What it teaches:
+  - Code tracing — reading code mentally, line by line.
+  - Operator precedence, scope, side effects.
+  - Common gotchas (off-by-one, integer division, string vs int).
+
+
+================================================================
+SHIP-NEXT RECOMMENDATION
+================================================================
+
+Top 3 to build first:
+
+  1. Maze Mage         — fills 8-12 age band, biggest engagement gap.
+  2. Algorithm Arena   — drives teen retention, leverages CodeLingo.
+  3. Guess the Output  — lowest build cost; reuses Coasted Quiz infra,
+                         instant classroom hit.
